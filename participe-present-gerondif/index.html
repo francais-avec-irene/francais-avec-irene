@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le participe présent et le gérondif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+.printbox{margin:28px 26px 0;padding:16px 18px;border-radius:18px;background:#fff;border:2px dashed var(--a1);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.printbox p{margin:0;font-size:14.5px;color:var(--muted);flex:1 1 220px}
+@media print{
+ @page{size:A4;margin:10mm 11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html{scroll-behavior:auto}
+ body{background:#fff!important}
+ .brand,.paper,.fai-sign{zoom:.68}
+ .score,.toc,.exzone,.printbox,.say,.play,.turn,.tap,.credits,#carte,.tabs,.daynav,.dayex,.recinfo,.intro .tip,.intro .who3,.hero .credit,.sechead .credit,.dayhead .credit,.ccr,.pcap{display:none!important}
+ .brand{padding:0}.brand img{width:70px;height:70px}
+ .paper{box-shadow:none!important;margin:0!important;max-width:none;border-radius:0;background:#fff}
+ .hero{height:170px;padding:14px}.hero h1{font-size:32px}
+ .intro{padding:10px 8px 0}
+ .sec{margin:14px 0 0!important;box-shadow:none;border:1.5px solid var(--line);border-radius:16px}
+ .sechead,.dayhead{height:90px!important;padding:10px}
+ .dayhead{margin:16px 0 0!important;box-shadow:none!important}
+ .lab{padding:6px 12px 6px 6px}.num,.dnum{width:38px;height:38px}
+ .secbody{padding:12px 12px}
+ .lead{margin:0 0 10px}
+ .box{break-inside:auto;padding:12px 14px;margin:0 0 12px}
+ .box h3,.lab,.dayhead,h2,h3,h4{break-after:avoid}
+ .ex,.card,.step,.two>div,.three>div,.pair,.spell>div,.qq>div,.step,.irr div,.conjt div,.formula,.tip{break-inside:avoid}
+ .exs{gap:5px}.ex{padding:5px 10px;box-shadow:none}
+ .cards{grid-template-columns:1fr 1fr 1fr!important;gap:8px}
+ .card{height:auto!important;perspective:none}
+ .card .inner{transform:none!important;height:auto;display:flex;flex-direction:column}
+ .face{position:relative!important;inset:auto;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none!important}
+ .front{border-radius:12px 12px 0 0;border-bottom:0}.front .ph{height:95px!important;flex:none!important}.fw{display:none!important}
+ .back{transform:none!important;border-radius:0 0 12px 12px;padding:8px!important;gap:4px!important;background:#fff!important;color:var(--ink)!important;border:2px solid var(--a1l);border-top:0}
+ .back .cat{background:var(--a1l)}.back .note{background:var(--a2l)!important;color:var(--ink)}.back .bw{color:var(--deep)}.back .bex{border:1px solid var(--line)}
+ .day{display:block!important;animation:none!important;opacity:1!important}
+ .daybody{margin:0!important;padding:8px 0 0!important}
+ .mood{margin:0 0 4px}
+ .timeline{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;padding-left:0!important;margin-top:6px}
+ .timeline:before,.step:before{display:none}
+ .step{margin:0!important}
+ .when{margin-bottom:3px}
+ .pcard{height:auto!important;perspective:none}
+ .pcard .inner{transform:none!important;height:auto}
+ .pf{position:relative!important;height:105px!important;inset:auto;box-shadow:none!important;border-radius:12px 12px 0 0}
+ .pf .cap{padding:20px 12px 8px}.pf h3{font-size:18px}.pf p{display:none}
+ .pb{position:relative!important;inset:auto;transform:none!important;overflow:visible;border-radius:0 0 12px 12px;box-shadow:none!important;padding:10px 12px!important;gap:5px!important}
+ .pb h4{display:none}
+ .fai-sign{padding:10px 0 0;break-before:avoid}.fai-sign img{max-width:220px}
+ a{color:inherit;text-decoration:none}
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans),system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;background:var(--bg) fixed}
+.brand{max-width:980px;margin:0 auto;padding:14px 22px 0;display:flex;justify-content:flex-start}
+.brand img{width:92px;height:92px;display:block}
+.paper{max-width:980px;margin:10px auto 40px;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(20,60,70,.16)}
+b.k{color:var(--a1d);font-weight:700}
+.hero{position:relative;height:340px;background-size:cover;background-position:center 55%;display:flex;align-items:flex-end;padding:26px}
+.htag{position:absolute;top:20px;left:22px;background:#fff;color:var(--deep);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.htitle{background:rgba(255,255,255,.93);border-radius:20px;padding:16px 22px;max-width:600px;box-shadow:0 8px 24px rgba(0,0,0,.15);border-left:6px solid var(--a1)}
+.hdate{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--a2d);font-weight:700}
+.hero h1{margin:2px 0 4px;font-family:var(--disp);font-size:38px;line-height:1.12;color:var(--deep);font-weight:700}
+.hsub{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.credit{position:absolute;right:14px;bottom:10px;color:#fff;font-size:11px;text-shadow:0 1px 3px #000;opacity:.9}
+.rainbow{height:6px;background:linear-gradient(90deg,var(--a1),var(--a3),var(--a2),var(--a4),var(--a1))}
+.intro{padding:22px 34px 6px}
+.intro p{margin:0 0 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{text-decoration:none;font-size:13px;padding:6px 13px;border-radius:30px;background:#fff;border:1.5px solid var(--line);color:var(--deep);font-weight:600}
+.toc a.go{background:var(--a1);border-color:var(--a1);color:#fff}
+.sec{margin:26px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(20,60,70,.07)}
+.sechead{position:relative;height:200px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px}
+.sechead .credit{top:8px;bottom:auto}
+.lab{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.lab h2{margin:0;font-family:var(--disp);font-size:21px;line-height:1.2;color:var(--deep)}
+.lab p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:var(--a1)}
+.c2 .num{background:var(--a2)}.c3 .num{background:var(--a3)}.c4 .num{background:var(--a4)}
+.secbody{padding:22px 24px 26px}
+.lead{margin:0 0 16px;font-size:16.5px}
+.box{border-radius:18px;padding:16px 18px;margin:0 0 18px;border:2px solid var(--a1l);background:#fcfffe}
+.c2 .box{border-color:var(--a2l);background:#fffdf6}.c3 .box{border-color:var(--a3l);background:#fbfdff}.c4 .box{border-color:var(--a4l);background:#fffbfa}
+.box h3{margin:0 0 10px;font-size:17.5px;color:var(--deep);font-family:var(--disp)}
+.box ul{margin:0 0 10px;padding-left:20px}
+.box.nest{background:var(--a3l);border:0;border-left:6px solid var(--a3)}
+.box.gold{background:linear-gradient(135deg,var(--a2l),#fff);border:2px solid var(--a2)}
+.two,.three{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px}
+.three{grid-template-columns:repeat(3,1fr)}
+.two>div,.three>div{background:#fff;border-radius:14px;padding:12px 14px;border:1.5px solid var(--line)}
+.two p,.three p{margin:2px 0}
+.mini{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--a1d);margin:0 0 4px!important;text-transform:uppercase}
+.c2 .mini{color:var(--a2d)}.c3 .mini{color:var(--a3d)}.c4 .mini{color:var(--a4d)}
+i.t,.two i,.three i{font-family:var(--serif);color:var(--muted)}
+.tip{background:var(--a2l);border-radius:12px;padding:9px 13px;margin:10px 0 0;font-size:14.5px}
+.formula{background:#fff;border:1.5px dashed var(--a1);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+.formula span{display:inline-block;background:var(--a1);color:#fff;border-radius:20px;padding:0 10px;font-weight:700;margin:1px 0}
+.formula span.y{background:var(--a2)}.formula span.b{background:var(--a3)}.formula span.p{background:var(--a4)}
+.exs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ex{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.ex p{margin:0}.ex .fr{font-family:var(--serif);font-size:16.5px}.ex .it,.bex .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.ex .it b.k,.bex .it b.k{color:inherit}
+.say{flex:none;border:0;background:var(--a1l);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;transition:transform .15s}
+.say:active,.say.on{transform:scale(1.15);background:var(--a2l)}
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:6px}
+.card{perspective:1100px;height:320px;cursor:pointer;outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.25,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(20,60,70,.16)}
+.front{background:#fff;display:flex;flex-direction:column;border:3px solid var(--a1l)}
+.front .ph{flex:1;background-size:cover;background-position:center;position:relative}
+.fw{padding:11px 12px 13px;text-align:center}
+.fw .w{display:block;font-weight:700;font-size:18px;line-height:1.25;color:var(--deep)}
+.fw .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.turn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-weight:700;color:var(--deep);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.back{transform:rotateY(180deg);padding:15px 14px;display:flex;flex-direction:column;gap:6px;color:#fff;background:linear-gradient(150deg,var(--a1d),var(--a1))}
+.k2 .back{background:linear-gradient(150deg,var(--a2d),var(--a2))}.k3 .back{background:linear-gradient(150deg,var(--a3d),var(--a3))}.k4 .back{background:linear-gradient(150deg,var(--a4d),var(--a4))}
+.k2 .front{border-color:var(--a2l)}.k3 .front{border-color:var(--a3l)}.k4 .front{border-color:var(--a4l)}
+.bw{font-weight:700;font-size:18.5px;line-height:1.2}
+.cat{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.25);border-radius:20px;padding:1px 9px;font-size:11.5px;letter-spacing:.05em}
+.tr{font-family:var(--serif);font-style:italic;font-size:15px;opacity:.97}
+.bex{display:flex;gap:8px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:12px;padding:8px 9px;margin-top:2px}
+.bex p{margin:0}.bex .fr{font-family:var(--serif);font-size:14.5px}.bex .it{font-size:13px}
+.bex .say{width:30px;height:30px;font-size:13px}
+.note{margin:auto 0 0;font-size:12.5px;background:rgba(0,0,0,.15);border-radius:10px;padding:6px 9px;line-height:1.4}
+.pcap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 5px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:10.5px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+/* exercices */
+.exzone{margin-top:34px;padding:10px 0 30px;background:linear-gradient(180deg,var(--a1l),rgba(255,255,255,0))}
+.exintro{text-align:center;padding:18px 20px 0}
+.exintro h2{margin:0;font-size:30px;color:var(--deep);font-family:var(--disp)}
+.exintro p{margin:4px 0 0;color:var(--muted)}
+.exo{margin:24px 26px 0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 18px rgba(20,60,70,.08)}
+.exhead{display:flex;flex-direction:column;color:#fff}
+.exph{height:130px;background-size:cover;background-position:center}
+.ext{display:flex;gap:14px;align-items:center;padding:14px 20px;background:linear-gradient(120deg,var(--a1d),var(--a1))}
+.x2 .ext{background:linear-gradient(120deg,var(--a2d),var(--a2))}.x3 .ext{background:linear-gradient(120deg,var(--a3d),var(--a3))}.x4 .ext{background:linear-gradient(120deg,var(--a4d),var(--a4))}.x5 .ext{background:linear-gradient(120deg,var(--deep),var(--a3d))}
+.exn{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:24px;font-weight:700}
+.ety{margin:0;font-size:11.5px;letter-spacing:.16em;opacity:.92;text-transform:uppercase}
+.exhead h3{margin:0;font-size:18px;line-height:1.3}
+.eit{margin:0;font-family:var(--serif);font-style:italic;opacity:.94;font-size:14px}
+.exbody{padding:18px 20px 22px}
+.q{padding:12px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.qt{margin:0 0 8px;font-family:var(--serif);font-size:17px}
+.qt .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--a1l);text-align:center;color:var(--a1d);font-weight:700;font-family:var(--sans)}
+.qit{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin:-4px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid var(--line);background:#fff;border-radius:30px;padding:6px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--deep)}
+.opt.long{border-radius:14px;text-align:left;font-family:var(--serif);font-size:15.5px;width:100%}
+.opt.good{background:#dff5ee;border-color:#2fb98f;color:#13704f;font-weight:600}
+.opt.bad{background:#fde5df;border-color:#ec8a74;color:#b4442b;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a1l);color:var(--deep);font-size:12px;font-weight:700;margin-right:6px;font-family:var(--sans);vertical-align:2px}
+.match{display:grid;grid-template-columns:1fr 1.3fr;gap:10px 16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.mi.sel{border-color:var(--a3);background:var(--a3l)}
+.mi.done{border-color:#2fb98f;background:#e5f7f1;cursor:default}
+.mi .tag{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#2fb98f;color:#fff;font-size:12px;text-align:center;margin-right:6px}
+.blank{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.blank input,.tin{font:inherit;font-size:15px;border:2px solid var(--a1l);border-radius:10px;padding:2px 7px;width:130px;background:#fff;color:var(--deep)}
+.blank button,.tok{border:0;background:var(--a1);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700}
+.blank.bad input,.tin.bad{border-color:#ec8a74;background:#fde5df}
+.tin.good{border-color:#2fb98f;background:#e5f7f1;color:#13704f;font-weight:600}
+.hint{font-size:12.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.msgfb{font-size:12.5px;color:#b4442b;display:block}
+.sol{border:0;background:none;color:var(--a4d);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+.filled{color:#13704f;font-weight:700;background:#e5f7f1;border-radius:6px;padding:0 5px}
+.ord{padding:12px 0;border-bottom:1px dashed var(--line)}
+.line{min-height:46px;border:2px dashed var(--a1l);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;background:#fbfffe}
+.line.good{border:2px solid #2fb98f;background:#e5f7f1}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer;background:var(--a2l);color:var(--deep);font-weight:600;box-shadow:0 2px 0 var(--a2)}
+.line .tile{background:#fff;box-shadow:0 2px 0 var(--line)}
+.tile.used{visibility:hidden}
+.small{font-size:13px;border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline}
+.items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.item{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 13px;font:inherit;font-size:15px;cursor:pointer}
+.item.sel{border-color:var(--a3);background:var(--a3l);transform:translateY(-2px)}
+.item.done{display:none}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{border:0;border-radius:18px 18px 12px 12px;padding:14px 8px 12px;color:#fff;cursor:pointer;font:inherit;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bin b{font-size:17px;line-height:1.2}.bin small{font-size:12.5px;opacity:.95}
+.bin .lid{width:70%;height:8px;border-radius:6px;background:rgba(0,0,0,.18);margin-bottom:8px}
+.bin .in{font-size:13px;margin-top:6px;line-height:1.35}
+.tri-msg{min-height:26px;margin-top:12px;font-family:var(--serif);font-style:italic;color:var(--deep);text-align:center}
+.sujet{background:var(--a3l);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.sujet p{margin:0 0 6px}.sujet .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips span{background:var(--a1l);border-radius:20px;padding:4px 11px;font-size:13.5px;color:var(--deep)}
+.prompt{background:var(--a2l);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.prompt ul{margin:6px 0 0;padding-left:20px}.prompt li{margin:3px 0;font-size:14.5px}
+.plan{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.plan>div{display:flex;gap:10px;align-items:flex-start;background:#f7fbfb;border-radius:14px;padding:10px 12px}
+.plan p{margin:0;font-size:14.5px}.plan i{font-family:var(--serif);color:var(--muted)}
+.pn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.defi{border:2px dashed var(--a2);border-radius:14px;padding:8px 12px;background:var(--a2l);font-size:14.5px}
+textarea{width:100%;min-height:610px;border:2px solid var(--a1l);border-radius:16px;font:16px/30px var(--serif);color:var(--ink);padding:8px 14px;background:#fff repeating-linear-gradient(#fff 0 29px,var(--a1l) 29px 30px);background-attachment:local;resize:vertical}
+.prodbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+#wc{font-size:13px;color:var(--muted)}
+.btn{border:0;background:linear-gradient(120deg,var(--a1d),var(--a1));color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:30px;cursor:pointer;box-shadow:0 6px 14px rgba(142,63,31,.25)}
+.btn.ghost{background:#fff;color:var(--muted);border:1.5px solid #ddd;box-shadow:none;font-weight:500;font-size:14px;margin-top:14px}
+.copyhelp{display:none;color:#13704f;font-size:14px;margin:8px 0 0}.copyhelp.on{display:block}
+.send{margin-top:18px;padding:16px;border-radius:16px;background:var(--a1l);border:1.5px solid var(--line)}
+.send h4{margin:0 0 4px;color:var(--deep);font-size:17px}
+.send p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.send label{display:block;font-size:14px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.send input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+.send .btn{width:100%}
+.send .st{margin:10px 0 0;font-size:14px;font-weight:700}
+.send .st.ok{color:#13704f}.send .st.ko{color:#b3261e}
+#revlist a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--a2l);border:1.5px solid var(--a2);border-radius:14px;padding:9px 12px;margin-bottom:8px}
+#revlist a b{color:var(--a4d)}
+#revlist a span.ar{margin-left:auto;color:var(--a4d);font-weight:700}
+#revlist .ok{color:var(--muted);font-style:italic}
+.score{position:fixed;top:12px;right:12px;z-index:50;background:rgba(255,255,255,.97);border-radius:30px;padding:6px 14px;box-shadow:0 6px 18px rgba(20,60,70,.22);display:flex;align-items:center;gap:6px;font-weight:700;color:var(--deep)}
+.score b{font-size:19px}.score small{color:var(--muted)}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.star{position:fixed;pointer-events:none;z-index:60;font-size:18px;color:#f2b628;animation:fly 1s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg)}}
+.flash{animation:flash 1.4s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--a2)}100%{box-shadow:none}}
+.credits{font-size:11.5px;color:var(--muted);padding:8px 26px}.credits summary{cursor:pointer}.credits ul{padding-left:18px;margin:6px 0}.credits li{margin:2px 0}.credits a{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fai-sign{text-align:center;padding:26px 16px 30px}.fai-sign img{width:100%;max-width:300px;height:auto;display:inline-block}
+@media (max-width:680px){
+ .paper{margin:6px 0 0;border-radius:0}
+ .brand{padding:10px 12px 0}.brand img{width:70px;height:70px}
+ .hero{height:270px;padding:16px}.hero h1{font-size:26px}.hsub{font-size:13px}.htitle{padding:12px 16px}
+ .intro{padding:18px 16px 4px}
+ .sec,.exo{margin:18px 10px 0}
+ .secbody{padding:16px 13px 20px}.exbody{padding:14px 13px 18px}
+ .two,.three{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr;gap:10px}
+ .card{height:330px}
+ .fw .w{font-size:15.5px}.bw{font-size:15.5px}.back{padding:11px 10px}
+ .match{grid-template-columns:.9fr 1.1fr;gap:8px}.mi{font-size:13.5px;padding:8px 9px}
+ .lab h2{font-size:18px}
+}
+@media (max-width:480px){.cards{grid-template-columns:1fr}.card{height:300px}.fw .w{font-size:18px}.bw{font-size:18px}.back{padding:15px 14px}}
+
+/* cahier de liaison */
+.cahier{background:#fffef8 repeating-linear-gradient(#fffef8 0 31px,#cfe6f3 31px 32px);border-radius:12px;padding:18px 18px 18px 54px;position:relative;box-shadow:inset 0 0 0 1px #e6efe9,0 6px 16px rgba(0,0,0,.06);font-family:var(--serif);font-size:16.5px;line-height:32px}
+.cahier:before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:#f19a9a}
+.cahier .who{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--a3d);margin-top:6px;line-height:26px}
+.cahier .who.p{color:var(--a4d)}
+.cahier p{margin:0 0 4px}
+.cahier .sig{font-family:"Caveat",cursive;font-size:22px;color:#2b5a9c}
+.cahier .blank input{background:rgba(255,255,255,.9)}
+/* phonétique */
+.mouth{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 16px}
+.step{border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.step .big{font-size:34px;font-weight:800;color:var(--deep);line-height:1.1}
+.step b{color:var(--deep)}.step span{font-size:14px}.step i{font-family:var(--serif);color:var(--muted);font-size:13.5px}
+.s1{background:var(--a3l)}.s2{background:var(--a1l)}.s3{background:var(--a2l)}
+.arrowrow{text-align:center;font-family:var(--serif);font-size:18px;color:var(--deep);margin:4px 0 14px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 6px}
+.pair{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
+.pair .w{display:flex;align-items:center;gap:6px;font-size:16px}
+.pair .w b{font-weight:700}
+.pair .w.y b{color:var(--a1d)}.pair .w.u b{color:var(--a4d)}
+.pair .vs{font-size:12px;color:var(--muted)}
+.pair .say{width:30px;height:30px;font-size:13px}
+.pair small{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:12px;line-height:1.2}
+.spell{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.spell>div{border-radius:16px;padding:12px 14px}
+.spell .sy{background:var(--a1l)}.spell .su{background:var(--a4l)}
+.spell h4{margin:0 0 6px;font-size:16px;color:var(--deep)}
+.spell p{margin:3px 0;font-size:15px}
+/* écoute */
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.play{border:0;background:linear-gradient(135deg,var(--a3d),var(--a3));color:#fff;width:46px;height:46px;border-radius:50%;font-size:19px;cursor:pointer;box-shadow:0 4px 10px rgba(36,112,168,.3)}
+.play.on{transform:scale(1.1)}
+.uou{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.uou .opt{font-size:16px;font-weight:700;min-width:58px}
+.wgap{font-family:var(--serif);font-size:19px;letter-spacing:.02em}
+.wgap u{text-decoration:none;display:inline-block;min-width:30px;border-bottom:2px solid var(--a1);text-align:center;color:var(--a1d);font-weight:700}
+/* enregistrement */
+.rec{display:flex;flex-direction:column;gap:10px}
+.recrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#f7fbfb;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.recrow p{margin:0;flex:1 1 220px;font-family:var(--serif);font-size:16.5px}
+.recrow p i{display:block;font-size:13.5px;color:var(--muted)}
+.rbtn{border:0;border-radius:30px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--a4l);color:var(--a4d)}
+.rbtn.on{background:var(--a4);color:#fff;animation:pulse 1s infinite}
+.rbtn.pl{background:var(--a1l);color:var(--a1d)}
+.rbtn:disabled{opacity:.4;cursor:default}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(240,124,90,.25)}}
+.recinfo{font-size:13.5px;color:var(--muted);font-style:italic}
+.qq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.qq>div{border-radius:18px;padding:14px 16px}
+.qq .qa{background:var(--a1l)}.qq .qb{background:var(--a3l)}
+.qq h4{margin:0 0 4px;font-size:26px;font-family:var(--disp);color:var(--deep)}
+.qq p{margin:3px 0;font-size:15px}
+.qq .sch{font-family:var(--serif);background:#fff;border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.qq .sch b{color:var(--a4d)}
+@media (max-width:680px){.mouth,.spell,.qq{grid-template-columns:1fr}.cahier{padding:14px 10px 14px 40px;font-size:15.5px}.cahier:before{left:28px}}
+
+/* gérondif */
+.conj{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.conj>div{background:#fff;border:1.5px solid var(--a2l);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:15px}
+.conj i{font-family:var(--serif);color:var(--muted)}.conj i b{color:var(--a2d)}
+.conj span{color:var(--a2d);font-weight:700}
+.conj>div>b{color:var(--deep)}
+.uses{display:flex;flex-direction:column;gap:10px}
+.uses>div{background:#fff;border-radius:14px;padding:8px 10px 10px;border:1.5px solid var(--line)}
+.uses .ex{border:0;padding:4px 2px 0}
+.ut{display:inline-block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--a2);border-radius:20px;padding:2px 10px}
+.box.gold .ex{margin:8px 0 0}
+/* comparaison */
+.cmp{border-radius:18px;margin:0 0 14px;border:2px solid var(--a4l);background:#fff;overflow:hidden}
+.cmph{display:flex;gap:10px;align-items:center;padding:9px 14px;background:var(--a4l);color:var(--deep);font-size:16px}
+.cn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--a4);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.cmpb{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 4px}
+.cmpb>div{display:flex;gap:8px;align-items:center;border-radius:12px;padding:8px 10px;font-family:var(--serif);font-size:16px}
+.cmpb p{margin:0;flex:1}
+.ci{background:#eef6ea}.cf{background:var(--a3l)}
+.flag{flex:none;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:2px 6px;color:#fff;background:var(--a4)}
+.cf .flag{background:var(--a3)}
+.cf b{color:var(--a3d)}.ci i{color:var(--a4d);font-style:italic}
+.cnote{margin:6px 14px 12px;font-size:14.5px;color:var(--ink)}
+/* lettres accentuées */
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px;padding:5px 6px;background:var(--a3l);border-radius:12px}
+.acc .al{font-size:11.5px;color:var(--a3d);font-weight:700;align-self:center;margin-right:4px}
+.ak{border:0;background:#fff;color:var(--deep);min-width:27px;height:28px;border-radius:8px;font:600 16px var(--serif);cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.12);padding:0 6px}
+.ak:active{background:var(--a2l);transform:translateY(1px)}
+/* SMS */
+.phone{max-width:390px;margin:0 auto;background:#111;border-radius:42px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.25);position:relative}
+.notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#111;border-radius:0 0 14px 14px;z-index:2}
+.phead{background:#f7f2ec;border-radius:30px 30px 0 0;padding:30px 16px 10px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #ebe2d7}
+.phead small{display:block;color:#3aa77a;font-size:12px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;display:grid;place-items:center;font-weight:700}
+.chat{background:#efeaf3;border-radius:0 0 30px 30px;padding:14px 10px 18px;min-height:440px;max-height:620px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:88%;padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.45;position:relative;animation:pop .35s ease-out}
+.bub.c{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.r{background:#dcefe2;align-self:flex-end;border-bottom-right-radius:4px}
+.bub .say{width:24px;height:24px;font-size:11px;margin-left:4px;vertical-align:middle;background:rgba(0,0,0,.06)}
+.bub .tm{display:block;text-align:right;font-size:10.5px;color:#7b8b86}
+.bub .gap{display:inline-block;min-width:54px;border-bottom:2px solid var(--a1);text-align:center;color:var(--a1d);font-weight:700}
+.bub .gap.ok{border:0;color:#13704f}
+.smsopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.smsopts .opt{padding:5px 12px;font-size:14.5px;background:#fff}
+.typing{align-self:flex-start;background:#fff;border-radius:16px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bl{50%{opacity:.25}}
+.big2{font-size:22px;font-weight:700;color:var(--deep);margin:0 0 6px!important;font-family:var(--disp)}
+.prompt i{display:block;font-family:var(--serif);color:var(--muted);font-size:13.5px}
+#prod{min-height:400px}
+.q .qtr{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin-top:6px}
+@media (max-width:680px){.conj{grid-template-columns:1fr 1fr}.cmpb{grid-template-columns:1fr}}
+@media print{
+ .acc,.phone,#s1 .lead{display:none!important}
+ .hero{height:170px!important;padding:12px!important}.htitle{padding:8px 14px!important}.hero h1{font-size:24px!important}.hsub{font-size:12px}.sechead{height:72px!important}.front .ph{height:82px!important}
+ .ak{min-width:0}
+ .sec{break-before:auto}
+ .conj{grid-template-columns:repeat(3,1fr)!important}
+ .cmpb{grid-template-columns:1fr 1fr!important}
+ .cmp,.uses>div,.conj>div{break-inside:avoid}
+}
+
+
+:root{--sans:Outfit;--disp:Outfit;--serif:Lora;--ink:#27303d;--muted:#66707c;--deep:#22324a;
+--a1:#2a8a92;--a1d:#1d6870;--a1l:#dcf0f1;--a2:#c4567f;--a2d:#9c3a60;--a2l:#f9e1ea;--a3:#6a52b6;--a3d:#4d3a8c;--a3l:#ebe6f8;
+--a4:#d18c22;--a4d:#a76b0e;--a4l:#fbeed6;--line:#e3e6ec;--paper:#fffefc;
+--bg:linear-gradient(160deg,#e3f1f2 0%,#f4eaf2 50%,#efeaf8 100%)}
+.hero{background-position:center 40%}
+.htitle{border-left-color:var(--a2)}
+.pit{margin:-2px 0 10px!important;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14.5px}
+.lead+.pit{margin-top:-10px!important}
+.smallp{font-size:14.5px;margin:6px 0 0}.smallp+.pit{font-size:13px}
+.exnote{font-family:var(--sans);font-size:12.5px;color:var(--a3d);font-weight:600;white-space:nowrap}
+.box h3 i.t{font-weight:400;font-size:14px}
+.big3{font-size:18px;margin:4px 0}
+.box.nest h3{font-size:16px}
+.c2 .box.nest{background:var(--a2l);border-left-color:var(--a2)}
+.c3 .box.nest{background:var(--a3l);border-left-color:var(--a3)}
+.c4 .box.nest{background:var(--a4l);border-left-color:var(--a4)}
+.c1 .box.nest{background:var(--a1l);border-left-color:var(--a1)}
+.conj b{color:var(--deep)}.itv{font-family:var(--serif);color:var(--muted);font-weight:400}
+.conj{grid-template-columns:repeat(3,1fr)}
+.three .pit,.two .pit{font-size:13px;margin:4px 0 0!important}
+.oral{margin:18px 0 4px;border-radius:18px;padding:14px 16px 10px;background:linear-gradient(135deg,var(--a3l),#fff);border:2px dashed var(--a3)}
+.otag{margin:0 0 6px;font-weight:800;letter-spacing:.06em;color:var(--a3d);font-size:15px}
+.oral ul{margin:0;padding-left:20px}.oral li{margin:0 0 8px;font-size:15.5px}
+.oral li>i{display:block;font-family:var(--serif);color:var(--muted);font-size:13.5px}
+.hintx{font-family:var(--serif);color:var(--a3d)}
+.pano{margin:4px 0 0;border-radius:18px;overflow:hidden;border:2px solid var(--a1l);background:#fff}
+.pano h3{margin:0;padding:10px 16px;background:var(--a1l);color:var(--deep);font-size:16.5px}
+.pano h3 i{font-family:var(--serif);font-weight:400;color:var(--muted);font-size:14px}
+.pano table,.cmpt table,.recap table{width:100%;border-collapse:collapse;font-size:15px}
+.pano td,.pano th,.cmpt td,.cmpt th,.recap td,.recap th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pano th,.cmpt th,.recap th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--a1d)}
+.pano td i{font-family:var(--serif);color:var(--a2d)}
+.pano small{color:var(--muted);font-weight:400}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 18px}
+.qgrid>div{border-radius:16px;padding:12px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.qgrid b{font-size:17px}.qgrid span{font-weight:600;font-size:14px}.qgrid i{font-family:var(--serif);font-size:13.5px;opacity:.95}.qgrid small{font-family:var(--serif);font-style:italic;font-size:12.5px;opacity:.9}
+.qg1{background:linear-gradient(150deg,#1f6f78,#2f9aa3)}.qg2{background:linear-gradient(150deg,#a83e68,#cf6a92)}.qg3{background:linear-gradient(150deg,#5a43a0,#7d66c6)}.qg4{background:linear-gradient(150deg,#b3740f,#d99a32)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px}
+.duo>div{border-radius:16px;padding:12px 12px 10px}
+.dA{background:var(--a1l)}.dB{background:var(--a2l)}
+.duo .ex{border:0}
+.who{margin:8px 2px 0;font-size:14.5px}.who i{display:block;font-family:var(--serif);color:var(--muted);font-size:13px}
+.cmpt,.recap{border-radius:18px;overflow:hidden;border:2px solid var(--a1l);background:#fff;margin:0 0 6px}
+.cmpt td:first-child{font-weight:700;color:var(--deep);width:24%}
+.cmpt .pit,.recap .pit{padding:8px 12px 10px;margin:0!important;font-size:13.5px}
+.recap td:first-child{color:var(--deep);white-space:nowrap}
+.recap tr:nth-child(odd) td{background:#fbfcfd}
+.tl{display:flex;align-items:stretch;gap:8px;margin:0 0 16px}
+.tl>div{flex:1;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.tl1{background:var(--a2l)}.tl2{background:var(--a1l)}
+.tl span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;background:var(--a2)}
+.tl2 span{background:var(--a1)}
+.tl b{color:var(--deep);font-family:var(--serif)}.tl i{font-size:12.5px;color:var(--muted)}
+.tlar{flex:none!important;align-self:center;font-size:24px;color:var(--a3);padding:0!important}
+.bars{position:relative;height:56px;margin:6px 0 8px}
+.bars span{position:absolute;height:24px;border-radius:12px;color:#fff;font-size:12px;font-weight:600;padding:3px 10px;white-space:nowrap}
+.bars .b1{left:0;width:78%;top:0;background:var(--a1)}.bars .b2{left:12%;width:80%;top:30px;background:var(--a2)}
+.bars.seq .b1{width:44%}.bars.seq .b2{left:52%;width:48%}
+.eqs p{margin:4px 0;font-size:15px}.eqs i{font-family:var(--serif);color:var(--muted);margin-left:6px}
+.rw .rare{margin:6px 0 8px;font-family:var(--serif);color:var(--muted);font-size:15.5px}
+.rw .rare span{font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#ddd;color:#555;border-radius:6px;padding:2px 6px;margin-right:8px}
+.rw s{text-decoration-color:#c0392b}
+.printbox .btn{text-decoration:none}
+.qit.post{color:var(--a1d);margin-top:6px}
+.src{margin:0 0 6px;font-family:var(--serif);color:var(--muted);font-size:15px}
+.src b{font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--a2d);margin-right:6px}
+.exzone2{height:4px}
+.bin{min-height:120px}
+@media (max-width:680px){.qgrid{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}.conj{grid-template-columns:1fr 1fr}.tl{flex-direction:column}.tlar{transform:rotate(90deg)}.three{grid-template-columns:1fr}.exnote{white-space:normal}}
+@media print{.oral,.exo,.printbox{display:none!important}}
+
+</style></head><body>
+<div class="score" id="score"><span>⭐</span><b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+<main class="paper">
+<header class="hero" style="background-image:url(img/hero.jpg)"><div class="htag">Grammaire</div><div class="htitle"><h1>Le participe présent et le gérondif</h1><p class="hsub">Il participio presente e il gerundio francese</p></div><span class="credit">Rue de Paris, temps de pluie, Gustave Caillebotte, 1877 · Art Institute of Chicago</span></header><div class="rainbow"></div>
+<div class="intro"><p>Sur ce tableau de Caillebotte, un couple traverse la place <b class='k'>en se protégeant</b> de la pluie, et des passants, <b class='k'>tenant</b> leur parapluie, marchent sans se regarder. « En se protégeant », « tenant » : voici les deux formes en <b>-ant</b> de cette leçon.</p><p class="pit">In questo quadro di Caillebotte una coppia attraversa la piazza <b class='k'>riparandosi</b> dalla pioggia, e dei passanti <b class='k'>che tengono</b> l'ombrello camminano senza guardarsi. « En se protégeant », « tenant »: ecco le due forme in <b>-ant</b> di questa lezione.</p><p>Après chaque règle, vous trouverez un exercice écrit et un moment pour parler.</p><p class="pit">Dopo ogni regola troverà un esercizio scritto e un momento per parlare.</p><div class="pano" id="r-pano"><h3>Les formes en -ant en un coup d'œil <i>· le forme in -ant in sintesi</i></h3>
+<table><thead><tr><th>Forme</th><th>Exemple</th><th>En italien</th></tr></thead><tbody>
+<tr><td><b>Participe présent</b></td><td>parlant</td><td><i>che parla · parlando</i></td></tr>
+<tr><td><b>Gérondif</b></td><td>en parlant</td><td><i>parlando</i></td></tr>
+<tr><td><b>Participe composé</b></td><td>ayant parlé · étant parti</td><td><i>avendo parlato · essendo partito</i></td></tr>
+<tr><td><b>Gérondif composé</b> <small>(rare)</small></td><td>en ayant parlé</td><td><i>avendo parlato</i></td></tr>
+<tr><td><b>Négation composée</b></td><td>sans avoir parlé</td><td><i>senza aver parlato</i></td></tr>
+</tbody></table></div><nav class="toc" style="margin-top:14px"><a href="#s1">01 · Formation</a><a href="#s2">02 · Emplois</a><a href="#s3">03 · Gérondif</a><a href="#s4">04 · Valeurs</a><a href="#s5">05 · Participe ou gérondif ?</a><a href="#s6">06 · ayant fait</a><a href="#s7">07 · en ayant vu</a><a href="#s8">08 · sans avoir</a><a href="#s9">09 · À retenir</a></nav></div>
+<section class="sec c1" id="s1"><div class="sechead" style="background-image:url(img/s1.jpg)"><span class="credit">Salle de lecture de la bibliothèque Sainte-Geneviève · Paris</span><div class="lab"><span class="num">01</span><div><h2>Le participe présent : la formation</h2><p>la formazione del participio presente</p></div></div></div><div class="secbody"><p class="lead">Dans cette salle de lecture, on imagine des étudiants <b class='k'>lisant</b>, <b class='k'>prenant</b> des notes, <b class='k'>réfléchissant</b> en silence. Ce sont des participes présents.</p><p class="pit">In questa sala di lettura ci si immaginano studenti <b class='k'>che leggono</b>, <b class='k'>prendono</b> appunti, <b class='k'>riflettono</b> in silenzio. Sono participi presenti (participes présents).</p><div class="box" id="r-pp-form"><h3>1 · La règle</h3><p>On prend le verbe conjugué avec <b>nous</b> au présent, on enlève <b>-ons</b> et on ajoute <b>-ant</b>.</p><p class="pit">Si prende il verbo coniugato con <b>nous</b> al presente, si toglie <b>-ons</b> e si aggiunge <b>-ant</b>.</p><div class="formula"><span class="y">radical de « nous » au présent</span> + <span class="b">-ant</span></div><div class="conj"><div><i>nous parl<b>ons</b></i><span>→</span><b>parlant</b></div><div><i>nous finiss<b>ons</b></i><span>→</span><b>finissant</b></div><div><i>nous lis<b>ons</b></i><span>→</span><b>lisant</b></div><div><i>nous écriv<b>ons</b></i><span>→</span><b>écrivant</b></div><div><i>nous pren<b>ons</b></i><span>→</span><b>prenant</b></div><div><i>nous fais<b>ons</b></i><span>→</span><b>faisant</b></div><div><i>nous buv<b>ons</b></i><span>→</span><b>buvant</b></div><div><i>nous voy<b>ons</b></i><span>→</span><b>voyant</b></div><div><i>nous connaiss<b>ons</b></i><span>→</span><b>connaissant</b></div></div><div class="box nest" id="r-pp-irr"><h3>Trois exceptions seulement <i class='t'>· solo tre eccezioni</i></h3><p class='big3'><b>être</b> → <b class='k'>étant</b> &nbsp;·&nbsp; <b>avoir</b> → <b class='k'>ayant</b> &nbsp;·&nbsp; <b>savoir</b> → <b class='k'>sachant</b></p></div><div class="three"><div id="r-pp-ortho"><p class="mini">L'orthographe garde le son</p><p>nous commen<b>ç</b>ons → commen<b>ç</b>ant<br>nous man<b>ge</b>ons → man<b>ge</b>ant</p><p class="pit">La ç e la e di -ge- restano, per conservare il suono.</p></div><div id="r-pp-inv"><p class="mini">Toujours invariable</p><p>un homme <b>lisant</b><br>des femmes <b>lisant</b></p><p class="pit">Non concorda mai: né al femminile né al plurale.</p></div><div id="r-pp-pron"><p class="mini">Verbes pronominaux</p><p>se promener → <b>se promenant</b><br>avec « je » : <b>me promenant</b></p><p class="pit">Il pronome cambia secondo il soggetto.</p></div></div></div><div class="oral" id="oral1"><p class="otag">🗣️ À vous de parler</p><ul><li>Écoutez le verbe à l'infinitif et répondez tout de suite avec le participe présent.<i>Ascolti il verbo all'infinito e risponda subito con il participio presente.</i></li><li>Regardez la photo de la salle de lecture : que font les personnes ? <i class='hintx'>Je vois des étudiants…</i><i>Guardi la foto della sala di lettura: che cosa fanno le persone?</i></li></ul></div></div></section>
+<section class="exo x1" id="ex1s"><div class="exhead"><div class="ext"><span class="exn">1</span><div><p class="ety">Exercice · participe présent</p><h3>Écrivez le participe présent du verbe entre parenthèses.</h3><p class="eit">Scriva il participio presente del verbo tra parentesi. Sotto ogni frase trova le lettere accentate.</p></div></div></div><div class="exbody"><div id="ex1"></div></div></section>
+<section class="sec c2" id="s2"><div class="sechead" style="background-image:url(img/s2.jpg)"><span class="credit">La Gare Saint-Lazare, Claude Monet, 1877 · Musée d'Orsay, Paris</span><div class="lab"><span class="num">02</span><div><h2>Le participe présent : les emplois</h2><p>quando si usa</p></div></div></div><div class="secbody"><p class="lead">Le participe présent s'emploie surtout <b>à l'écrit</b> : annonces, panneaux, journaux, lettres, littérature. À l'oral, on préfère souvent une phrase avec <b>qui</b> ou avec <b>comme</b>.</p><p class="pit">Il participio presente si usa soprattutto <b>nello scritto</b>: annunci, cartelli, giornali, lettere, letteratura. Nel parlato si preferisce spesso una frase con <b>qui</b> o con <b>comme</b>.</p><div class="box" id="r-pp-rel"><h3>1 · À la place de « qui + verbe »</h3><p>Le participe présent remplace une proposition relative avec <b>qui</b>. Il se rapporte au nom qui est juste avant.</p><p class="pit">Il participio presente sostituisce una proposizione relativa con <b>qui</b>. Si riferisce al nome che lo precede.</p><div class="exs"><div class="ex"><button class="say" data-say="Les voyageurs attendant le train pour Rouen sont priés de se rendre voie 5." aria-label="Écouter">🔊</button><div><p class="fr">Les voyageurs <b class='k'>attendant</b> le train pour Rouen sont priés de se rendre voie 5. <span class="exnote">(= qui attendent)</span></p><p class="it">I viaggiatori <b class='k'>che attendono</b> il treno per Rouen sono pregati di recarsi al binario 5.</p></div></div><div class="ex"><button class="say" data-say="Agence de voyages cherche guide parlant italien et espagnol." aria-label="Écouter">🔊</button><div><p class="fr">Agence de voyages cherche guide <b class='k'>parlant</b> italien et espagnol. <span class="exnote">(= qui parle)</span></p><p class="it">Agenzia di viaggi cerca guida <b class='k'>che parli</b> italiano e spagnolo.</p></div></div></div></div><div class="box" id="r-pp-cause"><h3>2 · Pour exprimer la cause</h3><p>En début de phrase, le participe présent explique souvent <b>pourquoi</b>. Il a le sens de <b>comme</b> ou <b>parce que</b>.</p><p class="pit">A inizio frase il participio presente spiega spesso <b>il perché</b>. Ha il senso di <b>comme</b> (siccome) o <b>parce que</b> (perché).</p><div class="exs"><div class="ex"><button class="say" data-say="Étant en retard, il a pris un taxi." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Étant</b> en retard, il a pris un taxi. <span class="exnote">(= comme il était en retard)</span></p><p class="it"><b class='k'>Essendo</b> in ritardo, ha preso un taxi.</p></div></div><div class="ex"><button class="say" data-say="Habitant à Florence, elle va souvent à la galerie des Offices." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Habitant</b> à Florence, elle va souvent à la galerie des Offices. <span class="exnote">(= comme elle habite)</span></p><p class="it"><b class='k'>Abitando</b> a Firenze, va spesso agli Uffizi.</p></div></div></div></div><div class="box" id="r-pp-neg"><h3>3 · La forme négative</h3><div class="formula"><span class="">ne</span> + <span class="y">participe présent</span> + <span class="">pas</span></div><div class="exs"><div class="ex"><button class="say" data-say="Ne sachant pas quoi choisir, j&#x27;ai demandé conseil au libraire." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Ne sachant pas</b> quoi choisir, j'ai demandé conseil au libraire.</p><p class="it"><b class='k'>Non sapendo</b> che cosa scegliere, ho chiesto consiglio al libraio.</p></div></div><div class="ex"><button class="say" data-say="Ne connaissant pas la ville, nous avons pris un guide." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Ne connaissant pas</b> la ville, nous avons pris un guide.</p><p class="it"><b class='k'>Non conoscendo</b> la città, abbiamo preso una guida.</p></div></div></div><p class="tip">Devant une voyelle, <b>ne</b> devient <b>n'</b> : n'ayant pas, n'étant pas.<span class="tit">Davanti a vocale <b>ne</b> diventa <b>n'</b>.</span></p></div><div class="box nest" id="r-pp-it"><h3>Attention, italophones !</h3><p>Le participe présent français correspond rarement au participio presente italien (<i>cantante, amante, insegnante</i>), qui est presque toujours un nom ou un adjectif. On le traduit par <b>che + verbo</b> ou par un <b>gerundio</b>.</p><p class="pit">Il participe présent francese corrisponde raramente al participio presente italiano (<i>cantante, amante, insegnante</i>), che è quasi sempre un sostantivo o un aggettivo. Si traduce con <b>che + verbo</b> oppure con un <b>gerundio</b>.</p></div><div class="oral" id="oral2"><p class="otag">🗣️ À vous de parler</p><ul><li>Inventez trois petites annonces (un musée, une librairie, une agence de voyages) avec un participe présent. <i class='hintx'>Musée cherche guide parlant…</i><i>Inventi tre brevi annunci (un museo, una libreria, un'agenzia di viaggi) con un participio presente.</i></li><li>Transformez les phrases que vous entendez : <i class='hintx'>Comme il était fatigué… → Étant fatigué…</i><i>Trasformi le frasi che sente con un participio presente di causa.</i></li></ul></div></div></section>
+<section class="exo x2" id="ex2s"><div class="exhead"><div class="ext"><span class="exn">2</span><div><p class="ety">Exercice · les emplois</p><h3>Choisissez la bonne forme.</h3><p class="eit">Scelga la forma corretta.</p></div></div></div><div class="exbody"><div id="ex2"></div></div></section>
+<section class="sec c3" id="s3"><div class="sechead" style="background-image:url(img/s3.jpg)"><span class="credit">Le Déjeuner des canotiers, Pierre-Auguste Renoir, 1880-1881 · The Phillips Collection, Washington</span><div class="lab"><span class="num">03</span><div><h2>Le gérondif : la formation</h2><p>in pochi secondi</p></div></div></div><div class="secbody"><p class="lead">Chez Renoir, les amis bavardent <b class='k'>en déjeunant</b> et rient <b class='k'>en buvant</b> un verre : deux actions en même temps. C'est le gérondif.</p><p class="pit">Da Renoir gli amici chiacchierano <b class='k'>pranzando</b> e ridono <b class='k'>bevendo</b> un bicchiere: due azioni nello stesso momento. È il gerundio francese (gérondif).</p><div class="box" id="r-g-form"><h3>1 · La règle</h3><div class="formula"><span class="">en</span> + <span class="y">participe présent</span></div><div class="conj"><div><i>parler</i><span>→</span><b>en parlant</b></div><div><i>finir</i><span>→</span><b>en finissant</b></div><div><i>faire</i><span>→</span><b>en faisant</b></div><div><i>être</i><span>→</span><b>en étant</b></div><div><i>avoir</i><span>→</span><b>en ayant</b></div><div><i>savoir</i><span>→</span><b>en sachant</b></div></div><div class="two"><div><p class="mini">Verbes pronominaux</p><p>en <b>me</b> promenant · en <b>nous</b> promenant · en <b>se</b> promenant</p><p class="pit">Il pronome cambia secondo il soggetto.</p></div><div><p class="mini">Toujours invariable</p><p>Elles sont parties <b>en chantant</b>.</p><p class="pit">Il gerundio non concorda mai.</p></div></div><p class="tip">L'italien n'a pas de préposition devant le gerundio ; le français a toujours <b>en</b>.<span class="tit">L'italiano non ha preposizione davanti al gerundio; il francese ha sempre <b>en</b>.</span></p></div><div class="box gold" id="r-g-sujet"><h3>⭐ La règle d'or : le même sujet</h3><p>Le gérondif a toujours <b>le même sujet</b> que le verbe principal.</p><p class="pit">Il gérondif ha sempre <b>lo stesso soggetto</b> del verbo principale.</p><div class="exs"><div class="ex"><button class="say" data-say="En sortant du musée, j&#x27;ai acheté un catalogue." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>En sortant</b> du musée, j'ai acheté un catalogue.</p><p class="it"><b class='k'>Uscendo</b> dal museo, ho comprato un catalogo.</p></div></div></div><p class="tip">C'est moi qui sors, et c'est moi qui achète.<span class="tit">Sono io che esco e sono io che compro.</span></p></div><div class="oral" id="oral3"><p class="otag">🗣️ À vous de parler</p><ul><li>Regardez le tableau de Renoir : que font les personnages en même temps ? <i class='hintx'>Ils bavardent en…</i><i>Guardi il quadro di Renoir: che cosa fanno i personaggi nello stesso momento?</i></li></ul></div></div></section>
+<section class="sec c4" id="s4"><div class="sechead" style="background-image:url(img/alt3.jpg)"><span class="credit">Un dimanche après-midi à l'île de la Grande Jatte, Georges Seurat, 1884-1886 · Art Institute of Chicago</span><div class="lab"><span class="num">04</span><div><h2>Le gérondif : l'emploi et la valeur</h2><p>il valore del gerundio</p></div></div></div><div class="secbody"><p class="lead">Le gérondif est un <b>complément circonstanciel</b> : il répond aux questions <b>quand ?</b>, <b>comment ?</b>, <b>pourquoi ?</b> ou <b>à quelle condition ?</b></p><p class="pit">Il gérondif è un <b>complemento circostanziale</b> (complément circonstanciel): risponde alle domande <b>quando?</b>, <b>come?</b>, <b>perché?</b> o <b>a quale condizione?</b></p><div class="qgrid" id="r-v-grid">
+<div class="qg1"><b>Quand ?</b><span>le temps</span><i>= pendant que, quand</i><small>quando? · il tempo</small></div>
+<div class="qg2"><b>Comment ?</b><span>la manière, le moyen</span><i>= de cette façon, grâce à</i><small>come? · il modo, il mezzo</small></div>
+<div class="qg3"><b>Pourquoi ?</b><span>la cause</span><i>= parce que</i><small>perché? · la causa</small></div>
+<div class="qg4"><b>À quelle condition ?</b><span>la condition</span><i>= si</i><small>a quale condizione? · la condizione</small></div></div><div class="box" id="r-v-temps"><h3>1 · Le temps : la simultanéité</h3><p>C'est l'emploi <b>le plus fréquent</b> : les deux actions se passent <b>en même temps</b>. Le gérondif a le sens de <b>pendant que</b> ou de <b>quand</b>.</p><p class="pit">È l'uso <b>più frequente</b>: le due azioni avvengono <b>nello stesso momento</b>. Il gérondif ha il senso di <b>pendant que</b> (mentre) o di <b>quand</b> (quando).</p><div class="exs"><div class="ex"><button class="say" data-say="Il écoute de la musique en travaillant." aria-label="Écouter">🔊</button><div><p class="fr">Il écoute de la musique <b class='k'>en travaillant</b>. <span class="exnote">(= pendant qu'il travaille)</span></p><p class="it">Ascolta musica <b class='k'>mentre lavora</b>.</p></div></div><div class="ex"><button class="say" data-say="En traversant le Ponte Vecchio, j&#x27;ai pensé à Dante." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>En traversant</b> le Ponte Vecchio, j'ai pensé à Dante.</p><p class="it"><b class='k'>Attraversando</b> il Ponte Vecchio, ho pensato a Dante.</p></div></div><div class="ex"><button class="say" data-say="En arrivant à Paris, appelez-moi !" aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>En arrivant</b> à Paris, appelez-moi ! <span class="exnote">(= quand vous arriverez)</span></p><p class="it"><b class='k'>Quando arriva</b> a Parigi, mi chiami!</p></div></div></div></div><div class="box" id="r-v-maniere"><h3>2 · La manière et le moyen</h3><p>Il répond à la question <b>comment ?</b> : de quelle façon, par quel moyen.</p><p class="pit">Risponde alla domanda <b>come?</b>: in che modo, con quale mezzo.</p><div class="exs"><div class="ex"><button class="say" data-say="Elle est entrée dans la salle en souriant." aria-label="Écouter">🔊</button><div><p class="fr">Elle est entrée dans la salle <b class='k'>en souriant</b>. <span class="exnote">(la manière)</span></p><p class="it">È entrata nella sala <b class='k'>sorridendo</b>.</p></div></div><div class="ex"><button class="say" data-say="Il a appris le français en lisant Simenon." aria-label="Écouter">🔊</button><div><p class="fr">Il a appris le français <b class='k'>en lisant</b> Simenon. <span class="exnote">(le moyen)</span></p><p class="it">Ha imparato il francese <b class='k'>leggendo</b> Simenon.</p></div></div></div></div><div class="box" id="r-v-cause"><h3>3 · La cause</h3><p>Il explique <b>pourquoi</b> quelque chose est arrivé. Il a le sens de <b>parce que</b>.</p><p class="pit">Spiega <b>perché</b> è successo qualcosa. Ha il senso di <b>parce que</b> (perché).</p><div class="exs"><div class="ex"><button class="say" data-say="Il a attrapé un rhume en sortant sans manteau." aria-label="Écouter">🔊</button><div><p class="fr">Il a attrapé un rhume <b class='k'>en sortant</b> sans manteau. <span class="exnote">(= parce qu'il est sorti…)</span></p><p class="it">Si è preso un raffreddore <b class='k'>uscendo</b> senza cappotto.</p></div></div><div class="ex"><button class="say" data-say="En voulant aider, elle a tout compliqué." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>En voulant</b> aider, elle a tout compliqué.</p><p class="it"><b class='k'>Volendo</b> aiutare, ha complicato tutto.</p></div></div></div></div><div class="box" id="r-v-condition"><h3>4 · La condition</h3><p>Il pose une condition. Il a le sens de <b>si</b>. Le verbe principal est souvent au futur ou au conditionnel.</p><p class="pit">Pone una condizione. Ha il senso di <b>si</b> (se). Il verbo principale è spesso al futuro o al condizionale.</p><div class="exs"><div class="ex"><button class="say" data-say="En prenant le train de 8 heures, vous arriverez à Florence avant midi." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>En prenant</b> le train de 8 heures, vous arriverez à Florence avant midi. <span class="exnote">(= si vous prenez…)</span></p><p class="it"><b class='k'>Prendendo</b> il treno delle 8, arriverà a Firenze prima di mezzogiorno.</p></div></div><div class="ex"><button class="say" data-say="En partant plus tôt, nous aurions évité les bouchons." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>En partant</b> plus tôt, nous aurions évité les bouchons. <span class="exnote">(= si nous étions partis…)</span></p><p class="it"><b class='k'>Partendo</b> prima, avremmo evitato gli ingorghi.</p></div></div></div></div><div class="box gold" id="r-v-plusieurs"><h3>5 · Plusieurs valeurs à la fois</h3><p>Souvent, un même gérondif a <b>deux valeurs en même temps</b>. Ce n'est pas un problème : le sens reste clair.</p><p class="pit">Spesso uno stesso gérondif ha <b>due valori contemporaneamente</b>. Non è un problema: il senso resta chiaro.</p><div class="exs"><div class="ex"><button class="say" data-say="En investissant prudemment, on limite les risques." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>En investissant</b> prudemment, on limite les risques. <span class="exnote">(moyen + condition)</span></p><p class="it"><b class='k'>Investendo</b> con prudenza, si limitano i rischi.</p></div></div><div class="ex"><button class="say" data-say="En courant, il est tombé." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>En courant</b>, il est tombé. <span class="exnote">(temps + cause)</span></p><p class="it"><b class='k'>Correndo</b>, è caduto.</p></div></div></div><p class="tip"><b>Tout en</b> + gérondif insiste sur la simultanéité ou marque une opposition : <i>Tout en étant fatigué, il a terminé la visite.</i><span class="tit"><b>Tout en</b> + gerundio insiste sulla contemporaneità o esprime un'opposizione: <i>Pur essendo stanco, ha terminato la visita.</i></span></p></div><div class="oral" id="oral4"><p class="otag">🗣️ À vous de parler</p><ul><li>Comment avez-vous appris le français ?<i>Come ha imparato il francese?</i></li><li>Qu'est-ce que vous faites en prenant votre petit déjeuner ?<i>Che cosa fa mentre fa colazione?</i></li><li>Comment peut-on découvrir vraiment une ville ?<i>Come si può scoprire davvero una città?</i></li><li>Que se passe-t-il en partant en vacances au mois d'août ?<i>Che cosa succede partendo in vacanza ad agosto?</i></li><li>Pour chaque réponse, dites la valeur : quand ? comment ? pourquoi ? à quelle condition ?<i>Per ogni risposta, indichi il valore: quando? come? perché? a quale condizione?</i></li></ul></div></div></section>
+<section class="exo x4" id="ex3s"><div class="exhead"><div class="ext"><span class="exn">3</span><div><p class="ety">Exercice · la valeur du gérondif</p><h3>Touchez une phrase, puis la bonne question.</h3><p class="eit">Tocchi una frase, poi la domanda giusta: quando? come? perché? a quale condizione?</p></div></div></div><div class="exbody"><div id="ex3"></div></div></section>
+<section class="sec c1" id="s5"><div class="sechead" style="background-image:url(img/s4.jpg)"><span class="credit">Le Ponte Vecchio sur l'Arno · Florence</span><div class="lab"><span class="num">05</span><div><h2>Participe présent ou gérondif ?</h2><p>chi compie l'azione?</p></div></div></div><div class="secbody"><p class="lead">Les deux formes se ressemblent, mais elles ne disent pas la même chose. La vraie question est : <b>qui fait l'action ?</b></p><p class="pit">Le due forme si assomigliano, ma non dicono la stessa cosa. La vera domanda è: <b>chi compie l'azione?</b></p><div class="box" id="r-pg-qui"><h3>1 · Avec ou sans « en » : tout change</h3><div class="duo"><div class="dA"><p class="mini">Gérondif · avec en</p><div class="ex"><button class="say" data-say="J&#x27;ai croisé Paul en traversant le Ponte Vecchio." aria-label="Écouter">🔊</button><div><p class="fr">J'ai croisé Paul <b class='k'>en traversant</b> le Ponte Vecchio.</p><p class="it">Ho incrociato Paul <b class='k'>mentre attraversavo</b> il Ponte Vecchio.</p></div></div><p class="who">👉 C'est <b>moi</b> qui traverse. <i>Sono io che attraverso.</i></p></div><div class="dB"><p class="mini">Participe présent · sans en</p><div class="ex"><button class="say" data-say="J&#x27;ai croisé Paul traversant le Ponte Vecchio." aria-label="Écouter">🔊</button><div><p class="fr">J'ai croisé Paul <b class='k'>traversant</b> le Ponte Vecchio.</p><p class="it">Ho incrociato Paul <b class='k'>che attraversava</b> il Ponte Vecchio.</p></div></div><p class="who">👉 C'est <b>Paul</b> qui traverse. <i>È Paul che attraversa.</i></p></div></div><p>Le gérondif (avec <b>en</b>) se rapporte toujours au <b>sujet</b> de la phrase. Le participe présent (sans <b>en</b>) se rapporte au <b>nom qui est juste avant</b>.</p><p class="pit">Il gérondif (con <b>en</b>) si riferisce sempre al <b>soggetto</b> della frase. Il participe présent (senza <b>en</b>) si riferisce al <b>nome che lo precede</b>.</p></div><div class="box nest" id="r-pg-it"><h3>En italien, attention à l'ambiguïté</h3><p>« <i>Ho incrociato Paul attraversando il ponte</i> » peut être ambigu. En français, la présence ou l'absence de <b>en</b> suffit à lever le doute.</p><p class="pit">« <i>Ho incrociato Paul attraversando il ponte</i> » può risultare ambiguo. In francese basta la presenza o l'assenza di <b>en</b> per togliere ogni dubbio.</p></div><div class="cmpt" id="r-pg-tab"><table><thead><tr><th></th><th>Participe présent</th><th>Gérondif</th></tr></thead><tbody>
+<tr><td>Forme</td><td><b>parlant</b></td><td><b>en parlant</b></td></tr>
+<tr><td>Qui fait l'action ?</td><td>le nom juste avant (ou le sujet)</td><td>toujours le sujet du verbe principal</td></tr>
+<tr><td>Valeur</td><td>comme une relative (qui…) ou une cause</td><td>temps, manière, moyen, cause, condition</td></tr>
+<tr><td>Registre</td><td>surtout écrit</td><td>oral et écrit</td></tr>
+</tbody></table><p class="pit">Participio presente: si riferisce al nome che precede, vale come una relativa o una causa, è soprattutto scritto. Gérondif: si riferisce sempre al soggetto, esprime tempo, modo, mezzo, causa o condizione, si usa nel parlato e nello scritto.</p></div><div class="oral" id="oral5"><p class="otag">🗣️ À vous de parler</p><ul><li>Écoutez les phrases et dites qui fait l'action. Puis inventez deux phrases : une avec <b>en</b>, une sans <b>en</b>.<i>Ascolti le frasi e dica chi compie l'azione. Poi inventi due frasi: una con <b>en</b>, una senza <b>en</b>.</i></li></ul></div></div></section>
+<section class="exo x1" id="ex4s"><div class="exhead"><div class="ext"><span class="exn">4</span><div><p class="ety">Exercice · participe ou gérondif ?</p><h3>Qui fait l'action ?</h3><p class="eit">Chi compie l'azione?</p></div></div></div><div class="exbody"><div id="ex4"></div></div></section>
+<section class="sec c2" id="s6"><div class="sechead" style="background-image:url(img/s5.jpg)"><span class="credit">La Sainte-Chapelle, chapelle haute, XIIIe siècle · Paris</span><div class="lab"><span class="num">06</span><div><h2>La forme composée : ayant fait, étant parti</h2><p>il participio composto: avendo fatto, essendo partito</p></div></div></div><div class="secbody"><p class="lead">Le participe présent simple (<i>lisant</i>) montre une action <b>en même temps</b> qu'une autre. Pour montrer qu'une action est <b>terminée avant</b> une autre, on utilise la forme composée : <b>ayant lu</b>.</p><p class="pit">Il participio presente semplice (<i>lisant</i>) indica un'azione <b>contemporanea</b> a un'altra. Per indicare che un'azione è <b>conclusa prima</b> di un'altra, si usa la forma composta: <b>ayant lu</b>.</p><div class="tl"><div class="tl1"><span>1</span><b>Ayant visité la Sainte-Chapelle,</b><i>d'abord · prima</i></div><div class="tlar">➜</div><div class="tl2"><span>2</span><b>nous sommes allés à Notre-Dame.</b><i>ensuite · poi</i></div></div><div class="box" id="r-c-form"><h3>1 · La formation</h3><div class="formula"><span class="y">ayant</span> ou <span class="b">étant</span> + <span class="p">participe passé</span></div><p>On choisit l'auxiliaire <b>comme au passé composé</b>.</p><p class="pit">Si sceglie l'ausiliare <b>come al passé composé</b>.</p><div class="three"><div><p class="mini">Avec avoir · la plupart des verbes</p><p>j'ai fait → <b>ayant fait</b><br>j'ai choisi → <b>ayant choisi</b><br>j'ai vu → <b>ayant vu</b><br>j'ai su → <b>ayant su</b></p></div><div><p class="mini">Avec être · aller, venir, partir, arriver…</p><p>je suis parti → <b>étant parti(e)</b><br>elle est arrivée → <b>étant arrivée</b><br>ils sont venus → <b>étant venus</b></p></div><div><p class="mini">Verbes pronominaux · toujours être</p><p>je me suis levé → <b>m'étant levé(e)</b><br>ils se sont trompés → <b>s'étant trompés</b></p></div></div></div><div class="box" id="r-c-accord"><h3>2 · L'accord, comme au passé composé</h3><p>Avec <b>être</b>, le participe passé s'accorde avec le sujet. Avec <b>avoir</b>, il ne s'accorde pas avec le sujet.</p><p class="pit">Con <b>être</b> il participio passato concorda con il soggetto. Con <b>avoir</b> non concorda con il soggetto.</p><div class="exs"><div class="ex"><button class="say" data-say="Étant arrivées en retard, les deux sœurs ont manqué le début du concert." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Étant arrivées</b> en retard, les deux sœurs ont manqué le début du concert.</p><p class="it"><b class='k'>Essendo arrivate</b> in ritardo, le due sorelle si sono perse l'inizio del concerto.</p></div></div><div class="ex"><button class="say" data-say="Ayant visité la Sainte-Chapelle, elles sont allées à Notre-Dame." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Ayant visité</b> la Sainte-Chapelle, elles sont allées à Notre-Dame.</p><p class="it"><b class='k'>Avendo visitato</b> la Sainte-Chapelle, sono andate a Notre-Dame.</p></div></div></div></div><div class="box nest" id="r-c-it"><h3>Comme en italien… presque !</h3><p><b>ayant fait</b> = <i>avendo fatto</i>, <b>étant parti</b> = <i>essendo partito</i> : c'est le gerundio composto. Mais l'auxiliaire n'est pas toujours le même dans les deux langues :</p><p class="pit"><b>ayant fait</b> = <i>avendo fatto</i>, <b>étant parti</b> = <i>essendo partito</i>: è il gerundio composto. Ma l'ausiliare non è sempre lo stesso nelle due lingue:</p><div class="conj"><div><i>être</i><span>→</span><b>ayant été · <i class='itv'>essendo stato</i></b></div><div><i>réussir</i><span>→</span><b>ayant réussi · <i class='itv'>essendo riuscito</i></b></div><div><i>coûter</i><span>→</span><b>ayant coûté · <i class='itv'>essendo costato</i></b></div></div><div class="exs"><div class="ex"><button class="say" data-say="Ayant été directeur d&#x27;un musée, il connaît bien ce métier." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Ayant été</b> directeur d'un musée, il connaît bien ce métier.</p><p class="it"><b class='k'>Essendo stato</b> direttore di un museo, conosce bene questo mestiere.</p></div></div></div></div><div class="box" id="r-c-valeur"><h3>3 · La valeur : l'antériorité (et souvent la cause)</h3><p>La forme composée montre qu'une action est <b>terminée avant</b> l'action principale. Souvent, elle explique aussi <b>pourquoi</b>.</p><p class="pit">La forma composta indica che un'azione è <b>conclusa prima</b> dell'azione principale. Spesso ne spiega anche <b>il motivo</b>.</p><div class="exs"><div class="ex"><button class="say" data-say="Ayant lu le roman, je n&#x27;ai pas voulu voir le film." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Ayant lu</b> le roman, je n'ai pas voulu voir le film. <span class="exnote">(= comme j'avais lu le roman)</span></p><p class="it"><b class='k'>Avendo letto</b> il romanzo, non ho voluto vedere il film.</p></div></div><div class="ex"><button class="say" data-say="L&#x27;ayant lu, je peux vous le conseiller." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>L'ayant lu</b>, je peux vous le conseiller.</p><p class="it"><b class='k'>Avendolo letto</b>, posso consigliarglielo.</p></div></div></div><p class="tip">Le pronom se place <b>devant</b> ayant : <i>l'ayant lu</i>. En italien, il est soudé à la fin : <i>avendolo letto</i>.<span class="tit">Il pronome va <b>davanti</b> ad ayant: <i>l'ayant lu</i>. In italiano si unisce alla fine: <i>avendolo letto</i>.</span></p></div><div class="box" id="r-c-neg"><h3>4 · La forme négative : n'ayant pas (encore) fait</h3><div class="formula"><span class="">n'</span> + <span class="y">ayant / étant</span> + <span class="">pas · pas encore · jamais</span> + <span class="p">participe passé</span></div><p>C'est la même place qu'au passé composé : <i>je n'ai pas encore visité</i> → <b>n'ayant pas encore visité</b>.</p><p class="pit">È la stessa posizione del passé composé: <i>je n'ai pas encore visité</i> → <b>n'ayant pas encore visité</b>.</p><div class="exs"><div class="ex"><button class="say" data-say="N&#x27;ayant pas réservé, nous avons attendu une heure devant le musée." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>N'ayant pas réservé</b>, nous avons attendu une heure devant le musée.</p><p class="it"><b class='k'>Non avendo prenotato</b>, abbiamo aspettato un'ora davanti al museo.</p></div></div><div class="ex"><button class="say" data-say="N&#x27;ayant pas encore visité les Offices, il veut y aller demain." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>N'ayant pas encore visité</b> les Offices, il veut y aller demain.</p><p class="it"><b class='k'>Non avendo ancora visitato</b> gli Uffizi, vuole andarci domani.</p></div></div><div class="ex"><button class="say" data-say="N&#x27;étant jamais allée au Prado, elle en rêve depuis des années." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>N'étant jamais allée</b> au Prado, elle en rêve depuis des années.</p><p class="it"><b class='k'>Non essendo mai stata</b> al Prado, lo sogna da anni.</p></div></div></div></div><div class="oral" id="oral6"><p class="otag">🗣️ À vous de parler</p><ul><li>Racontez votre journée d'hier en enchaînant les actions. <i class='hintx'>Ayant pris mon petit déjeuner, je… Étant arrivé(e)…, j'ai…</i><i>Racconti la sua giornata di ieri concatenando le azioni.</i></li><li>Parlez de deux choses que vous n'avez pas encore faites. <i class='hintx'>N'ayant pas encore…, je…</i><i>Parli di due cose che non ha ancora fatto.</i></li></ul></div></div></section>
+<section class="exo x2" id="ex5s"><div class="exhead"><div class="ext"><span class="exn">5</span><div><p class="ety">Exercice · la forme composée</p><h3>Récrivez la phrase avec ayant ou étant.</h3><p class="eit">Riscriva la frase con ayant o étant (participio composto).</p></div></div></div><div class="exbody"><div id="ex5"></div></div></section>
+<section class="sec c3" id="s7"><div class="sechead" style="background-image:url(img/s6.jpg)"><span class="credit">La Cathédrale de Rouen, série peinte par Claude Monet, 1892-1894</span><div class="lab"><span class="num">07</span><div><h2>Le gérondif composé : en ayant vu, en ayant su</h2><p>il gerundio composto</p></div></div></div><div class="secbody"><p class="lead">Monet a peint la cathédrale de Rouen plus de trente fois. C'est <b class='k'>en ayant observé</b> la même façade à toutes les heures qu'il a compris une chose : la lumière change tout.</p><p class="pit">Monet ha dipinto la cattedrale di Rouen più di trenta volte. È proprio <b class='k'>dopo aver osservato</b> la stessa facciata a ogni ora del giorno che ha capito una cosa: la luce cambia tutto.</p><div class="box" id="r-gc-form"><h3>1 · La formation</h3><div class="formula"><span class="">en</span> + <span class="y">ayant / étant</span> + <span class="p">participe passé</span></div><div class="conj"><div><i>voir</i><span>→</span><b>en ayant vu</b></div><div><i>savoir</i><span>→</span><b>en ayant su</b></div><div><i>finir</i><span>→</span><b>en ayant fini</b></div><div><i>lire</i><span>→</span><b>en ayant lu</b></div><div><i>partir</i><span>→</span><b>en étant parti(e)</b></div><div><i>se lever</i><span>→</span><b>en s'étant levé(e)</b></div></div></div><div class="box" id="r-gc-diff"><h3>2 · Simple ou composé ? Simultanéité ou antériorité</h3><p>Le gérondif <b>simple</b> (<i>en lisant</i>) dit que deux actions se passent <b>en même temps</b> : c'est la <b>simultanéité</b>. Le gérondif <b>composé</b> (<i>en ayant lu</i>) dit que l'action est <b>terminée avant</b> l'autre : c'est l'<b>antériorité</b>.</p><p class="pit">Il gerundio <b>semplice</b> (<i>en lisant</i>) indica che due azioni avvengono <b>nello stesso momento</b>: è la <b>contemporaneità</b>. Il gerundio <b>composto</b> (<i>en ayant lu</i>) indica che l'azione è <b>conclusa prima</b> dell'altra: è l'<b>anteriorità</b>.</p><div class="duo"><div class="dA"><p class="mini">Simultanéité · en même temps</p><div class="bars"><span class="b1">je lis</span><span class="b2">je pense à Florence</span></div><div class="ex"><button class="say" data-say="En lisant ce roman, j&#x27;ai beaucoup pensé à Florence." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>En lisant</b> ce roman, j'ai beaucoup pensé à Florence.</p><p class="it"><b class='k'>Leggendo</b> questo romanzo, ho pensato molto a Firenze.</p></div></div><p class="smallp">Je lis et, pendant ce temps, je pense à Florence.</p><p class="pit">Leggo e, nel frattempo, penso a Firenze.</p></div><div class="dB"><p class="mini">Antériorité · avant</p><div class="bars seq"><span class="b1">j'ai lu</span><span class="b2">je comprends</span></div><div class="ex"><button class="say" data-say="En ayant lu ce roman, je comprends mieux Florence." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>En ayant lu</b> ce roman, je comprends mieux Florence.</p><p class="it"><b class='k'>Avendo letto</b> questo romanzo, capisco meglio Firenze.</p></div></div><p class="smallp">D'abord, j'ai lu le roman ; maintenant, je comprends mieux la ville.</p><p class="pit">Prima ho letto il romanzo; ora capisco meglio la città.</p></div></div><p class="tip">Bonne nouvelle : c'est la même logique qu'en italien. <i>leggendo</i> = <b>en lisant</b> (en même temps) ; <i>avendo letto</i> = <b>en ayant lu</b> (avant).<span class="tit">Buona notizia: è la stessa logica dell'italiano. <i>leggendo</i> = <b>en lisant</b> (contemporaneità); <i>avendo letto</i> = <b>en ayant lu</b> (anteriorità).</span></p></div><div class="box" id="r-gc-val"><h3>3 · Ses valeurs : toutes, sauf la simultanéité</h3><p>Le gérondif composé peut avoir les mêmes valeurs que le gérondif simple (manière, moyen, cause, condition), <b>à l'exception de la simultanéité</b>. Il signale toujours l'<b>antériorité</b> d'un fait par rapport à un autre.</p><p class="pit">Il gerundio composto può avere gli stessi valori del gerundio semplice (modo, mezzo, causa, condizione), <b>tranne la contemporaneità</b>. Indica sempre l'<b>anteriorità</b> di un fatto rispetto a un altro.</p><div class="uses"><div><span class="ut">Le moyen + l'antériorité</span><div class="ex"><button class="say" data-say="C&#x27;est en ayant observé la façade à toutes les heures que Monet a compris le rôle de la lumière." aria-label="Écouter">🔊</button><div><p class="fr">C'est <b class='k'>en ayant observé</b> la façade à toutes les heures que Monet a compris le rôle de la lumière.</p><p class="it">È proprio <b class='k'>dopo aver osservato</b> la facciata a ogni ora del giorno che Monet ha capito il ruolo della luce.</p></div></div></div><div><span class="ut">La cause + l'antériorité</span><div class="ex"><button class="say" data-say="Il s&#x27;est trompé de train en ayant mal lu le tableau des départs." aria-label="Écouter">🔊</button><div><p class="fr">Il s'est trompé de train <b class='k'>en ayant mal lu</b> le tableau des départs. <span class="exnote">(= parce qu'il avait mal lu)</span></p><p class="it">Ha sbagliato treno <b class='k'>per aver letto male</b> il tabellone delle partenze.</p></div></div></div><div id="r-gc-cond"><span class="ut">La condition + l'antériorité</span><div class="ex"><button class="say" data-say="En ayant su la vérité plus tôt, j&#x27;aurais agi autrement." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>En ayant su</b> la vérité plus tôt, j'aurais agi autrement. <span class="exnote">(= si j'avais su)</span></p><p class="it"><b class='k'>Se avessi saputo</b> prima la verità, avrei agito diversamente.</p></div></div><div class="ex"><button class="say" data-say="En ayant vu l&#x27;exposition, vous comprendrez mieux ce tableau." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>En ayant vu</b> l'exposition, vous comprendrez mieux ce tableau. <span class="exnote">(= quand vous aurez vu)</span></p><p class="it"><b class='k'>Dopo aver visto</b> la mostra, capirà meglio questo quadro.</p></div></div><p class="pit" style="margin-left:6px">Con la condizione, il verbo principale è spesso al condizionale passato (j'aurais agi) o al futuro.</p></div></div></div><div class="box nest" id="r-gc-rare"><h3>4 · Une forme rare et soignée</h3><p>Le gérondif composé appartient surtout à la <b>langue écrite</b> et soignée. À l'oral, on dit plus simplement :</p><p class="pit">Il gerundio composto appartiene soprattutto alla <b>lingua scritta</b> e sorvegliata. Nel parlato si dice più semplicemente:</p><div class="eqs"><p><b>en ayant vu</b> → <b>après avoir vu</b> <i>dopo aver visto</i></p><p><b>en ayant mal lu</b> → <b>parce qu'il avait mal lu</b> <i>perché aveva letto male</i></p><p><b>en ayant su</b> → <b>si j'avais su</b> <i>se avessi saputo</i></p></div><p>Attention : le gerundio composto italien est très courant, le gérondif composé français ne l'est pas. « <i>Avendo finito, è uscito</i> » se traduit d'abord par <b>Ayant fini, il est sorti</b> (sans <b>en</b>) ou par <b>Après avoir fini, il est sorti</b>.</p><p class="pit">Attenzione: il gerundio composto italiano è molto comune, il gérondif composé francese no. « <i>Avendo finito, è uscito</i> » si traduce innanzitutto con <b>Ayant fini, il est sorti</b> (senza <b>en</b>) oppure con <b>Après avoir fini, il est sorti</b>.</p></div><div class="box gold" id="r-gc-method"><h3>5 · La méthode en une question</h3><p>L'action en -ant est-elle <b>terminée avant</b> l'autre ?</p><p class="pit">L'azione in -ant è <b>conclusa prima</b> dell'altra?</p><div class="two"><div><p class="mini">Non : en même temps</p><p><b>en</b> + participe présent<br><i class="t">en lisant</i></p></div><div><p class="mini">Oui : avant</p><p>(<b>en</b>) + <b>ayant / étant</b> + participe passé<br><i class="t">en ayant lu · ayant lu</i></p></div></div></div><div class="oral" id="oral7"><p class="otag">🗣️ À vous de parler</p><ul><li>Pensez à une décision de votre passé. <i class='hintx'>En ayant su que…, j'aurais…</i><i>Pensi a una decisione del suo passato.</i></li><li>Écoutez les phrases : simultanéité ou antériorité ? Puis redites-les autrement. <i class='hintx'>pendant que… · après avoir… · si j'avais…</i><i>Ascolti le frasi: contemporaneità o anteriorità? Poi le riformuli in un altro modo.</i></li></ul></div></div></section>
+<section class="exo x3" id="ex6s"><div class="exhead"><div class="ext"><span class="exn">6</span><div><p class="ety">Exercice · simple ou composé ?</p><h3>Simultanéité ou antériorité ? Choisissez la bonne forme.</h3><p class="eit">Contemporaneità o anteriorità? Scelga la forma corretta.</p></div></div></div><div class="exbody"><div id="ex6"></div></div></section>
+<section class="sec c4" id="s8"><div class="sechead" style="background-image:url(img/s7.jpg)"><span class="credit">Terrasse du café le soir, Vincent van Gogh, 1888 · Musée Kröller-Müller, Otterlo</span><div class="lab"><span class="num">08</span><div><h2>La négation : sans avoir trouvé</h2><p>senza aver trovato</p></div></div></div><div class="secbody"><p class="lead">Devant la terrasse de Van Gogh, on n'aimerait pas repartir <b class='k'>sans avoir pris</b> le temps de regarder les étoiles.</p><p class="pit">Davanti alla terrazza di Van Gogh non vorremmo ripartire <b class='k'>senza aver preso</b> il tempo di guardare le stelle.</p><div class="box" id="r-n-sans"><h3>1 · Une négation qu'on évite</h3><p>La forme négative du gérondif composé (<i>en n'ayant pas trouvé</i>) existe, mais on la rencontre rarement : elle est lourde. On lui substitue généralement une construction infinitive : <b>sans + infinitif passé</b>.</p><p class="pit">La forma negativa del gerundio composto (<i>en n'ayant pas trouvé</i>) esiste, ma è rara: è pesante. Di solito la si sostituisce con un costrutto infinitivo: <b>sans + infinito passato</b>.</p><div class="rw"><p class="rare"><span>rare</span>Vous êtes reparti <s>en n'ayant pas trouvé</s> ce que vous cherchiez.</p><div class="ex"><button class="say" data-say="Vous êtes reparti sans avoir trouvé ce que vous cherchiez." aria-label="Écouter">🔊</button><div><p class="fr">Vous êtes reparti <b class='k'>sans avoir trouvé</b> ce que vous cherchiez.</p><p class="it">È ripartito <b class='k'>senza aver trovato</b> quello che cercava.</p></div></div></div></div><div class="box" id="r-n-form"><h3>2 · La formation</h3><div class="formula"><span class="">sans</span> + <span class="y">avoir / être</span> + <span class="p">participe passé</span></div><p>Même auxiliaire et même accord qu'au passé composé.</p><p class="pit">Stesso ausiliare e stesso accordo del passé composé.</p><div class="exs"><div class="ex"><button class="say" data-say="Nous avons quitté Madrid sans avoir visité le Prado." aria-label="Écouter">🔊</button><div><p class="fr">Nous avons quitté Madrid <b class='k'>sans avoir visité</b> le Prado.</p><p class="it">Abbiamo lasciato Madrid <b class='k'>senza aver visitato</b> il Prado.</p></div></div><div class="ex"><button class="say" data-say="Elle est rentrée sans être passée à la librairie." aria-label="Écouter">🔊</button><div><p class="fr">Elle est rentrée <b class='k'>sans être passée</b> à la librairie.</p><p class="it">È rientrata <b class='k'>senza essere passata</b> in libreria.</p></div></div><div class="ex"><button class="say" data-say="Ne signez jamais un contrat sans l&#x27;avoir lu attentivement." aria-label="Écouter">🔊</button><div><p class="fr">Ne signez jamais un contrat <b class='k'>sans l'avoir lu</b> attentivement.</p><p class="it">Non firmi mai un contratto <b class='k'>senza averlo letto</b> attentamente.</p></div></div></div></div><div class="box nest" id="r-n-it"><h3>En italien : la même structure !</h3><p><i>senza aver(e) + participio</i> : c'est identique. Seule différence : le pronom se place <b>devant</b> avoir (<b>sans l'avoir lu</b>), et non après (<i>senza averlo letto</i>).</p><p class="pit"><i>senza aver(e) + participio</i>: è identico. Unica differenza: il pronome va <b>davanti</b> ad avoir (<b>sans l'avoir lu</b>) e non dopo (<i>senza averlo letto</i>).</p></div><div class="box" id="r-n-simple"><h3>3 · Et pour le gérondif simple ?</h3><p>Même chose : à la place de <i>en ne disant rien</i>, on préfère <b>sans + infinitif présent</b>.</p><p class="pit">Stessa cosa: invece di <i>en ne disant rien</i>, si preferisce <b>sans + infinito presente</b>.</p><div class="exs"><div class="ex"><button class="say" data-say="Il est parti sans dire au revoir." aria-label="Écouter">🔊</button><div><p class="fr">Il est parti <b class='k'>sans dire</b> au revoir.</p><p class="it">È andato via <b class='k'>senza salutare</b>.</p></div></div><div class="ex"><button class="say" data-say="Elle a écouté sans rien dire." aria-label="Écouter">🔊</button><div><p class="fr">Elle a écouté <b class='k'>sans rien dire</b>.</p><p class="it">Ha ascoltato <b class='k'>senza dire nulla</b>.</p></div></div></div></div><div class="oral" id="oral8"><p class="otag">🗣️ À vous de parler</p><ul><li>Un ami visite votre ville : donnez-lui trois conseils. <i class='hintx'>Ne repars pas sans avoir…</i><i>Un amico visita la sua città: gli dia tre consigli.</i></li><li>Racontez une fois où vous êtes parti(e) sans avoir fait quelque chose d'important.<i>Racconti una volta in cui è partito/a senza aver fatto qualcosa di importante.</i></li></ul></div></div></section>
+<section class="exo x4" id="ex7s"><div class="exhead"><div class="ext"><span class="exn">7</span><div><p class="ety">Messages</p><h3>Vous échangez des messages avec Julien, un ami lyonnais. Choisissez le bon mot : le message suivant arrive quand vous avez trouvé.</h3><p class="eit">Scelga la parola giusta fra le tre proposte: il messaggio successivo arriva quando ha trovato la risposta.</p></div></div></div><div class="exbody"><div class="phone"><div class="notch"></div><div class="phead"><span class="av">J</span><div><b>Julien</b><small>en ligne</small></div></div><div class="chat" id="chat"></div></div></div></section>
+<section class="sec c4" id="s9"><div class="sechead" style="background-image:url(img/alt2.jpg)"><span class="credit">Le Mont-Saint-Michel · Normandie</span><div class="lab"><span class="num">09</span><div><h2>À retenir</h2><p>da ricordare</p></div></div></div><div class="secbody"><div class="recap" id="r-recap"><table><thead><tr><th>Forme</th><th>Exemple</th><th>Ce qu'elle exprime</th></tr></thead><tbody>
+<tr><td><b>Participe présent</b></td><td>Les visiteurs <b>ayant</b> un billet entrent ici.</td><td>= qui… ; la cause ; surtout écrit</td></tr>
+<tr><td><b>Gérondif</b></td><td>Il lit <b>en attendant</b> le train.</td><td>temps (simultanéité), manière, moyen, cause, condition · même sujet</td></tr>
+<tr><td><b>Participe composé</b></td><td><b>Ayant fini</b>, il est sorti.</td><td>antériorité (souvent + cause)</td></tr>
+<tr><td><b>Négation</b></td><td><b>N'ayant pas encore</b> vu le film…</td><td>n' + ayant/étant + pas (encore) + participe passé</td></tr>
+<tr><td><b>Gérondif composé</b></td><td><b>En ayant su</b>, j'aurais refusé.</td><td>antériorité ; manière, moyen, cause, condition ; jamais la simultanéité ; rare</td></tr>
+<tr><td><b>sans + infinitif passé</b></td><td>Il est parti <b>sans avoir payé</b>.</td><td>remplace « en n'ayant pas + participe passé »</td></tr>
+</tbody></table>
+<p class="pit">Participio presente: = che…, causa, soprattutto scritto. Gérondif: tempo (contemporaneità), modo, mezzo, causa, condizione, stesso soggetto. Participio composto: anteriorità, spesso causa. Gerundio composto: anteriorità, mai contemporaneità, raro. Sans + infinito passato: sostituisce la forma negativa del gerundio composto.</p></div></div></section>
+<section class="exo x5" id="ex8s"><div class="exhead"><div class="exph" style="background-image:url(img/prod.jpg)"></div><div class="ext"><span class="exn">8</span><div><p class="ety">Production écrite</p><h3>Un voyage qui vous a marqué</h3><p class="eit">Un viaggio che l'ha colpita</p></div></div></div><div class="exbody">
+<div class="sujet"><p class="mini">SUJET</p><p class="big2">Un voyage qui vous a marqué</p>
+<p>Racontez une visite ou un voyage qui vous a marqué : une ville, un musée, un paysage. Qu'avez-vous fait ? Qu'avez-vous découvert ? Qu'est-ce que vous n'avez pas eu le temps de faire ?</p>
+<p class="it">Racconti una visita o un viaggio che l'ha colpita: una città, un museo, un paesaggio. Che cosa ha fatto? Che cosa ha scoperto? Che cosa non ha avuto il tempo di fare?</p>
+<p>Écrivez une quinzaine de lignes (150 mots environ).</p><p class="it">Scriva una quindicina di righe (circa 150 parole).</p></div>
+<p class="mini">MOTS UTILES</p>
+<div class="chips"><span>un séjour · <i>un soggiorno</i></span><span>flâner · <i>girovagare</i></span><span>un quartier · <i>un quartiere</i></span><span>une découverte · <i>una scoperta</i></span><span>un souvenir · <i>un ricordo</i></span><span>émerveillé · <i>meravigliato</i></span><span>dépaysant · <i>che fa sentire altrove</i></span><span>regretter de · <i>rimpiangere di</i></span></div>
+<p class="mini">POUR TROUVER VOS IDÉES</p>
+<div class="prompt"><ul><li>Où êtes-vous allé(e) ? Avec qui ? En quelle saison ? <i>Dove è andato/a? Con chi? In quale stagione?</i></li>
+<li>Qu'avez-vous ressenti en arrivant ? <i>Che cosa ha provato arrivando?</i></li>
+<li>Quelle découverte vous a surpris(e) ? Comment l'avez-vous faite ? <i>Quale scoperta l'ha sorpreso/a? Come l'ha fatta?</i></li>
+<li>Qu'est-ce que vous n'avez pas eu le temps de faire ? <i>Che cosa non ha avuto il tempo di fare?</i></li></ul></div>
+<p class="mini">ORGANISEZ VOTRE TEXTE</p>
+<div class="plan">
+<div><span class="pn">1</span><p><b>Introduction</b> (2-3 lignes) : le lieu, le moment. <i>L'année dernière, j'ai passé… En arrivant à…, j'ai…</i></p></div>
+<div><span class="pn">2</span><p><b>Le récit</b> (8-10 lignes) : les étapes, les découvertes. <i>Ayant visité…, je suis allé(e)… C'est en me promenant que…</i></p></div>
+<div><span class="pn">3</span><p><b>Conclusion</b> (2-3 lignes) : un regret, une leçon. <i>Je suis reparti(e) sans avoir… En ayant su que…, j'aurais…</i></p></div>
+</div>
+<p class="defi">✨ <b>Défi</b> : utilisez deux gérondifs, un participe présent, une forme composée (ayant / étant) et une fois « sans avoir… ».</p>
+<textarea id="prod" placeholder="Écrivez ici…"></textarea>
+<div class="prodbar"><span id="wc">0 mot</span><button id="copy" class="btn">📋 Copier pour Irène</button></div>
+<p class="copyhelp" id="copyhelp">Le texte est copié : collez-le dans un message pour Irène.</p>
+<p class="tip">Votre texte est envoyé à Irène avec vos résultats (bouton en bas de la page). Il ne compte pas dans le score : Irène le corrige à part.</p></div></section>
+<div class="printbox"><p>📄 Vous voulez garder la leçon sur papier ? Ouvrez le PDF : il contient seulement la partie didactique, sans les exercices. Vous pouvez l'imprimer ou l'enregistrer.</p><a class="btn" href="Lecon-participe-present-gerondif.pdf" target="_blank" rel="noopener">Ouvrir la leçon en PDF</a></div>
+<section class="exo x5" id="revoir"><div class="exhead"><div class="ext"><span class="exn">★</span><div><p class="ety">À revoir</p><h3>Les points à relire</h3><p class="eit">Tocchi un punto per tornare alla regola.</p></div></div></div><div class="exbody"><div id="revlist"></div>
+<div class="send" id="send"><h4>📩 Envoyer mes résultats à Irène</h4><p>Le bouton ouvre votre messagerie avec un e-mail déjà écrit pour Irène : votre score, vos erreurs (votre réponse et la bonne réponse) et votre texte. Vous n'avez plus qu'à appuyer sur « Envoyer ».</p>
+<label for="sname">Votre prénom</label><input id="sname" type="text" value="" placeholder="Votre prénom" autocomplete="given-name">
+<button class="btn" id="sendbtn" type="button">Envoyer à Irène</button><p class="st" id="sendst" role="status"></p></div>
+<button class="btn ghost" id="reset">Recommencer les exercices</button></div></section>
+</main>
+<div class="paper" style="background:transparent;box-shadow:none;margin-top:0;margin-bottom:0"><details class="credits"><summary>Crédits photos</summary><ul><li>Rue de Paris, temps de pluie · Gustave Caillebotte · Domaine public · <a href="https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg">Wikimedia Commons</a></li><li>Salle de lecture, bibliothèque Sainte-Geneviève · Marie-Lan Nguyen · CC BY 2.0 fr · <a href="https://commons.wikimedia.org/wiki/File:Salle_de_lecture_Bibliotheque_Sainte-Genevieve_n02.jpg">Wikimedia Commons</a></li><li>La Gare Saint-Lazare · Claude Monet · Domaine public · <a href="https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Saint-Lazare_Station_-_Google_Art_Project.jpg">Wikimedia Commons</a></li><li>Le Déjeuner des canotiers · Pierre-Auguste Renoir · Domaine public · <a href="https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg">Wikimedia Commons</a></li><li>Un dimanche après-midi à l&#x27;île de la Grande Jatte · Georges Seurat · Domaine public · <a href="https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg">Wikimedia Commons</a></li><li>Ponte Vecchio · Tzen · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Ponte_Vecchio_Florence.jpg">Wikimedia Commons</a></li><li>Sainte-Chapelle · Oldmanisold · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Sainte_Chapelle_Interior_Stained_Glass.jpg">Wikimedia Commons</a></li><li>La Cathédrale de Rouen · Claude Monet · Domaine public · <a href="https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Rouen_Cathedral,_Facade_(Sunset).JPG">Wikimedia Commons</a></li><li>Terrasse du café le soir · Vincent van Gogh · Domaine public · <a href="https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_015.jpg">Wikimedia Commons</a></li><li>Le Mont-Saint-Michel · Amaustan · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Mont-Saint-Michel_vu_du_ciel.jpg">Wikimedia Commons</a></li><li>Florence, le Duomo · Petar Milošević · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Florence_Duomo_from_Michelangelo_hill.jpg">Wikimedia Commons</a></li></ul></details></div>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+<script>const AUDIO={"Agence de voyages cherche guide parlant italien et espagnol.": "aa1e316ae4.mp3", "Alors, ce week-end à Paris ? Tu as vu la Sainte-Chapelle en passant par l'île de la Cité ?": "850003064f.mp3", "Ayant lu la critique, elle a acheté le livre.": "9eb44ba863.mp3", "Ayant lu le livre la semaine dernière, je peux vous en parler aujourd'hui.": "2bca45272b.mp3", "Ayant lu le roman, je n'ai pas voulu voir le film.": "1c1ee0a3bf.mp3", "Ayant peu de temps, nous avons choisi une visite guidée.": "e7742e0116.mp3", "Ayant visité la Sainte-Chapelle, elles sont allées à Notre-Dame.": "7f51da71a5.mp3", "Ayant vu ce film trois fois, je connais tous les dialogues par cœur.": "bc9a3749e5.mp3", "Ayant été directeur d'un musée, il connaît bien ce métier.": "e1465d7291.mp3", "Ayant été malade, il n'a pas pu venir.": "fc1df4be94.mp3", "Bonne idée ! En ayant su qu'il était ouvert le jeudi soir, nous y serions allés !": "9c27245fe8.mp3", "Bravo ! Et vous êtes partis sans avoir vu la Joconde ?": "36e10f5d78.mp3", "C'est en ayant observé la façade à toutes les heures que Monet a compris le rôle de la lumière.": "b96964a6e1.mp3", "Commençant tôt le matin, la visite se termine à midi.": "be29208d5f.mp3", "Craignant de longues files d'attente, nous avons réservé nos billets en ligne.": "278946d8ef.mp3", "Elle a écouté sans rien dire.": "67ee5089e7.mp3", "Elle est entrée dans la salle en souriant.": "16ba21e154.mp3", "Elle est rentrée sans être passée à la librairie.": "5cc78d7880.mp3", "Elle sourit toujours en regardant ses vieilles photos.": "a7282d62ce.mp3", "En arrivant à Florence, appelle-moi !": "029ee2f5cb.mp3", "En arrivant à Paris, appelez-moi !": "629ec4603d.mp3", "En ayant lu ce roman, je comprends mieux Florence.": "7e0c2a822e.mp3", "En ayant su la vérité plus tôt, il aurait refusé ce poste.": "ae4591a07f.mp3", "En ayant su la vérité plus tôt, j'aurais agi autrement.": "3a5c5357dc.mp3", "En ayant vu l'exposition, vous comprendrez mieux ce tableau.": "2392a53eed.mp3", "En courant, il est tombé.": "78cd6a60ce.mp3", "En investissant prudemment, on limite les risques.": "146b9b05b7.mp3", "En lisant ce roman, j'ai beaucoup pensé à Florence.": "d952ec652d.mp3", "En partant plus tôt, nous aurions évité les bouchons.": "b1775fd6e3.mp3", "En prenant le train de 8 heures, vous arriverez à Florence avant midi.": "548391e949.mp3", "En sortant du musée, j'ai acheté un catalogue.": "78eef7e85a.mp3", "En traversant le Ponte Vecchio, j'ai pensé à Dante.": "c736e9c30b.mp3", "En voulant aider, elle a tout compliqué.": "ead00c8f20.mp3", "Ha ha ! Connaissant ta passion pour les impressionnistes, je te conseille Orsay la prochaine fois.": "3aa63d3923.mp3", "Habitant à Florence, elle va souvent à la galerie des Offices.": "80572f6122.mp3", "Il a appris le français en lisant Simenon.": "8fcff2d375.mp3", "Il a attrapé un rhume en sortant sans manteau.": "9af8a1acb1.mp3", "Il est parti sans dire au revoir.": "ac490c58e3.mp3", "Il s'est trompé de train en ayant mal lu le tableau des départs.": "9fb2821261.mp3", "Il écoute de la musique en travaillant.": "7a2f5d6c23.mp3", "Il écoute la radio en conduisant.": "c13e09ae40.mp3", "J'ai croisé Paul en traversant le Ponte Vecchio.": "8d59e18804.mp3", "J'ai croisé Paul traversant le Ponte Vecchio.": "64295305b9.mp3", "J'ai vu Sophie en sortant de la librairie.": "9449f21e2e.mp3", "J'ai vu Sophie sortant de la librairie.": "12c5b66e18.mp3", "L'ayant lu, je peux vous le conseiller.": "eb1c71a7f2.mp3", "La prochaine fois, ne repartez pas sans être passés par Orsay !": "db873a6b48.mp3", "Le guide a salué les touristes arrivant de Milan.": "a0f92e52e8.mp3", "Le guide a salué les touristes en souriant.": "9b4eda2d8f.mp3", "Les clients choisissant la formule complète ont droit à un café.": "94d9f2048a.mp3", "Les personnes voulant visiter la crypte doivent réserver.": "6636df5025.mp3", "Les visiteurs possédant un billet coupe-file entrent par la porte B.": "1b78256889.mp3", "Les voyageurs attendant le train pour Rouen sont priés de se rendre voie 5.": "1850eb3b2d.mp3", "Les étudiants voyageant en train paient moins cher.": "00028d1c9b.mp3", "N'ayant pas encore visité les Offices, il veut y aller demain.": "a63511054f.mp3", "N'ayant pas encore vu l'exposition, il a décidé d'y aller dimanche.": "90466dfec4.mp3", "N'ayant pas réservé, j'ai dû attendre.": "57fc5ebe77.mp3", "N'ayant pas réservé, nous avons attendu une heure devant le musée.": "996fa7bfd5.mp3", "N'étant jamais allée au Prado, elle en rêve depuis des années.": "cfa571b24b.mp3", "Ne connaissant pas la ville, nous avons pris un guide.": "0ed116b0e9.mp3", "Ne parlant pas l'italien, la touriste a demandé de l'aide en anglais.": "75833fe73f.mp3", "Ne sachant pas quoi choisir, j'ai demandé conseil au libraire.": "dbfe7bcfe9.mp3", "Ne signez jamais un contrat sans l'avoir lu attentivement.": "e1fc4cb68d.mp3", "Non, on l'a vue… en jouant des coudes au milieu des touristes": "7327c7277e.mp3", "Nous avons quitté Madrid sans avoir visité le Prado.": "ff3292eba8.mp3", "Nous avons rencontré des étudiants en visitant les Offices.": "68fe3012ef.mp3", "Nous avons rencontré des étudiants visitant les Offices.": "fb291b39cc.mp3", "Nous recherchons une personne connaissant bien la peinture impressionniste.": "1e7cad083a.mp3", "On voyait des promeneurs buvant un verre au bord de la Seine.": "ea942a88ed.mp3", "Oui ! Étant arrivés tôt, nous avons évité la queue.": "be2ea58782.mp3", "S'étant levées à l'aube, elles étaient fatiguées le soir.": "274c4c647e.mp3", "Sachant que le musée fermait à 18 heures, elle s'est dépêchée.": "9aa743a14f.mp3", "Un panneau indiquant la sortie se trouve à gauche.": "d3cec6f68b.mp3", "Vous êtes reparti sans avoir trouvé ce que vous cherchiez.": "5c4f7836d0.mp3", "Étant arrivées en retard, les deux sœurs ont manqué le début du concert.": "54d2922b46.mp3", "Étant en retard, il a pris un taxi.": "4787aab6de.mp3", "Étant fatigué, il est rentré à l'hôtel avant le dîner.": "427d746903.mp3", "Étant partis tôt, nous avons évité la foule.": "2648cbc2af.mp3"};</script>
+<script>const DATA={"ex1": [["Les clients [[choisissant]]{choisir} la formule complète ont droit à un café.", "r-pp-form", "I clienti che scelgono la formula completa hanno diritto a un caffè."], ["On voyait des promeneurs [[buvant]]{boire} un verre au bord de la Seine.", "r-pp-form", "Si vedevano dei passanti che bevevano qualcosa in riva alla Senna."], ["Les personnes [[voulant]]{vouloir} visiter la crypte doivent réserver.", "r-pp-form", "Le persone che desiderano visitare la cripta devono prenotare."], ["Les étudiants [[voyageant]]{voyager} en train paient moins cher.", "r-pp-ortho", "Gli studenti che viaggiano in treno pagano meno."], ["[[Ayant]]{avoir} peu de temps, nous avons choisi une visite guidée.", "r-pp-irr", "Avendo poco tempo, abbiamo scelto una visita guidata."], ["[[Sachant]]{savoir} que le musée fermait à 18 heures, elle s'est dépêchée.", "r-pp-irr", "Sapendo che il museo chiudeva alle 18, si è affrettata."], ["Un panneau [[indiquant]]{indiquer} la sortie se trouve à gauche.", "r-pp-form", "Un cartello che indica l'uscita si trova a sinistra."], ["[[Commençant]]{commencer} tôt le matin, la visite se termine à midi.", "r-pp-ortho", "Iniziando presto la mattina, la visita termina a mezzogiorno."]], "ex2": [["Les visiteurs ___ un billet coupe-file entrent par la porte B.", ["possédant", "possédants", "possédante"], 0, "r-pp-inv", "I visitatori che possiedono un biglietto salta-fila entrano dalla porta B."], ["___ fatigué, il est rentré à l'hôtel avant le dîner.", ["Ayant", "Étant", "Sachant"], 1, "r-pp-cause", "Essendo stanco, è rientrato in albergo prima di cena."], ["___ l'italien, la touriste a demandé de l'aide en anglais.", ["Ne parlant pas", "Ne pas parlant", "Parlant ne pas"], 0, "r-pp-neg", "Non parlando l'italiano, la turista ha chiesto aiuto in inglese."], ["Nous recherchons une personne ___ bien la peinture impressionniste.", ["connaissante", "connue", "connaissant"], 2, "r-pp-rel", "Cerchiamo una persona che conosca bene la pittura impressionista."], ["___ de longues files d'attente, nous avons réservé nos billets en ligne.", ["Craindant", "Craignant", "Craignants"], 1, "r-pp-form", "Temendo lunghe code, abbiamo prenotato i biglietti online."]], "ex3b": [["T", "Quand ?", "le temps", "linear-gradient(150deg,#1f6f78,#2f9aa3)"], ["M", "Comment ?", "la manière, le moyen", "linear-gradient(150deg,#a83e68,#cf6a92)"], ["C", "Pourquoi ?", "la cause", "linear-gradient(150deg,#5a43a0,#7d66c6)"], ["S", "À quelle condition ?", "la condition", "linear-gradient(150deg,#b3740f,#d99a32)"]], "ex3": [["En arrivant à la gare, il a vu le train partir.", "T", "r-v-temps", "Arrivando alla stazione, ha visto partire il treno."], ["Je chante en prenant ma douche.", "T", "r-v-temps", "Canto mentre faccio la doccia."], ["Elle a ouvert le paquet en tirant sur le ruban.", "M", "r-v-maniere", "Ha aperto il pacchetto tirando il nastro."], ["On apprend une langue en la parlant.", "M", "r-v-maniere", "Si impara una lingua parlandola."], ["Il a attrapé un rhume en sortant sans manteau.", "C", "r-v-cause", "Si è preso un raffreddore uscendo senza cappotto."], ["En marchant trop vite, elle est tombée.", "C", "r-v-cause", "Camminando troppo in fretta, è caduta."], ["En réservant aujourd'hui, vous aurez une réduction.", "S", "r-v-condition", "Prenotando oggi, avrà uno sconto."], ["En partant tôt, nous éviterons les bouchons.", "S", "r-v-condition", "Partendo presto, eviteremo gli ingorghi."]], "ex4": [["J'ai vu Sophie en sortant de la librairie. → Qui sort ?", ["moi", "Sophie"], 0, "r-pg-qui", "Ho visto Sophie mentre uscivo dalla libreria.", "J'ai vu Sophie en sortant de la librairie."], ["J'ai vu Sophie sortant de la librairie. → Qui sort ?", ["moi", "Sophie"], 1, "r-pg-qui", "Ho visto Sophie che usciva dalla libreria.", "J'ai vu Sophie sortant de la librairie."], ["Nous avons rencontré des étudiants visitant les Offices. → Qui visite ?", ["nous", "les étudiants"], 1, "r-pg-qui", "Abbiamo incontrato degli studenti che visitavano gli Uffizi.", "Nous avons rencontré des étudiants visitant les Offices."], ["Nous avons rencontré des étudiants en visitant les Offices. → Qui visite ?", ["nous", "les étudiants"], 0, "r-pg-qui", "Abbiamo incontrato degli studenti mentre visitavamo gli Uffizi.", "Nous avons rencontré des étudiants en visitant les Offices."], ["Le guide a salué les touristes en souriant. → Qui sourit ?", ["le guide", "les touristes"], 0, "r-pg-qui", "La guida ha salutato i turisti sorridendo.", "Le guide a salué les touristes en souriant."], ["Le guide a salué les touristes arrivant de Milan. → Qui arrive ?", ["le guide", "les touristes"], 1, "r-pg-qui", "La guida ha salutato i turisti che arrivavano da Milano.", "Le guide a salué les touristes arrivant de Milan."]], "ex5": [["Comme elle avait lu la critique, elle a acheté le livre.", "[[Ayant lu]] la critique, elle a acheté le livre.", "r-c-form", "Avendo letto la recensione, ha comprato il libro."], ["Comme nous étions partis tôt, nous avons évité la foule.", "[[Étant partis]] tôt, nous avons évité la foule.", "r-c-accord", "Essendo partiti presto, abbiamo evitato la folla."], ["Comme il avait été malade, il n'a pas pu venir.", "[[Ayant été]] malade, il n'a pas pu venir.", "r-c-it", "Essendo stato malato, non è potuto venire."], ["Comme elles s'étaient levées à l'aube, elles étaient fatiguées le soir.", "[[S'étant levées]] à l'aube, elles étaient fatiguées le soir.", "r-c-form", "Essendosi alzate all'alba, la sera erano stanche."], ["Comme je n'avais pas réservé, j'ai dû attendre.", "[[N'ayant pas réservé]], j'ai dû attendre.", "r-c-neg", "Non avendo prenotato, ho dovuto aspettare."], ["Comme il n'avait pas encore vu l'exposition, il a décidé d'y aller dimanche.", "[[N'ayant pas encore vu]] l'exposition, il a décidé d'y aller dimanche.", "r-c-neg", "Non avendo ancora visto la mostra, ha deciso di andarci domenica."]], "ex6": [["Il écoute la radio ___.", ["en conduisant", "en ayant conduit", "ayant conduit"], 0, "r-gc-diff", "Ascolta la radio mentre guida."], ["___ le livre la semaine dernière, je peux vous en parler aujourd'hui.", ["En lisant", "Ayant lu", "Lisant"], 1, "r-gc-method", "Avendo letto il libro la settimana scorsa, posso parlargliene oggi."], ["___ la vérité plus tôt, il aurait refusé ce poste.", ["En sachant", "Sachant", "En ayant su"], 2, "r-gc-cond", "Se avesse saputo prima la verità, avrebbe rifiutato quel posto."], ["Elle sourit toujours ___ ses vieilles photos.", ["en ayant regardé", "en regardant", "ayant regardé"], 1, "r-gc-diff", "Sorride sempre guardando le sue vecchie foto."], ["___ à Florence, appelle-moi !", ["En étant arrivé", "Étant arrivé", "En arrivant"], 2, "r-v-temps", "Quando arrivi a Firenze, chiamami!"], ["___ ce film trois fois, je connais tous les dialogues par cœur.", ["Ayant vu", "En voyant", "Voyant"], 0, "r-gc-method", "Avendo visto questo film tre volte, conosco tutti i dialoghi a memoria."]], "sms": [["c", "Alors, ce week-end à Paris ? Tu as vu la Sainte-Chapelle {{en passant|passant|en passer}} par l'île de la Cité ?", "r-g-form"], ["r", "Oui ! {{Étant arrivés|Ayant arrivés|Étant arrivants}} tôt, nous avons évité la queue.", "r-c-form"], ["c", "Bravo ! Et vous êtes partis {{sans avoir vu|sans ayant vu|sans voir avoir}} la Joconde ?", "r-n-form"], ["r", "Non, on l'a vue… {{en jouant|jouant|en ayant joué}} des coudes au milieu des touristes 😅", "r-v-maniere"], ["c", "Ha ha ! {{Connaissant|Connaissants|Connu}} ta passion pour les impressionnistes, je te conseille Orsay la prochaine fois.", "r-pp-cause"], ["r", "Bonne idée ! {{En ayant su|En sachant|Sachant}} qu'il était ouvert le jeudi soir, nous y serions allés !", "r-gc-cond"], ["c", "La prochaine fois, ne repartez pas {{sans être passés|sans avoir passés|sans étant passés}} par Orsay !", "r-n-form"]]};</script>
+<script>(function(){
+const KEY="participe-present-gerondif-v1";
+
+let S={items:{},prod:"",tri:{},match:{},ord:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<7;i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*45;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+/* voix */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i,/julie/i,/female|femme/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name)&&/fr-FR/i.test(v.lang))||vs.find(v=>p.test(v.name));if(v){VOICE=v;return;}}
+ VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+function akey(t){return t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();}
+function speak(t,btn){const f=(typeof AUDIO!=="undefined")&&AUDIO[akey(t)];
+ if(CUR){CUR.pause();}if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t).replace(/___/g,""));
+ u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.9;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}
+ speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/-/g," ");
+
+/* QCM : list = [texte avec ___, options, index bonne, règle, (traduction)] */
+function qcm(box,list,prefix,exn,long){
+ list.forEach((q,i)=>{const [txt,opts,ans,r,itl,sayT,post]=q;const id=prefix+i;
+  const full=sayT||(txt.includes("___")?txt.replace("___",opts[ans]):opts[ans]);
+  reg(id,r,txt,opts[ans],exn,i+1);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(txt).replace("___",'<span class="gap">&nbsp;</span>')}</p>${itl?`<span class="qit">${esc(itl)}</span>`:""}<div class="opts"></div>`;
+  const o=$(".opts",d);const x=it(id);x.t=x.t||[];
+  const finish=()=>{const g=$(".gap",d);if(g)g.textContent=opts[ans];o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);if(post&&!$(".post",d))d.insertAdjacentHTML("beforeend",`<span class="qit post">${esc(post)}</span>`);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt"+(long?" long":"");b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);}};
+   o.appendChild(b);});
+  if(x.ok)finish();
+  box.appendChild(d);});
+}
+/* associations : L=[[fr,it,regle]], order = permutation */
+function matchEx(box,L,order,prefix,exn){
+ L.forEach((p,i)=>reg(prefix+i,p[2],p[0]+" → …",p[1],exn,i+1));
+ box.innerHTML='<div class="match"><div class="mcol ml"></div><div class="mcol mr"></div></div>';
+ const ml=$(".ml",box),mr=$(".mr",box);let sel=null;S.match[prefix]=S.match[prefix]||[];
+ L.forEach((p,i)=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.innerHTML=`<b>${esc(p[0])}</b>`;
+  b.onclick=()=>{if(b.classList.contains("done"))return;$$(".mi",ml).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i;speak(p[0]);};ml.appendChild(b);});
+ order.forEach(i=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.textContent=L[i][1];
+  b.onclick=()=>{if(sel===null||b.classList.contains("done"))return;const l=$(`.mi[data-i="${sel}"]`,ml);
+   if(sel===i){done(i);good(prefix+i,b);}else{bad(prefix+sel,l,L[i][1]);b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");}};
+  mr.appendChild(b);});
+ function done(i){if(S.match[prefix].indexOf(i)<0){S.match[prefix].push(i);save();}
+  [$(`.mi[data-i="${i}"]`,ml),$(`.mi[data-i="${i}"]`,mr)].forEach(b=>{b.classList.remove("sel");b.classList.add("done");if(!b.querySelector(".tag"))b.insertAdjacentHTML("afterbegin",`<span class="tag">✓</span>`);});sel=null;}
+ S.match[prefix].forEach(i=>done(i));
+}
+/* texte à trous : lignes avec [[rep|alt]]{indice} ; line=[html avant, texte, regle] */
+function blanksIn(container,txt,prefix,rule,exn,counter,labelPrefix){
+ const RX=/\[\[(.+?)\]\](?:\{(.+?)\})?/g;const bl=[];let r;while((r=RX.exec(txt))){bl.push({ans:r[1].split("|"),hint:r[2]||""});}
+ let j=0;const plain=txt.replace(RX,(m,a)=>a.split("|")[0]);
+ bl.forEach((b,k)=>{let jj=0;const lab=(labelPrefix||"")+"« "+txt.replace(RX,(m,a)=>(jj++===k?"___":a.split("|")[0]))+" »";counter.n++;reg(prefix+"_"+k,rule,lab,b.ans[0],exn,counter.n);});
+ container.innerHTML=esc(txt).replace(/\[\[(.+?)\]\](?:\{(.+?)\})?/g,()=>{const id=prefix+"_"+j,b=bl[j];j++;
+   if(it(id).ok)return `<span class="filled">${esc(b.ans[0])}</span>`;
+   return `<span class="blank" data-id="${id}" data-k="${j-1}"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="réponse"><button>✓</button></span>${b.hint?` <span class="hint">(${esc(b.hint)})</span>`:""}`;})
+  +`<span class="msgfb"></span>`;
+ const after=()=>{if(!$(".blank",container)){$$(".hint",container).forEach(h=>h.remove());if(!$(".say",container))container.insertAdjacentHTML("beforeend"," "+sayBtn(plain));}};
+ $$(".blank",container).forEach(sp=>{const id=sp.dataset.id,b=bl[+sp.dataset.k],inp=$("input",sp);
+  const check=()=>{const v=norm(inp.value);if(!v)return;const fb=$(".msgfb",container);fb.textContent="";
+   if(b.ans.some(a=>norm(a)===v)){const h=sp.nextElementSibling;if(h&&h.classList.contains("hint"))h.remove();sp.outerHTML=`<span class="filled">${esc(b.ans[0])}</span>`;good(id,container);after();return;}
+   if(b.ans.some(a=>noacc(norm(a))===noacc(v))){fb.textContent="Presque ! Vérifiez les accents.";return;}
+   if(b.ans.some(a=>/^en /.test(norm(a))&&norm(a).replace(/^en /,"")===v.replace(/^en /,"")&&!/^en /.test(v))){fb.textContent="Presque ! N'oubliez pas « en ».";return;}
+   sp.classList.add("bad");bad(id,sp,inp.value);fb.innerHTML=`Essayez encore… <button class="sol">voir la réponse</button>`;
+   $(".sol",fb).onclick=()=>{inp.value=b.ans[0];check();};};
+  $("button",sp).onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+  inp.addEventListener("input",()=>sp.classList.remove("bad"));});
+ after();
+}
+/* phrases en désordre : list=[[phrase,regle,(traduction)]] */
+function orderEx(box,list,prefix,exn){
+ list.forEach((q,i)=>{const id=prefix+i;reg(id,q[1],"Phrase en désordre n° "+(i+1),q[0],exn,i+1);const x=it(id);
+  const words=q[0].split(" ");const sh=words.map((w,k)=>({w,k}));
+  for(let a=sh.length-1;a>0;a--){const b=(a*7+i*3+1)%(a+1);[sh[a],sh[b]]=[sh[b],sh[a]];}
+  if(sh.every((o,k)=>o.k===k))sh.reverse();
+  const d=document.createElement("div");d.className="ord";
+  d.innerHTML=`<p class="qt" style="margin:0 0 6px"><span class="qn">${i+1}</span>${q[2]?`<span class="hint">${esc(q[2])}</span>`:""}</p><div class="line"></div><div class="tiles"></div><button class="small">effacer</button>`;
+  const line=$(".line",d),tiles=$(".tiles",d),clr=$(".small",d);
+  if(x.ok){line.classList.add("good");line.innerHTML=words.map(w=>`<span class="tile">${esc(w)}</span>`).join("")+sayBtn(q[0]);tiles.remove();clr.remove();box.appendChild(d);return;}
+  sh.forEach(o=>{const t=document.createElement("button");t.className="tile";t.textContent=o.w;
+   t.onclick=()=>{if(t.classList.contains("used"))return;t.classList.add("used");const c=document.createElement("button");c.className="tile";c.textContent=o.w;
+    c.onclick=()=>{c.remove();t.classList.remove("used");};line.appendChild(c);
+    if($$(".tile",line).length===words.length){const s=$$(".tile",line).map(e=>e.textContent).join(" ");
+     if(s===q[0]){line.classList.add("good");$$(".tile",line).forEach(e=>e.onclick=null);tiles.remove();clr.remove();line.insertAdjacentHTML("beforeend",sayBtn(q[0]));good(id,line);speak(q[0]);}
+     else{bad(id,line,s);setTimeout(reset,900);}}};
+   tiles.appendChild(t);});
+  function reset(){line.innerHTML="";$$(".tile",tiles).forEach(t=>t.classList.remove("used"));}
+  clr.onclick=reset;box.appendChild(d);});
+}
+/* tri : bins=[[cle,titre,sous-titre,couleur]], items=[[texte,cle,regle]] */
+function triEx(box,bins,items,prefix,exn,speakItems){
+ box.innerHTML=`<div class="items"></div><div class="bins"></div><p class="tri-msg"></p>`;
+ const iz=$(".items",box),bz=$(".bins",box),msg=$(".tri-msg",box);let sel=null;S.tri[prefix]=S.tri[prefix]||{};
+ bins.forEach(b=>{const e=document.createElement("button");e.className="bin";e.style.background=b[3];e.dataset.b=b[0];
+  e.innerHTML=`<span class="lid"></span><b>${b[1]}</b><small>${b[2]}</small><span class="in"></span>`;
+  e.onclick=()=>{if(sel===null)return;const o=items[sel],id=prefix+sel;
+   if(o[1]===b[0]){S.tri[prefix][sel]=1;save();place(sel);msg.textContent=`Oui : « ${o[0]} » → ${b[1]}`+(o[3]?` · ${o[3]}`:"");good(id,e);}
+   else{bad(id,e,b[1]);msg.textContent="Non, pas dans cette boîte… Relisez la phrase !";}};
+  bz.appendChild(e);});
+ items.forEach((o,i)=>{reg(prefix+i,o[2],`Classe « ${o[0]} »`,bins.find(b=>b[0]===o[1])[1],exn,i+1);
+  const e=document.createElement("button");e.className="item";e.dataset.i=i;e.textContent=o[0];
+  e.onclick=()=>{$$(".item",iz).forEach(x=>x.classList.remove("sel"));e.classList.add("sel");sel=i;if(speakItems)speak(o[0]);};iz.appendChild(e);});
+ function place(i){const el=$(`.item[data-i="${i}"]`,iz);if(el)el.classList.add("done");const inn=$(`.bin[data-b="${items[i][1]}"] .in`,bz);inn.textContent+=(inn.textContent?" · ":"")+items[i][0];sel=null;
+  if(Object.keys(S.tri[prefix]).length===items.length)msg.textContent="Bravo, tout est classé !";}
+ Object.keys(S.tri[prefix]).forEach(i=>place(+i));
+}
+/* production */
+function production(title,head){const ta=$("#prod"),wc=$("#wc");ta.value=S.prod||"";
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot");return n;};count();
+ let t;ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(()=>{S.prod=ta.value;save();},150);});
+ window.addEventListener("pagehide",()=>{S.prod=ta.value;save();});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){S.prod=ta.value;save();}});
+ ta.addEventListener("blur",()=>{S.prod=ta.value;save();});
+ $("#copy").onclick=()=>{S.prod=ta.value;save();
+  const txt=`${head}\n${title}\n\n${ta.value.trim()}\n\n(${count()} mots)`;
+  const ok=()=>{const h=$("#copyhelp");h.classList.add("on");setTimeout(()=>h.classList.remove("on"),5000);};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();ok();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fallback);else fallback();};}
+/* à revoir */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);if(!t)return r;const h=t.querySelector("h3")||t.querySelector(".bw")||t.querySelector("h2");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();let t=document.getElementById(a.dataset.r);if(!t)return;
+  const card=t.closest(".card");if(card&&!card.classList.contains("flip"))card.classList.add("flip");
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+function resetBtn(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuyez encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ const p=S.prod;S={items:{},prod:p,tri:{},match:{},ord:{}};save();location.reload();};}
+function rapport(name){const ids=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ return ids.map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse écrite)";
+  return "• Exercice "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});}
+function sender(lesson,subjectDate,prodTitle,extra){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");if(!b)return;
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Vous pouvez les renvoyer si vous avez refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Élève";const lines=rapport(name);
+  const prod=(($("#prod")&&$("#prod").value)||S.prod||"").trim();const nw=prod?(prod.match(/[\wÀ-ÿ'’-]+/g)||[]).length:0;
+  let body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : "+lesson+"\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir 🎉");
+  if(extra){const x=extra();if(x)body+="\n\n"+x;}
+  body+="\n\n=== PRODUCTION ÉCRITE · "+prodTitle+" ===\n"+(prod?("("+nw+" mots)\n\n"+prod):"(pas encore écrite)")+"\n\n"+name;
+  const subject="Résultats de "+name+" · "+subjectDate;
+  const copied=()=>{st.className="st ok";st.textContent="Votre messagerie s'ouvre avec le message déjà écrit : appuyez sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, collez-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};}
+
+/* lettres accentuées */
+const ACC=["à","â","ç","é","è","ê","ë","î","ï","ô","ù","û","œ","É","À","Ç"];
+let LAST=null;
+document.addEventListener("focusin",e=>{const t=e.target;if(t&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&t.closest(".exbody"))))LAST=t;});
+function accBar(){const d=document.createElement("div");d.className="acc";d.innerHTML='<span class="al">Accents :</span>'+ACC.map(c=>`<button type="button" class="ak" tabindex="-1">${c}</button>`).join("");
+ d.addEventListener("mousedown",e=>{if(e.target.closest(".ak"))e.preventDefault();});
+ d.addEventListener("click",e=>{const b=e.target.closest(".ak");if(!b)return;const zone=d.parentElement;
+  let f=(LAST&&zone.contains(LAST)&&document.body.contains(LAST))?LAST:zone.querySelector("input,textarea");if(!f)return;
+  const a=f.selectionStart??f.value.length,z=f.selectionEnd??f.value.length;f.value=f.value.slice(0,a)+b.textContent+f.value.slice(z);
+  f.focus();const p=a+b.textContent.length;try{f.setSelectionRange(p,p);}catch(_){}
+  f.dispatchEvent(new Event("input",{bubbles:true}));});
+ return d;}
+
+
+/* ex 1 : participe présent écrit */
+(function(){const box=$("#ex1");const c={n:0};
+ DATA.ex1.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
+  const p=document.createElement("p");p.className="qt";d.appendChild(p);box.appendChild(d);
+  blanksIn(p,q[0],"p"+i,q[1],1,c,"");
+  p.insertAdjacentHTML("afterbegin",`<span class="qn">${i+1}</span>`);
+  d.insertAdjacentHTML("beforeend",`<span class="qtr">${esc(q[2])}</span>`);
+  if($(".blank",d))d.appendChild(accBar());
+  const obs=new MutationObserver(()=>{if(!$(".blank",d)){const a=$(".acc",d);if(a)a.remove();obs.disconnect();}});obs.observe(d,{childList:true,subtree:true});
+ });
+})();
+/* ex 2 : QCM emplois */
+qcm($("#ex2"),DATA.ex2,"b",2);
+/* ex 3 : tri des valeurs */
+triEx($("#ex3"),DATA.ex3b,DATA.ex3.map(x=>[x[0],x[1],x[2],x[3]]),"v",3,true);
+/* ex 4 : qui fait l'action ? */
+qcm($("#ex4"),DATA.ex4.map(q=>[q[0],q[1],q[2],q[3],"",q[5],q[4]]),"w",4);
+/* ex 5 : forme composée écrite */
+(function(){const box=$("#ex5");const c={n:0};
+ DATA.ex5.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="src"><b>${i+1}</b>${esc(q[0])}</p>`;
+  const p=document.createElement("p");p.className="qt";d.appendChild(p);box.appendChild(d);
+  blanksIn(p,q[1],"c"+i,q[2],5,c,"");
+  p.insertAdjacentHTML("afterbegin",`<span class="qn">→</span>`);
+  d.insertAdjacentHTML("beforeend",`<span class="qtr">${esc(q[3])}</span>`);
+  if($(".blank",d))d.appendChild(accBar());
+  $$("input",d).forEach(x=>x.style.width="210px");
+  const obs=new MutationObserver(()=>{if(!$(".blank",d)){const a=$(".acc",d);if(a)a.remove();obs.disconnect();}});obs.observe(d,{childList:true,subtree:true});
+ });
+})();
+/* ex 6 : simple ou composé */
+qcm($("#ex6"),DATA.ex6,"g",6);
+/* ex 7 : messages */
+const SMSN=7;/* ex 5 SMS à trois options */
+(function(){const chat=$("#chat");const M=DATA.sms;const RX=/\{\{(.+?)\}\}/;
+ const P=M.map(m=>{const r=RX.exec(m[1]);const o=r[1].split("|");return {ans:o[0],opts:o,full:m[1].replace(RX,o[0])};});
+ // ordre des options mélangé, mais fixe
+ P.forEach((p,i)=>{const o=p.opts.slice();const s=i%3;p.show=o.slice(s).concat(o.slice(0,s));});
+ M.forEach((m,i)=>reg("s"+i,m[2],"Messages · "+akey(m[1].replace(RX,"___")).slice(0,80),P[i].ans,SMSN,i+1));
+ const time=i=>`18:${String(4+i*3).padStart(2,"0")}`;
+ function bubble(i){const m=M[i],p=P[i],id="s"+i,x=it(id);x.t=x.t||[];
+  const d=document.createElement("div");d.className="bub "+m[0];
+  const parts=m[1].split(RX);
+  d.innerHTML=esc(parts[0])+`<span class="gap${x.ok?" ok":""}">${x.ok?esc(p.ans):"&nbsp;"}</span>`+esc(parts[2])+`<span class="tm">${time(i)}${x.ok?" "+sayBtn(p.full):""}</span>`;
+  if(!x.ok){const o=document.createElement("div");o.className="smsopts";
+   p.show.forEach(op=>{const b=document.createElement("button");b.className="opt";b.textContent=op;
+    if(x.t.includes(op)){b.classList.add("bad");b.disabled=true;}
+    b.onclick=()=>{if(op===p.ans){const g=$(".gap",d);g.textContent=p.ans;g.classList.add("ok");o.remove();
+      $(".tm",d).insertAdjacentHTML("beforeend"," "+sayBtn(p.full));good(id,d);speak(p.full);next(i+1,true);}
+     else{b.classList.add("bad");b.disabled=true;x.t.push(op);bad(id,b,op);}};
+    o.appendChild(b);});
+   d.appendChild(o);}
+  return d;}
+ function next(i,anim){if(i>=M.length)return;const add=()=>{const d=bubble(i);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+   if(it("s"+i).ok)next(i+1,anim);};
+  if(anim){const t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";chat.appendChild(t);chat.scrollTop=chat.scrollHeight;
+   setTimeout(()=>{t.remove();add();},900);}else add();}
+ next(0,false);
+})();
+
+/* production */
+production("Un voyage qui vous a marqué","Production écrite · Le participe présent et le gérondif");
+$("#prod").insertAdjacentElement("afterend",accBar());
+resetBtn();
+sender("Le participe présent et le gérondif","Le participe présent et le gérondif","Un voyage qui vous a marqué");
+upd();
+
+})();
+</script>
+</body></html>
