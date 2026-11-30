@@ -11,7 +11,7 @@ button{font:inherit;cursor:pointer}
 #bar{position:fixed;top:8px;right:8px;z-index:50;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 #score,#timer,#enall{background:#fff;border-radius:999px;padding:6px 13px;box-shadow:0 2px 10px rgba(15,40,60,.15);font:600 14px Poppins,sans-serif}
 #score .s{color:#f2a93b}#enall{border:0;color:var(--bld)}#enall.on{background:var(--bld);color:#fff}
-#timer{display:none;color:var(--emd)}#timer.on{display:block}#timer.late{color:#c2410c;background:#fff4ec}
+
 .brand{max-width:880px;margin:0 auto;padding:10px 14px 4px;display:flex;justify-content:flex-start}
 .brand img{width:92px;height:92px;display:block}
 main{max-width:880px;margin:0 auto;padding:0 14px 20px}
@@ -53,7 +53,7 @@ table.fmt td:first-child{font-weight:700}
 .start,.fin,.sbtn{border:0;color:#fff;font:600 15px Poppins,sans-serif;padding:12px 20px;border-radius:14px}
 .em .start,.em .fin{background:linear-gradient(90deg,var(--em),#14b8a6)}.bl .start,.bl .fin{background:linear-gradient(90deg,var(--bl),#6366f1)}.pk .start,.pk .fin{background:linear-gradient(90deg,var(--pk),#f472b6)}
 .started{font-size:14px;color:var(--muted);margin-top:6px}
-.pbody{display:none;padding:0 20px 20px}.paper.run .pbody,.paper.done .pbody{display:block}.paper.run .start,.paper.done .start{display:none}
+.pbody{display:block;padding:0 20px 20px}.startw{display:none!important}.paper.run .pbody,.paper.done .pbody{display:block}.paper.run .start,.paper.done .start{display:none}
 .secb{font:600 13px Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--emd);padding:9px 14px;border-radius:12px;margin:22px 0 4px}
 .secb.blue{background:var(--bld)}.secb.pink{background:var(--pkd)}
 .grp{border-bottom:1px solid var(--line);padding:18px 0 8px}.grp::after{content:"";display:block;clear:both}
@@ -135,7 +135,7 @@ table.fmt td:first-child{font-weight:700}
 @media(max-width:600px){.hero{height:240px}.hero h1{font-size:24px}.brand img{width:76px;height:76px}.pic.side{float:none;width:100%;margin:0 0 10px}.ph h2{font-size:26px}
 .who{width:64px}.q{gap:8px}.qn{width:30px;height:30px;font-size:13px}.qm{display:none}.tin.inl{width:130px}.paper .pbody{padding:0 14px 16px}.instr{margin:12px 14px 0}}
 </style></head><body>
-<div id="bar"><div id="timer"></div><button id="enall" type="button">EN</button><div id="score"><span class="s">★</span> <span id="sc">0</span> / 60</div></div>
+<div id="bar"><button id="enall" type="button">EN</button><div id="score"><span class="s">★</span> <span id="sc">0</span> / 60</div></div>
 <header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
 <main>
 <div class="hero"><img src="img/moher_0.jpg" alt=""><div class="ht"><span class="tag">EMILLY · AQA GCSE FRENCH · HIGHER TIER</span><h1>Simulation d'examen<small>Listening · Reading · Writing · demi-format</small></h1></div></div>
@@ -143,8 +143,8 @@ table.fmt td:first-child{font-weight:700}
 <div class="rainbow"></div>
 <div class="intro">
 <h3>Comment ça marche ?</h3>
-<div class="bi"><div class="frl"><span class="fr">Emilly, voici une simulation des trois épreuves écrites de l'AQA GCSE French, niveau Higher, sur le modèle des sujets officiels AQA (spécification 8652). Chaque épreuve est deux fois plus courte que le jour de l'examen, mais les types de questions, les consignes en anglais et les règles sont les mêmes. Fais chaque épreuve d'une traite, sans dictionnaire : clique sur « Commencer », le chronomètre démarre en haut de l'écran. Quand tu as fini, clique sur « Terminer et corriger » : tu verras ta note, les bonnes réponses, les transcriptions, les traductions et une explication pour chaque question.</span><button class="enb" type="button">EN</button></div>
-<div class="en">Emilly, here is a mock of the three written AQA GCSE French Higher papers, modelled on AQA's official papers (specification 8652). Each paper is half as long as on exam day, but the question types, the English instructions and the rules are the same. Do each paper in one sitting, without a dictionary: tap “Commencer” and the timer starts at the top of the screen. When you have finished, tap “Terminer et corriger”: you will see your mark, the right answers, the transcripts, the translations and an explanation for each question.</div></div>
+<div class="bi"><div class="frl"><span class="fr">Emilly, voici une simulation des trois épreuves écrites de l'AQA GCSE French, niveau Higher, sur le modèle des sujets officiels AQA (spécification 8652). Chaque épreuve est deux fois plus courte que le jour de l'examen, mais les types de questions, les consignes en anglais et les règles sont les mêmes. Fais chaque épreuve sans dictionnaire, à ton rythme. Quand tu as fini, clique sur « Terminer et corriger » : tu verras ta note, les bonnes réponses, les transcriptions, les traductions et une explication pour chaque question.</span><button class="enb" type="button">EN</button></div>
+<div class="en">Emilly, here is a mock of the three written AQA GCSE French Higher papers, modelled on AQA's official papers (specification 8652). Each paper is half as long as on exam day, but the question types, the English instructions and the rules are the same. Do each paper without a dictionary, at your own pace. When you have finished, tap “Terminer et corriger”: you will see your mark, the right answers, the transcripts, the translations and an explanation for each question.</div></div>
 <table class="fmt"><tr><th>ÉPREUVE</th><th>SIMULATION</th><th>JOUR DE L'EXAMEN</th></tr>
 <tr><td><span class="dot" style="background:var(--em)"></span>Paper 1 · Listening</td><td>25 min</td><td>45 min · 50 marks</td></tr>
 <tr><td><span class="dot" style="background:var(--bl)"></span>Paper 3 · Reading</td><td>30 min</td><td>1 h · 50 marks</td></tr>
@@ -344,7 +344,7 @@ function revoir(){var out=[];Object.keys(Q).forEach(function(id){var q=Q[id];if(
  $("#rvlist").innerHTML=out.length?out.join(""):(any?'<p><b>Rien à revoir : bravo !</b></p>':'<p class="muted">Corrige une épreuve pour voir les points à revoir.</p>')}
 function total(){var t=0;"LRW".split("").forEach(function(P){if(S.mk[P])t+=paperScore(P)});$("#sc").textContent=t}
 function paint(P,anim){var p=$("#P"+P);p.classList.toggle("run",!!S.st[P]&&!S.mk[P]);p.classList.toggle("done",!!S.mk[P]);
- if(S.mk[P]){var sc=paperScore(P),mx=paperMax(P);$(".pres",p).innerHTML=NAME[P]+" : "+sc+" / "+mx+" ("+Math.round(sc/mx*100)+" %)"+(P==="W"?"<br><span class='muted' style='font-size:14px'>+ tes deux textes, corrigés par Irène (/40)</span>":"")+(S.fin[P]?"<br><span class='muted' style='font-size:14px'>Temps utilisé : "+S.fin[P]+"</span>":"");showFeedback(P,anim)}
+ if(S.mk[P]){var sc=paperScore(P),mx=paperMax(P);$(".pres",p).innerHTML=NAME[P]+" : "+sc+" / "+mx+" ("+Math.round(sc/mx*100)+" %)"+(P==="W"?"<br><span class='muted' style='font-size:14px'>+ tes deux textes, corrigés par Irène (/40)</span>":"");showFeedback(P,anim)}
  else{$(".pres",p).innerHTML="";$$('#P'+P+' .q').forEach(function(q){q.classList.remove("good","bad")});$$('#P'+P+' .opt').forEach(function(o){o.classList.remove("good","bad")});$$('#P'+P+' .tin, #P'+P+' .ta').forEach(function(t){t.readOnly=false})}
  if(S.st[P]&&!S.mk[P])$(".started",p).textContent="";
  $$(".play",p).forEach(paintPlay);total();revoir()}
@@ -353,21 +353,20 @@ function fmt(ms){var s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+"
 $$(".fin").forEach(function(b){b.onclick=function(){var P=b.dataset.p;
  if(!b.classList.contains("confirm")){b.classList.add("confirm");b.textContent="Toucher encore pour confirmer";setTimeout(function(){b.classList.remove("confirm");b.textContent="Terminer et corriger l'épreuve"},4000);return}
  b.classList.remove("confirm");b.textContent="Terminer et corriger l'épreuve";stopAll();
- S.mk[P]=true;S.fin[P]=fmt(Date.now()-(S.st[P]||Date.now()))+" sur "+DUR[P]+" min";save();paint(P,true);tick()}});
+ S.mk[P]=true;save();paint(P,true)}});
 $$(".redo").forEach(function(b){b.onclick=function(){var P=b.dataset.p;
  if(!b.classList.contains("confirm")){b.classList.add("confirm");b.textContent="Toucher encore pour tout effacer";setTimeout(function(){b.classList.remove("confirm");b.textContent="Refaire cette épreuve"},4000);return}
  Object.keys(Q).forEach(function(id){if(Q[id].paper===P)delete S.a[id]});Object.keys(S.pl).forEach(function(k){if($('#P'+P+' [data-id="'+k+'"]'))delete S.pl[k]});
  Object.keys(S.ck).forEach(function(k){if(k[0]===P)delete S.ck[k]});delete S.mk[P];delete S.st[P];delete S.fin[P];save();location.reload()}});
-var tm=$("#timer");
-function tick(){var run=null;"LRW".split("").forEach(function(P){if(S.st[P]&&!S.mk[P])run=P});
+function tick(){return;var run=null;"LRW".split("").forEach(function(P){if(S.st[P]&&!S.mk[P])run=P});
  if(!run){tm.className="";return}var left=DUR[run]*60000-(Date.now()-S.st[run]);
  tm.className="on"+(left<=0?" late":"");tm.textContent="⏱ "+NAME[run]+" · "+(left>0?fmt(left):"temps écoulé")}
-setInterval(tick,1000);"LRW".split("").forEach(function(P){paint(P,false)});tick();
+"LRW".split("").forEach(function(P){paint(P,false)});tick();
 /* send */
 (function(){var b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");
  if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà envoyés le "+S.sentAt+". Tu peux les renvoyer si tu as continué."}
  b.onclick=function(){var name=(nm.value||"").trim()||"Emilly";
-  var sc="LRW".split("").map(function(P){return NAME[P]+" : "+(S.mk[P]?paperScore(P)+" / "+paperMax(P)+(S.fin[P]?" ("+S.fin[P]+")":""):"pas encore corrigé")}).join("\n");
+  var sc="LRW".split("").map(function(P){return NAME[P]+" : "+(S.mk[P]?paperScore(P)+" / "+paperMax(P):"pas encore corrigé")}).join("\n");
   var rv=[];Object.keys(Q).forEach(function(id){var q=Q[id];if(q.type!=="task"&&S.mk[q.paper]&&grade(id)<q.marks)rv.push("• "+NAME[q.paper]+" Q"+q.n+" : "+strip(q.label||"")+" → "+q.sol+(typeof S.a[id]==="string"?"  [réponse : "+S.a[id]+"]":(S.a[id]?"  [réponse : "+[].concat(S.a[id]).join(" / ")+"]":"")))});
   var tr=Object.keys(Q).filter(function(id){return Q[id].type==="trans"||Q[id].type==="dict"}).map(function(id){var q=Q[id];return "• "+(q.src||"Dictée "+q.n)+"\n  → "+((S.a[id]||"").trim()||"(pas de réponse)")+"  ["+(S.mk[q.paper]?grade(id):"?")+"/2]"});
   var tx=["B","C"].map(function(sec){var t=S.tb[sec]||(sec==="B"?"2.1":"3.1"),id="W"+t.replace(".","_"),v=(S.a[id]||"").trim();return "Question "+t+" ("+Q[id].label+", "+words(v)+" mots) :\n"+(v||"(pas encore écrit)")});
