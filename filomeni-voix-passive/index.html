@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filomeni · La voix passive</title>
+<link rel="icon" href="../marque/logo-irene.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>:root{--sans:Outfit;--disp:Outfit;--serif:Lora;--ink:#2b2d3a;--muted:#676a78;--deep:#24315a;
+--a1:#2f7a8f;--a1d:#1f5868;--a1l:#dcf0f3;--a2:#c0517a;--a2d:#93345a;--a2l:#f9e1ea;--a3:#7457b0;--a3d:#553c8b;--a3l:#ebe4f7;
+--a4:#c47f22;--a4d:#935c0f;--a4l:#fbecd4;--line:#e5e3ec;--paper:#fffdfb;
+--bg:linear-gradient(160deg,#e6f1f3 0%,#f3e9f0 55%,#ece7f6 100%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans),system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;background:var(--bg) fixed}
+.brand{max-width:980px;margin:0 auto;padding:14px 22px 0;display:flex;justify-content:flex-start}
+.brand img{width:92px;height:92px;display:block}
+.paper{max-width:980px;margin:10px auto 40px;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(20,60,70,.16)}
+b.k{color:var(--a1d);font-weight:700}
+.hero{position:relative;height:340px;background-size:cover;background-position:center 55%;display:flex;align-items:flex-end;padding:26px}
+.htag{position:absolute;top:20px;left:22px;background:#fff;color:var(--deep);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.htitle{background:rgba(255,255,255,.93);border-radius:20px;padding:16px 22px;max-width:600px;box-shadow:0 8px 24px rgba(0,0,0,.15);border-left:6px solid var(--a1)}
+.hdate{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--a2d);font-weight:700}
+.hero h1{margin:2px 0 4px;font-family:var(--disp);font-size:38px;line-height:1.12;color:var(--deep);font-weight:700}
+.hsub{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.credit{position:absolute;right:14px;bottom:10px;color:#fff;font-size:11px;text-shadow:0 1px 3px #000;opacity:.9}
+.rainbow{height:6px;background:linear-gradient(90deg,var(--a1),var(--a3),var(--a2),var(--a4),var(--a1))}
+.intro{padding:22px 34px 6px}
+.intro p{margin:0 0 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{text-decoration:none;font-size:13px;padding:6px 13px;border-radius:30px;background:#fff;border:1.5px solid var(--line);color:var(--deep);font-weight:600}
+.toc a.go{background:var(--a1);border-color:var(--a1);color:#fff}
+.sec{margin:26px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(20,60,70,.07)}
+.sechead{position:relative;height:200px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px}
+.sechead .credit{top:8px;bottom:auto}
+.lab{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.lab h2{margin:0;font-family:var(--disp);font-size:21px;line-height:1.2;color:var(--deep)}
+.lab p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:var(--a1)}
+.c2 .num{background:var(--a2)}.c3 .num{background:var(--a3)}.c4 .num{background:var(--a4)}
+.secbody{padding:22px 24px 26px}
+.lead{margin:0 0 16px;font-size:16.5px}
+.box{border-radius:18px;padding:16px 18px;margin:0 0 18px;border:2px solid var(--a1l);background:#fcfffe}
+.c2 .box{border-color:var(--a2l);background:#fffdf6}.c3 .box{border-color:var(--a3l);background:#fbfdff}.c4 .box{border-color:var(--a4l);background:#fffbfa}
+.box h3{margin:0 0 10px;font-size:17.5px;color:var(--deep);font-family:var(--disp)}
+.box ul{margin:0 0 10px;padding-left:20px}
+.box.nest{background:var(--a3l);border:0;border-left:6px solid var(--a3)}
+.box.gold{background:linear-gradient(135deg,var(--a2l),#fff);border:2px solid var(--a2)}
+.two,.three{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px}
+.three{grid-template-columns:repeat(3,1fr)}
+.two>div,.three>div{background:#fff;border-radius:14px;padding:12px 14px;border:1.5px solid var(--line)}
+.two p,.three p{margin:2px 0}
+.mini{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--a1d);margin:0 0 4px!important;text-transform:uppercase}
+.c2 .mini{color:var(--a2d)}.c3 .mini{color:var(--a3d)}.c4 .mini{color:var(--a4d)}
+i.t,.two i,.three i{font-family:var(--serif);color:var(--muted)}
+.tip{background:var(--a2l);border-radius:12px;padding:9px 13px;margin:10px 0 0;font-size:14.5px}
+.formula{background:#fff;border:1.5px dashed var(--a1);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+.formula span{display:inline-block;background:var(--a1);color:#fff;border-radius:20px;padding:0 10px;font-weight:700;margin:1px 0}
+.formula span.y{background:var(--a2)}.formula span.b{background:var(--a3)}.formula span.p{background:var(--a4)}
+.exs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ex{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.ex p{margin:0}.ex .fr{font-family:var(--serif);font-size:16.5px}.ex .it,.bex .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.ex .it b.k,.bex .it b.k{color:inherit}
+.say{flex:none;border:0;background:var(--a1l);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;transition:transform .15s}
+.say:active,.say.on{transform:scale(1.15);background:var(--a2l)}
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:6px}
+.card{perspective:1100px;height:320px;cursor:pointer;outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.25,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(20,60,70,.16)}
+.front{background:#fff;display:flex;flex-direction:column;border:3px solid var(--a1l)}
+.front .ph{flex:1;background-size:cover;background-position:center;position:relative}
+.fw{padding:11px 12px 13px;text-align:center}
+.fw .w{display:block;font-weight:700;font-size:18px;line-height:1.25;color:var(--deep)}
+.fw .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.turn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-weight:700;color:var(--deep);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.back{transform:rotateY(180deg);padding:15px 14px;display:flex;flex-direction:column;gap:6px;color:#fff;background:linear-gradient(150deg,var(--a1d),var(--a1))}
+.k2 .back{background:linear-gradient(150deg,var(--a2d),var(--a2))}.k3 .back{background:linear-gradient(150deg,var(--a3d),var(--a3))}.k4 .back{background:linear-gradient(150deg,var(--a4d),var(--a4))}
+.k2 .front{border-color:var(--a2l)}.k3 .front{border-color:var(--a3l)}.k4 .front{border-color:var(--a4l)}
+.bw{font-weight:700;font-size:18.5px;line-height:1.2}
+.cat{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.25);border-radius:20px;padding:1px 9px;font-size:11.5px;letter-spacing:.05em}
+.tr{font-family:var(--serif);font-style:italic;font-size:15px;opacity:.97}
+.bex{display:flex;gap:8px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:12px;padding:8px 9px;margin-top:2px}
+.bex p{margin:0}.bex .fr{font-family:var(--serif);font-size:14.5px}.bex .it{font-size:13px}
+.bex .say{width:30px;height:30px;font-size:13px}
+.note{margin:auto 0 0;font-size:12.5px;background:rgba(0,0,0,.15);border-radius:10px;padding:6px 9px;line-height:1.4}
+.pcap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 5px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:10.5px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+/* exercices */
+.exzone{margin-top:34px;padding:10px 0 30px;background:linear-gradient(180deg,var(--a1l),rgba(255,255,255,0))}
+.exintro{text-align:center;padding:18px 20px 0}
+.exintro h2{margin:0;font-size:30px;color:var(--deep);font-family:var(--disp)}
+.exintro p{margin:4px 0 0;color:var(--muted)}
+.exo{margin:24px 26px 0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 18px rgba(20,60,70,.08)}
+.exhead{display:flex;flex-direction:column;color:#fff}
+.exph{height:130px;background-size:cover;background-position:center}
+.ext{display:flex;gap:14px;align-items:center;padding:14px 20px;background:linear-gradient(120deg,var(--a1d),var(--a1))}
+.x2 .ext{background:linear-gradient(120deg,var(--a2d),var(--a2))}.x3 .ext{background:linear-gradient(120deg,var(--a3d),var(--a3))}.x4 .ext{background:linear-gradient(120deg,var(--a4d),var(--a4))}.x5 .ext{background:linear-gradient(120deg,var(--deep),var(--a3d))}
+.exn{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:24px;font-weight:700}
+.ety{margin:0;font-size:11.5px;letter-spacing:.16em;opacity:.92;text-transform:uppercase}
+.exhead h3{margin:0;font-size:18px;line-height:1.3}
+.eit{margin:0;font-family:var(--serif);font-style:italic;opacity:.94;font-size:14px}
+.exbody{padding:18px 20px 22px}
+.q{padding:12px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.qt{margin:0 0 8px;font-family:var(--serif);font-size:17px}
+.qt .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--a1l);text-align:center;color:var(--a1d);font-weight:700;font-family:var(--sans)}
+.qit{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin:-4px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid var(--line);background:#fff;border-radius:30px;padding:6px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--deep)}
+.opt.long{border-radius:14px;text-align:left;font-family:var(--serif);font-size:15.5px;width:100%}
+.opt.good{background:#dff5ee;border-color:#2fb98f;color:#13704f;font-weight:600}
+.opt.bad{background:#fde5df;border-color:#ec8a74;color:#b4442b;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a1l);color:var(--deep);font-size:12px;font-weight:700;margin-right:6px;font-family:var(--sans);vertical-align:2px}
+.match{display:grid;grid-template-columns:1fr 1.3fr;gap:10px 16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.mi.sel{border-color:var(--a3);background:var(--a3l)}
+.mi.done{border-color:#2fb98f;background:#e5f7f1;cursor:default}
+.mi .tag{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#2fb98f;color:#fff;font-size:12px;text-align:center;margin-right:6px}
+.blank{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.blank input,.tin{font:inherit;font-size:15px;border:2px solid var(--a1l);border-radius:10px;padding:2px 7px;width:130px;background:#fff;color:var(--deep)}
+.blank button,.tok{border:0;background:var(--a1);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700}
+.blank.bad input,.tin.bad{border-color:#ec8a74;background:#fde5df}
+.tin.good{border-color:#2fb98f;background:#e5f7f1;color:#13704f;font-weight:600}
+.hint{font-size:12.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.msgfb{font-size:12.5px;color:#b4442b;display:block}
+.sol{border:0;background:none;color:var(--a4d);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+.filled{color:#13704f;font-weight:700;background:#e5f7f1;border-radius:6px;padding:0 5px}
+.ord{padding:12px 0;border-bottom:1px dashed var(--line)}
+.line{min-height:46px;border:2px dashed var(--a1l);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;background:#fbfffe}
+.line.good{border:2px solid #2fb98f;background:#e5f7f1}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer;background:var(--a2l);color:var(--deep);font-weight:600;box-shadow:0 2px 0 var(--a2)}
+.line .tile{background:#fff;box-shadow:0 2px 0 var(--line)}
+.tile.used{visibility:hidden}
+.small{font-size:13px;border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline}
+.items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.item{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 13px;font:inherit;font-size:15px;cursor:pointer}
+.item.sel{border-color:var(--a3);background:var(--a3l);transform:translateY(-2px)}
+.item.done{display:none}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{border:0;border-radius:18px 18px 12px 12px;padding:14px 8px 12px;color:#fff;cursor:pointer;font:inherit;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bin b{font-size:17px;line-height:1.2}.bin small{font-size:12.5px;opacity:.95}
+.bin .lid{width:70%;height:8px;border-radius:6px;background:rgba(0,0,0,.18);margin-bottom:8px}
+.bin .in{font-size:13px;margin-top:6px;line-height:1.35}
+.tri-msg{min-height:26px;margin-top:12px;font-family:var(--serif);font-style:italic;color:var(--deep);text-align:center}
+.sujet{background:var(--a3l);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.sujet p{margin:0 0 6px}.sujet .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips span{background:var(--a1l);border-radius:20px;padding:4px 11px;font-size:13.5px;color:var(--deep)}
+.prompt{background:var(--a2l);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.prompt ul{margin:6px 0 0;padding-left:20px}.prompt li{margin:3px 0;font-size:14.5px}
+.plan{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.plan>div{display:flex;gap:10px;align-items:flex-start;background:#f7fbfb;border-radius:14px;padding:10px 12px}
+.plan p{margin:0;font-size:14.5px}.plan i{font-family:var(--serif);color:var(--muted)}
+.pn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.defi{border:2px dashed var(--a2);border-radius:14px;padding:8px 12px;background:var(--a2l);font-size:14.5px}
+textarea{width:100%;min-height:610px;border:2px solid var(--a1l);border-radius:16px;font:16px/30px var(--serif);color:var(--ink);padding:8px 14px;background:#fff repeating-linear-gradient(#fff 0 29px,var(--a1l) 29px 30px);background-attachment:local;resize:vertical}
+.prodbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+#wc{font-size:13px;color:var(--muted)}
+.btn{border:0;background:linear-gradient(120deg,var(--a1d),var(--a1));color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:30px;cursor:pointer;box-shadow:0 6px 14px rgba(142,63,31,.25)}
+.btn.ghost{background:#fff;color:var(--muted);border:1.5px solid #ddd;box-shadow:none;font-weight:500;font-size:14px;margin-top:14px}
+.copyhelp{display:none;color:#13704f;font-size:14px;margin:8px 0 0}.copyhelp.on{display:block}
+.send{margin-top:18px;padding:16px;border-radius:16px;background:var(--a1l);border:1.5px solid var(--line)}
+.send h4{margin:0 0 4px;color:var(--deep);font-size:17px}
+.send p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.send label{display:block;font-size:14px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.send input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+.send .btn{width:100%}
+.send .st{margin:10px 0 0;font-size:14px;font-weight:700}
+.send .st.ok{color:#13704f}.send .st.ko{color:#b3261e}
+#revlist a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--a2l);border:1.5px solid var(--a2);border-radius:14px;padding:9px 12px;margin-bottom:8px}
+#revlist a b{color:var(--a4d)}
+#revlist a span.ar{margin-left:auto;color:var(--a4d);font-weight:700}
+#revlist .ok{color:var(--muted);font-style:italic}
+.score{position:fixed;top:12px;right:12px;z-index:50;background:rgba(255,255,255,.97);border-radius:30px;padding:6px 14px;box-shadow:0 6px 18px rgba(20,60,70,.22);display:flex;align-items:center;gap:6px;font-weight:700;color:var(--deep)}
+.score b{font-size:19px}.score small{color:var(--muted)}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.star{position:fixed;pointer-events:none;z-index:60;font-size:18px;color:#f2b628;animation:fly 1s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg)}}
+.flash{animation:flash 1.4s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--a2)}100%{box-shadow:none}}
+.credits{font-size:11.5px;color:var(--muted);padding:8px 26px}.credits summary{cursor:pointer}.credits ul{padding-left:18px;margin:6px 0}.credits li{margin:2px 0}.credits a{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fai-sign{text-align:center;padding:26px 16px 30px}.fai-sign img{width:100%;max-width:300px;height:auto;display:inline-block}
+@media (max-width:680px){
+ .paper{margin:6px 0 0;border-radius:0}
+ .brand{padding:10px 12px 0}.brand img{width:70px;height:70px}
+ .hero{height:270px;padding:16px}.hero h1{font-size:26px}.hsub{font-size:13px}.htitle{padding:12px 16px}
+ .intro{padding:18px 16px 4px}
+ .sec,.exo{margin:18px 10px 0}
+ .secbody{padding:16px 13px 20px}.exbody{padding:14px 13px 18px}
+ .two,.three{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr;gap:10px}
+ .card{height:330px}
+ .fw .w{font-size:15.5px}.bw{font-size:15.5px}.back{padding:11px 10px}
+ .match{grid-template-columns:.9fr 1.1fr;gap:8px}.mi{font-size:13.5px;padding:8px 9px}
+ .lab h2{font-size:18px}
+}
+@media (max-width:480px){.cards{grid-template-columns:1fr}.card{height:300px}.fw .w{font-size:18px}.bw{font-size:18px}.back{padding:15px 14px}}
+
+/* cahier de liaison */
+.cahier{background:#fffef8 repeating-linear-gradient(#fffef8 0 31px,#cfe6f3 31px 32px);border-radius:12px;padding:18px 18px 18px 54px;position:relative;box-shadow:inset 0 0 0 1px #e6efe9,0 6px 16px rgba(0,0,0,.06);font-family:var(--serif);font-size:16.5px;line-height:32px}
+.cahier:before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:#f19a9a}
+.cahier .who{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--a3d);margin-top:6px;line-height:26px}
+.cahier .who.p{color:var(--a4d)}
+.cahier p{margin:0 0 4px}
+.cahier .sig{font-family:"Caveat",cursive;font-size:22px;color:#2b5a9c}
+.cahier .blank input{background:rgba(255,255,255,.9)}
+/* phonétique */
+.mouth{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 16px}
+.step{border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.step .big{font-size:34px;font-weight:800;color:var(--deep);line-height:1.1}
+.step b{color:var(--deep)}.step span{font-size:14px}.step i{font-family:var(--serif);color:var(--muted);font-size:13.5px}
+.s1{background:var(--a3l)}.s2{background:var(--a1l)}.s3{background:var(--a2l)}
+.arrowrow{text-align:center;font-family:var(--serif);font-size:18px;color:var(--deep);margin:4px 0 14px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 6px}
+.pair{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
+.pair .w{display:flex;align-items:center;gap:6px;font-size:16px}
+.pair .w b{font-weight:700}
+.pair .w.y b{color:var(--a1d)}.pair .w.u b{color:var(--a4d)}
+.pair .vs{font-size:12px;color:var(--muted)}
+.pair .say{width:30px;height:30px;font-size:13px}
+.pair small{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:12px;line-height:1.2}
+.spell{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.spell>div{border-radius:16px;padding:12px 14px}
+.spell .sy{background:var(--a1l)}.spell .su{background:var(--a4l)}
+.spell h4{margin:0 0 6px;font-size:16px;color:var(--deep)}
+.spell p{margin:3px 0;font-size:15px}
+/* écoute */
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.play{border:0;background:linear-gradient(135deg,var(--a3d),var(--a3));color:#fff;width:46px;height:46px;border-radius:50%;font-size:19px;cursor:pointer;box-shadow:0 4px 10px rgba(36,112,168,.3)}
+.play.on{transform:scale(1.1)}
+.uou{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.uou .opt{font-size:16px;font-weight:700;min-width:58px}
+.wgap{font-family:var(--serif);font-size:19px;letter-spacing:.02em}
+.wgap u{text-decoration:none;display:inline-block;min-width:30px;border-bottom:2px solid var(--a1);text-align:center;color:var(--a1d);font-weight:700}
+/* enregistrement */
+.rec{display:flex;flex-direction:column;gap:10px}
+.recrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#f7fbfb;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.recrow p{margin:0;flex:1 1 220px;font-family:var(--serif);font-size:16.5px}
+.recrow p i{display:block;font-size:13.5px;color:var(--muted)}
+.rbtn{border:0;border-radius:30px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--a4l);color:var(--a4d)}
+.rbtn.on{background:var(--a4);color:#fff;animation:pulse 1s infinite}
+.rbtn.pl{background:var(--a1l);color:var(--a1d)}
+.rbtn:disabled{opacity:.4;cursor:default}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(240,124,90,.25)}}
+.recinfo{font-size:13.5px;color:var(--muted);font-style:italic}
+.qq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.qq>div{border-radius:18px;padding:14px 16px}
+.qq .qa{background:var(--a1l)}.qq .qb{background:var(--a3l)}
+.qq h4{margin:0 0 4px;font-size:26px;font-family:var(--disp);color:var(--deep)}
+.qq p{margin:3px 0;font-size:15px}
+.qq .sch{font-family:var(--serif);background:#fff;border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.qq .sch b{color:var(--a4d)}
+@media (max-width:680px){.mouth,.spell,.qq{grid-template-columns:1fr}.cahier{padding:14px 10px 14px 40px;font-size:15.5px}.cahier:before{left:28px}}
+
+/* gérondif */
+.conj{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.conj>div{background:#fff;border:1.5px solid var(--a2l);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:15px}
+.conj i{font-family:var(--serif);color:var(--muted)}.conj i b{color:var(--a2d)}
+.conj span{color:var(--a2d);font-weight:700}
+.conj>div>b{color:var(--deep)}
+.uses{display:flex;flex-direction:column;gap:10px}
+.uses>div{background:#fff;border-radius:14px;padding:8px 10px 10px;border:1.5px solid var(--line)}
+.uses .ex{border:0;padding:4px 2px 0}
+.ut{display:inline-block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--a2);border-radius:20px;padding:2px 10px}
+.box.gold .ex{margin:8px 0 0}
+/* comparaison */
+.cmp{border-radius:18px;margin:0 0 14px;border:2px solid var(--a4l);background:#fff;overflow:hidden}
+.cmph{display:flex;gap:10px;align-items:center;padding:9px 14px;background:var(--a4l);color:var(--deep);font-size:16px}
+.cn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--a4);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.cmpb{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 4px}
+.cmpb>div{display:flex;gap:8px;align-items:center;border-radius:12px;padding:8px 10px;font-family:var(--serif);font-size:16px}
+.cmpb p{margin:0;flex:1}
+.ci{background:#eef6ea}.cf{background:var(--a3l)}
+.flag{flex:none;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:2px 6px;color:#fff;background:var(--a4)}
+.cf .flag{background:var(--a3)}
+.cf b{color:var(--a3d)}.ci i{color:var(--a4d);font-style:italic}
+.cnote{margin:6px 14px 12px;font-size:14.5px;color:var(--ink)}
+/* lettres accentuées */
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px;padding:5px 6px;background:var(--a3l);border-radius:12px}
+.acc .al{font-size:11.5px;color:var(--a3d);font-weight:700;align-self:center;margin-right:4px}
+.ak{border:0;background:#fff;color:var(--deep);min-width:27px;height:28px;border-radius:8px;font:600 16px var(--serif);cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.12);padding:0 6px}
+.ak:active{background:var(--a2l);transform:translateY(1px)}
+/* SMS */
+.phone{max-width:390px;margin:0 auto;background:#111;border-radius:42px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.25);position:relative}
+.notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#111;border-radius:0 0 14px 14px;z-index:2}
+.phead{background:#f7f2ec;border-radius:30px 30px 0 0;padding:30px 16px 10px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #ebe2d7}
+.phead small{display:block;color:#3aa77a;font-size:12px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;display:grid;place-items:center;font-weight:700}
+.chat{background:#efeaf3;border-radius:0 0 30px 30px;padding:14px 10px 18px;min-height:440px;max-height:620px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:88%;padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.45;position:relative;animation:pop .35s ease-out}
+.bub.c{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.r{background:#dcefe2;align-self:flex-end;border-bottom-right-radius:4px}
+.bub .say{width:24px;height:24px;font-size:11px;margin-left:4px;vertical-align:middle;background:rgba(0,0,0,.06)}
+.bub .tm{display:block;text-align:right;font-size:10.5px;color:#7b8b86}
+.bub .gap{display:inline-block;min-width:54px;border-bottom:2px solid var(--a1);text-align:center;color:var(--a1d);font-weight:700}
+.bub .gap.ok{border:0;color:#13704f}
+.smsopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.smsopts .opt{padding:5px 12px;font-size:14.5px;background:#fff}
+.typing{align-self:flex-start;background:#fff;border-radius:16px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bl{50%{opacity:.25}}
+.big2{font-size:22px;font-weight:700;color:var(--deep);margin:0 0 6px!important;font-family:var(--disp)}
+.prompt i{display:block;font-family:var(--serif);color:var(--muted);font-size:13.5px}
+#prod{min-height:400px}
+.q .qtr{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin-top:6px}
+@media (max-width:680px){.conj{grid-template-columns:1fr 1fr}.cmpb{grid-template-columns:1fr}}
+
+.en{display:none!important}
+.en-on .en,body.en-all .en{display:block!important}
+.en-on .bex .en,body.en-all .bex .en{font-family:var(--serif);font-style:italic;font-size:12.5px;color:var(--muted)}
+p.en,.ex p.en,span.en{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px;margin:0 0 8px}
+.ex p.en{margin:2px 0 0}
+.enb{flex:none;margin-left:auto;border:0;border-radius:20px;padding:4px 10px;font:700 12px var(--sans);letter-spacing:.08em;cursor:pointer;background:rgba(255,255,255,.28);color:#fff}
+.lab .enb{background:var(--a3l);color:var(--a3d)}
+.en-on>.sechead .enb,.en-on .exhead .enb,.en-on>.secbody>.lab .enb{background:var(--a2);color:#fff}
+.enall{border:1.5px solid var(--a3);background:#fff;color:var(--a3d);border-radius:30px;padding:6px 13px;font:600 13px var(--sans);cursor:pointer}
+body.en-all .enall{background:var(--a3);color:#fff}
+.lab{max-width:100%}
+.lab.flat{box-shadow:none;background:var(--a1l);margin:0 0 14px}
+.howto{font-size:14px;color:var(--muted)}
+.disc{margin-top:22px}
+.c2 .box.nest,.c3 .box.nest,.c4 .box.nest{background:var(--a3l)}
+.two .ex{margin-top:6px}
+.box .ex{margin:6px 0 0}
+.tenses{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tenses>div,.cmp4>div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
+.tenses .ex,.cmp4 .ex{border:0;padding:2px 0 0;margin:0}
+.tl{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--a2);border-radius:20px;padding:1px 9px}
+.cmp4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.small2{margin:0 0 8px;color:var(--muted);font-family:var(--serif);font-style:italic}
+.cards.tall .card{height:430px}
+.cards.tall .back{gap:8px;padding:13px 12px}
+.why{margin:3px 0 0!important;font-size:12px;color:var(--a3d);font-weight:600}
+.oral{border-radius:18px;padding:14px 16px;margin:0 0 18px;background:var(--a4l);border-left:6px solid var(--a4)}
+.oral .mini{color:var(--a4d)}
+.exo{margin:22px 0 4px;border:2px solid var(--line);box-shadow:0 6px 18px rgba(36,49,90,.08)}
+.exprompt{display:flex;gap:8px;align-items:center;font-family:var(--serif);color:var(--muted);font-size:15px;margin:0 0 4px}
+.exprompt .say{width:28px;height:28px;font-size:12px}
+.ctag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--a3l);color:var(--a3d);border-radius:20px;padding:1px 9px;margin-bottom:4px}
+.blank input{width:190px}
+.paperhead{border-bottom:3px double var(--deep);margin:0 0 6px;padding-bottom:6px;font-family:var(--serif)}
+.paperhead span{display:block;font-size:11px;letter-spacing:.3em;color:var(--muted)}
+.paperhead b{font-size:22px;color:var(--deep)}
+.jtgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 14px}
+.jt{border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.jph{height:130px;background-size:cover;background-position:center;position:relative}
+.jw{padding:8px 10px;font-size:14px;font-weight:600;color:var(--deep)}
+.jw p.en{font-size:12px;margin:2px 0 0}
+.fiche{margin:30px 26px 0;border-radius:22px;border:2px solid var(--a3l);overflow:hidden;background:#fff}
+.fhead{background:linear-gradient(120deg,var(--a1l),var(--a3l));padding:14px 20px}
+.fhead h2{margin:0;color:var(--deep);font-size:24px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+.fb{border-radius:14px;padding:10px 14px;background:#fbfafd;border:1.5px solid var(--line)}
+.fb h4{margin:4px 0 4px;color:var(--a1d);font-size:15.5px}
+.fb p{margin:3px 0;font-size:14.5px}
+.fx{font-family:var(--serif);color:var(--deep)}
+.fb.warn{background:var(--a2l);border-color:var(--a2)}
+.fb.warn h4{color:var(--a2d)}
+.fb ul{margin:4px 0;padding-left:18px;font-size:14px}.fb s{color:#b4442b}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap}
+.btn.alt{background:linear-gradient(120deg,var(--a3d),var(--a3))}
+#bilan{background:var(--a1l);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:600;color:var(--deep)}
+@media (max-width:680px){.tenses,.cmp4,.fgrid{grid-template-columns:1fr}.jtgrid{grid-template-columns:1fr 1fr}.fiche{margin:22px 10px 0}.cards.tall .card{height:450px}.blank input{width:150px}}
+@media print{
+ @page{size:A4;margin:10mm 11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff!important}
+ .score,.toc,.enb,.enall,.exo,.oral,.printbox,.say,.turn,.howto,.acc,.fai-sign{display:none!important}
+ .brand img{width:64px;height:64px}
+ .paper{box-shadow:none!important;margin:0!important;max-width:none;border-radius:0}
+ .hero{height:150px!important;padding:12px!important}.hero h1{font-size:26px!important}
+ .sec{margin:12px 0 0!important;box-shadow:none;border:1.5px solid var(--line)}
+ .sechead{height:80px!important;padding:8px}.credit{display:none}
+ .box,.ex,.card,.tenses>div,.cmp4>div,.fb,.two>div{break-inside:avoid}
+ .box h3,h2,h3,h4{break-after:avoid}
+ .cards{grid-template-columns:1fr 1fr!important;gap:8px}
+ .card,.cards.tall .card{height:auto!important;perspective:none}
+ .card .inner{transform:none!important;height:auto;display:flex;flex-direction:column}
+ .face{position:relative!important;inset:auto;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none!important}
+ .front{border-radius:12px 12px 0 0;border-bottom:0}.front .ph{height:90px!important;flex:none!important}.fw{display:none!important}
+ .back{transform:none!important;border-radius:0 0 12px 12px;padding:8px!important;background:#fff!important;color:var(--ink)!important;border:2px solid var(--a1l);border-top:0}
+ .back .cat,.note{display:none}.back .bw{color:var(--deep)}.bex{border:1px solid var(--line)}
+ body.p-fiche .brand,body.p-fiche .paper>*:not(#fiche){display:none!important}
+ body.p-fiche .fiche{margin:0;border:0}
+ body.p-lecon .fiche{break-before:page}
+}
+</style></head><body>
+<div class="score" id="score"><span>⭐</span><b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+<main class="paper">
+<header class="hero" style="background-image:url(img/s1.jpg)"><div class="htag">Grammaire · B1-B2</div>
+<div class="htitle"><p class="hdate">Filomeni</p><h1>La voix passive</h1><p class="hsub">The passive voice · par, de, on, se faire…</p></div><span class="credit">La pyramide du Louvre · Paris</span></header><div class="rainbow"></div>
+<div class="intro"><p>Bonjour Filomeni ! Aujourd'hui, nous allons voir comment le français met en valeur une action ou son résultat : la voix passive, puis les autres façons d'exprimer le passif. Après chaque règle, un exercice.</p>
+<p class="en">Hello Filomeni! Today we will look at how French highlights an action or its result: the passive voice, then the other ways of expressing the passive. After each rule, an exercise.</p>
+<p class="howto">🔊 écouter · <b>EN</b> traduction anglaise · ↻ retourner une carte</p>
+<nav class="toc"><a href="#s0">Découverte</a><a href="#s1">01 · Actif / passif</a><a href="#s2">02 · La construction</a><a href="#s3">03 · Par ou de ?</a><a href="#s4">04 · Sans agent</a><a href="#s5">05 · On, se faire, se + verbe</a><a href="#s6">06 · Synthèse</a><a class="go" href="#fiche">Fiche</a><button class="enall" type="button" id="enall">EN partout</button></nav></div>
+
+<section class="sec c1 disc" id="s0"><div class="secbody"><div class="lab flat"><span class="num">✦</span><div><h2>Découverte · Les gros titres</h2><p>Headlines</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div>
+<p class="lead">Retournez chaque carte et lisez le titre à voix haute. Ensuite, dites-moi : <b>qui</b> a fait l'action ? Le savons-nous ? Est-ce important ?</p>
+<p class="en">Turn over each card and read the headline aloud. Then tell me: who did the action? Do we know? Does it matter?</p><div class="cards">
+<div class="card k1" tabindex="0"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/eiffel.jpg)"><span class="pcap">La tour Eiffel · Paris</span></div><div class="fw"><span class="w">Que s'est-il passé ?</span><span class="sub">What happened?</span></div><span class="turn">↻</span></div>
+<div class="face back"><span class="cat">Gros titre</span><div class="bex"><button class="say" data-say="La tour Eiffel a été construite en un peu plus de deux ans, pour l&#x27;Exposition universelle de 1889." aria-label="Écouter">🔊</button><div><p class="fr">La tour Eiffel <b class='k'>a été construite</b> en un peu plus de deux ans, pour l'Exposition universelle de 1889.</p><p class="en">The Eiffel Tower was built in just over two years, for the 1889 World&#x27;s Fair.</p></div></div><p class="note">Qui a fait l'action ?</p></div></div></div>
+<div class="card k2" tabindex="0"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/nd.jpg)"><span class="pcap">Notre-Dame de Paris</span></div><div class="fw"><span class="w">Que s'est-il passé ?</span><span class="sub">What happened?</span></div><span class="turn">↻</span></div>
+<div class="face back"><span class="cat">Gros titre</span><div class="bex"><button class="say" data-say="Après l&#x27;incendie de 2019, Notre-Dame de Paris a été rouverte au public en décembre 2024." aria-label="Écouter">🔊</button><div><p class="fr">Après l'incendie de 2019, Notre-Dame de Paris <b class='k'>a été rouverte</b> au public en décembre 2024.</p><p class="en">After the 2019 fire, Notre-Dame de Paris was reopened to the public in December 2024.</p></div></div><p class="note">Qui a fait l'action ?</p></div></div></div>
+<div class="card k3" tabindex="0"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/monet.jpg)"><span class="pcap">Impression, soleil levant, Claude Monet, 1872 · Musée Marmottan Monet</span></div><div class="fw"><span class="w">Que s'est-il passé ?</span><span class="sub">What happened?</span></div><span class="turn">↻</span></div>
+<div class="face back"><span class="cat">Gros titre</span><div class="bex"><button class="say" data-say="Impression, soleil levant a été peint par Claude Monet en 1872." aria-label="Écouter">🔊</button><div><p class="fr">Impression, soleil levant <b class='k'>a été peint par</b> Claude Monet en 1872.</p><p class="en">Impression, Sunrise was painted by Claude Monet in 1872.</p></div></div><p class="note">Qui a fait l'action ?</p></div></div></div>
+<div class="card k4" tabindex="0"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/venus.jpg)"><span class="pcap">La Vénus de Milo · Musée du Louvre</span></div><div class="fw"><span class="w">Que s'est-il passé ?</span><span class="sub">What happened?</span></div><span class="turn">↻</span></div>
+<div class="face back"><span class="cat">Gros titre</span><div class="bex"><button class="say" data-say="La Vénus de Milo a été découverte en 1820 sur l&#x27;île de Milos, en Grèce." aria-label="Écouter">🔊</button><div><p class="fr">La Vénus de Milo <b class='k'>a été découverte</b> en 1820 sur l'île de Milos, en Grèce.</p><p class="en">The Venus de Milo was discovered in 1820 on the island of Milos, in Greece.</p></div></div><p class="note">Qui a fait l'action ?</p></div></div></div>
+</div></div></section>
+<section class="sec c1" id="s1"><div class="sechead" style="background-image:url(img/s8.jpg)"><span class="credit">Le château de Chambord · Loir-et-Cher</span><div class="lab"><span class="num">01</span><div><h2>Voix active, voix passive</h2><p>Active voice, passive voice</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="secbody">
+<div class="box" id="r-actif"><h3>Qui fait l'action ?</h3><div class="two">
+<div><p class="mini">Voix active</p><p>Le sujet <b>fait</b> l'action.</p><p class="en">The subject does the action.</p><div class="ex"><button class="say" data-say="Monet a peint ce tableau." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Monet</b> a peint ce tableau.</p><p class="en">Monet painted this picture.</p></div></div></div>
+<div><p class="mini">Voix passive</p><p>Le sujet <b>subit</b> l'action.</p><p class="en">The subject undergoes the action.</p><div class="ex"><button class="say" data-say="Ce tableau a été peint par Monet." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Ce tableau</b> a été peint par Monet.</p><p class="en">This picture was painted by Monet.</p></div></div></div></div>
+<div class="formula">Monet → <span>par Monet</span> &nbsp;·&nbsp; ce tableau (COD) → <span class="y">sujet</span></div>
+<p>On choisit le passif pour mettre en avant <b>le fait, l'action ou le résultat</b>, plutôt que la personne qui agit. Il est très fréquent dans la presse, l'histoire, les sciences et l'administration.</p>
+<p class="en">We choose the passive to highlight the fact, the action or the result rather than the person who acts. It is very common in the press, history, science and administration.</p></div>
+<div class="box gold" id="r-cod"><h3>⭐ La règle d'or : il faut un COD</h3><p>Seul le <b>complément d'objet direct</b> de la phrase active peut devenir le sujet de la phrase passive. Sans COD, pas de passif.</p><p class="en">Only the direct object of the active sentence can become the subject of the passive sentence. No direct object, no passive.</p>
+<div class="ex"><button class="say" data-say="Le guide explique l&#x27;histoire. → L&#x27;histoire est expliquée par le guide." aria-label="Écouter">🔊</button><div><p class="fr">Le guide explique <b class='k'>l'histoire</b>. → L'histoire est expliquée par le guide. ✔</p><p class="en">The guide explains the history. → The history is explained by the guide.</p></div></div>
+<div class="ex"><button class="say" data-say="Le guide parle aux visiteurs. → passif impossible" aria-label="Écouter">🔊</button><div><p class="fr">Le guide parle <b class='k'>aux</b> visiteurs. → passif impossible ✘</p><p class="en">The guide speaks to the visitors. → no passive possible</p></div></div>
+</div>
+<section class="exo x1" id="ex1s"><div class="exhead"><div class="ext"><span class="exn">1</span><div><p class="ety">Exercice 1 · COD ou pas ?</p><h3>La voix passive est-elle possible ?</h3><p class="eit">Is the passive possible? Then say the passive sentence aloud when it is.</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="exbody"><div id="ex1"></div></div></section>
+</div></section>
+<section class="sec c2" id="s2"><div class="sechead" style="background-image:url(img/s3.jpg)"><span class="credit">La galerie des Glaces · Château de Versailles</span><div class="lab"><span class="num">02</span><div><h2>La construction</h2><p>How to form the passive</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="secbody">
+<div class="box" id="r-construction"><h3>Être + participe passé</h3>
+<div class="formula"><span>sujet</span> + <span class="y">ÊTRE au temps du verbe actif</span> + <span class="b">participe passé accordé</span> + <span class="p">(par + agent)</span></div>
+<p class="en">subject + ÊTRE in the tense of the active verb + past participle (agreeing with the subject) + (par + agent)</p></div>
+<div class="box" id="r-temps"><h3>Le temps est porté par « être »</h3><p class="small2">La police arrête le voleur → …</p><div class="tenses">
+<div><span class="tl">présent</span><div class="ex"><button class="say" data-say="Le voleur est arrêté par la police." aria-label="Écouter">🔊</button><div><p class="fr">Le voleur <b class='k'>est arrêté</b> par la police.</p><p class="en">The thief is arrested by the police.</p></div></div></div>
+<div><span class="tl">imparfait</span><div class="ex"><button class="say" data-say="Le voleur était arrêté par la police." aria-label="Écouter">🔊</button><div><p class="fr">Le voleur <b class='k'>était arrêté</b> par la police.</p><p class="en">The thief was (being) arrested by the police.</p></div></div></div>
+<div><span class="tl">passé composé</span><div class="ex"><button class="say" data-say="Le voleur a été arrêté par la police." aria-label="Écouter">🔊</button><div><p class="fr">Le voleur <b class='k'>a été arrêté</b> par la police.</p><p class="en">The thief was arrested by the police.</p></div></div></div>
+<div><span class="tl">plus-que-parfait</span><div class="ex"><button class="say" data-say="Le voleur avait été arrêté par la police." aria-label="Écouter">🔊</button><div><p class="fr">Le voleur <b class='k'>avait été arrêté</b> par la police.</p><p class="en">The thief had been arrested by the police.</p></div></div></div>
+<div><span class="tl">futur</span><div class="ex"><button class="say" data-say="Le voleur sera arrêté par la police." aria-label="Écouter">🔊</button><div><p class="fr">Le voleur <b class='k'>sera arrêté</b> par la police.</p><p class="en">The thief will be arrested by the police.</p></div></div></div>
+<div><span class="tl">conditionnel</span><div class="ex"><button class="say" data-say="Le voleur serait arrêté par la police." aria-label="Écouter">🔊</button><div><p class="fr">Le voleur <b class='k'>serait arrêté</b> par la police.</p><p class="en">The thief would be arrested by the police.</p></div></div></div>
+<div><span class="tl">subjonctif</span><div class="ex"><button class="say" data-say="Il faut que le voleur soit arrêté par la police." aria-label="Écouter">🔊</button><div><p class="fr">Il faut que le voleur <b class='k'>soit arrêté</b> par la police.</p><p class="en">The thief must be arrested by the police.</p></div></div></div>
+</div></div>
+<div class="box nest" id="r-accord"><h3>L'accord du participe passé</h3><p>Le participe s'accorde avec le <b>sujet</b>, comme un adjectif.</p><p class="en">The participle agrees with the subject, like an adjective.</p>
+<div class="ex"><button class="say" data-say="La salle est fermée." aria-label="Écouter">🔊</button><div><p class="fr">La salle <b class='k'>est fermée</b>.</p><p class="en">The room is closed.</p></div></div>
+<div class="ex"><button class="say" data-say="Les statues ont été restaurées." aria-label="Écouter">🔊</button><div><p class="fr">Les statues <b class='k'>ont été restaurées</b>.</p><p class="en">The statues have been restored.</p></div></div>
+<p>Le complément d'agent (<b>par</b> + …) peut rester ou disparaître.</p><p class="en">The agent (par + …) can stay or disappear.</p></div>
+<section class="exo x2" id="ex2s"><div class="exhead"><div class="ext"><span class="exn">2</span><div><p class="ety">Exercice 2 · Transformation</p><h3>Mettez la phrase à la voix passive.</h3><p class="eit">Put the sentence into the passive voice: write the verb.</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="exbody"><div id="ex2"></div></div></section>
+</div></section>
+<section class="sec c3" id="s3"><div class="sechead" style="background-image:url(img/s2.jpg)"><span class="credit">Le pont Alexandre-III · Paris</span><div class="lab"><span class="num">03</span><div><h2>Par ou de ?</h2><p>By… or with / of?</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="secbody">
+<div class="box" id="r-par"><h3>PAR : celui qui fait l'action</h3><p><b>Par</b> introduit l'agent, la personne ou la chose qui <b>agit</b>.</p><p class="en">Par introduces the agent: the person or thing that acts.</p>
+<div class="ex"><button class="say" data-say="Le tableau a été peint par Monet." aria-label="Écouter">🔊</button><div><p class="fr">Le tableau a été peint <b class='k'>par Monet</b>.</p><p class="en">The painting was painted by Monet.</p></div></div>
+<div class="ex"><button class="say" data-say="La décision a été prise par le directeur." aria-label="Écouter">🔊</button><div><p class="fr">La décision a été prise <b class='k'>par le directeur</b>.</p><p class="en">The decision was made by the director.</p></div></div>
+<div class="ex"><button class="say" data-say="Le voleur a été arrêté par la police." aria-label="Écouter">🔊</button><div><p class="fr">Le voleur a été arrêté <b class='k'>par la police</b>.</p><p class="en">The thief was arrested by the police.</p></div></div>
+</div>
+<div class="box" id="r-de"><h3>DE : un sentiment, une description</h3><div class="two">
+<div><p class="mini">Sentiments</p><p>aimé, admiré, adoré, respecté, détesté, craint <b>de</b></p><div class="ex"><button class="say" data-say="Berthe Morisot était admirée de ses amis peintres." aria-label="Écouter">🔊</button><div><p class="fr">Berthe Morisot était admirée <b class='k'>de</b> ses amis peintres.</p><p class="en">Berthe Morisot was admired by her painter friends.</p></div></div></div>
+<div><p class="mini">Description, état</p><p>entouré, couvert, rempli, composé, orné, précédé <b>de</b></p><div class="ex"><button class="say" data-say="La galerie des Glaces est ornée de 357 miroirs." aria-label="Écouter">🔊</button><div><p class="fr">La galerie des Glaces est ornée <b class='k'>de</b> 357 miroirs.</p><p class="en">The Hall of Mirrors is decorated with 357 mirrors.</p></div></div><div class="ex"><button class="say" data-say="Le Mont-Saint-Michel est entouré de la mer." aria-label="Écouter">🔊</button><div><p class="fr">Le Mont-Saint-Michel est entouré <b class='k'>de</b> la mer.</p><p class="en">Mont-Saint-Michel is surrounded by the sea.</p></div></div></div></div>
+<p class="tip">de + des → <b>de</b> : rempli <b>de</b> touristes · couvert <b>de</b> neige</p></div>
+<div class="box nest" id="r-sens"><h3>Un même verbe, deux sens</h3><p>Sens propre, action réelle → <b>par</b>. Sens figuré, état ou résultat → <b>de</b>. Retournez les cartes.</p><p class="en">Literal meaning, real action → par. Figurative meaning, state or result → de. Turn the cards over.</p><div class="cards tall">
+<div class="card k1" tabindex="0"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/sacre.jpg)"><span class="pcap">Le Sacre de Napoléon, Jacques-Louis David, 1806-1807 · Musée du Louvre</span></div><div class="fw"><span class="w">couronner : par ou de ?</span><span class="sub">↻</span></div><span class="turn">↻</span></div>
+<div class="face back"><span class="bw">couronner</span><div class="bex"><button class="say" data-say="Joséphine a été couronnée par Napoléon." aria-label="Écouter">🔊</button><div><p class="fr">Joséphine a été couronnée <b class='k'>par</b> Napoléon.</p><p class="en">Josephine was crowned by Napoleon.</p><p class="why">action réelle : Napoléon fait le geste</p></div></div><div class="bex"><button class="say" data-say="Ses efforts ont été couronnés de succès." aria-label="Écouter">🔊</button><div><p class="fr">Ses efforts ont été couronnés <b class='k'>de</b> succès.</p><p class="en">Her efforts were crowned with success.</p><p class="why">sens figuré : le résultat</p></div></div></div></div></div>
+<div class="card k2" tabindex="0"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/s7.jpg)"><span class="pcap">La Cité de Carcassonne · Aude</span></div><div class="fw"><span class="w">entourer : par ou de ?</span><span class="sub">↻</span></div><span class="turn">↻</span></div>
+<div class="face back"><span class="bw">entourer</span><div class="bex"><button class="say" data-say="En 1209, la ville a été entourée par les croisés." aria-label="Écouter">🔊</button><div><p class="fr">En 1209, la ville a été entourée <b class='k'>par</b> les croisés.</p><p class="en">In 1209, the town was surrounded by the crusaders.</p><p class="why">action : des soldats l'encerclent</p></div></div><div class="bex"><button class="say" data-say="Aujourd&#x27;hui, la Cité est entourée de remparts." aria-label="Écouter">🔊</button><div><p class="fr">Aujourd'hui, la Cité est entourée <b class='k'>de</b> remparts.</p><p class="en">Today, the Cité is surrounded by ramparts.</p><p class="why">description, état</p></div></div></div></div></div>
+<div class="card k3" tabindex="0"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/s6.jpg)"><span class="pcap">Le Palais Garnier, Charles Garnier, 1875 · Paris</span></div><div class="fw"><span class="w">suivre : par ou de ?</span><span class="sub">↻</span></div><span class="turn">↻</span></div>
+<div class="face back"><span class="bw">suivre</span><div class="bex"><button class="say" data-say="Le ballet a été suivi par des milliers de spectateurs." aria-label="Écouter">🔊</button><div><p class="fr">Le ballet a été suivi <b class='k'>par</b> des milliers de spectateurs.</p><p class="en">The ballet was watched by thousands of spectators.</p><p class="why">des personnes regardent : action</p></div></div><div class="bex"><button class="say" data-say="Le ballet a été suivi d&#x27;un dîner." aria-label="Écouter">🔊</button><div><p class="fr">Le ballet a été suivi <b class='k'>d'</b>un dîner.</p><p class="en">The ballet was followed by a dinner.</p><p class="why">ordre dans le temps</p></div></div></div></div></div>
+</div></div>
+<section class="exo x3" id="ex3s"><div class="exhead"><div class="ext"><span class="exn">3</span><div><p class="ety">Exercice 3 · Par ou de ?</p><h3>Choisissez, puis justifiez votre choix à voix haute.</h3><p class="eit">Choose, then explain your choice aloud.</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="exbody"><div id="ex3"></div></div></section>
+</div></section>
+<section class="sec c4" id="s4"><div class="sechead" style="background-image:url(img/s4.jpg)"><span class="credit">Le Panthéon · Paris</span><div class="lab"><span class="num">04</span><div><h2>Le passif sans complément d'agent</h2><p>The passive without an agent</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="secbody">
+<div class="box" id="r-sans-agent"><h3>Quand on ne dit pas qui agit</h3><p>Très souvent, l'agent disparaît : il est <b>inconnu</b>, <b>pas important</b>, <b>évident</b> ou <b>déjà connu</b>.</p><p class="en">The agent often disappears: it is unknown, unimportant, obvious or already known.</p>
+<div class="ex"><button class="say" data-say="J&#x27;ai été arrêté, mais j&#x27;ai le droit d&#x27;être défendu." aria-label="Écouter">🔊</button><div><p class="fr">J'ai été arrêté, mais j'ai le droit d'être défendu.</p><p class="en">I was arrested, but I have the right to be defended.</p></div></div>
+</div>
+<div class="oral" id="oral4"><p class="mini">🎙️ À l'oral</p><p>Lisez ces phrases. Qui fait l'action, à votre avis ? Pourquoi ne le dit-on pas ?</p><p class="en">Read these sentences. Who does the action, in your opinion? Why isn't it said?</p>
+<div class="ex"><button class="say" data-say="Ma valise a été volée à l&#x27;aéroport d&#x27;Athènes." aria-label="Écouter">🔊</button><div><p class="fr">Ma valise a été volée à l'aéroport d'Athènes.</p><p class="en">My suitcase was stolen at Athens airport.</p></div></div>
+<div class="ex"><button class="say" data-say="Le courrier est distribué tous les matins." aria-label="Écouter">🔊</button><div><p class="fr">Le courrier est distribué tous les matins.</p><p class="en">The post is delivered every morning.</p></div></div>
+<div class="ex"><button class="say" data-say="Le nouveau maire a été élu dimanche." aria-label="Écouter">🔊</button><div><p class="fr">Le nouveau maire a été élu dimanche.</p><p class="en">The new mayor was elected on Sunday.</p></div></div>
+</div>
+<div class="box" id="r-impersonnel"><h3>Le passif impersonnel : « il a été décidé que… »</h3><p>Le sujet est <b>il</b> (impersonnel). Registre <b>formel</b> : administration, presse, sciences.</p><p class="en">The subject is the impersonal il. Formal register: administration, the press, science.</p><div class="two">
+<div><div class="ex"><button class="say" data-say="Il a été démontré que le sport réduit le stress." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Il a été démontré</b> que le sport réduit le stress.</p><p class="en">It has been shown that sport reduces stress.</p></div></div><div class="ex"><button class="say" data-say="Il a été décidé de reporter la réunion." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Il a été décidé</b> de reporter la réunion.</p><p class="en">It was decided to postpone the meeting.</p></div></div></div>
+<div><div class="ex"><button class="say" data-say="Il est généralement admis que le français est difficile." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Il est généralement admis</b> que le français est difficile.</p><p class="en">It is generally accepted that French is difficult.</p></div></div><div class="ex"><button class="say" data-say="Il est interdit de fumer dans le musée." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Il est interdit</b> de fumer dans le musée.</p><p class="en">Smoking is forbidden in the museum.</p></div></div></div></div></div>
+<section class="exo x4" id="ex4s"><div class="exhead"><div class="ext"><span class="exn">4</span><div><p class="ety">Exercice 4 · Style administratif</p><h3>Réécrivez ces phrases au passif impersonnel.</h3><p class="eit">Rewrite these sentences in the impersonal passive.</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="exbody"><div id="ex4"></div></div></section>
+</div></section>
+<section class="sec c1" id="s5"><div class="sechead" style="background-image:url(img/chapelle.jpg)"><span class="credit">La Sainte-Chapelle · Paris</span><div class="lab"><span class="num">05</span><div><h2>On, se faire, se + verbe</h2><p>Other ways to express the passive</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="secbody">
+<div class="box" id="r-on"><h3>1 · ON + verbe actif</h3><p>On ne précise pas qui agit. Très naturel à l'oral ; souvent, on peut dire la même chose au passif.</p><p class="en">We don't say who acts. Very natural in speech; often the same idea can be said in the passive.</p>
+<div class="ex"><button class="say" data-say="On a retrouvé le document. = Le document a été retrouvé." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>On a retrouvé</b> le document. = Le document a été retrouvé.</p><p class="en">The document was found.</p></div></div>
+<div class="ex"><button class="say" data-say="On a demandé des explications." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>On a demandé</b> des explications.</p><p class="en">Explanations were requested.</p></div></div>
+<div class="ex"><button class="say" data-say="On a annoncé les résultats." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>On a annoncé</b> les résultats.</p><p class="en">The results were announced.</p></div></div>
+</div>
+<div class="box" id="r-sefaire"><h3>2 · SE FAIRE + infinitif</h3><div class="two">
+<div><p class="mini">Le sujet le demande</p><div class="ex"><button class="say" data-say="Tu t&#x27;es fait tatouer ?" aria-label="Écouter">🔊</button><div><p class="fr">Tu <b class='k'>t'es fait tatouer</b> ?</p><p class="en">Did you get a tattoo?</p></div></div><div class="ex"><button class="say" data-say="Je me suis fait couper les cheveux." aria-label="Écouter">🔊</button><div><p class="fr">Je <b class='k'>me suis fait couper</b> les cheveux.</p><p class="en">I had my hair cut.</p></div></div></div>
+<div><p class="mini">Le sujet le subit</p><div class="ex"><button class="say" data-say="Elle s&#x27;est fait empoisonner." aria-label="Écouter">🔊</button><div><p class="fr">Elle <b class='k'>s'est fait empoisonner</b>.</p><p class="en">She was poisoned.</p></div></div><div class="ex"><button class="say" data-say="Il s&#x27;est fait voler son passeport." aria-label="Écouter">🔊</button><div><p class="fr">Il <b class='k'>s'est fait voler</b> son passeport.</p><p class="en">He had his passport stolen.</p></div></div></div></div>
+<p class="tip">« fait » ne s'accorde jamais ici : elle s'est <b>fait</b> opérer.</p></div>
+<div class="box" id="r-pronominal"><h3>3 · La forme pronominale de sens passif</h3><p>Sujet = une chose. Une vérité générale, une habitude, une règle d'usage, souvent au présent.</p><p class="en">Subject = a thing. A general truth, a habit, a rule of use, often in the present.</p>
+<div class="ex"><button class="say" data-say="La lune se voit à l&#x27;œil nu. = La lune peut être vue à l&#x27;œil nu." aria-label="Écouter">🔊</button><div><p class="fr">La lune <b class='k'>se voit</b> à l'œil nu. = La lune peut être vue à l'œil nu.</p><p class="en">The moon can be seen with the naked eye.</p></div></div>
+<div class="ex"><button class="say" data-say="Le vin blanc se boit frais." aria-label="Écouter">🔊</button><div><p class="fr">Le vin blanc <b class='k'>se boit</b> frais.</p><p class="en">White wine is drunk chilled.</p></div></div>
+<div class="ex"><button class="say" data-say="Ce mot ne s&#x27;emploie plus." aria-label="Écouter">🔊</button><div><p class="fr">Ce mot ne <b class='k'>s'emploie</b> plus.</p><p class="en">This word is no longer used.</p></div></div>
+</div>
+<div class="box nest" id="r-comparer"><h3>Une idée, plusieurs constructions</h3><div class="cmp4">
+<div><span class="tl">être + participe</span><div class="ex"><button class="say" data-say="Les billets sont vendus en ligne." aria-label="Écouter">🔊</button><div><p class="fr">Les billets <b class='k'>sont vendus</b> en ligne.</p><p class="en">Tickets are sold online.</p></div></div></div>
+<div><span class="tl">on</span><div class="ex"><button class="say" data-say="On vend les billets en ligne." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>On vend</b> les billets en ligne.</p><p class="en">They sell tickets online.</p></div></div></div>
+<div><span class="tl">forme pronominale</span><div class="ex"><button class="say" data-say="Les billets se vendent en ligne." aria-label="Écouter">🔊</button><div><p class="fr">Les billets <b class='k'>se vendent</b> en ligne.</p><p class="en">Tickets sell online.</p></div></div></div>
+<div><span class="tl">se faire + infinitif</span><div class="ex"><button class="say" data-say="Il s&#x27;est fait rembourser son billet." aria-label="Écouter">🔊</button><div><p class="fr">Il <b class='k'>s'est fait rembourser</b> son billet.</p><p class="en">He got his ticket refunded.</p></div></div></div>
+</div></div>
+<section class="exo x2" id="ex5s"><div class="exhead"><div class="ext"><span class="exn">5</span><div><p class="ety">Exercice 5 · Classement</p><h3>Quelle construction ? Touchez une phrase, puis sa boîte.</h3><p class="eit">Which construction? Tap a sentence, then its box.</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="exbody"><div id="ex5"></div></div></section>
+<section class="exo x3" id="ex6s"><div class="exhead"><div class="ext"><span class="exn">6</span><div><p class="ety">Exercice 6 · Reformulation</p><h3>Reformulez avec la construction indiquée.</h3><p class="eit">Rephrase using the construction shown.</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="exbody"><div id="ex6"></div></div></section>
+</div></section>
+<section class="sec c2" id="s6"><div class="sechead" style="background-image:url(img/morisot.jpg)"><span class="credit">Le Berceau, Berthe Morisot, 1872 · Musée d'Orsay</span><div class="lab"><span class="num">06</span><div><h2>Synthèse</h2><p>Putting it all together</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="secbody">
+<section class="exo x1" id="ex7s"><div class="exhead"><div class="ext"><span class="exn">7</span><div><p class="ety">Exercice 7 · Lecture</p><h3>Complétez le fait divers (imaginaire).</h3><p class="eit">Complete the (imaginary) news item. Several constructions are sometimes possible.</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="exbody"><div class="paperhead"><span>LE PETIT LYONNAIS</span><b>Un tableau volé retrouvé à Lyon</b></div><div id="ex7"></div></div></section>
+<section class="exo x4 oralex" id="ex8s"><div class="exhead"><div class="ext"><span class="exn">8</span><div><p class="ety">Exercice 8 · À l'oral</p><h3>Le journal de 20 heures</h3><p class="eit">You are presenting the evening news.</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="exbody">
+<p>Filomeni, vous présentez le journal télévisé. Choisissez deux ou trois images et annoncez ce qui s'est passé. Utilisez au moins :</p>
+<p class="en">Filomeni, you are presenting the TV news. Choose two or three pictures and announce what happened. Use at least:</p>
+<div class="chips"><span>un passif avec <b>par</b></span><span>un passif <b>sans agent</b></span><span>un participe + <b>de</b></span><span><b>on</b> ou <b>se faire</b></span></div><div class="jtgrid"><div class="jt"><div class="jph" style="background-image:url(img/arc.jpg)"><span class="pcap">L&#x27;Arc de triomphe · Paris</span></div><div class="jw">Christo et Jeanne-Claude · 2021 · emballer<p class="en">Christo and Jeanne-Claude · 2021 · to wrap</p></div></div><div class="jt"><div class="jph" style="background-image:url(img/gard.jpg)"><span class="pcap">Le pont du Gard · Ier siècle</span></div><div class="jw">les Romains · construire · l&#x27;eau<p class="en">the Romans · to build · water</p></div></div><div class="jt"><div class="jph" style="background-image:url(img/orsay.jpg)"><span class="pcap">Le musée d&#x27;Orsay · Paris</span></div><div class="jw">une gare de 1900 · 1986 · transformer<p class="en">a railway station from 1900 · 1986 · to transform</p></div></div><div class="jt"><div class="jph" style="background-image:url(img/s5.jpg)"><span class="pcap">L&#x27;obélisque de la Concorde · Paris</span></div><div class="jw">l&#x27;Égypte · offrir · 1836<p class="en">Egypt · to give · 1836</p></div></div></div>
+<div class="formula">Mesdames et messieurs, bonsoir. Voici les nouvelles du jour…</div></div></section>
+<section class="exo x5" id="prods"><div class="exhead"><div class="ext"><span class="exn">✎</span><div><p class="ety">Après la séance · Production écrite</p><h3>L'histoire d'un monument</h3><p class="eit">The story of a monument (not counted in the score).</p></div><button class="enb" type="button" aria-label="English translation">EN</button></div></div><div class="exbody">
+<div class="sujet"><p>Choisissez un monument que vous aimez, en France, en Grèce ou ailleurs. Racontez son histoire comme dans un guide : quand il a été construit, par qui, ce qui lui est arrivé, comment il est aujourd'hui. Environ 120 mots.</p><p class="en">Choose a monument you love, in France, Greece or elsewhere. Tell its story as in a guidebook: when it was built, by whom, what happened to it, what it is like today. About 120 words.</p></div>
+<p class="mini">Mots utiles</p><div class="chips"><span>bâtir · <i>to build</i></span><span>détruire · <i>to destroy</i></span><span>restaurer · <i>to restore</i></span><span>classer au patrimoine · <i>to list as heritage</i></span><span>un siècle · <i>a century</i></span><span>visité de / par</span><span>entouré de</span></div>
+<div class="plan"><div><span class="pn">1</span><p><b>Introduction</b> (2 lignes) : quel monument, où ? <i>Le monument dont je voudrais parler se trouve…</i></p></div>
+<div><span class="pn">2</span><p><b>Son histoire</b> (7-8 lignes) : construction, événements, restaurations. <i>Il a été construit… Au XIXe siècle, il a été…</i></p></div>
+<div><span class="pn">3</span><p><b>Aujourd'hui</b> (2-3 lignes) : ce qu'on y voit, ce que vous ressentez. <i>Aujourd'hui, il est visité par… On y découvre…</i></p></div></div>
+<p class="defi">✨ <b>Défi</b> : quatre constructions différentes (être + participe, de, on, se + verbe).</p>
+<textarea id="prod" placeholder="Écrivez ici…"></textarea>
+<div class="prodbar"><span id="wc">0 mot</span><button id="copy" class="btn" type="button">📋 Copier</button></div>
+<p class="copyhelp" id="copyhelp">Le texte est copié.</p></div></section>
+</div></section>
+<section class="fiche" id="fiche"><div class="fhead"><p class="mini">Fiche récapitulative · Summary sheet</p><h2>La voix passive</h2></div>
+<div class="fgrid">
+<div class="fb"><h4>1 · Le principe</h4><p>Le COD de la phrase active devient le <b>sujet</b>. Sans COD, pas de passif.</p><p class="fx">Monet a peint ce tableau. → <b>Ce tableau a été peint par Monet.</b></p></div>
+<div class="fb"><h4>2 · La forme</h4><p><b>être</b> au temps du verbe actif + <b>participe passé</b> accordé avec le sujet.</p><p class="fx">est arrêté · était arrêté · <b>a été</b> arrêté · avait été arrêté · sera arrêté · serait arrêté · soit arrêté</p></div>
+<div class="fb"><h4>3 · PAR</h4><p>L'agent qui <b>agit</b> : <span class="fx">peint par Monet · arrêté par la police</span></p><h4>DE</h4><p><b>Sentiment</b> : aimé, admiré, respecté de… <br><b>Description</b> : entouré, couvert, rempli, composé, orné de…</p><p class="fx">couronné <b>par</b> Napoléon (action) / couronné <b>de</b> succès (figuré)</p></div>
+<div class="fb"><h4>4 · Sans agent</h4><p>Agent inconnu, sans importance, évident ou déjà connu : <span class="fx">Ma valise a été volée.</span></p><p>Impersonnel, registre formel : <span class="fx">Il a été décidé de… · Il a été démontré que… · Il est interdit de…</span></p></div>
+<div class="fb"><h4>5 · Les autres constructions</h4><p><b>on</b> + actif : <span class="fx">On a retrouvé le document.</span></p><p><b>se faire</b> + infinitif (demande ou victime) : <span class="fx">Je me suis fait couper les cheveux. Il s'est fait voler son passeport.</span></p><p><b>forme pronominale</b> (vérité générale) : <span class="fx">Le vin blanc se boit frais.</span></p></div>
+<div class="fb warn"><h4>6 · Pièges à éviter</h4><ul>
+<li><s>Les visiteurs ont été parlés</s> → <b>On a parlé aux visiteurs.</b> (pas de COD)</li>
+<li><s>Les statues ont été restauré</s> → <b>restaurées</b> (accord)</li>
+<li><s>Le musée est fermé hier</s> → <b>a été fermé</b> (temps)</li>
+<li><s>couvert de la neige</s> → <b>couvert de neige</b></li>
+<li><s>La Cité est entourée par des remparts</s> → <b>de remparts</b> (état)</li>
+<li><s>Elle s'est faite opérer</s> → <b>s'est fait opérer</b></li></ul></div>
+</div></section>
+<div class="printbox"><p>🖨️ Imprimer la fiche récapitulative, ou la leçon sans les exercices. Vous pouvez aussi choisir « Enregistrer en PDF ».</p><div class="pbtns"><button class="btn" type="button" id="pfiche">Imprimer la fiche</button><button class="btn alt" type="button" id="plecon">Imprimer la leçon</button></div></div>
+<section class="exo x5" id="revoir"><div class="exhead"><div class="ext"><span class="exn">★</span><div><p class="ety">À revoir</p><h3>Les points à relire</h3><p class="eit">Tap a point to go back to the rule.</p></div></div></div><div class="exbody"><div id="bilan"></div><div id="revlist"></div>
+<div class="send" id="send"><h4>📩 Envoyer mes résultats à Irène</h4><p>Le bouton ouvre votre messagerie avec un e-mail déjà écrit : votre score, vos erreurs (votre réponse et la bonne réponse) et votre texte. Il suffit d'appuyer sur « Envoyer ».</p>
+<label for="sname">Votre prénom</label><input id="sname" type="text" value="Filomeni" autocomplete="given-name">
+<button class="btn" id="sendbtn" type="button">Envoyer à Irène</button><p class="st" id="sendst" role="status"></p></div>
+<button class="btn ghost" id="reset" type="button">Recommencer les exercices</button></div></section>
+</main>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+<script>const AUDIO={"La tour Eiffel a été construite en un peu plus de deux ans, pour l'Exposition universelle de 1889.": "c6bd9621ba.mp3", "Après l'incendie de 2019, Notre-Dame de Paris a été rouverte au public en décembre 2024.": "829b0814b5.mp3", "Impression, soleil levant a été peint par Claude Monet en 1872.": "d4e1864067.mp3", "La Vénus de Milo a été découverte en 1820 sur l'île de Milos, en Grèce.": "d63ec9181b.mp3", "Monet a peint ce tableau.": "3804a01d22.mp3", "Ce tableau a été peint par Monet.": "09cacccd10.mp3", "Le guide explique l'histoire. → L'histoire est expliquée par le guide.": "74d6c70eda.mp3", "Le guide parle aux visiteurs. → passif impossible": "f7faae6339.mp3", "Le voleur est arrêté par la police.": "76b9ab1bd4.mp3", "Le voleur était arrêté par la police.": "6a2f3e2a4a.mp3", "Le voleur a été arrêté par la police.": "8cfad2d571.mp3", "Le voleur avait été arrêté par la police.": "f32ac71a64.mp3", "Le voleur sera arrêté par la police.": "742eb7af77.mp3", "Le voleur serait arrêté par la police.": "cfd7ee2ff7.mp3", "Il faut que le voleur soit arrêté par la police.": "4a143918c3.mp3", "La salle est fermée.": "f80e197978.mp3", "Les statues ont été restaurées.": "32f8c60470.mp3", "Le tableau a été peint par Monet.": "59dab2957a.mp3", "La décision a été prise par le directeur.": "59e4490c16.mp3", "Berthe Morisot était admirée de ses amis peintres.": "232f6a587e.mp3", "La galerie des Glaces est ornée de 357 miroirs.": "aacc2c2623.mp3", "Le Mont-Saint-Michel est entouré de la mer.": "8fae9ef337.mp3", "Joséphine a été couronnée par Napoléon.": "34bab3a8b0.mp3", "Ses efforts ont été couronnés de succès.": "5b4f3ec55e.mp3", "En 1209, la ville a été entourée par les croisés.": "fa336991f8.mp3", "Aujourd'hui, la Cité est entourée de remparts.": "c0a97bdd96.mp3", "Le ballet a été suivi par des milliers de spectateurs.": "1498fb400a.mp3", "Le ballet a été suivi d'un dîner.": "4909806c42.mp3", "J'ai été arrêté, mais j'ai le droit d'être défendu.": "5d896d1a9a.mp3", "Ma valise a été volée à l'aéroport d'Athènes.": "97fa714b38.mp3", "Le courrier est distribué tous les matins.": "e0828b6d47.mp3", "Le nouveau maire a été élu dimanche.": "ce9546d704.mp3", "Il a été démontré que le sport réduit le stress.": "9381804808.mp3", "Il a été décidé de reporter la réunion.": "86f3d71fdb.mp3", "Il est généralement admis que le français est difficile.": "05f7c9e321.mp3", "Il est interdit de fumer dans le musée.": "ecc8a174f5.mp3", "On a retrouvé le document. = Le document a été retrouvé.": "fe65f02d86.mp3", "On a demandé des explications.": "ff8bde7dfa.mp3", "On a annoncé les résultats.": "95dbf59b5a.mp3", "Tu t'es fait tatouer ?": "164c84354a.mp3", "Je me suis fait couper les cheveux.": "a7f02ec451.mp3", "Elle s'est fait empoisonner.": "ce81669934.mp3", "Il s'est fait voler son passeport.": "d6c6a574ad.mp3", "La lune se voit à l'œil nu. = La lune peut être vue à l'œil nu.": "9c8acb2005.mp3", "Le vin blanc se boit frais.": "ee7c84d54f.mp3", "Ce mot ne s'emploie plus.": "980e7af203.mp3", "Les billets sont vendus en ligne.": "b33ad89174.mp3", "On vend les billets en ligne.": "fdfce356db.mp3", "Les billets se vendent en ligne.": "17880888fa.mp3", "Il s'est fait rembourser son billet.": "16b426e00d.mp3", "Les touristes vont au Louvre.": "a33cb4746d.mp3", "Le guide a expliqué l'histoire du château.": "7bbbde2623.mp3", "Le patient a téléphoné à son médecin.": "805e05a1ac.mp3", "La mairie a rénové la place du marché.": "706c1d21f9.mp3", "Nous avons parlé de l'exposition.": "c69904e153.mp3", "Un incendie a détruit la charpente.": "02a090b53c.mp3", "La charpente a été détruite par un incendie.": "34582928ad.mp3", "Les architectes restaurent les deux tours.": "898e6f1cea.mp3", "Les deux tours sont restaurées par les architectes.": "9fae6568f2.mp3", "Le musée avait acheté ces sculptures en 1910.": "9170a510c0.mp3", "Ces sculptures avaient été achetées par le musée en 1910.": "51101db8ff.mp3", "Le jury récompensera la meilleure photographie.": "815eac14e9.mp3", "La meilleure photographie sera récompensée par le jury.": "292e2dc11e.mp3", "Chaque soir, un gardien fermait les grilles du parc.": "64249b72b2.mp3", "Chaque soir, les grilles du parc étaient fermées par un gardien.": "9f63d6e104.mp3", "Il faut que le comité approuve le projet.": "e15e9417b8.mp3", "Il faut que le projet soit approuvé par le comité.": "d5a7acac96.mp3", "Le conseil a décidé de fermer le musée le mardi.": "8f6d4c73cb.mp3", "Il a été décidé de fermer le musée le mardi.": "31a46d4e9d.mp3", "Des chercheurs ont démontré que le sommeil améliore la mémoire.": "3a0f6b957b.mp3", "Il a été démontré que le sommeil améliore la mémoire.": "94c92afaaf.mp3", "On admet généralement que la lecture développe l'empathie.": "11c0dc906f.mp3", "Il est généralement admis que la lecture développe l'empathie.": "0fd5fc5202.mp3", "La direction demande aux visiteurs de ne pas toucher les œuvres.": "35d3ce2f73.mp3", "Il est demandé aux visiteurs de ne pas toucher les œuvres.": "8aa9d39b94.mp3", "Le règlement interdit de photographier avec un flash.": "272b1fb6c7.mp3", "Il est interdit de photographier avec un flash.": "145fb75c64.mp3", "Ce matin, le jardin des Tuileries était couvert de neige.": "ae026e94c9.mp3", "Le Radeau de la Méduse a été peint par Géricault en 1818-1819.": "fae7363832.mp3", "Ce professeur est aimé de tous ses élèves.": "363cdd1c2e.mp3", "Pendant le festival, la place était remplie de touristes.": "523b977b69.mp3", "Le voleur a été arrêté par la police deux jours plus tard.": "7e3aed70cf.mp3", "Le pont Alexandre-III a été inauguré par le président de la République en 1900.": "56441f004d.mp3", "Finalement, ses efforts ont été couronnés de succès.": "c207d732c2.mp3", "En quelques minutes, la maison a été entourée par les pompiers.": "0bbdba122a.mp3", "Ce plat se mange froid.": "f6750ae890.mp3", "Il s'est fait voler son passeport à Athènes.": "dc991f6cb6.mp3", "On a annoncé les résultats hier soir.": "3df2893192.mp3", "Le musée sera fermé lundi.": "b3d7fc9048.mp3", "Je me suis fait couper les cheveux à Paris.": "d4fe3382c0.mp3", "On a retrouvé le tableau volé.": "4bc3c1822d.mp3", "On parle français en Belgique et en Suisse.": "3b9913c8ab.mp3", "Le français se parle en Belgique et en Suisse.": "f5d71193de.mp3", "Le document a été retrouvé hier.": "2c0a2f4189.mp3", "On a retrouvé le document hier.": "b4d659a92e.mp3", "Un pickpocket lui a volé son portefeuille dans le métro.": "e902bdea1c.mp3", "Il s'est fait voler son portefeuille dans le métro.": "cd64df58ad.mp3", "On ne prononce pas le « s » de « Paris ».": "58a9814c25.mp3", "Le « s » de « Paris » ne se prononce pas.": "281b020a7f.mp3", "On a annoncé les résultats à midi.": "32327e5930.mp3", "Les résultats ont été annoncés à midi.": "aba58786af.mp3", "Le chirurgien l'a opérée la semaine dernière.": "1528457c41.mp3", "Elle s'est fait opérer la semaine dernière.": "2e8b45d881.mp3", "Un petit tableau de Berthe Morisot a été retrouvé hier dans un appartement lyonnais.": "67795b9b62.mp3", "Il avait été volé en 2019 dans un musée de Normandie.": "e14865015f.mp3", "Le voleur s'est fait arrêter à la gare de Lyon-Part-Dieu.": "ac9fda11ac.mp3", "Le tableau, couvert de poussière, est heureusement en bon état.": "d5b10acc2f.mp3", "Au printemps, il sera exposé au musée d'Orsay.": "a295c2b133.mp3", "« Ce genre d'affaire se règle rarement aussi vite », a déclaré un enquêteur.": "f174ecc7e0.mp3"};</script>
+<script>const DATA={"ex1": [["Monet a peint ce tableau.", ["Possible", "Impossible"], 0, "r-cod", "Monet painted this picture.", "Monet a peint ce tableau."], ["Les touristes vont au Louvre.", ["Possible", "Impossible"], 1, "r-cod", "The tourists go to the Louvre.", "Les touristes vont au Louvre."], ["Le guide a expliqué l'histoire du château.", ["Possible", "Impossible"], 0, "r-cod", "The guide explained the history of the castle.", "Le guide a expliqué l'histoire du château."], ["Le patient a téléphoné à son médecin.", ["Possible", "Impossible"], 1, "r-cod", "The patient phoned his doctor.", "Le patient a téléphoné à son médecin."], ["La mairie a rénové la place du marché.", ["Possible", "Impossible"], 0, "r-cod", "The town hall renovated the market square.", "La mairie a rénové la place du marché."], ["Nous avons parlé de l'exposition.", ["Possible", "Impossible"], 1, "r-cod", "We talked about the exhibition.", "Nous avons parlé de l'exposition."]], "ex2": [["Un incendie a détruit la charpente.", "La charpente [[a été détruite]] par un incendie.", "r-accord", "The roof frame was destroyed by a fire."], ["Les architectes restaurent les deux tours.", "Les deux tours [[sont restaurées]] par les architectes.", "r-temps", "The two towers are being restored by the architects."], ["Le musée avait acheté ces sculptures en 1910.", "Ces sculptures [[avaient été achetées]] par le musée en 1910.", "r-accord", "These sculptures had been bought by the museum in 1910."], ["Le jury récompensera la meilleure photographie.", "La meilleure photographie [[sera récompensée]] par le jury.", "r-temps", "The best photograph will be rewarded by the jury."], ["Chaque soir, un gardien fermait les grilles du parc.", "Chaque soir, les grilles du parc [[étaient fermées]] par un gardien.", "r-temps", "Every evening, the park gates were closed by a guard."], ["Il faut que le comité approuve le projet.", "Il faut que le projet [[soit approuvé]] par le comité.", "r-temps", "The project must be approved by the committee."]], "ex3": [["Ce matin, le jardin des Tuileries était couvert ___.", ["par la neige", "de neige"], 1, "r-de", "This morning, the Tuileries garden was covered in snow."], ["Le Radeau de la Méduse a été peint ___ en 1818-1819.", ["par Géricault", "de Géricault"], 0, "r-par", "The Raft of the Medusa was painted by Géricault in 1818-1819."], ["Ce professeur est aimé ___.", ["de tous ses élèves", "par tous ses élèves"], 0, "r-de", "This teacher is loved by all his students."], ["Pendant le festival, la place était remplie ___.", ["par des touristes", "de touristes"], 1, "r-de", "During the festival, the square was full of tourists."], ["Le voleur a été arrêté ___ deux jours plus tard.", ["de la police", "par la police"], 1, "r-par", "The thief was arrested by the police two days later."], ["Le pont Alexandre-III a été inauguré ___ en 1900.", ["par le président de la République", "du président de la République"], 0, "r-par", "The Pont Alexandre III was inaugurated by the President of the Republic in 1900."], ["Finalement, ses efforts ont été couronnés ___.", ["par le succès", "de succès"], 1, "r-sens", "In the end, her efforts were crowned with success."], ["En quelques minutes, la maison a été entourée ___.", ["par les pompiers", "de pompiers"], 0, "r-sens", "Within a few minutes, the house was surrounded by firefighters."]], "ex4": [["Le conseil a décidé de fermer le musée le mardi.", "[[Il a été décidé]] de fermer le musée le mardi.", "r-impersonnel", "It was decided to close the museum on Tuesdays."], ["Des chercheurs ont démontré que le sommeil améliore la mémoire.", "[[Il a été démontré]] que le sommeil améliore la mémoire.", "r-impersonnel", "It has been shown that sleep improves memory."], ["On admet généralement que la lecture développe l'empathie.", "[[Il est généralement admis|Il est admis]] que la lecture développe l'empathie.", "r-impersonnel", "It is generally accepted that reading develops empathy."], ["La direction demande aux visiteurs de ne pas toucher les œuvres.", "[[Il est demandé]] aux visiteurs de ne pas toucher les œuvres.", "r-impersonnel", "Visitors are asked not to touch the works."], ["Le règlement interdit de photographier avec un flash.", "[[Il est interdit]] de photographier avec un flash.", "r-impersonnel", "It is forbidden to take photographs with a flash."]], "bins": [["etre", "être + participe", "Les billets sont vendus…", "#3f6f95"], ["on", "on + verbe actif", "On vend les billets…", "#b8506f"], ["sefaire", "se faire + infinitif", "Il s'est fait voler…", "#7b5ea7"], ["pron", "forme pronominale", "Les billets se vendent…", "#c07a28"]], "ex5": [["Les billets sont vendus en ligne.", "etre", "r-construction"], ["Ce plat se mange froid.", "pron", "r-pronominal"], ["Il s'est fait voler son passeport à Athènes.", "sefaire", "r-sefaire"], ["On a annoncé les résultats hier soir.", "on", "r-on"], ["Le musée sera fermé lundi.", "etre", "r-construction"], ["Je me suis fait couper les cheveux à Paris.", "sefaire", "r-sefaire"], ["Ce mot ne s'emploie plus.", "pron", "r-pronominal"], ["On a retrouvé le tableau volé.", "on", "r-on"]], "ex6": [["forme pronominale", "On parle français en Belgique et en Suisse.", "Le français [[se parle]] en Belgique et en Suisse.", "r-pronominal", "French is spoken in Belgium and Switzerland."], ["on", "Le document a été retrouvé hier.", "[[On a retrouvé]] le document hier.", "r-on", "The document was found yesterday."], ["se faire + infinitif", "Un pickpocket lui a volé son portefeuille dans le métro.", "Il [[s'est fait voler]] son portefeuille dans le métro.", "r-sefaire", "He had his wallet stolen on the metro."], ["forme pronominale", "On ne prononce pas le « s » de « Paris ».", "Le « s » de « Paris » [[ne se prononce pas]].", "r-pronominal", "The 's' in 'Paris' is not pronounced."], ["être + participe", "On a annoncé les résultats à midi.", "Les résultats [[ont été annoncés]] à midi.", "r-accord", "The results were announced at noon."], ["se faire + infinitif", "Le chirurgien l'a opérée la semaine dernière.", "Elle [[s'est fait opérer]] la semaine dernière.", "r-sefaire", "She had surgery last week."]], "ex7": [["Un petit tableau de Berthe Morisot [[a été retrouvé]]{retrouver} hier dans un appartement lyonnais.", "r-temps", "A small painting by Berthe Morisot was found yesterday in a flat in Lyon."], ["Il [[avait été volé|a été volé]]{voler} en 2019 dans un musée de Normandie.", "r-temps", "It had been stolen in 2019 from a museum in Normandy."], ["Le voleur [[s'est fait arrêter|a été arrêté]]{arrêter} à la gare de Lyon-Part-Dieu.", "r-sefaire", "The thief was arrested at Lyon-Part-Dieu station."], ["Le tableau, couvert [[de]] poussière, est heureusement en bon état.", "r-de", "The painting, covered in dust, is fortunately in good condition."], ["Au printemps, il [[sera exposé]]{exposer} au musée d'Orsay.", "r-temps", "In the spring, it will be exhibited at the Musée d'Orsay."], ["« Ce genre d'affaire [[se règle|est réglé]]{régler} rarement aussi vite », a déclaré un enquêteur.", "r-pronominal", "'This kind of case is rarely solved so quickly,' said an investigator."]]};</script>
+<script>(function(){
+const KEY="filomeni-voix-passive-v1";
+
+let S={items:{},prod:"",tri:{},match:{},ord:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();if(window.__bilan)window.__bilan();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<7;i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*45;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+/* voix */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i,/julie/i,/female|femme/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name)&&/fr-FR/i.test(v.lang))||vs.find(v=>p.test(v.name));if(v){VOICE=v;return;}}
+ VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+function akey(t){return t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();}
+function speak(t,btn){const f=(typeof AUDIO!=="undefined")&&AUDIO[akey(t)];
+ if(CUR){CUR.pause();}if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t).replace(/___/g,""));
+ u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.9;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}
+ speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/-/g," ");
+
+/* QCM : list = [texte avec ___, options, index bonne, règle, (traduction)] */
+function qcm(box,list,prefix,exn,long){
+ list.forEach((q,i)=>{const [txt,opts,ans,r,itl]=q;const id=prefix+i;
+  const full=q[5]||(txt.includes("___")?txt.replace("___",opts[ans]):opts[ans]);
+  reg(id,r,txt,opts[ans],exn,i+1);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(txt).replace("___",'<span class="gap">&nbsp;</span>')}</p>${itl?`<span class="qit en">${esc(itl)}</span>`:""}<div class="opts"></div>`;
+  const o=$(".opts",d);const x=it(id);x.t=x.t||[];
+  const finish=()=>{const g=$(".gap",d);if(g)g.textContent=opts[ans];o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt"+(long?" long":"");b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);}};
+   o.appendChild(b);});
+  if(x.ok)finish();
+  box.appendChild(d);});
+}
+/* associations : L=[[fr,it,regle]], order = permutation */
+function matchEx(box,L,order,prefix,exn){
+ L.forEach((p,i)=>reg(prefix+i,p[2],p[0]+" → …",p[1],exn,i+1));
+ box.innerHTML='<div class="match"><div class="mcol ml"></div><div class="mcol mr"></div></div>';
+ const ml=$(".ml",box),mr=$(".mr",box);let sel=null;S.match[prefix]=S.match[prefix]||[];
+ L.forEach((p,i)=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.innerHTML=`<b>${esc(p[0])}</b>`;
+  b.onclick=()=>{if(b.classList.contains("done"))return;$$(".mi",ml).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i;speak(p[0]);};ml.appendChild(b);});
+ order.forEach(i=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.textContent=L[i][1];
+  b.onclick=()=>{if(sel===null||b.classList.contains("done"))return;const l=$(`.mi[data-i="${sel}"]`,ml);
+   if(sel===i){done(i);good(prefix+i,b);}else{bad(prefix+sel,l,L[i][1]);b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");}};
+  mr.appendChild(b);});
+ function done(i){if(S.match[prefix].indexOf(i)<0){S.match[prefix].push(i);save();}
+  [$(`.mi[data-i="${i}"]`,ml),$(`.mi[data-i="${i}"]`,mr)].forEach(b=>{b.classList.remove("sel");b.classList.add("done");if(!b.querySelector(".tag"))b.insertAdjacentHTML("afterbegin",`<span class="tag">✓</span>`);});sel=null;}
+ S.match[prefix].forEach(i=>done(i));
+}
+/* texte à trous : lignes avec [[rep|alt]]{indice} ; line=[html avant, texte, regle] */
+function blanksIn(container,txt,prefix,rule,exn,counter,labelPrefix){
+ const RX=/\[\[(.+?)\]\](?:\{(.+?)\})?/g;const bl=[];let r;while((r=RX.exec(txt))){bl.push({ans:r[1].split("|"),hint:r[2]||""});}
+ let j=0;const plain=txt.replace(RX,(m,a)=>a.split("|")[0]);
+ bl.forEach((b,k)=>{let jj=0;const lab=(labelPrefix||"")+"« "+txt.replace(RX,(m,a)=>(jj++===k?"___":a.split("|")[0]))+" »";counter.n++;reg(prefix+"_"+k,rule,lab,b.ans[0],exn,counter.n);});
+ container.innerHTML=esc(txt).replace(/\[\[(.+?)\]\](?:\{(.+?)\})?/g,()=>{const id=prefix+"_"+j,b=bl[j];j++;
+   if(it(id).ok)return `<span class="filled">${esc(b.ans[0])}</span>`;
+   return `<span class="blank" data-id="${id}" data-k="${j-1}"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="réponse"><button>✓</button></span>${b.hint?` <span class="hint">(${esc(b.hint)})</span>`:""}`;})
+  +`<span class="msgfb"></span>`;
+ const after=()=>{if(!$(".blank",container)){$$(".hint",container).forEach(h=>h.remove());if(!$(".say",container))container.insertAdjacentHTML("beforeend"," "+sayBtn(plain));}};
+ $$(".blank",container).forEach(sp=>{const id=sp.dataset.id,b=bl[+sp.dataset.k],inp=$("input",sp);
+  const check=()=>{const v=norm(inp.value);if(!v)return;const fb=$(".msgfb",container);fb.textContent="";
+   if(b.ans.some(a=>norm(a)===v)){const h=sp.nextElementSibling;if(h&&h.classList.contains("hint"))h.remove();sp.outerHTML=`<span class="filled">${esc(b.ans[0])}</span>`;good(id,container);after();return;}
+   if(b.ans.some(a=>noacc(norm(a))===noacc(v))){fb.textContent="Presque ! Vérifiez les accents.";return;}
+   if(b.ans.some(a=>/^en /.test(norm(a))&&norm(a).replace(/^en /,"")===v.replace(/^en /,"")&&!/^en /.test(v))){fb.textContent="Presque ! N'oubliez pas « en ».";return;}
+   sp.classList.add("bad");bad(id,sp,inp.value);fb.innerHTML=`Essayez encore… <button class="sol">voir la réponse</button>`;
+   $(".sol",fb).onclick=()=>{inp.value=b.ans[0];check();};};
+  $("button",sp).onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+  inp.addEventListener("input",()=>sp.classList.remove("bad"));});
+ after();
+}
+/* phrases en désordre : list=[[phrase,regle,(traduction)]] */
+function orderEx(box,list,prefix,exn){
+ list.forEach((q,i)=>{const id=prefix+i;reg(id,q[1],"Phrase en désordre n° "+(i+1),q[0],exn,i+1);const x=it(id);
+  const words=q[0].split(" ");const sh=words.map((w,k)=>({w,k}));
+  for(let a=sh.length-1;a>0;a--){const b=(a*7+i*3+1)%(a+1);[sh[a],sh[b]]=[sh[b],sh[a]];}
+  if(sh.every((o,k)=>o.k===k))sh.reverse();
+  const d=document.createElement("div");d.className="ord";
+  d.innerHTML=`<p class="qt" style="margin:0 0 6px"><span class="qn">${i+1}</span>${q[2]?`<span class="hint">${esc(q[2])}</span>`:""}</p><div class="line"></div><div class="tiles"></div><button class="small">effacer</button>`;
+  const line=$(".line",d),tiles=$(".tiles",d),clr=$(".small",d);
+  if(x.ok){line.classList.add("good");line.innerHTML=words.map(w=>`<span class="tile">${esc(w)}</span>`).join("")+sayBtn(q[0]);tiles.remove();clr.remove();box.appendChild(d);return;}
+  sh.forEach(o=>{const t=document.createElement("button");t.className="tile";t.textContent=o.w;
+   t.onclick=()=>{if(t.classList.contains("used"))return;t.classList.add("used");const c=document.createElement("button");c.className="tile";c.textContent=o.w;
+    c.onclick=()=>{c.remove();t.classList.remove("used");};line.appendChild(c);
+    if($$(".tile",line).length===words.length){const s=$$(".tile",line).map(e=>e.textContent).join(" ");
+     if(s===q[0]){line.classList.add("good");$$(".tile",line).forEach(e=>e.onclick=null);tiles.remove();clr.remove();line.insertAdjacentHTML("beforeend",sayBtn(q[0]));good(id,line);speak(q[0]);}
+     else{bad(id,line,s);setTimeout(reset,900);}}};
+   tiles.appendChild(t);});
+  function reset(){line.innerHTML="";$$(".tile",tiles).forEach(t=>t.classList.remove("used"));}
+  clr.onclick=reset;box.appendChild(d);});
+}
+/* tri : bins=[[cle,titre,sous-titre,couleur]], items=[[texte,cle,regle]] */
+function triEx(box,bins,items,prefix,exn,speakItems){
+ box.innerHTML=`<div class="items"></div><div class="bins"></div><p class="tri-msg"></p>`;
+ const iz=$(".items",box),bz=$(".bins",box),msg=$(".tri-msg",box);let sel=null;S.tri[prefix]=S.tri[prefix]||{};
+ bins.forEach(b=>{const e=document.createElement("button");e.className="bin";e.style.background=b[3];e.dataset.b=b[0];
+  e.innerHTML=`<span class="lid"></span><b>${b[1]}</b><small>${b[2]}</small><span class="in"></span>`;
+  e.onclick=()=>{if(sel===null)return;const o=items[sel],id=prefix+sel;
+   if(o[1]===b[0]){S.tri[prefix][sel]=1;save();place(sel);msg.textContent=`Oui : « ${o[0]} » → ${b[1]}`;good(id,e);}
+   else{bad(id,e,b[1]);msg.textContent="Non, pas dans cette boîte…";}};
+  bz.appendChild(e);});
+ items.forEach((o,i)=>{reg(prefix+i,o[2],`Classe « ${o[0]} »`,bins.find(b=>b[0]===o[1])[1],exn,i+1);
+  const e=document.createElement("button");e.className="item";e.dataset.i=i;e.textContent=o[0];
+  e.onclick=()=>{$$(".item",iz).forEach(x=>x.classList.remove("sel"));e.classList.add("sel");sel=i;if(speakItems)speak(o[0]);};iz.appendChild(e);});
+ function place(i){const el=$(`.item[data-i="${i}"]`,iz);if(el)el.classList.add("done");const inn=$(`.bin[data-b="${items[i][1]}"] .in`,bz);inn.textContent+=(inn.textContent?" · ":"")+items[i][0];sel=null;
+  if(Object.keys(S.tri[prefix]).length===items.length)msg.textContent="Tout est classé.";}
+ Object.keys(S.tri[prefix]).forEach(i=>place(+i));
+}
+/* production */
+function production(title,head){const ta=$("#prod"),wc=$("#wc");ta.value=S.prod||"";
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot");return n;};count();
+ let t;ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(()=>{S.prod=ta.value;save();},150);});
+ window.addEventListener("pagehide",()=>{S.prod=ta.value;save();});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){S.prod=ta.value;save();}});
+ ta.addEventListener("blur",()=>{S.prod=ta.value;save();});
+ $("#copy").onclick=()=>{S.prod=ta.value;save();
+  const txt=`${head}\n${title}\n\n${ta.value.trim()}\n\n(${count()} mots)`;
+  const ok=()=>{const h=$("#copyhelp");h.classList.add("on");setTimeout(()=>h.classList.remove("on"),5000);};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();ok();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fallback);else fallback();};}
+/* à revoir */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);if(!t)return r;const h=t.querySelector("h3")||t.querySelector(".bw")||t.querySelector("h2");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();let t=document.getElementById(a.dataset.r);if(!t)return;
+  const card=t.closest(".card");if(card&&!card.classList.contains("flip"))card.classList.add("flip");
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+function resetBtn(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuyez encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ const p=S.prod;S={items:{},prod:p,tri:{},match:{},ord:{}};save();location.reload();};}
+function rapport(name){const ids=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ return ids.map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse écrite)";
+  return "• Exercice "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});}
+function sender(lesson,subjectDate,prodTitle,extra){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");if(!b)return;
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Vous pouvez les renvoyer si vous avez refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Filomeni";const lines=rapport(name);
+  const prod=(($("#prod")&&$("#prod").value)||S.prod||"").trim();const nw=prod?(prod.match(/[\wÀ-ÿ'’-]+/g)||[]).length:0;
+  let body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : "+lesson+"\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir 🎉");
+  if(extra){const x=extra();if(x)body+="\n\n"+x;}
+  body+="\n\n=== PRODUCTION ÉCRITE · "+prodTitle+" ===\n"+(prod?("("+nw+" mots)\n\n"+prod):"(pas encore écrite)")+"\n\n"+name;
+  const subject="Résultats de "+name+" · "+subjectDate;
+  const copied=()=>{st.className="st ok";st.textContent="Votre messagerie s'ouvre avec le message déjà écrit : appuyez sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, collez-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};}
+
+/* lettres accentuées */
+const ACC=["à","â","ç","é","è","ê","ë","î","ï","ô","ù","û","œ","É","À","Ç"];
+let LAST=null;
+document.addEventListener("focusin",e=>{const t=e.target;if(t&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&t.closest(".exbody"))))LAST=t;});
+function accBar(){const d=document.createElement("div");d.className="acc";d.innerHTML='<span class="al">Accents :</span>'+ACC.map(c=>`<button type="button" class="ak" tabindex="-1">${c}</button>`).join("");
+ d.addEventListener("mousedown",e=>{if(e.target.closest(".ak"))e.preventDefault();});
+ d.addEventListener("click",e=>{const b=e.target.closest(".ak");if(!b)return;const zone=d.parentElement;
+  let f=(LAST&&zone.contains(LAST)&&document.body.contains(LAST))?LAST:zone.querySelector("input,textarea");if(!f)return;
+  const a=f.selectionStart??f.value.length,z=f.selectionEnd??f.value.length;f.value=f.value.slice(0,a)+b.textContent+f.value.slice(z);
+  f.focus();const p=a+b.textContent.length;try{f.setSelectionRange(p,p);}catch(_){}
+  f.dispatchEvent(new Event("input",{bubbles:true}));});
+ return d;}
+
+
+/* traduction */
+document.addEventListener("click",e=>{const b=e.target.closest(".enb");if(b){e.stopPropagation();const z=b.closest(".exo,.sec");if(z)z.classList.toggle("en-on");}},true);
+$("#enall").onclick=()=>document.body.classList.toggle("en-all");
+/* phrase de départ + phrase à compléter */
+function transfo(boxSel,list,prefix,exn,tagIdx){const box=$(boxSel);const c={n:0};
+ list.forEach((q,i)=>{const start=tagIdx?q[1]:q[0],frame=tagIdx?q[2]:q[1],rule=tagIdx?q[3]:q[2],en=tagIdx?q[4]:q[3];
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=(tagIdx?`<span class="ctag">${esc(q[0])}</span>`:"")+`<p class="exprompt"><span class="qn">${i+1}</span>${esc(start)} ${sayBtn(start)}</p>`;
+  const p=document.createElement("p");p.className="qt";d.appendChild(p);box.appendChild(d);
+  blanksIn(p,frame,prefix+i,rule,exn,c,"");
+  d.insertAdjacentHTML("beforeend",`<span class="qit en">${esc(en)}</span>`);
+  if($(".blank",d)){d.appendChild(accBar());const obs=new MutationObserver(()=>{if(!$(".blank",d)){const a=$(".acc",d);if(a)a.remove();obs.disconnect();}});obs.observe(d,{childList:true,subtree:true});}
+ });}
+qcm($("#ex1"),DATA.ex1,"a",1);
+transfo("#ex2",DATA.ex2,"b",2,false);
+qcm($("#ex3"),DATA.ex3,"p",3);
+transfo("#ex4",DATA.ex4,"d",4,false);
+triEx($("#ex5"),DATA.bins,DATA.ex5,"c",5,true);
+transfo("#ex6",DATA.ex6,"f",6,true);
+(function(){const box=$("#ex7");const c={n:0};
+ DATA.ex7.forEach((q,i)=>{const d=document.createElement("div");d.className="q";const p=document.createElement("p");p.className="qt";d.appendChild(p);box.appendChild(d);
+  blanksIn(p,q[0],"g"+i,q[1],7,c,"");d.insertAdjacentHTML("beforeend",`<span class="qit en">${esc(q[2])}</span>`);
+  if($(".blank",d)){d.appendChild(accBar());const obs=new MutationObserver(()=>{if(!$(".blank",d)){const a=$(".acc",d);if(a)a.remove();obs.disconnect();}});obs.observe(d,{childList:true,subtree:true});}});})();
+production("L'histoire d'un monument","Filomeni · La voix passive");
+$("#prod").insertAdjacentElement("afterend",accBar());
+/* impression */
+function pr(cls){document.body.classList.add(cls);$$(".card").forEach(c=>c.classList.add("flip"));setTimeout(()=>{window.print();},50);}
+window.addEventListener("afterprint",()=>{document.body.classList.remove("p-fiche","p-lecon");});
+$("#pfiche").onclick=()=>pr("p-fiche");$("#plecon").onclick=()=>pr("p-lecon");
+/* bilan */
+window.__bilan=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length,w=Object.keys(REG).filter(id=>S.items[id]&&S.items[id].wrong).length;
+ const b=$("#bilan");if(b)b.innerHTML=`Score : ${score()} / ${tot} · réponses données : ${done} / ${tot} · points à revoir : ${w}`;};
+resetBtn();
+sender("Filomeni · La voix passive","La voix passive","L'histoire d'un monument");
+upd();
+})();</script>
+</body></html>
