@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Io, tu, Lei… questo o quello? · parte didattica</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;0,800;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm teacher's notebook; IDEA: a gallery guide to Paris; PICTURE: real photos of French monuments and modern art;
+   COLOUR: white ground, teal / coral / saffron / plum sections; TYPE: Poppins titles, Nunito text; LAYOUT: bands, boxes in boxes */
+:root{color-scheme:light;--ink:#1c2433;--mut:#5f6878;--bg:#ffffff;--teal:#127a7f;--coral:#df5a40;--saffron:#c98a07;--plum:#7a4ea6;
+--tt:#e6f4f4;--tc:#fdece8;--ts:#fdf4de;--tp:#f1eaf8;--ok:#1f8f5a;--ko:#d13b3b;--line:#e4e1dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,h5{font-family:Poppins,sans-serif;margin:0;line-height:1.15}
+.en{color:var(--mut);font-style:italic;font-size:.9em;display:block}
+b.k{color:var(--coral)}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,14px);max-width:1180px;margin:0 auto}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;max-width:1180px;margin:0 auto;padding:18px max(4vw,14px) 0}
+.hero-ph img{width:100%;height:100%;min-height:300px;max-height:440px;object-fit:cover;border-radius:22px 0 0 22px}
+.hero-t{background:var(--tt);border-radius:0 22px 22px 0;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.tag{align-self:flex-start;background:var(--teal);color:#fff;border-radius:99px;padding:4px 14px;font:600 13px Poppins}
+.hero h1{font-size:clamp(32px,4.4vw,50px);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.sub{font-weight:700;margin:4px 0 0}.cap{font-size:13px;color:var(--mut);margin:6px 0 0}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,14px);max-width:1180px;margin:0 auto;position:sticky;top:0;background:#fffffff0;z-index:5;border-bottom:1px solid var(--line)}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font:600 14px Poppins;padding:6px 12px;border-radius:99px;background:#f4f2ef}
+.toc a:hover{background:var(--ts)}
+/* score */
+#score{position:fixed;top:10px;right:12px;z-index:20;background:var(--ink);color:#fff;border-radius:99px;padding:7px 16px;font:600 15px Poppins;box-shadow:0 4px 14px #0003}
+#score b{color:#ffd36b}
+/* section heads */
+.sh{display:flex;gap:14px;align-items:center;margin-bottom:18px;border-bottom:3px solid var(--c);padding-bottom:10px}
+.sh .num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 20px Poppins}
+.sh h2{font-size:clamp(24px,3vw,32px);color:var(--c)}
+.box{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.theory .box{border-color:color-mix(in srgb,var(--c,var(--teal)) 30%,white)}
+.box h4{font-size:18px;margin-bottom:10px}.box h4 .en{display:inline;font-size:14px;font-family:Nunito}
+.mt{margin-top:16px}.center{text-align:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.two .box{margin:0}
+.inner{background:var(--ts);border-left:5px solid var(--saffron);border-radius:12px;padding:10px 14px;margin:12px 0}
+.inner p{margin:4px 0}
+.no{text-decoration:line-through;color:var(--mut);margin-left:10px;font-size:.92em}
+.pt{width:100%;border-collapse:collapse}.pt td{padding:6px 10px;border-bottom:1px solid var(--line)}
+.pt td:first-child{font-size:20px;color:var(--plum);width:30%}
+.pt tr:nth-child(5) td{background:var(--tp)}
+.uses li{margin:4px 0}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.cmp>div{border-radius:14px;padding:12px}.cmp p{margin:4px 0}
+.cmp .c1{background:var(--tt)}.cmp .c2{background:var(--tp)}
+.cmp h5{font-size:14px;color:var(--teal)}.cmp .c2 h5{color:var(--plum)}
+.formula{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-weight:800;margin:10px 0}
+.formula span{border:2px solid var(--coral);color:var(--coral);border-radius:99px;padding:4px 14px;background:#fff}
+.cvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cv{display:flex;gap:8px;align-items:center;background:var(--tc);border-radius:10px;padding:6px 10px}
+.cv .ar{color:var(--coral)}
+.qt{width:100%;border-collapse:collapse;margin:10px 0}.qt th{font:600 13px Poppins;color:var(--mut);text-align:left;padding:6px 8px;background:#f6f5f2}
+.qt td{padding:7px 8px;border-bottom:1px solid var(--line)}.qt td b{color:var(--teal);font-size:1.05em}
+.exs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.exl{display:flex;gap:10px;align-items:flex-start;background:#faf9f7;border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
+.exl .it{display:block}
+.ph{margin:0}.ph img{border-radius:14px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ph figcaption{font-size:13px;color:var(--mut);margin-top:4px;font-style:italic}
+.ph.wide img{aspect-ratio:21/8;margin-top:16px}
+/* exercises */
+.ex{background:linear-gradient(#fff,#fff)}
+.exb{margin:24px 0 30px}
+.eh{display:flex;gap:14px;align-items:flex-start;background:var(--c);color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:14px}
+.eh .code{flex:none;font:700 22px Poppins;background:#ffffff2e;border-radius:12px;padding:4px 10px}
+.eh h3{font-size:20px}.eh .en{color:#ffffffe0}
+.model{margin-top:8px;display:flex;flex-direction:column;gap:2px;background:#ffffff26;border-radius:10px;padding:8px 12px;font-size:15px}
+.lead{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;transition:border-color .2s}
+.item .q b{display:block}
+.item.ok{border-color:var(--ok);background:#f3fbf6}.item.ko{border-color:var(--ko);background:#fdf4f4}
+.gap{display:inline-block;min-width:54px;border-bottom:2px dashed var(--coral);color:var(--coral);text-align:center}
+.hint{display:inline-block;background:#eceae6;color:var(--mut);border-radius:99px;padding:1px 10px;font-size:13px;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 18px;min-height:44px;font-weight:700}
+.opt:hover{border-color:var(--teal)}
+.small .opt{padding:6px 13px}
+.opt.pick.good,.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.pick.bad{background:var(--ko);border-color:var(--ko);color:#fff;text-decoration:line-through}
+.item.answered .opt{cursor:default}
+.row{display:flex;gap:8px;margin-top:10px}
+.row input,#sname,textarea{flex:1;font:16px Nunito;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid #127a7f55;border-color:var(--teal)}
+.chk{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:8px 16px;min-height:44px;font-weight:700}
+.chk.big{padding:12px 22px;margin-top:10px}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.acc button{border:1px solid var(--line);background:#f6f5f2;border-radius:8px;min-width:34px;min-height:32px;font-weight:700}
+.item.answered .acc{display:none}
+.fb{display:none;margin-top:10px;align-items:center;gap:8px;flex-wrap:wrap}
+.item.answered .fb{display:flex}
+.sol{font-weight:800;color:var(--ok)}.item.ko .sol::before{content:"✓ ";}
+.why{flex-basis:100%;color:var(--mut)}
+.yours{color:var(--ko);font-weight:700}
+.au{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--tt);color:var(--teal);display:inline-grid;place-items:center}
+.au svg{width:20px;height:20px}.au:hover{background:var(--teal);color:#fff}
+.au.playing{background:var(--coral);color:#fff}
+.au.later{display:none}.item.answered .au.later{display:inline-grid}
+.talk{display:flex;gap:12px;align-items:flex-start;background:var(--tp);border-radius:14px;padding:12px 16px;margin-top:14px}
+.talk .tl{flex:none;background:var(--plum);color:#fff;border-radius:99px;padding:3px 12px;font:600 13px Poppins}
+.talk b{display:block}
+.spgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sp{background:#faf9f7;border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;position:relative}
+.sp b{display:block}.sp .say{font:600 12px Poppins;color:var(--plum)}
+.done{align-self:flex-start;margin-top:6px;border:2px solid var(--teal);color:var(--teal);background:#fff;border-radius:99px;padding:5px 14px;font-weight:700;min-height:36px}
+.sp.is-done{border-color:var(--ok);background:#f3fbf6}.sp.is-done>.done,.card.is-done .done{background:var(--ok);border-color:var(--ok);color:#fff}
+.sp.is-done>.done::before,.card.is-done .done::before{content:"✓ "}
+.exb>.sp:only-of-type{background:none;border:0;padding:0}
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
+.scene{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.scene h5{font-size:16px;color:var(--coral)}.scene p{margin:6px 0 2px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pills span{background:var(--ts);border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px}
+.mus{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:16px;align-items:start}
+.mus.rev{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr)}.mus.rev .ph{order:2}
+.mus .ph img{aspect-ratio:auto;max-height:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;font-weight:800;min-height:44px}
+.chip.sel{outline:3px solid var(--saffron);border-color:var(--saffron)}
+.chip .au{width:30px;height:30px}
+.baskets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bask{border:3px dashed var(--teal);background:var(--tt);border-radius:16px;min-height:96px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bask b{font:700 20px Poppins;color:var(--teal)}.bask .in{font-size:14px;color:var(--ink)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;background:#faf9f7;border-radius:16px;padding:10px}
+.pair .vs{font:700 18px Poppins;color:var(--coral)}
+.pair .ph img{aspect-ratio:1}
+.par{margin-bottom:12px}.txt{font-size:18px;line-height:1.9;margin:0}
+.w{cursor:pointer;border-radius:6px;padding:1px 1px}.w.item{border:0;padding:1px;background:none;position:static}.w:hover{background:var(--ts)}
+.w.sel{background:var(--saffron);color:#fff}
+.w.dm.ok{background:var(--ok);color:#fff}.w.dm.ko{outline:2px dashed var(--ko);color:var(--ko);font-weight:800}
+.w.bad{background:#f6d5d5;text-decoration:line-through}
+.txtbox{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px}
+.pen{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pen .en{display:none;flex-basis:100%}.pen.show .en{display:block}
+.trb{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;font-size:14px;color:var(--mut)}
+.findres{font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;align-items:center}
+.flip{width:100%;aspect-ratio:3/4;position:relative;perspective:900px;cursor:pointer}
+.fr,.bk{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;transition:transform .5s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center;border:2px solid var(--line);background:#fff;overflow:hidden}
+.fr img{width:100%;height:58%;object-fit:cover;border-radius:10px}.fr .emo{font-size:58px;line-height:1.2}
+.fr b{font:700 18px Poppins;color:var(--teal)}.fr small{color:var(--mut)}
+.bk{transform:rotateY(180deg);background:var(--tt)}.bk b{color:var(--coral)}.bk p{margin:0;font-weight:700}
+.flip.on .fr{transform:rotateY(180deg)}.flip.on .bk{transform:rotateY(360deg)}
+.fq{flex-direction:row;align-items:flex-start;gap:12px}.fq>div{flex:1}.fq .done{margin-top:0}
+details summary{cursor:pointer;color:var(--teal);font-weight:700;margin-top:6px}
+.wc{color:var(--mut);font-size:14px}
+.endgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#revlist a{color:var(--teal);font-weight:700}
+.rv{border-bottom:1px solid var(--line);padding:8px 0}
+.print-only{display:none}
+.vtab{width:100%;border-collapse:collapse}.vtab td{border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.star{position:absolute;pointer-events:none;color:#f2b134;font-size:18px;animation:st 1s ease-out forwards;z-index:3}
+@keyframes st{0%{opacity:0;transform:translate(0,0) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.star{display:none}.fr,.bk{transition:none}}
+@media(max-width:860px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.spgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-ph img{border-radius:22px 22px 0 0;min-height:220px}.hero-t{border-radius:0 0 22px 22px}
+.two,.grid2,.exs,.role,.mus,.mus.rev,.pairs,.endgrid,.spgrid{grid-template-columns:1fr}.mus.rev .ph{order:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cvs{grid-template-columns:1fr 1fr}.baskets{gap:6px}.bask b{font-size:17px}body{font-size:16px}#score{font-size:13px;padding:6px 12px}}
+
+@page{size:A4;margin:13mm 14mm 15mm}
+body{font-size:10pt;line-height:1.42;max-width:182mm;margin:0 auto}
+.band{padding:0 0 4mm;max-width:none}
+.hero{padding:0;grid-template-columns:1.1fr 1fr;margin-bottom:5mm}.hero-ph img{min-height:0;height:50mm;max-height:none}
+.hero h1{font-size:23pt}.hero-t{padding:5mm 6mm;gap:3px}.hero .cap{display:none}
+.sh{margin-bottom:3mm;padding-bottom:2mm;break-after:avoid}.sh .num{width:9mm;height:9mm;font-size:13pt}.sh h2{font-size:15pt}
+.box{padding:3mm 4mm;margin-bottom:3mm;border-radius:4mm;break-inside:avoid}.box h4{font-size:11pt;margin-bottom:2mm}
+.two{gap:3mm}.exs{display:block;column-count:2;column-gap:2mm;margin-top:1mm}.exs .exl{margin-bottom:2mm}.exl{padding:1.6mm 3mm;break-inside:avoid;border-radius:3mm}.au{display:none}
+.exl b.it{font-size:10pt}.en{font-size:8.6pt}
+.pt td{padding:1.2mm 3mm}.pt td:first-child{font-size:11.5pt}
+.qt td,.qt th{padding:1.3mm 2mm}.inner{padding:2mm 3mm;margin:2mm 0}.cmp{gap:2mm;margin-bottom:2mm}.cmp>div{padding:2.5mm}
+.formula{gap:1.5mm;margin:1.5mm 0;font-size:9pt}.formula span{padding:.8mm 2.4mm}#r-quest .ph img{height:62mm}#r-quel .exs,#r-prondim .exs{gap:1.5mm}.cv{padding:1.2mm 2.5mm}
+.ph img{aspect-ratio:auto;height:38mm;object-fit:cover}.ph.wide img{height:62mm;margin-top:3mm}
+#r-lei,#r-quest,#r-quel,#r-prondim{break-before:page}
+.vtab td{padding:1mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}.vtab tr{break-inside:avoid}
+.foot{margin-top:6mm;text-align:center;color:var(--mut);font-size:8.5pt}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen{body{padding:10mm 0}}
+</style></head><body>
+<header class="hero">
+  <div class="hero-ph"><img src="img/buren.jpg" alt="Le colonne di Daniel Buren al Palais-Royal, Parigi"></div>
+  <div class="hero-t">
+    <span class="tag">Italiano · Capitoli 09 e 10</span>
+    <h1>Io, tu, <em>Lei</em>…<br>questo o <em>quello</em>?</h1>
+    <p class="sub">I pronomi personali soggetto, la forma di cortesia e i dimostrativi</p>
+    <p class="en">Subject pronouns, the formal “you” and demonstratives (this / that)</p>
+    <p class="cap">In copertina: le colonne di Daniel Buren, Palais-Royal, Parigi</p>
+  </div>
+</header>
+<section class="band theory" id="r-pron">
+<header class="sh" style="--c:var(--coral)"><span class="num">1</span><div><h2>I pronomi personali soggetto</h2><p class="en">Subject pronouns</p></div></header>
+<div class="two">
+  <div class="box"><h4>Chi fa l'azione? <i class="en">Who does the action?</i></h4>
+    <table class="pt"><tr><td><b>io</b></td><td class="en">I</td></tr><tr><td><b>tu</b></td><td class="en">you (informal)</td></tr><tr><td><b>lui</b></td><td class="en">he</td></tr><tr><td><b>lei</b></td><td class="en">she</td></tr><tr><td><b>Lei</b></td><td class="en">you (formal, to a man or a woman)</td></tr><tr><td><b>noi</b></td><td class="en">we</td></tr><tr><td><b>voi</b></td><td class="en">you (plural)</td></tr><tr><td><b>loro</b></td><td class="en">they</td></tr></table></div>
+  <div class="box" id="r-uso"><h4>Quando si usano? <i class="en">When do we use them?</i></h4>
+    <p>In italiano la <b class="k">desinenza del verbo</b> dice già chi fa l'azione: di solito il pronome <b class="k">non si dice</b>.</p>
+    <p class="en">In Italian the verb ending already tells you who is doing the action, so we usually drop the pronoun.</p>
+    <div class="inner"><p><b>Parlo</b> inglese. <span class="no">Io parlo inglese.</span></p><p class="en">Both are correct, but the first one sounds more natural.</p></div>
+    <p>Usiamo il pronome solo per:</p>
+    <ol class="uses"><li><b class="k">fare un contrasto</b> <i class="en">to contrast two people</i></li><li><b class="k">dare importanza</b> al soggetto <i class="en">to stress who does it</i></li><li>frasi <b class="k">senza verbo</b>: <i>E tu? Anch'io! Lui o lei?</i></li></ol>
+  </div>
+</div>
+<div class="exs"><div class="exl"><button class="au" data-a="a001" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Parlo inglese e un po&#x27; di italiano.</b><i class="en">I speak English and a little Italian. (no “io”: the verb says it all)</i></div></div><div class="exl"><button class="au" data-a="a002" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Io amo l&#x27;arte contemporanea, lui preferisce l&#x27;arte classica.</b><i class="en">I love contemporary art, he prefers classical art. (contrast)</i></div></div><div class="exl"><button class="au" data-a="a003" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Pago io!</b><i class="en">I&#x27;m paying! / It&#x27;s on me! (emphasis)</i></div></div><div class="exl"><button class="au" data-a="a004" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Chi viene alla mostra? Lui o lei?</b><i class="en">Who&#x27;s coming to the exhibition? Him or her?</i></div></div><div class="exl"><button class="au" data-a="a005" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Anch&#x27;io!</b><i class="en">Me too!</i></div></div></div>
+</section><section class="band theory" id="r-lei">
+<header class="sh" style="--c:var(--plum)"><span class="num">2</span><div><h2>Tu o Lei? La forma di cortesia</h2><p class="en">Informal “tu” or formal “Lei”?</p></div></header>
+<div class="two">
+  <div class="box">
+    <div class="cmp">
+      <div class="c1"><h5>TU · forma confidenziale</h5><p>amici, famiglia, bambini, colleghi giovani</p><i class="en">friends, family, children, young colleagues</i></div>
+      <div class="c2"><h5>LEI · forma di cortesia</h5><p>persone che non conosci, clienti, negozi, hotel, uffici</p><i class="en">strangers, clients, shops, hotels, offices</i></div>
+    </div>
+    <div class="formula"><span>Lei</span>+<span>verbo alla 3ª persona singolare</span></div>
+    <p class="en center">Lei takes the same verb form as lui / lei. It is used for a man <b>and</b> for a woman.</p>
+    <div class="inner"><p><b class="k">Attenzione!</b> Nei testi formali si scrive spesso con la maiuscola: <b>Lei</b>. Anche <b>Scusi!</b> (Lei) ≠ <b>Scusa!</b> (tu).</p>
+    <p class="en">In formal writing “Lei” often has a capital L. Same logic: Scusi! (formal) / Scusa! (informal).</p></div>
+  </div>
+  <div class="box">
+    <h4>Dal tu al Lei <i class="en">From tu to Lei</i></h4>
+    <div class="cvs"><div class="cv"><span>tu sei</span><span class="ar">→</span><b>Lei è</b></div><div class="cv"><span>tu hai</span><span class="ar">→</span><b>Lei ha</b></div><div class="cv"><span>tu parli</span><span class="ar">→</span><b>Lei parla</b></div><div class="cv"><span>tu prendi</span><span class="ar">→</span><b>Lei prende</b></div><div class="cv"><span>tu vuoi</span><span class="ar">→</span><b>Lei vuole</b></div><div class="cv"><span>tu sai</span><span class="ar">→</span><b>Lei sa</b></div><div class="cv"><span>tu vieni</span><span class="ar">→</span><b>Lei viene</b></div><div class="cv"><span>tu fai</span><span class="ar">→</span><b>Lei fa</b></div></div>
+    <h4 class="mt">E al plurale? <i class="en">And in the plural?</i></h4>
+    <p>Di solito usiamo <b class="k">voi</b>, anche in situazioni formali. <b class="k">Loro</b> (+ verbo alla 3ª persona plurale) è molto formale: hotel e ristoranti eleganti.</p>
+    <p class="en">We normally use “voi”, even in formal situations. “Loro” is very formal (luxury hotels, elegant restaurants).</p>
+  </div>
+</div>
+<div class="exs"><div class="exl"><button class="au" data-a="a006" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Ciao Marta, come stai?</b><i class="en">Hi Marta, how are you? (informal)</i></div></div><div class="exl"><button class="au" data-a="a007" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Buongiorno, signora Bianchi, come sta?</b><i class="en">Good morning, Mrs Bianchi, how are you? (formal)</i></div></div><div class="exl"><button class="au" data-a="a008" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Scusi, Lei è il signor Farano?</b><i class="en">Excuse me, are you Mr Farano? (formal, to a man)</i></div></div><div class="exl"><button class="au" data-a="a009" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Ragazzi, che cosa prendete?</b><i class="en">Guys, what are you having? (plural)</i></div></div><div class="exl"><button class="au" data-a="a010" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Buongiorno signori, che cosa preferiscono?</b><i class="en">Good morning, ladies and gentlemen, what would you prefer? (very formal plural)</i></div></div></div>
+<figure class="ph wide"><img src="img/alexandre.jpg" alt="La Tour Eiffel e il ponte Alessandro III, Parigi" loading="lazy"><figcaption>La Tour Eiffel e il ponte Alessandro III, Parigi</figcaption></figure>
+</section><section class="band theory" id="r-quest">
+<header class="sh" style="--c:var(--saffron)"><span class="num">3</span><div><h2>I dimostrativi: questo e quello</h2><p class="en">Demonstratives: this and that</p></div></header>
+<div class="two">
+  <div class="box">
+    <div class="cmp">
+      <div class="c1"><h5>QUESTO · vicino</h5><p>vicino a chi parla, <b>qui</b>, adesso</p><i class="en">near the speaker, here, now</i></div>
+      <div class="c2"><h5>QUELLO · lontano</h5><p>lontano da chi parla, <b>là</b>, nel passato</p><i class="en">far from the speaker, there, in the past</i></div>
+    </div>
+    <h4 class="mt">Questo: 4 forme, come un aggettivo in -o <i class="en">4 forms, like an -o adjective</i></h4>
+    <table class="qt small"><tr><th></th><th>singolare</th><th>plurale</th></tr><tr><td>maschile</td><td><b>questo</b> libro</td><td><b>questi</b> libri</td></tr><tr><td>femminile</td><td><b>questa</b> borsa</td><td><b>queste</b> borse</td></tr></table>
+    <div class="inner"><p>Davanti a vocale si può dire <b class="k">quest'</b>: <i>quest'anno, quest'estate</i>.</p><p class="en">Before a vowel “questo/questa” can become quest'.</p></div>
+  </div>
+  <div class="box">
+    <h4>Aggettivo o pronome? <i class="en">Adjective or pronoun?</i></h4>
+    <p>L'<b class="k">aggettivo</b> va <b>prima del nome</b>: <i>questo libro</i>.</p>
+    <p>Il <b class="k">pronome</b> è <b>da solo</b> e sostituisce il nome: <i>La mia valigia è <b>questa</b>.</i></p>
+    <p class="en">The adjective goes before a noun; the pronoun stands alone and replaces the noun.</p>
+    <figure class="ph"><img src="img/louvre.jpg" alt="La piramide del Louvre, Parigi" loading="lazy"><figcaption>La piramide del Louvre, Parigi</figcaption></figure>
+  </div>
+</div>
+<div class="exs"><div class="exl"><button class="au" data-a="a032" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Questa borsa è nuova.</b><i class="en">This bag is new. (near me)</i></div></div><div class="exl"><button class="au" data-a="a033" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Quella borsa in vetrina è bellissima.</b><i class="en">That bag in the window is gorgeous. (far from me)</i></div></div><div class="exl"><button class="au" data-a="a034" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Quest&#x27;anno vado a Parigi.</b><i class="en">This year I&#x27;m going to Paris. (time: now)</i></div></div><div class="exl"><button class="au" data-a="a035" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Quell&#x27;estate a Marsiglia è stata fantastica.</b><i class="en">That summer in Marseille was fantastic. (time: far away)</i></div></div></div>
+</section><section class="band theory" id="r-quel">
+<header class="sh" style="--c:var(--teal)"><span class="num">4</span><div><h2>Le forme di quello: come l'articolo!</h2><p class="en">The forms of quello follow the definite article</p></div></header>
+<div class="box">
+  <div class="formula"><span>il → quel</span><span>lo → quello</span><span>l' → quell'</span><span>la → quella</span><span>i → quei</span><span>gli → quegli</span><span>le → quelle</span></div>
+  <p class="en center">Think of the article the noun takes: quello changes in exactly the same way.</p>
+  <table class="qt"><tr><th>articolo</th><th>singolare</th><th>articolo</th><th>plurale</th></tr><tr><td>il quadro</td><td><b>quel quadro</b></td><td>i quadri</td><td><b>quei quadri</b></td></tr><tr><td>lo specchio · lo zaino</td><td><b>quello specchio</b></td><td>gli specchi</td><td><b>quegli specchi</b></td></tr><tr><td>l'artista · l'albero</td><td><b>quell'artista</b></td><td>gli artisti</td><td><b>quegli artisti</b></td></tr><tr><td>la borsa</td><td><b>quella borsa</b></td><td>le borse</td><td><b>quelle borse</b></td></tr><tr><td>l'opera</td><td><b>quell'opera</b></td><td>le opere</td><td><b>quelle opere</b></td></tr></table>
+  <div class="inner"><p><b class="k">quello / quegli</b>: nomi con <b>s + consonante, z, gn, ps, y, x</b> <i>(quello studente, quello zaino)</i> · <b class="k">quell' / quegli</b>: nomi con <b>vocale</b> · <b class="k">quel / quei</b>: tutti gli altri nomi maschili.</p>
+  <p class="en">Same rules as lo / gli and il / i.</p></div>
+</div>
+<div class="exs"><div class="exl"><button class="au" data-a="a036" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Quel quadro è di Kandinsky.</b><i class="en">That painting is by Kandinsky.</i></div></div><div class="exl"><button class="au" data-a="a037" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Quello specchio è un&#x27;opera d&#x27;arte.</b><i class="en">That mirror is a work of art.</i></div></div><div class="exl"><button class="au" data-a="a038" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Quell&#x27;artista è francese.</b><i class="en">That artist is French.</i></div></div><div class="exl"><button class="au" data-a="a039" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Quei musei sono gratis la domenica.</b><i class="en">Those museums are free on Sundays.</i></div></div><div class="exl"><button class="au" data-a="a040" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Quegli studenti visitano il Louvre.</b><i class="en">Those students are visiting the Louvre.</i></div></div><div class="exl"><button class="au" data-a="a041" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Quelle sculture sono enormi.</b><i class="en">Those sculptures are huge.</i></div></div></div>
+</section><section class="band theory" id="r-prondim">
+<header class="sh" style="--c:var(--plum)"><span class="num">5</span><div><h2>I pronomi dimostrativi</h2><p class="en">Demonstrative pronouns (this one / that one)</p></div></header>
+<div class="two">
+  <div class="box"><p>Il pronome <b class="k">questo</b> è uguale all'aggettivo: <b>questo, questa, questi, queste</b>.</p>
+  <p>Il pronome <b class="k">quello</b> ha solo 4 forme: <b>quello, quella, quelli, quelle</b>.</p>
+  <p class="en">The pronoun “quello” has only four forms.</p></div>
+  <div class="box"><div class="inner"><p><b class="k">Attenzione!</b> Da solo si dice sempre <b>quelli</b>, mai <i>quei</i> o <i>quegli</i>: <i>I miei occhiali sono <b>quelli</b>.</i></p>
+  <p class="en">On its own, always “quelli”, never “quei” or “quegli”.</p></div></div>
+</div>
+<div class="exs"><div class="exl"><button class="au" data-a="a042" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Preferisci questo cappotto o quello?</b><i class="en">Do you prefer this coat or that one?</i></div></div><div class="exl"><button class="au" data-a="a043" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Non voglio questi stivali, voglio quelli.</b><i class="en">I don&#x27;t want these boots, I want those.</i></div></div><div class="exl"><button class="au" data-a="a044" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">La mia valigia è questa, non quella.</b><i class="en">My suitcase is this one, not that one.</i></div></div></div>
+</section>
+<section class="band" id="vocab"><header class="sh" style="--c:var(--teal)"><span class="num">E</span><div><h2>Vocabolario da memorizzare</h2><p class="en">Vocabulary to learn</p></div></header><table class="vtab"><tr><td><b>la mostra</b> <small>nome f.</small></td><td class="en">exhibition</td><td>C&#x27;è una mostra di Matisse al museo.<br><i class="en">There&#x27;s a Matisse exhibition at the museum.</i></td></tr><tr><td><b>il quadro</b> <small>nome m.</small></td><td class="en">painting</td><td>Quel quadro è di Kandinsky.<br><i class="en">That painting is by Kandinsky.</i></td></tr><tr><td><b>l&#x27;opera d&#x27;arte</b> <small>nome f.</small></td><td class="en">work of art</td><td>Quest&#x27;opera d&#x27;arte è del 1922.<br><i class="en">This work of art is from 1922.</i></td></tr><tr><td><b>la vetrina</b> <small>nome f.</small></td><td class="en">shop window</td><td>Guardo le vetrine in centro.<br><i class="en">I look at the shop windows downtown.</i></td></tr><tr><td><b>la commessa</b> <small>nome f.</small></td><td class="en">shop assistant (f)</td><td>La commessa è molto gentile.<br><i class="en">The shop assistant is very kind.</i></td></tr><tr><td><b>la taglia</b> <small>nome f.</small></td><td class="en">(clothes) size</td><td>Che taglia porta?<br><i class="en">What size do you wear?</i></td></tr><tr><td><b>in saldo</b> <small>espressione</small></td><td class="en">on sale</td><td>Questa giacca è in saldo.<br><i class="en">This jacket is on sale.</i></td></tr><tr><td><b>provare</b> <small>verbo</small></td><td class="en">to try (on)</td><td>Posso provare quel cappotto?<br><i class="en">Can I try on that coat?</i></td></tr><tr><td><b>il monumento</b> <small>nome m.</small></td><td class="en">monument</td><td>L&#x27;Arco di Trionfo è un monumento famoso.<br><i class="en">The Arc de Triomphe is a famous monument.</i></td></tr><tr><td><b>Scusi! / Scusa!</b> <small>espressione</small></td><td class="en">Excuse me! (formal / informal)</td><td>Scusi, Lei è il direttore?<br><i class="en">Excuse me, are you the director?</i></td></tr><tr><td><b>darsi del tu</b> <small>espressione</small></td><td class="en">to be on first-name terms</td><td>Possiamo darci del tu?<br><i class="en">Can we use “tu” with each other?</i></td></tr><tr><td><b>Anch&#x27;io!</b> <small>espressione</small></td><td class="en">Me too!</td><td>Amo l&#x27;arte moderna. – Anch&#x27;io!<br><i class="en">I love modern art. – Me too!</i></td></tr></table></section>
+<script>{const go=()=>setTimeout(()=>{try{window.print()}catch(e){}},700);if(location.hash==='#stampa'){if(document.readyState==='complete')go();else addEventListener('load',go)}}</script>
+</body></html>
