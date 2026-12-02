@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noël sur la Côte d'Azur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>:root{--night:#0f1d45;--night2:#1d2f6b;--red:#d7263d;--green:#1d7a46;--gold:#f5c518;--pink:#f78fb3;--ice:#5bc0eb;--cream:#fffaf3;--ink:#2b2340;--muted:#6f6680}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.55;
+ background:radial-gradient(ellipse at 20% 0%,#2a3f8f 0%,transparent 55%),radial-gradient(ellipse at 90% 30%,#3b2a7a 0%,transparent 50%),linear-gradient(180deg,var(--night) 0%,#16245a 60%,#1b2050 100%);min-height:100vh;overflow-x:hidden}
+html{background:#16245a}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.garland{position:fixed;top:0;left:0;right:0;height:34px;z-index:5;pointer-events:none;
+ background:radial-gradient(circle at 20px 22px,#f5c518 5px,transparent 6px) 0 0/80px 34px,radial-gradient(circle at 60px 26px,#d7263d 5px,transparent 6px) 0 0/80px 34px,
+ radial-gradient(circle at 40px 25px,#5bc0eb 5px,transparent 6px) 40px 0/80px 34px,radial-gradient(circle at 0 26px,#f78fb3 5px,transparent 6px) 40px 0/80px 34px;animation:tw 1.6s steps(2) infinite}
+.garland::before{content:"";position:absolute;left:0;right:0;top:6px;height:18px;border-bottom:2px solid #0b1430;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.6}
+@keyframes tw{50%{filter:brightness(1.6) saturate(1.3)}}
+main,.hero,.ribbon,.brand{position:relative;z-index:1}
+main{max-width:980px;margin:0 auto;padding:0 14px 30px}
+.brand{max-width:980px;margin:0 auto;padding:44px 14px 10px;text-align:left}
+.brand img{height:74px;border-radius:14px;box-shadow:0 4px 18px #0005}
+#score{position:fixed;top:40px;right:12px;z-index:20;background:#fffaf3;color:var(--red);font-family:Fredoka;font-weight:700;font-size:19px;padding:7px 14px;border-radius:30px;box-shadow:0 4px 14px #0006;border:2px solid var(--gold)}
+#score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25)}}
+.hero{max-width:980px;margin:0 auto;padding:0 14px}
+.hero img{width:100%;height:340px;object-fit:cover;object-position:center 45%;border-radius:26px 26px 0 0;display:block;box-shadow:0 10px 30px #0006}
+.hero-tag{position:absolute;top:16px;left:30px;background:#fffaf3ee;color:var(--red);font-family:Fredoka;font-weight:600;padding:6px 14px;border-radius:20px;font-size:15px}
+.ribbon{max-width:952px;margin:-30px auto 0;background:linear-gradient(135deg,#fffaf3,#fff0f4);border-radius:0 0 26px 26px;padding:22px 24px 18px;text-align:center;border-top:6px solid var(--gold);box-shadow:0 10px 30px #0005;overflow:hidden}
+.ribbon h1{font-family:"Mountains of Christmas",Fredoka,cursive;font-size:52px;line-height:1.05;margin:6px 0 4px;color:var(--red);text-shadow:0 2px 0 #fff}
+.ribbon .sub{font-family:Fredoka;font-size:20px;margin:0;color:var(--green)}
+.ribbon .subit{margin:2px 0 0;color:var(--muted);font-style:italic}
+.mini-friends{display:flex;justify-content:center;gap:18px;margin-top:10px}
+.mini-friends svg{width:62px;height:62px}
+.mini-friends .f1{animation:hop 2.4s ease-in-out infinite}.mini-friends .f2{animation:sway 3s ease-in-out infinite}.mini-friends .f3{animation:hop 2.4s .8s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-8px)}}@keyframes sway{50%{transform:rotate(4deg)}}
+.it{display:block;color:var(--muted);font-style:italic;font-size:.92em}
+.intro{background:#fffaf3;border-radius:20px;padding:16px 20px;margin:22px 0;box-shadow:0 6px 20px #0004;border-left:8px solid var(--pink)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px}
+.toc a{background:#ffffff1f;color:#fff;text-decoration:none;padding:7px 13px;border-radius:20px;font-family:Fredoka;font-size:15px;border:1px solid #ffffff40}
+.toc a:hover{background:#ffffff38}
+.sec,.ex{background:var(--cream);border-radius:26px;padding:0 20px 22px;margin:0 0 26px;box-shadow:0 10px 30px #0005;position:relative;overflow:hidden}
+.sec h2,.ex h2{font-family:Fredoka;font-weight:600;margin:0 -20px 18px;padding:14px 20px 14px 20px;color:#fff;font-size:24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sec h2 i,.ex h2 i{font-family:Nunito;font-weight:400;font-size:15px;opacity:.9}
+.sec h2::after{content:"🎄";margin-left:auto;font-size:22px;animation:sway 3s infinite}
+.n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ink);font-family:Fredoka;font-weight:700;font-size:20px;flex:none}
+.c1 h2{background:linear-gradient(90deg,#c8102e,#e2557a)} .c2 h2{background:linear-gradient(90deg,#1d7a46,#3aa86b)}
+.c3 h2{background:linear-gradient(90deg,#2b5fb8,#5bc0eb)} .c4 h2{background:linear-gradient(90deg,#8a3fc7,#c77dff)}
+.c5 h2{background:linear-gradient(90deg,#c97b0a,#f5c518)} .c6 h2{background:linear-gradient(90deg,#d6477c,#f78fb3)}
+.howto{margin:-6px 0 14px;color:var(--muted);font-size:15px}
+.say{border:none;background:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:16px;box-shadow:0 2px 6px #0002;vertical-align:middle;flex:none;transition:transform .2s}
+.say:hover{transform:scale(1.1)}.say.on{background:var(--gold);animation:bump .6s infinite}
+/* galerie */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.gal{margin:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px #0002;border:3px solid #fff}
+.gal img{width:100%;height:190px;object-fit:cover;display:block}
+.gal figcaption{padding:10px 14px 14px}
+.gal .place{display:block;font-family:Fredoka;font-weight:600;color:var(--red);font-size:15px;margin-bottom:4px}
+.gal .fr{display:block;font-weight:600}
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{perspective:1000px;height:330px;cursor:pointer;outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:14px;display:flex;flex-direction:column;box-shadow:0 6px 16px #0002}
+.front{background:#fff;border:3px solid #e9f5ee;align-items:center;justify-content:space-between;text-align:center}
+.front::before{content:"❄";position:absolute;top:8px;left:12px;color:#bfe3f5;font-size:18px}
+.cimg{width:100%;height:180px;object-fit:cover;border-radius:16px}
+.svgbox.cimg{display:grid;place-items:center;background:linear-gradient(180deg,#eaf6ff,#fff3f7)}
+.svgbox.cimg svg{height:150px;width:auto}
+.w,.bw{font-family:Fredoka;font-size:26px;font-weight:600;line-height:1.1}
+.sub{font-family:Nunito;font-size:14px;color:var(--muted);font-weight:600;display:block}
+.art{font-size:.7em;padding:1px 8px;border-radius:10px;color:#fff;vertical-align:middle}
+.art.m{background:#2b6cc4}.art.f{background:#d6477c}.art.p{background:#8a3fc7}
+.turn{position:absolute;bottom:10px;right:14px;color:#9ab;font-size:20px}
+.back{transform:rotateY(180deg);background:linear-gradient(180deg,#fffaf3,#fff0f4);border:3px solid var(--pink);overflow:auto;gap:4px}
+.back .bw{font-size:21px}.gram{font-size:13px;color:var(--muted);font-style:italic}
+.itw{font-weight:700;color:var(--green)}
+.back .cex{margin:4px 0 0;font-weight:600;box-shadow:none;background:none;padding:0;border-radius:0;overflow:visible}
+.exit{margin:0;font-style:italic;color:var(--muted);font-size:14px}
+.note{margin-top:auto;background:#fff;border-radius:12px;padding:7px 9px;font-size:13.5px;border-left:4px solid var(--gold)}
+/* boites */
+.box{background:#fff;border-radius:20px;padding:16px 18px;border:2px solid #e3ecfb}
+.box h3{font-family:Fredoka;margin:0 0 10px;color:#2b5fb8}
+.timeline{display:flex;border-radius:16px;overflow:hidden;margin:6px 0 12px;font-family:Fredoka;text-align:center;color:#fff}
+.seg{padding:10px 6px}.seg b{display:block;font-size:22px}.seg small{opacity:.9}
+.s-deb{flex:10;background:#5bc0eb}.s-mi{flex:8;background:#2b5fb8}.s-fin{flex:12;background:#1b3a7a}
+.center{text-align:center}
+.pill{display:inline-block;background:#eaf3ff;color:#1b3a7a;border:2px solid #5bc0eb;border-radius:20px;padding:4px 12px;margin:3px;font-family:Fredoka;font-weight:600}
+.inbox{background:#f3f8ff;border-left:6px solid #5bc0eb;border-radius:12px;padding:6px 14px;margin:10px 0}
+.inbox p{margin:8px 0}
+.exl{list-style:none;padding:0;margin:10px 0 0}
+.exl li{padding:8px 0;border-bottom:1px dashed #e4dce8}
+.exl li:last-child{border:none}
+.exl .fr{font-weight:600}
+.exl b{color:#2b5fb8}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.side{border-radius:18px;padding:14px}
+.side h3{display:flex;align-items:center;gap:10px;font-size:26px;margin:0}
+.side.son{background:#f5edff;border:3px solid #c77dff}.side.son h3{color:#8a3fc7}
+.side.muet{background:#eef8f2;border:3px solid #3aa86b}.side.muet h3{color:var(--green)}
+.phon{font-family:Fredoka;font-size:18px;margin:4px 0 0}.side .gram{margin:0 0 6px}
+b.son,.side.son .exl b{color:#8a3fc7;background:#ead7ff;border-radius:6px;padding:0 3px}
+b.muet,.side.muet .exl b{color:var(--green);background:#d6f0e0;border-radius:6px;padding:0 3px}
+.conj{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.conj span{background:#fff;border-radius:10px;padding:3px 10px;font-weight:600}
+.conj s{color:#aab;text-decoration:line-through 2px #e07a8a}
+.trick{margin-top:14px;background:linear-gradient(135deg,#fff7d6,#ffe9f1);border-radius:16px;padding:12px 16px;border:2px dashed var(--gold)}
+.trick .big{display:block;font-size:19px;font-weight:700;margin-top:8px}
+/* traditions */
+.trads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.trad{background:#fff;border-radius:20px;padding:14px;border-top:6px solid var(--gold);box-shadow:0 4px 12px #0001;position:relative}
+.trad .ico{font-size:34px;position:absolute;top:8px;right:12px}
+.trad h4{font-family:Fredoka;margin:0 40px 6px 0;color:#c97b0a;font-size:19px}
+.trad p{margin:4px 0}.trad .fr{font-weight:600}
+.h3c{font-family:Fredoka;color:#c97b0a;margin:22px 0 10px;font-size:21px}
+.exprs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.expr{background:#fff;border-radius:16px;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:2px solid #fde8a8}
+.expr .fr{font-family:Fredoka;font-weight:600;font-size:18px;color:var(--red);flex:1}
+.expr .it{width:100%}
+/* histoire */
+.storybook{background:repeating-linear-gradient(0deg,#fffdf8 0 30px,#fbf3e6 30px 31px);border-radius:20px;padding:14px;border:3px solid #f6c6d6}
+.sb-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.sb-pipou svg{width:100px;height:100px;animation:hop 2.4s infinite}
+.sb-title{font-family:"Mountains of Christmas",Fredoka;font-size:36px;color:#d6477c;margin:0}
+.btn{background:linear-gradient(90deg,var(--red),#e2557a);color:#fff;border:none;border-radius:24px;padding:10px 18px;font-family:Fredoka;font-size:16px;cursor:pointer;box-shadow:0 3px 10px #0003}
+.btn:hover{filter:brightness(1.08)}.btn.big{font-size:19px;padding:12px 24px}
+.page{display:flex;gap:16px;align-items:center;padding:14px 4px;border-bottom:2px dotted #f2cfdc}
+.page:nth-child(odd){flex-direction:row-reverse}
+.vig{flex:0 0 150px;height:130px;display:grid;place-items:center}
+.vig img{width:150px;height:120px;object-fit:cover;border-radius:16px;border:4px solid #fff;box-shadow:0 4px 12px #0002;transform:rotate(-2deg)}
+.vig svg{height:120px;width:auto}.emo{font-size:46px;letter-spacing:4px}
+.ptxt{flex:1}.ptxt .fr{margin:0;font-size:18px}
+.page.reading{background:#fff4c9;border-radius:14px}
+mark{background:#ffe0ea;color:#a0204f;border-radius:6px;padding:0 3px;font-weight:700}
+.ittog{border:1px solid #d8c9e0;background:#fff;color:var(--muted);border-radius:12px;font-size:12px;padding:1px 8px;cursor:pointer;margin-top:4px}
+.it.hide{display:none}
+.fin{text-align:center;font-family:"Mountains of Christmas";font-size:30px;color:#d6477c;margin:12px 0 0}
+/* exercices */
+.exzone{margin-top:34px}
+.exhead{text-align:center;font-family:"Mountains of Christmas",Fredoka;font-size:44px;color:#fff;margin:0 0 18px;text-shadow:0 3px 12px #000a}
+.exhead span{color:var(--gold)}
+.ex{padding-bottom:20px;margin-bottom:22px}
+.e1 h2{background:#2b5fb8}.e2 h2{background:#8a3fc7}.e3 h2{background:#1d7a46}.e4 h2{background:#c8102e}.e5 h2{background:#d6477c}.e6 h2{background:#c97b0a}.prod h2{background:#1b3a7a}
+.q{background:#fff;border-radius:16px;padding:10px 14px;margin:0 0 10px;box-shadow:0 2px 8px #0001}
+.qt{margin:0 0 6px;font-weight:600}
+.qn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f1e9f5;margin-right:8px;font-size:14px;font-family:Fredoka}
+.gap{display:inline-block;min-width:60px;border-bottom:3px solid var(--gold);text-align:center;color:var(--green)}
+.qit{display:block;font-size:14px;color:var(--muted);font-style:italic;margin:-2px 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid #e2d7ea;background:#fff;border-radius:20px;padding:6px 16px;font-family:Fredoka;font-size:16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pink)}
+.opt.good{background:#d9f4e3;border-color:#3aa86b;color:#155a33}
+.opt.bad{background:#ffe3e7;border-color:#e07a8a;color:#a0204f;opacity:.75}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.item{border:2px solid #e2d7ea;background:#fff;border-radius:16px;padding:8px 14px;font-family:Fredoka;font-size:16px;cursor:pointer}
+.item.sel{border-color:#8a3fc7;background:#f5edff}.item.done{display:none}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{border:none;border-radius:20px;padding:14px;color:#fff;cursor:pointer;text-align:left;min-height:110px;font-family:Nunito}
+.bin b{display:block;font-family:Fredoka;font-size:19px}.bin .in{display:block;margin-top:8px;font-weight:600;background:#ffffff30;border-radius:10px;padding:4px 8px;min-height:24px}
+.tri-msg{min-height:22px;font-weight:600;color:var(--muted)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mi{border:2px solid #d6eadf;background:#fff;border-radius:14px;padding:9px 12px;font-family:Fredoka;font-size:16px;cursor:pointer;text-align:left}
+.mi.sel{border-color:#1d7a46;background:#e6f6ec}.mi.done{background:#d9f4e3;border-color:#3aa86b;opacity:.75;cursor:default}
+.tag{color:#1d7a46;margin-right:6px}
+.tin{font:inherit;font-weight:700;border:none;border-bottom:3px solid #d6477c;background:#fff6f9;border-radius:6px 6px 0 0;padding:2px 8px;width:140px;color:var(--ink)}
+.tin.good{border-color:#3aa86b;background:#e6f6ec;color:#155a33}.tin.bad{border-color:#e07a8a;background:#ffe3e7}
+.tok{border:none;background:#d6477c;color:#fff;border-radius:50%;width:30px;height:30px;cursor:pointer;margin:0 4px}
+.hint{color:var(--muted);font-size:14px;font-style:italic}
+.msgfb{display:block;font-size:14px;color:#a0204f;font-weight:600;min-height:4px}
+.sol{border:none;background:none;color:#2b5fb8;text-decoration:underline;cursor:pointer;font-size:14px}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.acc button{border:1px solid #e3d6ea;background:#fffaf3;border-radius:8px;min-width:30px;height:30px;font-size:16px;cursor:pointer;font-family:Nunito;color:var(--ink)}
+.acc button:hover{background:#ffe0ea}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{border:2px dashed #b9c6e8;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-family:Nunito;font-size:15px}
+.card-letter{background:linear-gradient(135deg,#fff,#fff5f8);border-radius:18px;padding:10px;border:3px solid #f6c6d6;position:relative}
+.card-letter::after{content:"🎄";position:absolute;right:12px;bottom:8px;font-size:28px;opacity:.6}
+#prod{width:100%;border:none;background:repeating-linear-gradient(0deg,transparent 0 31px,#f2d6e0 31px 32px);font:18px/32px Nunito;resize:vertical;outline:none;padding:0 6px;color:var(--ink)}
+.wc{text-align:right;color:var(--muted);font-size:14px;margin:4px 0 0}
+.printbox,.revoir,.send{background:var(--cream);border-radius:22px;padding:16px 20px;margin:0 0 20px;box-shadow:0 8px 24px #0004}
+.revoir h2,.send h2{font-family:Fredoka;margin:0 0 6px;color:var(--red)}
+#revlist a{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0;text-decoration:none;color:var(--ink);border-left:5px solid var(--pink)}
+#revlist .ar{font-size:20px;color:var(--pink)}.ok{color:var(--green);font-weight:600}
+.send label{display:block;margin:6px 0 12px;font-weight:600}
+.send input{font:inherit;border:2px solid #e2d7ea;border-radius:12px;padding:6px 10px}
+.st{font-weight:600;color:var(--muted)}.st.ok{color:var(--green)}
+.small{border:none;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:8px}
+.flash{animation:flash 1.6s}@keyframes flash{0%,60%{box-shadow:0 0 0 6px var(--gold)}}
+.fai-sign{text-align:center;margin:30px 0 6px}
+.fai-sign img{max-width:300px;width:70%;background:#fffaf3;border-radius:16px;padding:8px 14px}
+.credits{text-align:center;color:#ffffff80;font-size:12px}
+.snowfoot{height:60px;background:radial-gradient(ellipse at 50% 100%,#fff 0 60%,transparent 61%) 0 30px/120px 60px repeat-x,linear-gradient(transparent 70%,#fff 70%);position:relative;z-index:1;opacity:.95}
+.star{position:fixed;z-index:50;pointer-events:none;font-size:18px;color:var(--gold);animation:pop 1.1s ease-out forwards;text-shadow:0 0 6px #fff8}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1);opacity:0}}
+@media(max-width:640px){.ribbon h1{font-size:40px}.hero img{height:230px}.duo,.bins,.match{grid-template-columns:1fr}.page,.page:nth-child(odd){flex-direction:column}.vig{flex-basis:auto}.card{height:350px}.brand img{height:58px}#score{top:38px}}
+@media print{
+ body{background:#fff;font-size:12pt}#snow,.garland,.noprint,.exzone,.printbox,.revoir,.send,.snowfoot,.say,.ittog,.turn,.mini-friends,.credits{display:none!important}
+ .sec{box-shadow:none;border:1px solid #ddd;break-inside:auto}.sec h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .card{height:auto;perspective:none;break-inside:avoid}.inner{transform:none!important;height:auto}.face{position:static;transform:none;backface-visibility:visible;box-shadow:none}.front{display:none}
+ .it.hide{display:block}.page,.trad,.gal,.expr{break-inside:avoid}.hero img{height:200px}.ribbon{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="garland" aria-hidden="true"></div>
+<div id="score" class="noprint" aria-live="polite">⭐ <span id="sc">0</span> / <span id="tot">0</span></div>
+
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+
+<div class="hero">
+  <img src="img/monaco-sapin.jpg" alt="Le sapin de Noël devant le Casino de Monte-Carlo">
+  <span class="hero-tag">🎄 Leçon de Noël · Lezione di Natale</span>
+</div>
+<div class="ribbon">
+  <h1>Noël sur la Côte d'Azur</h1>
+  <p class="sub">Des lumières, des mots… et une histoire pour les petits</p>
+  <p class="subit">Luci, parole… e una storia per i più piccoli</p>
+  <div class="mini-friends" aria-hidden="true"><span class="f1"><svg viewBox="0 0 130 140" aria-hidden="true"><path d="M30 76 L6 60 L32 88Z" fill="#f6c6a3"/><path d="M100 76 L124 60 L98 88Z" fill="#f6c6a3"/><circle cx="65" cy="84" r="36" fill="#fcdcc1"/><circle cx="52" cy="82" r="4.5" fill="#3b2a2a"/><circle cx="78" cy="82" r="4.5" fill="#3b2a2a"/><circle cx="53.5" cy="80.5" r="1.4" fill="#fff"/><circle cx="79.5" cy="80.5" r="1.4" fill="#fff"/><circle cx="44" cy="95" r="8" fill="#f59aa8" opacity=".85"/><circle cx="86" cy="95" r="8" fill="#f59aa8" opacity=".85"/><path d="M55 99 Q65 108 75 99" stroke="#a5444f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M26 64 Q64 34 104 64 Q92 26 118 10 Q74 2 26 64Z" fill="#1f8a4c"/><rect x="24" y="58" width="82" height="13" rx="6.5" fill="#d7263d"/><circle cx="118" cy="11" r="8" fill="#f5c518"/><circle cx="115" cy="8" r="2.5" fill="#fff6"/></svg></span><span class="f2"><svg viewBox="0 0 120 150" aria-hidden="true"><rect x="52" y="122" width="16" height="18" rx="3" fill="#8a5a3b"/><path d="M60 14 L100 70 H78 L108 106 H86 L114 128 H6 L34 106 H12 L42 70 H20Z" fill="#1d7a46"/><path d="M60 14 L100 70 H78 L108 106 H86 L114 128 H60Z" fill="#17663a"/><path d="M30 92 Q60 104 92 86 M22 118 Q60 128 100 112" stroke="#f5c518" stroke-width="3" fill="none"/><circle cx="46" cy="64" r="5" fill="#d7263d"/><circle cx="72" cy="80" r="5" fill="#5bc0eb"/><circle cx="40" cy="104" r="5" fill="#f78fb3"/><circle cx="84" cy="108" r="5" fill="#d7263d"/><circle cx="62" cy="50" r="4" fill="#f78fb3"/><path d="M60 0 l4.7 9.5 10.5 1.5 -7.6 7.4 1.8 10.4 -9.4 -4.9 -9.4 4.9 1.8 -10.4 -7.6 -7.4 10.5 -1.5Z" fill="#f5c518"/></svg></span><span class="f3"><svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="144" rx="38" ry="5" fill="#0001"/><path d="M24 96 Q60 176 96 96 Z" fill="#fdfbf7" stroke="#cfc6ba" stroke-width="2.5"/><path d="M44 110 Q50 130 58 140 M76 110 Q70 130 62 140" stroke="#ddd5c9" stroke-width="2" fill="none"/><path d="M60 6 Q70 44 102 100 H18 Q48 44 60 6Z" fill="#c8102e"/><path d="M60 6 Q52 2 46 10" stroke="#c8102e" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M18 100 H102" stroke="#9e0c24" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="108" r="13" fill="#f4b29a"/><circle cx="36" cy="110" r="6" fill="#f7a6b4"/><circle cx="84" cy="110" r="6" fill="#f7a6b4"/><circle cx="56" cy="104" r="3" fill="#fff8"/></svg></span></div>
+</div>
+
+<main>
+<p class="intro">Rita, en décembre, Monaco brille de mille feux ✨ Dans cette petite leçon, tu vas découvrir les mots et les traditions de Noël, et une jolie histoire à raconter.<span class="it">A dicembre Monaco brilla di mille luci. In questa piccola lezione scoprirai le parole e le tradizioni del Natale, e una bella storia da raccontare.</span></p>
+
+<nav class="toc noprint">
+  <a href="#s1">✨ Lumières</a><a href="#s2">🎁 Mots</a><a href="#s3">📅 Début, mi-, fin</a><a href="#s4">👃 Le sens / je sens</a><a href="#s5">🍯 Traditions</a><a href="#s6">📖 L'histoire</a><a href="#exos">⭐ Exercices</a>
+</nav>
+
+<section class="sec c1" id="s1">
+  <h2><span class="n">1</span>Les lumières de Noël <i>Le luci di Natale</i></h2>
+  <div class="gallery"><figure class="gal"><img src="img/monaco-casino.jpg" alt="Monaco · place du Casino" loading="lazy"><figcaption><span class="place">✨ Monaco · place du Casino</span><span class="fr">Devant le Casino de Monte-Carlo, les palmiers sont habillés de lumières. <button class="say" data-say="Devant le Casino de Monte-Carlo, les palmiers sont habillés de lumières." aria-label="Écouter">🔊</button></span><span class="it">Davanti al Casinò di Monte-Carlo, le palme sono vestite di luci.</span></figcaption></figure><figure class="gal"><img src="img/monaco-village.jpg" alt="Monaco · port Hercule" loading="lazy"><figcaption><span class="place">✨ Monaco · port Hercule</span><span class="fr">Sur le port, le village de Noël ouvre début décembre et ferme début janvier. <button class="say" data-say="Sur le port, le village de Noël ouvre début décembre et ferme début janvier." aria-label="Écouter">🔊</button></span><span class="it">Sul porto, il villaggio di Natale apre a inizio dicembre e chiude a inizio gennaio.</span></figcaption></figure><figure class="gal"><img src="img/nice.jpg" alt="Nice · place Masséna" loading="lazy"><figcaption><span class="place">✨ Nice · place Masséna</span><span class="fr">À Nice, la place Masséna devient rose et blanche, comme dans un conte de fées. <button class="say" data-say="À Nice, la place Masséna devient rose et blanche, comme dans un conte de fées." aria-label="Écouter">🔊</button></span><span class="it">A Nizza, piazza Masséna diventa rosa e bianca, come in una fiaba.</span></figcaption></figure><figure class="gal"><img src="img/champs.jpg" alt="Paris · Champs-Élysées" loading="lazy"><figcaption><span class="place">✨ Paris · Champs-Élysées</span><span class="fr">À Paris, les illuminations des Champs-Élysées s&#x27;allument fin novembre. <button class="say" data-say="À Paris, les illuminations des Champs-Élysées s&#x27;allument fin novembre." aria-label="Écouter">🔊</button></span><span class="it">A Parigi, le luminarie degli Champs-Élysées si accendono a fine novembre.</span></figcaption></figure><figure class="gal"><img src="img/lafayette.jpg" alt="Paris · Galeries Lafayette" loading="lazy"><figcaption><span class="place">✨ Paris · Galeries Lafayette</span><span class="fr">Aux Galeries Lafayette, un sapin géant brille sous la grande coupole. <button class="say" data-say="Aux Galeries Lafayette, un sapin géant brille sous la grande coupole." aria-label="Écouter">🔊</button></span><span class="it">Alle Galeries Lafayette, un abete gigante brilla sotto la grande cupola.</span></figcaption></figure></div>
+</section>
+
+<section class="sec c2" id="s2">
+  <h2><span class="n">2</span>Les mots de Noël <i>Le parole del Natale</i></h2>
+  <p class="howto">👆 Touche une carte pour la retourner. 🔊 pour écouter.<span class="it">Tocca una carta per girarla.</span></p>
+  <div class="cards"><div class="card" id="c-creche" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><img class="cimg" src="img/creche.jpg" alt="crèche" loading="lazy"><div class="w"><span class="art f">la</span> crèche <span class="sub">(de Noël)</span></div><button class="say" data-say="la crèche" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art f">la</span> crèche <span class="sub">(de Noël)</span></div><div class="gram">nom féminin</div><div class="itw">🇮🇹 il presepe</div><p class="cex">Chaque année, on installe la crèche début décembre. <button class="say" data-say="Chaque année, on installe la crèche début décembre." aria-label="Écouter">🔊</button></p><p class="exit">Ogni anno si allestisce il presepe a inizio dicembre.</p><div class="note">En Provence, les petits personnages de la crèche s'appellent des <b>santons</b> (le statuine).</div></div>
+</div></div><div class="card" id="c-creche2" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 150 130" aria-hidden="true"><rect x="10" y="70" width="44" height="44" rx="8" fill="#5bc0eb"/><text x="32" y="102" font-size="30" text-anchor="middle" fill="#fff" font-family="Fredoka,Arial" font-weight="700">A</text><rect x="58" y="70" width="44" height="44" rx="8" fill="#f78fb3"/><text x="80" y="102" font-size="30" text-anchor="middle" fill="#fff" font-family="Fredoka,Arial" font-weight="700">B</text><rect x="34" y="24" width="44" height="44" rx="8" fill="#f5c518"/><text x="56" y="56" font-size="30" text-anchor="middle" fill="#fff" font-family="Fredoka,Arial" font-weight="700">C</text><circle cx="124" cy="50" r="18" fill="#9b5de5"/><circle cx="124" cy="50" r="8" fill="#fff6"/><rect x="120" y="66" width="8" height="40" rx="4" fill="#9b5de5"/><circle cx="124" cy="108" r="8" fill="#9b5de5"/></svg></div><div class="w"><span class="art f">la</span> crèche <span class="sub">(pour les bébés)</span></div><button class="say" data-say="la crèche" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art f">la</span> crèche <span class="sub">(pour les bébés)</span></div><div class="gram">nom féminin</div><div class="itw">🇮🇹 l&#x27;asilo nido</div><p class="cex">Le matin, le papa dépose le bébé à la crèche. <button class="say" data-say="Le matin, le papa dépose le bébé à la crèche." aria-label="Écouter">🔊</button></p><p class="exit">La mattina il papà lascia il bambino all&#x27;asilo nido.</p><div class="note">Même mot, deux sens : le contexte t'aide ! Après la crèche, les enfants vont à l'<b>école maternelle</b>.</div></div>
+</div></div><div class="card" id="c-lutin" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 130 140" aria-hidden="true"><path d="M30 76 L6 60 L32 88Z" fill="#f6c6a3"/><path d="M100 76 L124 60 L98 88Z" fill="#f6c6a3"/><circle cx="65" cy="84" r="36" fill="#fcdcc1"/><circle cx="52" cy="82" r="4.5" fill="#3b2a2a"/><circle cx="78" cy="82" r="4.5" fill="#3b2a2a"/><circle cx="53.5" cy="80.5" r="1.4" fill="#fff"/><circle cx="79.5" cy="80.5" r="1.4" fill="#fff"/><circle cx="44" cy="95" r="8" fill="#f59aa8" opacity=".85"/><circle cx="86" cy="95" r="8" fill="#f59aa8" opacity=".85"/><path d="M55 99 Q65 108 75 99" stroke="#a5444f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M26 64 Q64 34 104 64 Q92 26 118 10 Q74 2 26 64Z" fill="#1f8a4c"/><rect x="24" y="58" width="82" height="13" rx="6.5" fill="#d7263d"/><circle cx="118" cy="11" r="8" fill="#f5c518"/><circle cx="115" cy="8" r="2.5" fill="#fff6"/></svg></div><div class="w"><span class="art m">le</span> lutin</div><button class="say" data-say="le lutin" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art m">le</span> lutin</div><div class="gram">nom masculin</div><div class="itw">🇮🇹 il folletto (l&#x27;aiutante di Babbo Natale)</div><p class="cex">Les lutins du Père Noël fabriquent les jouets. <button class="say" data-say="Les lutins du Père Noël fabriquent les jouets." aria-label="Écouter">🔊</button></p><p class="exit">I folletti di Babbo Natale fabbricano i giocattoli.</p><div class="note">Un lutin est petit, rapide et un peu malicieux. Il a souvent un bonnet vert et des oreilles pointues.</div></div>
+</div></div><div class="card" id="c-gnome" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="144" rx="38" ry="5" fill="#0001"/><path d="M24 96 Q60 176 96 96 Z" fill="#fdfbf7" stroke="#cfc6ba" stroke-width="2.5"/><path d="M44 110 Q50 130 58 140 M76 110 Q70 130 62 140" stroke="#ddd5c9" stroke-width="2" fill="none"/><path d="M60 6 Q70 44 102 100 H18 Q48 44 60 6Z" fill="#c8102e"/><path d="M60 6 Q52 2 46 10" stroke="#c8102e" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M18 100 H102" stroke="#9e0c24" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="108" r="13" fill="#f4b29a"/><circle cx="36" cy="110" r="6" fill="#f7a6b4"/><circle cx="84" cy="110" r="6" fill="#f7a6b4"/><circle cx="56" cy="104" r="3" fill="#fff8"/></svg></div><div class="w"><span class="art m">le</span> gnome</div><button class="say" data-say="le gnome" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art m">le</span> gnome</div><div class="gram">nom masculin</div><div class="itw">🇮🇹 lo gnomo</div><p class="cex">Un vieux gnome à la longue barbe blanche dort sous le sapin. <button class="say" data-say="Un vieux gnome à la longue barbe blanche dort sous le sapin." aria-label="Écouter">🔊</button></p><p class="exit">Un vecchio gnomo dalla lunga barba bianca dorme sotto l&#x27;abete.</p><div class="note">Prononciation : on entend le <b>g</b> puis le <b>n</b> : [gnom]. Ce n'est pas le son de « montagne ».</div></div>
+</div></div><div class="card" id="c-joues" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M30 60 Q30 14 70 14 Q110 14 110 60 L110 74 H30Z" fill="#7a4a2e"/><circle cx="70" cy="72" r="40" fill="#fde0c8"/><path d="M30 60 Q70 30 110 60 Q100 24 70 22 Q40 24 30 60Z" fill="#7a4a2e"/><circle cx="56" cy="70" r="4.5" fill="#3b2a2a"/><circle cx="84" cy="70" r="4.5" fill="#3b2a2a"/><circle cx="46" cy="86" r="12" fill="#f58ea0" opacity=".9"/><circle cx="94" cy="86" r="12" fill="#f58ea0" opacity=".9"/><path d="M60 92 Q70 100 80 92" stroke="#b04a55" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 112 Q70 132 112 112 L116 126 Q70 146 24 126Z" fill="#d7263d"/><path d="M40 120 v14 M52 124 v14 M88 124 v14 M100 120 v14" stroke="#fff" stroke-width="3"/></svg></div><div class="w"><span class="art p">les</span> joues</div><button class="say" data-say="les joues" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art p">les</span> joues</div><div class="gram">nom féminin pluriel</div><div class="itw">🇮🇹 le guance</div><p class="cex">Avec le froid, les enfants ont les joues toutes roses. <button class="say" data-say="Avec le froid, les enfants ont les joues toutes roses." aria-label="Écouter">🔊</button></p><p class="exit">Con il freddo, i bambini hanno le guance tutte rosa.</p><div class="note">Une joue, des joues (féminin). En France, on se fait <b>la bise</b> sur les joues : deux bises… ou trois, selon les régions !</div></div>
+</div></div><div class="card" id="c-sapin" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 120 150" aria-hidden="true"><rect x="52" y="122" width="16" height="18" rx="3" fill="#8a5a3b"/><path d="M60 14 L100 70 H78 L108 106 H86 L114 128 H6 L34 106 H12 L42 70 H20Z" fill="#1d7a46"/><path d="M60 14 L100 70 H78 L108 106 H86 L114 128 H60Z" fill="#17663a"/><path d="M30 92 Q60 104 92 86 M22 118 Q60 128 100 112" stroke="#f5c518" stroke-width="3" fill="none"/><circle cx="46" cy="64" r="5" fill="#d7263d"/><circle cx="72" cy="80" r="5" fill="#5bc0eb"/><circle cx="40" cy="104" r="5" fill="#f78fb3"/><circle cx="84" cy="108" r="5" fill="#d7263d"/><circle cx="62" cy="50" r="4" fill="#f78fb3"/><path d="M60 0 l4.7 9.5 10.5 1.5 -7.6 7.4 1.8 10.4 -9.4 -4.9 -9.4 4.9 1.8 -10.4 -7.6 -7.4 10.5 -1.5Z" fill="#f5c518"/></svg></div><div class="w"><span class="art m">le</span> sapin</div><button class="say" data-say="le sapin" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art m">le</span> sapin</div><div class="gram">nom masculin</div><div class="itw">🇮🇹 l&#x27;abete, l&#x27;albero di Natale</div><p class="cex">Ça sent bon le sapin dans le salon ! <button class="say" data-say="Ça sent bon le sapin dans le salon !" aria-label="Écouter">🔊</button></p><p class="exit">Che profumo di abete in salotto!</p><div class="note">On dit aussi <b>l'arbre de Noël</b>. On le décore avec des boules et une guirlande.</div></div>
+</div></div><div class="card" id="c-illu" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><img class="cimg" src="img/champs.jpg" alt="illuminations" loading="lazy"><div class="w"><span class="art p">les</span> illuminations</div><button class="say" data-say="les illuminations" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art p">les</span> illuminations</div><div class="gram">nom féminin pluriel</div><div class="itw">🇮🇹 le luminarie</div><p class="cex">Ce soir, on va voir les illuminations de Monte-Carlo. <button class="say" data-say="Ce soir, on va voir les illuminations de Monte-Carlo." aria-label="Écouter">🔊</button></p><p class="exit">Stasera andiamo a vedere le luminarie di Monte-Carlo.</p><div class="note">Le verbe : <b>s'illuminer</b> (illuminarsi). La ville s'illumine.</div></div>
+</div></div><div class="card" id="c-marche" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><img class="cimg" src="img/marche.jpg" alt="marché de Noël" loading="lazy"><div class="w"><span class="art m">le</span> marché de Noël</div><button class="say" data-say="le marché de Noël" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art m">le</span> marché de Noël</div><div class="gram">nom masculin</div><div class="itw">🇮🇹 il mercatino di Natale</div><p class="cex">Au marché de Noël, on boit un chocolat chaud. <button class="say" data-say="Au marché de Noël, on boit un chocolat chaud." aria-label="Écouter">🔊</button></p><p class="exit">Al mercatino di Natale si beve una cioccolata calda.</p><div class="note">Les petites maisons en bois s'appellent des <b>chalets</b>.</div></div>
+</div></div><div class="card" id="c-buche" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><img class="cimg" src="img/buche.jpg" alt="bûche de Noël" loading="lazy"><div class="w"><span class="art f">la</span> bûche de Noël</div><button class="say" data-say="la bûche de Noël" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art f">la</span> bûche de Noël</div><div class="gram">nom féminin</div><div class="itw">🇮🇹 il tronchetto di Natale</div><p class="cex">Le soir du réveillon, on mange une bûche au chocolat. <button class="say" data-say="Le soir du réveillon, on mange une bûche au chocolat." aria-label="Écouter">🔊</button></p><p class="exit">La sera del cenone si mangia un tronchetto al cioccolato.</p><div class="note">C'est un gâteau roulé en forme de tronc d'arbre. Attention à l'accent circonflexe : b<b>û</b>che.</div></div>
+</div></div><div class="card" id="c-hotte" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 140 140" aria-hidden="true"><rect x="38" y="20" width="26" height="30" rx="3" fill="#5bc0eb"/><path d="M51 20 v30 M38 33 h26" stroke="#fff" stroke-width="4"/><rect x="66" y="12" width="30" height="36" rx="3" fill="#f5c518"/><path d="M81 12 v36 M66 28 h30" stroke="#d7263d" stroke-width="4"/><path d="M22 52 Q70 38 118 52 Q128 100 104 128 H36 Q12 100 22 52Z" fill="#c8102e"/><path d="M22 52 Q70 38 118 52 Q70 64 22 52Z" fill="#9e0c24"/><path d="M30 60 Q70 72 110 60" stroke="#f5c518" stroke-width="5" fill="none"/><circle cx="70" cy="70" r="6" fill="#f5c518"/><path d="M40 100 l6 -6 6 6 -6 6Z M92 96 l5 -5 5 5 -5 5Z" fill="#fff8"/></svg></div><div class="w"><span class="art f">la</span> hotte</div><button class="say" data-say="la hotte" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art f">la</span> hotte</div><div class="gram">nom féminin</div><div class="itw">🇮🇹 la gerla (il sacco) di Babbo Natale</div><p class="cex">Le Père Noël porte les cadeaux dans sa hotte. <button class="say" data-say="Le Père Noël porte les cadeaux dans sa hotte." aria-label="Écouter">🔊</button></p><p class="exit">Babbo Natale porta i regali nella sua gerla.</p><div class="note">Il voyage dans son <b>traîneau</b> (la slitta), tiré par des <b>rennes</b> (le renne).</div></div>
+</div></div></div>
+</section>
+
+<section class="sec c3" id="s3">
+  <h2><span class="n">3</span>Début, mi-, fin + le mois <i>Inizio, metà, fine + il mese</i></h2>
+  <div class="box" id="r-dates">
+    <h3>Pour situer un moment dans le mois</h3>
+    <div class="timeline" aria-hidden="true">
+      <div class="seg s-deb"><b>début</b><small>1 → 10</small></div>
+      <div class="seg s-mi"><b>mi-</b><small>≈ 15</small></div>
+      <div class="seg s-fin"><b>fin</b><small>20 → 31</small></div>
+    </div>
+    <p class="center"><span class="pill">début décembre</span><span class="pill">mi-décembre</span><span class="pill">fin décembre</span> <button class="say" data-say="début décembre, mi-décembre, fin décembre" aria-label="Écouter">🔊</button></p>
+    <div class="inbox">
+      <p>✅ <b>Directement devant le mois</b>, sans article et sans préposition : <b>début mai</b>, <b>fin juin</b>.<span class="it">Direttamente davanti al mese, senza articolo né preposizione.</span></p>
+      <p>✅ <b>mi-</b> est invariable et toujours avec un <b>trait d'union</b> : mi-juin, mi-août. On dit aussi <b>à la mi-juin</b>.<span class="it">mi- è invariabile e sempre con il trattino.</span></p>
+      <p>➡️ <b>début mai</b> = au début du mois de mai · <b>fin juin</b> = à la fin du mois de juin</p>
+    </div>
+    <ul class="exl"><li><span class="fr">Je rentre à Rome <b>début</b> janvier.</span> <button class="say" data-say="Je rentre à Rome début janvier." aria-label="Écouter">🔊</button><span class="it">Torno a Roma a inizio gennaio.</span></li><li><span class="fr">Les soldes d&#x27;hiver commencent <b>mi-</b>janvier.</span> <button class="say" data-say="Les soldes d&#x27;hiver commencent mi-janvier." aria-label="Écouter">🔊</button><span class="it">I saldi invernali cominciano a metà gennaio.</span></li><li><span class="fr">On se voit <b>fin</b> juin, au bord de la mer ?</span> <button class="say" data-say="On se voit fin juin, au bord de la mer ?" aria-label="Écouter">🔊</button><span class="it">Ci vediamo a fine giugno, al mare?</span></li><li><span class="fr"><b>Début</b> mai, les jardins sont pleins de fleurs.</span> <button class="say" data-say="Début mai, les jardins sont pleins de fleurs." aria-label="Écouter">🔊</button><span class="it">A inizio maggio i giardini sono pieni di fiori.</span></li></ul>
+  </div>
+</section>
+
+<section class="sec c4" id="s4">
+  <h2><span class="n">4</span>Le sens ou je sens ? <i>Una S che si sente… o no</i></h2>
+  <div class="box" id="r-sens">
+    <div class="duo">
+      <div class="side son"><h3>le sens <button class="say" data-say="le sens" aria-label="Écouter">🔊</button></h3><p class="phon">[sɑ̃s] · on entend le S</p><p class="gram">nom masculin · il senso</p><ul class="exl"><li><span class="fr">Quel est le vrai <b class=son>sens</b> de Noël ?</span> <button class="say" data-say="Quel est le vrai sens de Noël ?" aria-label="Écouter">🔊</button><span class="it">Qual è il vero senso del Natale?</span></li><li><span class="fr">Il a beaucoup de bon <b class=son>sens</b>.</span> <button class="say" data-say="Il a beaucoup de bon sens." aria-label="Écouter">🔊</button><span class="it">Ha molto buon senso.</span></li><li><span class="fr">La vue et l&#x27;odorat font partie des cinq <b class=son>sens</b>.</span> <button class="say" data-say="La vue et l&#x27;odorat font partie des cinq sens." aria-label="Écouter">🔊</button><span class="it">La vista e l&#x27;olfatto fanno parte dei cinque sensi.</span></li><li><span class="fr">Cherchons le <b class=son>sens</b> de la vie.</span> <button class="say" data-say="Cherchons le sens de la vie." aria-label="Écouter">🔊</button><span class="it">Cerchiamo il senso della vita.</span></li></ul></div>
+      <div class="side muet"><h3>je sens <button class="say" data-say="je sens" aria-label="Écouter">🔊</button></h3><p class="phon">[sɑ̃] · le S est muet</p><p class="gram">verbe sentir · sentire (odori, sensazioni)</p>
+        <div class="conj"><span>je sen<s>s</s></span><span>tu sen<s>s</s></span><span>il / elle sen<s>t</s></span><span>nous sentons</span></div>
+        <ul class="exl"><li><span class="fr">Je <b class=muet>sens</b> l&#x27;odeur des marrons chauds.</span> <button class="say" data-say="Je sens l&#x27;odeur des marrons chauds." aria-label="Écouter">🔊</button><span class="it">Sento l&#x27;odore delle caldarroste.</span></li><li><span class="fr">Ça <b class=muet>sent</b> bon le pain d&#x27;épices !</span> <button class="say" data-say="Ça sent bon le pain d&#x27;épices !" aria-label="Écouter">🔊</button><span class="it">Che buon profumo di pan di zenzero!</span></li><li><span class="fr">Tu <b class=muet>sens</b> le froid sur tes joues ?</span> <button class="say" data-say="Tu sens le froid sur tes joues ?" aria-label="Écouter">🔊</button><span class="it">Senti il freddo sulle guance?</span></li></ul></div>
+    </div>
+    <div class="trick">💡 Le nom fait du bruit : on entend le <b>S</b>. Le verbe est discret : le <b>S</b> se tait.<br><span class="big">Je <b class="muet">sens</b> que le <b class="son">sens</b> de Noël, c'est le partage. <button class="say" data-say="Je sens que le sens de Noël, c&#x27;est le partage." aria-label="Écouter">🔊</button></span><span class="it">Sento che il senso del Natale è la condivisione.</span></div>
+  </div>
+</section>
+
+<section class="sec c5" id="s5">
+  <h2><span class="n">5</span>Traditions et expressions <i>Tradizioni ed espressioni</i></h2>
+  <div class="trads"><div class="trad"><span class="ico">🗓️</span><h4>Le calendrier de l&#x27;Avent</h4><p class="fr">Début décembre, les enfants ouvrent une petite fenêtre chaque jour, jusqu&#x27;au 24. <button class="say" data-say="Début décembre, les enfants ouvrent une petite fenêtre chaque jour, jusqu&#x27;au 24." aria-label="Écouter">🔊</button></p><p class="it">A inizio dicembre i bambini aprono una finestrella ogni giorno, fino al 24.</p></div><div class="trad"><span class="ico">⛪</span><h4>La crèche provençale</h4><p class="fr">En Provence, la crèche a des santons : le berger, le boulanger, la poissonnière… tout le village ! <button class="say" data-say="En Provence, la crèche a des santons : le berger, le boulanger, la poissonnière… tout le village !" aria-label="Écouter">🔊</button></p><p class="it">In Provenza il presepe ha i santons: il pastore, il fornaio, la pescivendola… tutto il paese!</p></div><div class="trad"><span class="ico">🍯</span><h4>Les treize desserts</h4><p class="fr">Le soir du 24 décembre, en Provence, on sert treize desserts : nougat, dattes, fruits secs… <button class="say" data-say="Le soir du 24 décembre, en Provence, on sert treize desserts : nougat, dattes, fruits secs…" aria-label="Écouter">🔊</button></p><p class="it">La sera del 24 dicembre, in Provenza, si servono tredici dolci: torrone, datteri, frutta secca…</p></div><div class="trad"><span class="ico">🍞</span><h4>Le Pan de Natale</h4><p class="fr">À Monaco, on prépare le Pan de Natale, un pain rond de Noël, béni après la messe de minuit. <button class="say" data-say="À Monaco, on prépare le Pan de Natale, un pain rond de Noël, béni après la messe de minuit." aria-label="Écouter">🔊</button></p><p class="it">A Monaco si prepara il Pan de Natale, un pane rotondo di Natale, benedetto dopo la messa di mezzanotte.</p></div><div class="trad"><span class="ico">👑</span><h4>La galette des rois</h4><p class="fr">Début janvier, on partage la galette des rois. Qui trouve la fève devient le roi ! <button class="say" data-say="Début janvier, on partage la galette des rois. Qui trouve la fève devient le roi !" aria-label="Écouter">🔊</button></p><p class="it">A inizio gennaio si divide la galette des rois. Chi trova la fava diventa il re!</p></div></div>
+  <h3 class="h3c" id="r-expr">🎀 Pour souhaiter de bonnes fêtes</h3>
+  <div class="exprs"><div class="expr"><span class="fr">Joyeux Noël !</span><button class="say" data-say="Joyeux Noël !" aria-label="Écouter">🔊</button><span class="it">Buon Natale!</span></div><div class="expr"><span class="fr">Joyeuses fêtes ! Bonnes fêtes !</span><button class="say" data-say="Joyeuses fêtes ! Bonnes fêtes !" aria-label="Écouter">🔊</button><span class="it">Buone feste!</span></div><div class="expr"><span class="fr">Passe de bonnes fêtes de fin d&#x27;année !</span><button class="say" data-say="Passe de bonnes fêtes de fin d&#x27;année !" aria-label="Écouter">🔊</button><span class="it">Passa buone feste di fine anno!</span></div><div class="expr"><span class="fr">Ce soir, on réveillonne en famille.</span><button class="say" data-say="Ce soir, on réveillonne en famille." aria-label="Écouter">🔊</button><span class="it">Stasera facciamo il cenone in famiglia.</span></div><div class="expr"><span class="fr">Meilleurs vœux ! Bonne année !</span><button class="say" data-say="Meilleurs vœux ! Bonne année !" aria-label="Écouter">🔊</button><span class="it">Tanti auguri! Buon anno!</span></div><div class="expr"><span class="fr">Ça sent Noël !</span><button class="say" data-say="Ça sent Noël !" aria-label="Écouter">🔊</button><span class="it">Si respira aria di Natale!</span></div></div>
+</section>
+
+<section class="sec c6" id="s6">
+  <h2><span class="n">6</span>L'histoire à raconter <i>La storia da raccontare</i></h2>
+  <div class="storybook" id="r-story">
+    <div class="sb-head"><div class="sb-pipou"><svg viewBox="0 0 130 140" aria-hidden="true"><path d="M30 76 L6 60 L32 88Z" fill="#f6c6a3"/><path d="M100 76 L124 60 L98 88Z" fill="#f6c6a3"/><circle cx="65" cy="84" r="36" fill="#fcdcc1"/><circle cx="52" cy="82" r="4.5" fill="#3b2a2a"/><circle cx="78" cy="82" r="4.5" fill="#3b2a2a"/><circle cx="53.5" cy="80.5" r="1.4" fill="#fff"/><circle cx="79.5" cy="80.5" r="1.4" fill="#fff"/><circle cx="44" cy="95" r="8" fill="#f59aa8" opacity=".85"/><circle cx="86" cy="95" r="8" fill="#f59aa8" opacity=".85"/><path d="M55 99 Q65 108 75 99" stroke="#a5444f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M26 64 Q64 34 104 64 Q92 26 118 10 Q74 2 26 64Z" fill="#1f8a4c"/><rect x="24" y="58" width="82" height="13" rx="6.5" fill="#d7263d"/><circle cx="118" cy="11" r="8" fill="#f5c518"/><circle cx="115" cy="8" r="2.5" fill="#fff6"/></svg></div><div><h3 class="sb-title">Pipou et l'étoile de mer</h3><p class="it">Pipou e la stella marina</p><button class="btn play" id="playall">▶ Écouter toute l'histoire</button></div></div>
+    <div class="page" id="p0"><div class="vig"><div class="svgbox"><svg viewBox="0 0 130 140" aria-hidden="true"><path d="M30 76 L6 60 L32 88Z" fill="#f6c6a3"/><path d="M100 76 L124 60 L98 88Z" fill="#f6c6a3"/><circle cx="65" cy="84" r="36" fill="#fcdcc1"/><circle cx="52" cy="82" r="4.5" fill="#3b2a2a"/><circle cx="78" cy="82" r="4.5" fill="#3b2a2a"/><circle cx="53.5" cy="80.5" r="1.4" fill="#fff"/><circle cx="79.5" cy="80.5" r="1.4" fill="#fff"/><circle cx="44" cy="95" r="8" fill="#f59aa8" opacity=".85"/><circle cx="86" cy="95" r="8" fill="#f59aa8" opacity=".85"/><path d="M55 99 Q65 108 75 99" stroke="#a5444f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M26 64 Q64 34 104 64 Q92 26 118 10 Q74 2 26 64Z" fill="#1f8a4c"/><rect x="24" y="58" width="82" height="13" rx="6.5" fill="#d7263d"/><circle cx="118" cy="11" r="8" fill="#f5c518"/><circle cx="115" cy="8" r="2.5" fill="#fff6"/></svg></div></div><div class="ptxt"><p class="fr">Il était une fois, tout au nord, un petit <mark>lutin</mark> qui s&#x27;appelait Pipou. Il avait un bonnet vert, des oreilles pointues et des <mark>joues</mark> rondes comme deux pommes. <button class="say" data-say="Il était une fois, tout au nord, un petit lutin qui s&#x27;appelait Pipou. Il avait un bonnet vert, des oreilles pointues et des joues rondes comme deux pommes." aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">C&#x27;era una volta, lassù al nord, un piccolo folletto che si chiamava Pipou. Aveva un berretto verde, le orecchie a punta e le guance tonde come due mele.</p></div></div><div class="page" id="p1"><div class="vig"><div class="emo">🎅🎄⭐</div></div><div class="ptxt"><p class="fr"><mark>Fin novembre</mark>, le Père Noël l&#x27;a appelé : « Pipou, mon <mark>sapin</mark> n&#x27;a pas d&#x27;étoile. Va me chercher la plus belle étoile du monde ! » Pipou a mis son écharpe et il est parti sur le dos d&#x27;une mouette. <button class="say" data-say="Fin novembre, le Père Noël l&#x27;a appelé : « Pipou, mon sapin n&#x27;a pas d&#x27;étoile. Va me chercher la plus belle étoile du monde ! » Pipou a mis son écharpe et il est parti sur le dos d&#x27;une mouette." aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">A fine novembre Babbo Natale lo ha chiamato: «Pipou, il mio abete non ha la stella. Vai a cercarmi la stella più bella del mondo!» Pipou ha messo la sciarpa ed è partito in groppa a un gabbiano.</p></div></div><div class="page" id="p2"><div class="vig"><img src="img/champs.jpg" alt="" loading="lazy"></div><div class="ptxt"><p class="fr">Ils ont volé au-dessus de Paris. Sur les Champs-Élysées, des milliers de lumières brillaient dans les arbres. « C&#x27;est magnifique, a dit Pipou, mais ce ne sont pas des étoiles… » <button class="say" data-say="Ils ont volé au-dessus de Paris. Sur les Champs-Élysées, des milliers de lumières brillaient dans les arbres. « C&#x27;est magnifique, a dit Pipou, mais ce ne sont pas des étoiles… »" aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">Hanno volato sopra Parigi. Sugli Champs-Élysées migliaia di luci brillavano tra gli alberi. «È magnifico, ha detto Pipou, ma non sono stelle…»</p></div></div><div class="page" id="p3"><div class="vig"><img src="img/monaco-village.jpg" alt="" loading="lazy"></div><div class="ptxt"><p class="fr"><mark>Début décembre</mark>, la mouette s&#x27;est posée à Monaco, sur le port. Il y avait des petits chalets, un manège et une odeur de chocolat chaud. « Mmm… <mark>je sens</mark> que je vais aimer cet endroit ! » a dit Pipou. <button class="say" data-say="Début décembre, la mouette s&#x27;est posée à Monaco, sur le port. Il y avait des petits chalets, un manège et une odeur de chocolat chaud. « Mmm… je sens que je vais aimer cet endroit ! » a dit Pipou." aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">A inizio dicembre il gabbiano si è posato a Monaco, sul porto. C&#x27;erano casette di legno, una giostra e un profumo di cioccolata calda. «Mmm… sento che questo posto mi piacerà!» ha detto Pipou.</p></div></div><div class="page" id="p4"><div class="vig"><div class="svgbox"><svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="144" rx="38" ry="5" fill="#0001"/><path d="M24 96 Q60 176 96 96 Z" fill="#fdfbf7" stroke="#cfc6ba" stroke-width="2.5"/><path d="M44 110 Q50 130 58 140 M76 110 Q70 130 62 140" stroke="#ddd5c9" stroke-width="2" fill="none"/><path d="M60 6 Q70 44 102 100 H18 Q48 44 60 6Z" fill="#c8102e"/><path d="M60 6 Q52 2 46 10" stroke="#c8102e" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M18 100 H102" stroke="#9e0c24" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="108" r="13" fill="#f4b29a"/><circle cx="36" cy="110" r="6" fill="#f7a6b4"/><circle cx="84" cy="110" r="6" fill="#f7a6b4"/><circle cx="56" cy="104" r="3" fill="#fff8"/></svg></div></div><div class="ptxt"><p class="fr">Dans un jardin, il a rencontré un vieux <mark>gnome</mark> à la longue barbe blanche. « Une étoile ? a dit le gnome. Cherche près de la mer. Les plus belles étoiles se cachent là où on ne les attend pas. » <button class="say" data-say="Dans un jardin, il a rencontré un vieux gnome à la longue barbe blanche. « Une étoile ? a dit le gnome. Cherche près de la mer. Les plus belles étoiles se cachent là où on ne les attend pas. »" aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">In un giardino ha incontrato un vecchio gnomo dalla lunga barba bianca. «Una stella? ha detto lo gnomo. Cerca vicino al mare. Le stelle più belle si nascondono dove non te le aspetti.»</p></div></div><div class="page" id="p5"><div class="vig"><div class="svgbox"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 Q56 34 62 38 Q92 34 94 40 Q70 58 70 64 Q82 92 76 96 Q56 76 50 76 Q44 76 24 96 Q18 92 30 64 Q30 58 6 40 Q8 34 38 38 Q44 34 50 4Z" fill="#ff9e7a"/><g fill="#ffd2b8"><circle cx="50" cy="30" r="3"/><circle cx="50" cy="46" r="3"/><circle cx="70" cy="44" r="3"/><circle cx="30" cy="44" r="3"/><circle cx="62" cy="68" r="3"/><circle cx="38" cy="68" r="3"/><circle cx="50" cy="58" r="3"/></g></svg></div></div><div class="ptxt"><p class="fr">Sur la plage, il faisait froid et Pipou avait les <mark>joues</mark> toutes rouges. Une petite fille l&#x27;a vu. Elle l&#x27;a pris dans ses mains, bien au chaud, et elle a dit : « Regarde ce que j&#x27;ai trouvé dans le sable ! » C&#x27;était une petite <mark>étoile de mer</mark>. <button class="say" data-say="Sur la plage, il faisait froid et Pipou avait les joues toutes rouges. Une petite fille l&#x27;a vu. Elle l&#x27;a pris dans ses mains, bien au chaud, et elle a dit : « Regarde ce que j&#x27;ai trouvé dans le sable ! » C&#x27;était une petite étoile de mer." aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">Sulla spiaggia faceva freddo e Pipou aveva le guance tutte rosse. Una bambina l&#x27;ha visto. L&#x27;ha preso tra le mani, bello al caldo, e ha detto: «Guarda cosa ho trovato nella sabbia!» Era una piccola stella marina.</p></div></div><div class="page" id="p6"><div class="vig"><img src="img/creche.jpg" alt="" loading="lazy"></div><div class="ptxt"><p class="fr">« Je te la donne, pour ton <mark>sapin</mark> », a dit la petite fille. Cette nuit-là, Pipou a dormi dans sa <mark>crèche</mark>, entre l&#x27;âne et le bœuf, tout content. <button class="say" data-say="« Je te la donne, pour ton sapin », a dit la petite fille. Cette nuit-là, Pipou a dormi dans sa crèche, entre l&#x27;âne et le bœuf, tout content." aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">«Te la regalo, per il tuo abete», ha detto la bambina. Quella notte Pipou ha dormito nel suo presepe, tra l&#x27;asino e il bue, tutto contento.</p></div></div><div class="page" id="p7"><div class="vig"><div class="svgbox"><svg viewBox="0 0 120 150" aria-hidden="true"><rect x="52" y="122" width="16" height="18" rx="3" fill="#8a5a3b"/><path d="M60 14 L100 70 H78 L108 106 H86 L114 128 H6 L34 106 H12 L42 70 H20Z" fill="#1d7a46"/><path d="M60 14 L100 70 H78 L108 106 H86 L114 128 H60Z" fill="#17663a"/><path d="M30 92 Q60 104 92 86 M22 118 Q60 128 100 112" stroke="#f5c518" stroke-width="3" fill="none"/><circle cx="46" cy="64" r="5" fill="#d7263d"/><circle cx="72" cy="80" r="5" fill="#5bc0eb"/><circle cx="40" cy="104" r="5" fill="#f78fb3"/><circle cx="84" cy="108" r="5" fill="#d7263d"/><circle cx="62" cy="50" r="4" fill="#f78fb3"/><path d="M60 0 l4.7 9.5 10.5 1.5 -7.6 7.4 1.8 10.4 -9.4 -4.9 -9.4 4.9 1.8 -10.4 -7.6 -7.4 10.5 -1.5Z" fill="#f5c518"/></svg></div></div><div class="ptxt"><p class="fr"><mark>Mi-décembre</mark>, Pipou est rentré chez le Père Noël. Il a posé l&#x27;<mark>étoile de mer</mark> tout en haut du <mark>sapin</mark>. Le Père Noël a souri : « Bravo, Pipou ! Tu as trouvé le vrai <mark>sens de Noël</mark> : on donne, on partage… et le cœur brille comme une étoile. » <button class="say" data-say="Mi-décembre, Pipou est rentré chez le Père Noël. Il a posé l&#x27;étoile de mer tout en haut du sapin. Le Père Noël a souri : « Bravo, Pipou ! Tu as trouvé le vrai sens de Noël : on donne, on partage… et le cœur brille comme une étoile. »" aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">A metà dicembre Pipou è tornato da Babbo Natale. Ha messo la stella marina in cima all&#x27;abete. Babbo Natale ha sorriso: «Bravo, Pipou! Hai trovato il vero senso del Natale: si dona, si condivide… e il cuore brilla come una stella.»</p></div></div>
+    <p class="fin">✨ Fin ✨</p>
+  </div>
+</section>
+
+<div id="exos" class="exzone">
+<div class="exhead"><span>⭐</span> Exercices <span>⭐</span></div>
+
+<section class="ex e1"><h2><span class="n">1</span>Début, mi- ou fin ? <i>Inizio, metà o fine?</i></h2><div id="ex1"></div></section>
+<section class="ex e2"><h2><span class="n">2</span>On entend le S ou pas ? <i>Si sente la S o no?</i></h2><p class="howto">Touche une phrase, puis la bonne boîte. Tu l'entendras après.<span class="it">Tocca una frase, poi la scatola giusta.</span></p><div id="ex2"></div></section>
+<section class="ex e3"><h2><span class="n">3</span>Associe le mot et sa traduction <i>Abbina la parola e la traduzione</i></h2><div id="ex3"></div></section>
+<section class="ex e4"><h2><span class="n">4</span>Écris le bon mot <i>Scrivi la parola giusta</i></h2><div id="ex4"></div></section>
+<section class="ex e5"><h2><span class="n">5</span>Tu as compris l'histoire ? <i>Hai capito la storia?</i></h2><div id="ex5"></div></section>
+<section class="ex e6"><h2><span class="n">6</span>Que dit-on ? <i>Cosa si dice?</i></h2><div id="ex6"></div></section>
+
+<section class="ex prod"><h2><span class="n">✍️</span>Une petite carte de Noël pour Maya <i>Un biglietto di Natale per Maya</i></h2>
+  <p>Écris 3 à 5 phrases. Utilise au moins trois mots de la leçon (lutin, joues, début / mi- / fin, je sens…). Ce texte ne compte pas dans le score.<span class="it">Scrivi da 3 a 5 frasi con almeno tre parole della lezione. Questo testo non conta nel punteggio.</span></p>
+  <div class="chips" id="chips"></div>
+  <div class="card-letter"><textarea id="prod" rows="7" placeholder="Ma chérie,"></textarea></div>
+  <p class="wc"><span id="wc">0 mot</span></p>
+</section>
+</div>
+
+<div class="printbox noprint"><p>🖨️ Tu veux garder la leçon sur papier ? Imprime seulement la partie didactique, sans les exercices. Tu peux aussi choisir « Enregistrer en PDF ».</p><button class="btn" id="printbtn">Imprimer la leçon</button></div>
+
+<section class="revoir noprint" id="final"><h2>📌 À revoir</h2><p class="it">Gli errori appaiono qui: tocca per tornare alla regola.</p><div id="revlist"></div></section>
+
+<section class="send noprint"><h2>💌 Envoyer mes résultats à Irène</h2>
+  <label>Ton prénom : <input id="sname" value="Rita" autocomplete="off"></label>
+  <button class="btn big" id="sendbtn">Envoyer à Irène</button><p id="sendst" class="st"></p>
+  <button class="small" id="reset">Recommencer les exercices</button>
+</section>
+
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+<p class="credits">Photos : Wikimedia Commons (CC BY-SA, CC BY, CC0, domaine public).</p>
+</main>
+<div class="snowfoot" aria-hidden="true"></div>
+<script>const AUDIO={"On installe la crèche début décembre.": "1b7d25c647.mp3", "Les soldes commencent mi-janvier.": "b0df2763cc.mp3", "On part à la mer fin juin.": "fab6fab226.mp3", "La Sainte-Dévote, c'est fin janvier.": "3c4be21148.mp3", "Le 15 août, c'est la mi-août.": "6e65a72308.mp3", "Je pars début mai.": "94f364cc99.mp3", "le sens de la vie": "a494a04a3b.mp3", "Je sens le sapin.": "235a514f9d.mp3", "le bon sens": "6edcad483f.mp3", "Tu sens le chocolat ?": "5078a1869c.mp3", "les cinq sens": "1cece17a21.mp3", "Je sens le froid.": "82e733a059.mp3", "Pipou est un lutin.": "b58cb54f53.mp3", "Pipou arrive à Monaco début décembre.": "1f4af2f177.mp3", "Un vieux gnome lui donne un conseil.": "58d0b9fb56.mp3", "Elle lui donne une étoile de mer.": "08bcfc4ba2.mp3", "Bonnes fêtes !": "ee974f0200.mp3", "Meilleurs vœux !": "deafa4f361.mp3", "Le grand dîner du 24 décembre au soir, c'est le réveillon.": "d343e40b57.mp3", "On se fait la bise sur les joues.": "52dd4a4583.mp3", "À Monaco, avec le froid, les enfants ont les joues toutes roses.": "a5730862a1.mp3", "Dans la vitrine de la boulangerie, il y a une jolie crèche avec des santons.": "f736a834d5.mp3", "Le Père Noël a beaucoup de lutins pour l'aider.": "42c82606a1.mp3", "Dans le jardin, il y a un petit gnome avec un bonnet rouge.": "4930ea0f72.mp3", "Mmm, ça sent bon le pain d'épices !": "9dc9512a07.mp3", "Pour moi, le vrai sens de Noël, c'est d'être en famille.": "cc8c3d4c4a.mp3", "la crèche": "03c09d6191.mp3", "Chaque année, on installe la crèche début décembre.": "2d951a4b48.mp3", "Le matin, le papa dépose le bébé à la crèche.": "9f418b4614.mp3", "le lutin": "a1c784e00e.mp3", "Les lutins du Père Noël fabriquent les jouets.": "477178d7b3.mp3", "le gnome": "1f34b9c3a7.mp3", "Un vieux gnome à la longue barbe blanche dort sous le sapin.": "30929b3e1d.mp3", "les joues": "34dbeae46c.mp3", "Avec le froid, les enfants ont les joues toutes roses.": "fb88121fb2.mp3", "le sapin": "922fe9509f.mp3", "Ça sent bon le sapin dans le salon !": "9c7073f8d3.mp3", "les illuminations": "d963a02134.mp3", "Ce soir, on va voir les illuminations de Monte-Carlo.": "84048877fe.mp3", "le marché de Noël": "4a387617f1.mp3", "Au marché de Noël, on boit un chocolat chaud.": "f1325b4e26.mp3", "la bûche de Noël": "5d41803788.mp3", "Le soir du réveillon, on mange une bûche au chocolat.": "56b8e1d291.mp3", "la hotte": "614b069785.mp3", "Le Père Noël porte les cadeaux dans sa hotte.": "4add42e7fd.mp3", "Devant le Casino de Monte-Carlo, les palmiers sont habillés de lumières.": "a393845424.mp3", "Sur le port, le village de Noël ouvre début décembre et ferme début janvier.": "6816edbd78.mp3", "À Nice, la place Masséna devient rose et blanche, comme dans un conte de fées.": "dae9f296f2.mp3", "À Paris, les illuminations des Champs-Élysées s'allument fin novembre.": "f7b2a764a0.mp3", "Aux Galeries Lafayette, un sapin géant brille sous la grande coupole.": "59b02c3128.mp3", "Je rentre à Rome début janvier.": "2adacd662c.mp3", "Les soldes d'hiver commencent mi-janvier.": "4c9075aa49.mp3", "On se voit fin juin, au bord de la mer ?": "c8a5ba2a6c.mp3", "Début mai, les jardins sont pleins de fleurs.": "f0b58fe726.mp3", "Quel est le vrai sens de Noël ?": "45d0bd46cc.mp3", "Il a beaucoup de bon sens.": "9b0b86e704.mp3", "La vue et l'odorat font partie des cinq sens.": "fdf12effb7.mp3", "Cherchons le sens de la vie.": "09de6ac812.mp3", "Je sens l'odeur des marrons chauds.": "7207f62644.mp3", "Ça sent bon le pain d'épices !": "651a7dde21.mp3", "Tu sens le froid sur tes joues ?": "374d476c88.mp3", "Joyeux Noël !": "8d079cf295.mp3", "Joyeuses fêtes ! Bonnes fêtes !": "e9a7b0f9f3.mp3", "Passe de bonnes fêtes de fin d'année !": "04224e89db.mp3", "Ce soir, on réveillonne en famille.": "41a14bae35.mp3", "Meilleurs vœux ! Bonne année !": "ddff4ed7cb.mp3", "Ça sent Noël !": "ec95bad137.mp3", "Début décembre, les enfants ouvrent une petite fenêtre chaque jour, jusqu'au 24.": "095cc7a68b.mp3", "En Provence, la crèche a des santons : le berger, le boulanger, la poissonnière… tout le village !": "5f5e15d28c.mp3", "Le soir du 24 décembre, en Provence, on sert treize desserts : nougat, dattes, fruits secs…": "74b0f8b9dd.mp3", "À Monaco, on prépare le Pan de Natale, un pain rond de Noël, béni après la messe de minuit.": "a5cac9a02a.mp3", "Début janvier, on partage la galette des rois. Qui trouve la fève devient le roi !": "e39e150b42.mp3", "Il était une fois, tout au nord, un petit lutin qui s'appelait Pipou. Il avait un bonnet vert, des oreilles pointues et des joues rondes comme deux pommes.": "6d67fbe142.mp3", "Fin novembre, le Père Noël l'a appelé : « Pipou, mon sapin n'a pas d'étoile. Va me chercher la plus belle étoile du monde ! » Pipou a mis son écharpe et il est parti sur le dos d'une mouette.": "aa0f12dcab.mp3", "Ils ont volé au-dessus de Paris. Sur les Champs-Élysées, des milliers de lumières brillaient dans les arbres. « C'est magnifique, a dit Pipou, mais ce ne sont pas des étoiles… »": "6e785a6503.mp3", "Début décembre, la mouette s'est posée à Monaco, sur le port. Il y avait des petits chalets, un manège et une odeur de chocolat chaud. « Mmm… je sens que je vais aimer cet endroit ! » a dit Pipou.": "1c70f56868.mp3", "Dans un jardin, il a rencontré un vieux gnome à la longue barbe blanche. « Une étoile ? a dit le gnome. Cherche près de la mer. Les plus belles étoiles se cachent là où on ne les attend pas. »": "a73d049b1c.mp3", "Sur la plage, il faisait froid et Pipou avait les joues toutes rouges. Une petite fille l'a vu. Elle l'a pris dans ses mains, bien au chaud, et elle a dit : « Regarde ce que j'ai trouvé dans le sable ! » C'était une petite étoile de mer.": "daf0c1d538.mp3", "« Je te la donne, pour ton sapin », a dit la petite fille. Cette nuit-là, Pipou a dormi dans sa crèche, entre l'âne et le bœuf, tout content.": "73e86cc165.mp3", "Mi-décembre, Pipou est rentré chez le Père Noël. Il a posé l'étoile de mer tout en haut du sapin. Le Père Noël a souri : « Bravo, Pipou ! Tu as trouvé le vrai sens de Noël : on donne, on partage… et le cœur brille comme une étoile. »": "10dcd72938.mp3", "Je sens que le sens de Noël, c'est le partage.": "290bcf5136.mp3", "début décembre, mi-décembre, fin décembre": "79270e4e37.mp3", "le sens": "8eda9bc64e.mp3", "je sens": "b1b56b24ad.mp3"};const DATA={"ex1": [["Le 2 décembre : on installe la crèche ___ décembre.", ["début", "mi-", "fin"], 0, "On installe la crèche début décembre.", "Si allestisce il presepe a inizio dicembre."], ["Le 14 janvier : les soldes commencent ___ janvier.", ["début", "mi-", "fin"], 1, "Les soldes commencent mi-janvier.", "I saldi cominciano a metà gennaio."], ["Le 30 juin : on part à la mer ___ juin.", ["début", "mi-", "fin"], 2, "On part à la mer fin juin.", "Partiamo per il mare a fine giugno."], ["Le 27 janvier, c'est la Sainte-Dévote à Monaco : c'est ___ janvier.", ["début", "mi-", "fin"], 2, "La Sainte-Dévote, c'est fin janvier.", "Santa Devota è a fine gennaio."], ["Le 15 août, c'est ___.", ["la mi-août", "le mi-août", "la mi août"], 0, "Le 15 août, c'est la mi-août.", "Il 15 agosto è metà agosto (Ferragosto)."], ["Je pars ___ mai.", ["au début mai", "début mai", "à début mai"], 1, "Je pars début mai.", "Parto a inizio maggio."]], "ex2": [["le sens de la vie", "son"], ["Je sens le sapin.", "muet"], ["le bon sens", "son"], ["Tu sens le chocolat ?", "muet"], ["les cinq sens", "son"], ["Je sens le froid.", "muet"]], "ex3": [["la crèche de Noël", "il presepe", "c-creche"], ["la crèche des bébés", "l'asilo nido", "c-creche2"], ["le lutin", "il folletto", "c-lutin"], ["le gnome", "lo gnomo", "c-gnome"], ["les joues", "le guance", "c-joues"], ["la bûche", "il tronchetto", "c-buche"], ["la hotte", "la gerla", "c-hotte"]], "ex3o": [3, 0, 5, 1, 6, 2, 4], "ex4": [["À Monaco, avec le froid, les enfants ont les ", " toutes roses.", ["joues"], "guance", "c-joues"], ["Dans la vitrine de la boulangerie, il y a une jolie ", " avec des santons.", ["crèche"], "presepe", "c-creche"], ["Le Père Noël a beaucoup de ", " pour l'aider.", ["lutins"], "folletti", "c-lutin"], ["Dans le jardin, il y a un petit ", " avec un bonnet rouge.", ["gnome"], "gnomo", "c-gnome"], ["Mmm, ça ", " bon le pain d'épices !", ["sent"], "sentir", "r-sens"], ["Pour moi, le vrai ", " de Noël, c'est d'être en famille.", ["sens"], "senso", "r-sens"]], "ex5": [["Qui est Pipou ?", ["un gnome", "un lutin", "une mouette"], 1, "Pipou est un lutin."], ["Quand Pipou arrive-t-il à Monaco ?", ["début décembre", "mi-décembre", "fin décembre"], 0, "Pipou arrive à Monaco début décembre."], ["Qui lui donne un conseil dans le jardin ?", ["le Père Noël", "une petite fille", "un vieux gnome"], 2, "Un vieux gnome lui donne un conseil."], ["Qu'est-ce que la petite fille donne à Pipou ?", ["une étoile de mer", "un chocolat chaud", "une écharpe"], 0, "Elle lui donne une étoile de mer."]], "ex6": [["Le 20 décembre, tu dis au revoir à ta boulangère :", ["Bon anniversaire !", "Bonnes fêtes !", "Bonne soirée de Noël !"], 1, "Bonnes fêtes !"], ["Le 3 janvier, tu rencontres une amie :", ["Meilleurs vœux !", "Joyeux Noël !", "Bonnes vacances de Noël !"], 0, "Meilleurs vœux !"], ["Le grand dîner du 24 ou du 31 décembre au soir, c'est…", ["le réveil", "la veille", "le réveillon"], 2, "Le grand dîner du 24 décembre au soir, c'est le réveillon."], ["En France, pour se dire bonjour, on se fait la bise sur…", ["les jouets", "les joues", "les genoux"], 1, "On se fait la bise sur les joues."]], "story": ["Il était une fois, tout au nord, un petit lutin qui s'appelait Pipou. Il avait un bonnet vert, des oreilles pointues et des joues rondes comme deux pommes.", "Fin novembre, le Père Noël l'a appelé : « Pipou, mon sapin n'a pas d'étoile. Va me chercher la plus belle étoile du monde ! » Pipou a mis son écharpe et il est parti sur le dos d'une mouette.", "Ils ont volé au-dessus de Paris. Sur les Champs-Élysées, des milliers de lumières brillaient dans les arbres. « C'est magnifique, a dit Pipou, mais ce ne sont pas des étoiles… »", "Début décembre, la mouette s'est posée à Monaco, sur le port. Il y avait des petits chalets, un manège et une odeur de chocolat chaud. « Mmm… je sens que je vais aimer cet endroit ! » a dit Pipou.", "Dans un jardin, il a rencontré un vieux gnome à la longue barbe blanche. « Une étoile ? a dit le gnome. Cherche près de la mer. Les plus belles étoiles se cachent là où on ne les attend pas. »", "Sur la plage, il faisait froid et Pipou avait les joues toutes rouges. Une petite fille l'a vu. Elle l'a pris dans ses mains, bien au chaud, et elle a dit : « Regarde ce que j'ai trouvé dans le sable ! » C'était une petite étoile de mer.", "« Je te la donne, pour ton sapin », a dit la petite fille. Cette nuit-là, Pipou a dormi dans sa crèche, entre l'âne et le bœuf, tout content.", "Mi-décembre, Pipou est rentré chez le Père Noël. Il a posé l'étoile de mer tout en haut du sapin. Le Père Noël a souri : « Bravo, Pipou ! Tu as trouvé le vrai sens de Noël : on donne, on partage… et le cœur brille comme une étoile. »"]};</script>
+<script>(function(){
+const KEY="rita-noel-v1";
+let S={items:{},prod:"",tri:{},match:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const sy=["★","❄","✦","★","❄","✦","★"];
+ for(let i=0;i<7;i++){const s=document.createElement("span");s.className="star";s.textContent=sy[i];
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*45;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";if(i%3===1)s.style.color="#bfe3f5";document.body.appendChild(s);setTimeout(()=>s.remove(),1400);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+
+/* ---- audio ---- */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name));if(v){VOICE=v;return;}}VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+const akey=t=>t.replace(/\s+/g," ").trim();
+function stop(){if(CUR){CUR.onended=null;CUR.pause();CUR=null;}if("speechSynthesis" in window)speechSynthesis.cancel();$$(".say.on").forEach(b=>b.classList.remove("on"));}
+function speak(t,btn,onend){const f=AUDIO[akey(t)];stop();
+ const end=()=>{if(btn)btn.classList.remove("on");if(onend)onend();};
+ if(btn)btn.classList.add("on");
+ if(f){CUR=new Audio("audio/"+f);CUR.onended=end;CUR.onerror=()=>{if(btn)btn.classList.remove("on");};CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window)){end();return;}
+ const u=new SpeechSynthesisUtterance(akey(t));u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.92;u.onend=end;speechSynthesis.speak(u);}
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const t=e.target.closest(".ittog");if(t){const p=t.nextElementSibling;p.classList.toggle("hide");return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+/* toute l'histoire */
+(function(){const b=$("#playall");let playing=false;
+ b.onclick=()=>{if(playing){playing=false;stop();$$(".page").forEach(p=>p.classList.remove("reading"));b.textContent="▶ Écouter toute l'histoire";return;}
+  playing=true;b.textContent="⏸ Arrêter";let i=0;
+  const next=()=>{$$(".page").forEach(p=>p.classList.remove("reading"));if(!playing||i>=DATA.story.length){playing=false;b.textContent="▶ Écouter toute l'histoire";return;}
+   const pg=$("#p"+i);pg.classList.add("reading");pg.scrollIntoView({behavior:"smooth",block:"center"});const t=DATA.story[i];i++;speak(t,null,()=>setTimeout(next,700));};
+  next();};})();
+
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+/* barre d'accents */
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ï","ô","œ","ë","É","À","Ç"];
+let LASTF=null;document.addEventListener("focusin",e=>{if(e.target.matches("input.tin,#prod,#sname"))LASTF=e.target;});
+function accBar(target){const d=document.createElement("div");d.className="acc";
+ ACC.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("mousedown",e=>e.preventDefault());
+  b.onclick=()=>{const el=(typeof target==="function"?target():target);if(!el||el.disabled)return;const s=el.selectionStart??el.value.length,en=el.selectionEnd??el.value.length;
+   el.value=el.value.slice(0,s)+c+el.value.slice(en);el.focus();el.setSelectionRange(s+1,s+1);el.dispatchEvent(new Event("input"));};d.appendChild(b);});
+ return d;}
+
+/* QCM : [texte, options, bonne, phrase complète, (IT)] */
+const RQ={ex5:["p0","p3","p4","p5"],ex6:["r-expr","r-expr","r-expr","c-joues"]};
+function qcm(box,list,prefix,exn,rule){
+ list.forEach((q,i)=>{const [txt,opts,ans,full,itl]=q;const id=prefix+i;const r=Array.isArray(rule)?rule[i]:rule;
+  reg(id,r,txt,full,exn,i+1);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(txt).replace("___",'<span class="gap">&nbsp;</span>')}</p>${itl?`<span class="qit">${esc(itl)}</span>`:""}<div class="opts"></div>`;
+  const o=$(".opts",d);const x=it(id);x.t=x.t||[];
+  const finish=()=>{const g=$(".gap",d);if(g)g.textContent=opts[ans];if(!$(".say",o))o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);}};
+   o.appendChild(b);});
+  if(x.ok)finish();box.appendChild(d);});
+}
+/* tri */
+function triEx(box,bins,items,prefix,exn){
+ box.innerHTML=`<div class="items"></div><div class="bins"></div><p class="tri-msg"></p>`;
+ const iz=$(".items",box),bz=$(".bins",box),msg=$(".tri-msg",box);let sel=null;S.tri[prefix]=S.tri[prefix]||{};
+ bins.forEach(b=>{const e=document.createElement("button");e.className="bin";e.style.background=b[3];e.dataset.b=b[0];
+  e.innerHTML=`<b>${b[1]}</b><small>${b[2]}</small><span class="in"></span>`;
+  e.onclick=()=>{if(sel===null){msg.textContent="Touche d'abord une phrase.";return;}const o=items[sel],id=prefix+sel;
+   if(o[1]===b[0]){S.tri[prefix][sel]=1;save();const t=o[0];place(sel);msg.textContent=`Oui ! « ${t} » → ${b[1]}`;good(id,e);speak(t);}
+   else{bad(id,e,b[1]);msg.textContent="Non… Le nom ou le verbe ?";}};
+  bz.appendChild(e);});
+ items.forEach((o,i)=>{reg(prefix+i,"r-sens",`« ${o[0]} » : on entend le S ?`,bins.find(b=>b[0]===o[1])[1],exn,i+1);
+  const e=document.createElement("button");e.className="item";e.dataset.i=i;e.textContent=o[0];
+  e.onclick=()=>{$$(".item",iz).forEach(x=>x.classList.remove("sel"));e.classList.add("sel");sel=i;};iz.appendChild(e);});
+ function place(i){const el=$(`.item[data-i="${i}"]`,iz);if(el)el.classList.add("done");const inn=$(`.bin[data-b="${items[i][1]}"] .in`,bz);inn.textContent+=(inn.textContent?" · ":"")+items[i][0];sel=null;
+  if(Object.keys(S.tri[prefix]).length===items.length)msg.textContent="Bravo, tout est classé ! 🎄";}
+ Object.keys(S.tri[prefix]).forEach(i=>place(+i));
+}
+/* associations */
+function matchEx(box,L,order,prefix,exn){
+ L.forEach((p,i)=>reg(prefix+i,p[2],p[0]+" → …",p[1],exn,i+1));
+ box.innerHTML='<div class="match"><div class="mcol ml"></div><div class="mcol mr"></div></div>';
+ const ml=$(".ml",box),mr=$(".mr",box);let sel=null;S.match[prefix]=S.match[prefix]||[];
+ L.forEach((p,i)=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.innerHTML=`<b>${esc(p[0])}</b>`;
+  b.onclick=()=>{if(b.classList.contains("done"))return;$$(".mi",ml).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i;speak(p[0]);};ml.appendChild(b);});
+ order.forEach(i=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.textContent=L[i][1];
+  b.onclick=()=>{if(sel===null||b.classList.contains("done"))return;const l=$(`.mi[data-i="${sel}"]`,ml);
+   if(sel===i){done(i);good(prefix+i,b);}else{bad(prefix+sel,l,L[i][1]);b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");}};
+  mr.appendChild(b);});
+ function done(i){if(S.match[prefix].indexOf(i)<0){S.match[prefix].push(i);save();}
+  [$(`.mi[data-i="${i}"]`,ml),$(`.mi[data-i="${i}"]`,mr)].forEach(b=>{b.classList.remove("sel");b.classList.add("done");if(!b.querySelector(".tag"))b.insertAdjacentHTML("afterbegin",`<span class="tag">✓</span>`);});sel=null;}
+ S.match[prefix].forEach(i=>done(i));
+}
+/* mot à écrire */
+function fillEx(box,list,prefix,exn){
+ list.forEach((q,i)=>{const [pre,post,ans,hint,r]=q;const id=prefix+i;const full=pre+ans[0]+post;reg(id,r,pre+"___"+post+" ("+hint+")",ans[0],exn,i+1);const x=it(id);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(pre)}<input class="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(hint)}"> <button class="tok" aria-label="Vérifier">✓</button>${esc(post)} <span class="after"></span></p><span class="hint">(${esc(hint)})</span><span class="msgfb"></span>`;
+  const inp=$("input",d),ok=$(".tok",d),fb=$(".msgfb",d);
+  const bar=accBar(inp);d.appendChild(bar);
+  const fin=()=>{inp.value=ans[0];inp.classList.add("good");inp.disabled=true;ok.remove();bar.remove();$(".after",d).innerHTML=sayBtn(full);fb.textContent="";};
+  const check=()=>{const v=norm(inp.value);if(!v)return;
+   if(ans.some(a=>norm(a)===v)){fin();good(id,inp);speak(full);return;}
+   if(ans.some(a=>noacc(norm(a))===noacc(v))){fb.textContent="Presque ! Vérifie les accents.";return;}
+   inp.classList.add("bad");bad(id,inp,inp.value);
+   fb.innerHTML='Essaie encore… <button class="sol">voir la réponse</button>';$(".sol",fb).onclick=()=>{inp.value=ans[0];check();};};
+  ok.onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});inp.addEventListener("input",()=>inp.classList.remove("bad"));
+  if(x.ok)fin();box.appendChild(d);});
+}
+
+qcm($("#ex1"),DATA.ex1.map(q=>[q[0],q[1],q[2],q[3]]),"d",1,"r-dates");
+triEx($("#ex2"),[["son","On entend le S","[sɑ̃s] · le sens","#8a3fc7"],["muet","Le S est muet","[sɑ̃] · je sens","#1d7a46"]],DATA.ex2,"s",2);
+matchEx($("#ex3"),DATA.ex3,DATA.ex3o,"m",3);
+fillEx($("#ex4"),DATA.ex4,"w",4);
+qcm($("#ex5"),DATA.ex5.map(q=>[q[0],q[1],q[2],q[3]]),"h",5,RQ.ex5);
+qcm($("#ex6"),DATA.ex6.map(q=>[q[0],q[1],q[2],q[3]]),"x",6,RQ.ex6);
+
+/* production */
+(function(){const ta=$("#prod"),wc=$("#wc");ta.value=S.prod||"";
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿœ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot");return n;};count();
+ const sv=()=>{S.prod=ta.value;save();};let t;
+ ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(sv,150);});ta.addEventListener("blur",sv);
+ window.addEventListener("pagehide",sv);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")sv();});
+ ta.parentNode.after(accBar(ta));
+ ["Ma chérie,","Joyeux Noël !","Début décembre, ","J'ai vu un petit lutin…","Ça sent bon le sapin !","Je t'embrasse sur les deux joues.","Bisous, "].forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.onclick=()=>{const v=ta.value;ta.value=v+(v&&!/[\s\n]$/.test(v)?" ":"")+c;ta.focus();ta.dispatchEvent(new Event("input"));};$("#chips").appendChild(b);});
+})();
+
+/* à revoir */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+const RT={"r-dates":"Début, mi-, fin + le mois","r-sens":"Le sens [sɑ̃s] / je sens [sɑ̃]","r-expr":"Pour souhaiter de bonnes fêtes","r-story":"L'histoire de Pipou"};
+function ruleTitle(r){if(RT[r])return RT[r];const t=document.getElementById(r);if(!t)return r;
+ if(t.classList.contains("card"))return "Carte : "+t.querySelector(".bw").textContent.replace(/\s+/g," ").trim();
+ if(t.classList.contains("page"))return "L'histoire de Pipou (paragraphe "+(+r.slice(1)+1)+")";return r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici. 🎄</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b><br><small>→ ${esc(ruleTitle(r.rule))}</small></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.r);if(!t)return;
+  if(t.classList.contains("card")&&!t.classList.contains("flip"))t.classList.add("flip");
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+/* envoi */
+function rapport(name){return ordered().filter(id=>S.items[id]&&S.items[id].wrong).map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse écrite)";
+  return "• Exercice "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});}
+(function(){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Tu peux les renvoyer si tu as refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Rita";const lines=rapport(name);const prod=($("#prod").value||"").trim();const nw=prod?(prod.match(/[\wÀ-ÿœ'’-]+/g)||[]).length:0;
+  const body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : Noël sur la Côte d'Azur (début / mi- / fin, la crèche, le lutin, le gnome, les joues, le sens / je sens)\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir 🎄")+"\n\n=== PRODUCTION ÉCRITE · Une petite carte de Noël pour Maya ===\n"+(prod?("("+nw+" mots)\n\n"+prod):"(pas encore écrite)")+"\n\n"+name;
+  const subject="Résultats de "+name+" · Noël sur la Côte d'Azur";
+  const copied=()=>{st.className="st ok";st.textContent="Ta messagerie s'ouvre avec le message déjà écrit : appuie sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, colle-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};})();
+(function(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuie encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ const p=S.prod;S={items:{},prod:p,tri:{},match:{}};save();location.reload();};})();
+$("#printbtn").onclick=()=>{$$(".it.hide").forEach(p=>p.dataset.h=1);window.print();};
+upd();
+
+/* neige */
+(function(){const c=$("#snow"),x=c.getContext("2d");let W,H,F=[];
+ const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;};rs();addEventListener("resize",rs);
+ const n=Math.min(90,Math.round(innerWidth/12));
+ for(let i=0;i<n;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.3+Math.random()*.9,d:Math.random()*6});
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ (function loop(t){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.85)";
+  F.forEach(f=>{x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();if(!reduce){f.y+=f.s;f.x+=Math.sin((t/1500)+f.d)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}}});
+  if(!reduce)requestAnimationFrame(loop);})(0);})();
+})();
+</script>
+</body>
+</html>
