@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Annamaria · Leçon du 3 décembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>:root{--sans:Outfit;--disp:Outfit;--serif:Lora;--ink:#2c2a3a;--muted:#6b6878;--deep:#3a2d6b;
+--a1:#f2b705;--a1d:#b88400;--a1l:#fff3c4;--a2:#14b8a6;--a2d:#0d8a7c;--a2l:#d5f5f0;--a3:#ff7a59;--a3d:#d8512f;--a3l:#ffe4dc;
+--a4:#8b6fd6;--a4d:#6447b8;--a4l:#ece6fb;--a5:#3aa0e8;--a5d:#1f73b5;--a5l:#dff0fc;--line:#ece4d4;--paper:#fffdf7;
+--bg:linear-gradient(160deg,#fff3c4 0%,#fff8e8 40%,#dff6f1 100%)}
+
+.printbox{margin:28px 26px 0;padding:16px 18px;border-radius:18px;background:#fff;border:2px dashed var(--a1);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.printbox p{margin:0;font-size:14.5px;color:var(--muted);flex:1 1 220px}
+@media print{
+ @page{size:A4;margin:10mm 11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html{scroll-behavior:auto}
+ body{background:#fff!important}
+ .brand,.paper,.fai-sign{zoom:.68}
+ .score,.toc,.exzone,.printbox,.say,.play,.turn,.tap,.credits,#carte,.tabs,.daynav,.dayex,.recinfo,.intro .tip,.intro .who3,.hero .credit,.sechead .credit,.dayhead .credit,.ccr,.pcap{display:none!important}
+ .brand{padding:0}.brand img{width:70px;height:70px}
+ .paper{box-shadow:none!important;margin:0!important;max-width:none;border-radius:0;background:#fff}
+ .hero{height:170px;padding:14px}.hero h1{font-size:32px}
+ .intro{padding:10px 8px 0}
+ .sec{margin:14px 0 0!important;box-shadow:none;border:1.5px solid var(--line);border-radius:16px}
+ .sechead,.dayhead{height:90px!important;padding:10px}
+ .dayhead{margin:16px 0 0!important;box-shadow:none!important}
+ .lab{padding:6px 12px 6px 6px}.num,.dnum{width:38px;height:38px}
+ .secbody{padding:12px 12px}
+ .lead{margin:0 0 10px}
+ .box{break-inside:auto;padding:12px 14px;margin:0 0 12px}
+ .box h3,.lab,.dayhead,h2,h3,h4{break-after:avoid}
+ .ex,.card,.step,.two>div,.three>div,.pair,.spell>div,.qq>div,.step,.irr div,.conjt div,.formula,.tip{break-inside:avoid}
+ .exs{gap:5px}.ex{padding:5px 10px;box-shadow:none}
+ .cards{grid-template-columns:1fr 1fr 1fr!important;gap:8px}
+ .card{height:auto!important;perspective:none}
+ .card .inner{transform:none!important;height:auto;display:flex;flex-direction:column}
+ .face{position:relative!important;inset:auto;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none!important}
+ .front{border-radius:12px 12px 0 0;border-bottom:0}.front .ph{height:95px!important;flex:none!important}.fw{display:none!important}
+ .back{transform:none!important;border-radius:0 0 12px 12px;padding:8px!important;gap:4px!important;background:#fff!important;color:var(--ink)!important;border:2px solid var(--a1l);border-top:0}
+ .back .cat{background:var(--a1l)}.back .note{background:var(--a2l)!important;color:var(--ink)}.back .bw{color:var(--deep)}.back .bex{border:1px solid var(--line)}
+ .day{display:block!important;animation:none!important;opacity:1!important}
+ .daybody{margin:0!important;padding:8px 0 0!important}
+ .mood{margin:0 0 4px}
+ .timeline{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;padding-left:0!important;margin-top:6px}
+ .timeline:before,.step:before{display:none}
+ .step{margin:0!important}
+ .when{margin-bottom:3px}
+ .pcard{height:auto!important;perspective:none}
+ .pcard .inner{transform:none!important;height:auto}
+ .pf{position:relative!important;height:105px!important;inset:auto;box-shadow:none!important;border-radius:12px 12px 0 0}
+ .pf .cap{padding:20px 12px 8px}.pf h3{font-size:18px}.pf p{display:none}
+ .pb{position:relative!important;inset:auto;transform:none!important;overflow:visible;border-radius:0 0 12px 12px;box-shadow:none!important;padding:10px 12px!important;gap:5px!important}
+ .pb h4{display:none}
+ .fai-sign{padding:10px 0 0;break-before:avoid}.fai-sign img{max-width:220px}
+ a{color:inherit;text-decoration:none}
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans),system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;background:var(--bg) fixed}
+.brand{max-width:980px;margin:0 auto;padding:14px 22px 0;display:flex;justify-content:flex-start}
+.brand img{width:92px;height:92px;display:block}
+.paper{max-width:980px;margin:10px auto 40px;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(20,60,70,.16)}
+b.k{color:var(--a1d);font-weight:700}
+.hero{position:relative;height:340px;background-size:cover;background-position:center 55%;display:flex;align-items:flex-end;padding:26px}
+.htag{position:absolute;top:20px;left:22px;background:#fff;color:var(--deep);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.htitle{background:rgba(255,255,255,.93);border-radius:20px;padding:16px 22px;max-width:600px;box-shadow:0 8px 24px rgba(0,0,0,.15);border-left:6px solid var(--a1)}
+.hdate{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--a2d);font-weight:700}
+.hero h1{margin:2px 0 4px;font-family:var(--disp);font-size:38px;line-height:1.12;color:var(--deep);font-weight:700}
+.hsub{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.credit{position:absolute;right:14px;bottom:10px;color:#fff;font-size:11px;text-shadow:0 1px 3px #000;opacity:.9}
+.rainbow{height:6px;background:linear-gradient(90deg,var(--a1),var(--a3),var(--a2),var(--a4),var(--a1))}
+.intro{padding:22px 34px 6px}
+.intro p{margin:0 0 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{text-decoration:none;font-size:13px;padding:6px 13px;border-radius:30px;background:#fff;border:1.5px solid var(--line);color:var(--deep);font-weight:600}
+.toc a.go{background:var(--a1);border-color:var(--a1);color:#fff}
+.sec{margin:26px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(20,60,70,.07)}
+.sechead{position:relative;height:200px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px}
+.sechead .credit{top:8px;bottom:auto}
+.lab{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.lab h2{margin:0;font-family:var(--disp);font-size:21px;line-height:1.2;color:var(--deep)}
+.lab p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:var(--a1)}
+.c2 .num{background:var(--a2)}.c3 .num{background:var(--a3)}.c4 .num{background:var(--a4)}
+.secbody{padding:22px 24px 26px}
+.lead{margin:0 0 16px;font-size:16.5px}
+.box{border-radius:18px;padding:16px 18px;margin:0 0 18px;border:2px solid var(--a1l);background:#fcfffe}
+.c2 .box{border-color:var(--a2l);background:#fffdf6}.c3 .box{border-color:var(--a3l);background:#fbfdff}.c4 .box{border-color:var(--a4l);background:#fffbfa}
+.box h3{margin:0 0 10px;font-size:17.5px;color:var(--deep);font-family:var(--disp)}
+.box ul{margin:0 0 10px;padding-left:20px}
+.box.nest{background:var(--a3l);border:0;border-left:6px solid var(--a3)}
+.box.gold{background:linear-gradient(135deg,var(--a2l),#fff);border:2px solid var(--a2)}
+.two,.three{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px}
+.three{grid-template-columns:repeat(3,1fr)}
+.two>div,.three>div{background:#fff;border-radius:14px;padding:12px 14px;border:1.5px solid var(--line)}
+.two p,.three p{margin:2px 0}
+.mini{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--a1d);margin:0 0 4px!important;text-transform:uppercase}
+.c2 .mini{color:var(--a2d)}.c3 .mini{color:var(--a3d)}.c4 .mini{color:var(--a4d)}
+i.t,.two i,.three i{font-family:var(--serif);color:var(--muted)}
+.tip{background:var(--a2l);border-radius:12px;padding:9px 13px;margin:10px 0 0;font-size:14.5px}
+.formula{background:#fff;border:1.5px dashed var(--a1);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+.formula span{display:inline-block;background:var(--a1);color:#fff;border-radius:20px;padding:0 10px;font-weight:700;margin:1px 0}
+.formula span.y{background:var(--a2)}.formula span.b{background:var(--a3)}.formula span.p{background:var(--a4)}
+.exs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ex{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.ex p{margin:0}.ex .fr{font-family:var(--serif);font-size:16.5px}.ex .it,.bex .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.ex .it b.k,.bex .it b.k{color:inherit}
+.say{flex:none;border:0;background:var(--a1l);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;transition:transform .15s}
+.say:active,.say.on{transform:scale(1.15);background:var(--a2l)}
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:6px}
+.card{perspective:1100px;height:320px;cursor:pointer;outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.25,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(20,60,70,.16)}
+.front{background:#fff;display:flex;flex-direction:column;border:3px solid var(--a1l)}
+.front .ph{flex:1;background-size:cover;background-position:center;position:relative}
+.fw{padding:11px 12px 13px;text-align:center}
+.fw .w{display:block;font-weight:700;font-size:18px;line-height:1.25;color:var(--deep)}
+.fw .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.turn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-weight:700;color:var(--deep);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.back{transform:rotateY(180deg);padding:15px 14px;display:flex;flex-direction:column;gap:6px;color:#fff;background:linear-gradient(150deg,var(--a1d),var(--a1))}
+.k2 .back{background:linear-gradient(150deg,var(--a2d),var(--a2))}.k3 .back{background:linear-gradient(150deg,var(--a3d),var(--a3))}.k4 .back{background:linear-gradient(150deg,var(--a4d),var(--a4))}
+.k2 .front{border-color:var(--a2l)}.k3 .front{border-color:var(--a3l)}.k4 .front{border-color:var(--a4l)}
+.bw{font-weight:700;font-size:18.5px;line-height:1.2}
+.cat{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.25);border-radius:20px;padding:1px 9px;font-size:11.5px;letter-spacing:.05em}
+.tr{font-family:var(--serif);font-style:italic;font-size:15px;opacity:.97}
+.bex{display:flex;gap:8px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:12px;padding:8px 9px;margin-top:2px}
+.bex p{margin:0}.bex .fr{font-family:var(--serif);font-size:14.5px}.bex .it{font-size:13px}
+.bex .say{width:30px;height:30px;font-size:13px}
+.note{margin:auto 0 0;font-size:12.5px;background:rgba(0,0,0,.15);border-radius:10px;padding:6px 9px;line-height:1.4}
+.pcap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 5px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:10.5px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+/* exercices */
+.exzone{margin-top:34px;padding:10px 0 30px;background:linear-gradient(180deg,var(--a1l),rgba(255,255,255,0))}
+.exintro{text-align:center;padding:18px 20px 0}
+.exintro h2{margin:0;font-size:30px;color:var(--deep);font-family:var(--disp)}
+.exintro p{margin:4px 0 0;color:var(--muted)}
+.exo{margin:24px 26px 0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 18px rgba(20,60,70,.08)}
+.exhead{display:flex;flex-direction:column;color:#fff}
+.exph{height:130px;background-size:cover;background-position:center}
+.ext{display:flex;gap:14px;align-items:center;padding:14px 20px;background:linear-gradient(120deg,var(--a1d),var(--a1))}
+.x2 .ext{background:linear-gradient(120deg,var(--a2d),var(--a2))}.x3 .ext{background:linear-gradient(120deg,var(--a3d),var(--a3))}.x4 .ext{background:linear-gradient(120deg,var(--a4d),var(--a4))}.x5 .ext{background:linear-gradient(120deg,var(--deep),var(--a3d))}
+.exn{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:24px;font-weight:700}
+.ety{margin:0;font-size:11.5px;letter-spacing:.16em;opacity:.92;text-transform:uppercase}
+.exhead h3{margin:0;font-size:18px;line-height:1.3}
+.eit{margin:0;font-family:var(--serif);font-style:italic;opacity:.94;font-size:14px}
+.exbody{padding:18px 20px 22px}
+.q{padding:12px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.qt{margin:0 0 8px;font-family:var(--serif);font-size:17px}
+.qt .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--a1l);text-align:center;color:var(--a1d);font-weight:700;font-family:var(--sans)}
+.qit{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin:-4px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid var(--line);background:#fff;border-radius:30px;padding:6px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--deep)}
+.opt.long{border-radius:14px;text-align:left;font-family:var(--serif);font-size:15.5px;width:100%}
+.opt.good{background:#dff5ee;border-color:#2fb98f;color:#13704f;font-weight:600}
+.opt.bad{background:#fde5df;border-color:#ec8a74;color:#b4442b;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a1l);color:var(--deep);font-size:12px;font-weight:700;margin-right:6px;font-family:var(--sans);vertical-align:2px}
+.match{display:grid;grid-template-columns:1fr 1.3fr;gap:10px 16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.mi.sel{border-color:var(--a3);background:var(--a3l)}
+.mi.done{border-color:#2fb98f;background:#e5f7f1;cursor:default}
+.mi .tag{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#2fb98f;color:#fff;font-size:12px;text-align:center;margin-right:6px}
+.blank{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.blank input,.tin{font:inherit;font-size:15px;border:2px solid var(--a1l);border-radius:10px;padding:2px 7px;width:130px;background:#fff;color:var(--deep)}
+.blank button,.tok{border:0;background:var(--a1);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700}
+.blank.bad input,.tin.bad{border-color:#ec8a74;background:#fde5df}
+.tin.good{border-color:#2fb98f;background:#e5f7f1;color:#13704f;font-weight:600}
+.hint{font-size:12.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.msgfb{font-size:12.5px;color:#b4442b;display:block}
+.sol{border:0;background:none;color:var(--a4d);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+.filled{color:#13704f;font-weight:700;background:#e5f7f1;border-radius:6px;padding:0 5px}
+.ord{padding:12px 0;border-bottom:1px dashed var(--line)}
+.line{min-height:46px;border:2px dashed var(--a1l);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;background:#fbfffe}
+.line.good{border:2px solid #2fb98f;background:#e5f7f1}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer;background:var(--a2l);color:var(--deep);font-weight:600;box-shadow:0 2px 0 var(--a2)}
+.line .tile{background:#fff;box-shadow:0 2px 0 var(--line)}
+.tile.used{visibility:hidden}
+.small{font-size:13px;border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline}
+.items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.item{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 13px;font:inherit;font-size:15px;cursor:pointer}
+.item.sel{border-color:var(--a3);background:var(--a3l);transform:translateY(-2px)}
+.item.done{display:none}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{border:0;border-radius:18px 18px 12px 12px;padding:14px 8px 12px;color:#fff;cursor:pointer;font:inherit;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bin b{font-size:17px;line-height:1.2}.bin small{font-size:12.5px;opacity:.95}
+.bin .lid{width:70%;height:8px;border-radius:6px;background:rgba(0,0,0,.18);margin-bottom:8px}
+.bin .in{font-size:13px;margin-top:6px;line-height:1.35}
+.tri-msg{min-height:26px;margin-top:12px;font-family:var(--serif);font-style:italic;color:var(--deep);text-align:center}
+.sujet{background:var(--a3l);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.sujet p{margin:0 0 6px}.sujet .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips span{background:var(--a1l);border-radius:20px;padding:4px 11px;font-size:13.5px;color:var(--deep)}
+.prompt{background:var(--a2l);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.prompt ul{margin:6px 0 0;padding-left:20px}.prompt li{margin:3px 0;font-size:14.5px}
+.plan{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.plan>div{display:flex;gap:10px;align-items:flex-start;background:#f7fbfb;border-radius:14px;padding:10px 12px}
+.plan p{margin:0;font-size:14.5px}.plan i{font-family:var(--serif);color:var(--muted)}
+.pn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.defi{border:2px dashed var(--a2);border-radius:14px;padding:8px 12px;background:var(--a2l);font-size:14.5px}
+textarea{width:100%;min-height:610px;border:2px solid var(--a1l);border-radius:16px;font:16px/30px var(--serif);color:var(--ink);padding:8px 14px;background:#fff repeating-linear-gradient(#fff 0 29px,var(--a1l) 29px 30px);background-attachment:local;resize:vertical}
+.prodbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+#wc{font-size:13px;color:var(--muted)}
+.btn{border:0;background:linear-gradient(120deg,var(--a1d),var(--a1));color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:30px;cursor:pointer;box-shadow:0 6px 14px rgba(20,120,110,.25)}
+.btn.ghost{background:#fff;color:var(--muted);border:1.5px solid #ddd;box-shadow:none;font-weight:500;font-size:14px;margin-top:14px}
+.copyhelp{display:none;color:#13704f;font-size:14px;margin:8px 0 0}.copyhelp.on{display:block}
+.send{margin-top:18px;padding:16px;border-radius:16px;background:var(--a1l);border:1.5px solid var(--line)}
+.send h4{margin:0 0 4px;color:var(--deep);font-size:17px}
+.send p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.send label{display:block;font-size:14px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.send input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+.send .btn{width:100%}
+.send .st{margin:10px 0 0;font-size:14px;font-weight:700}
+.send .st.ok{color:#13704f}.send .st.ko{color:#b3261e}
+#revlist a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--a2l);border:1.5px solid var(--a2);border-radius:14px;padding:9px 12px;margin-bottom:8px}
+#revlist a b{color:var(--a4d)}
+#revlist a span.ar{margin-left:auto;color:var(--a4d);font-weight:700}
+#revlist .ok{color:var(--muted);font-style:italic}
+.score{position:fixed;top:12px;right:12px;z-index:50;background:rgba(255,255,255,.97);border-radius:30px;padding:6px 14px;box-shadow:0 6px 18px rgba(20,60,70,.22);display:flex;align-items:center;gap:6px;font-weight:700;color:var(--deep)}
+.score b{font-size:19px}.score small{color:var(--muted)}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.star{position:fixed;pointer-events:none;z-index:60;font-size:18px;color:#f2b628;animation:fly 1s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg)}}
+.flash{animation:flash 1.4s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--a2)}100%{box-shadow:none}}
+.credits{font-size:11.5px;color:var(--muted);padding:8px 26px}.credits summary{cursor:pointer}.credits ul{padding-left:18px;margin:6px 0}.credits li{margin:2px 0}.credits a{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fai-sign{text-align:center;padding:26px 16px 30px}.fai-sign img{width:100%;max-width:300px;height:auto;display:inline-block}
+@media (max-width:680px){
+ .paper{margin:6px 0 0;border-radius:0}
+ .brand{padding:10px 12px 0}.brand img{width:70px;height:70px}
+ .hero{height:270px;padding:16px}.hero h1{font-size:26px}.hsub{font-size:13px}.htitle{padding:12px 16px}
+ .intro{padding:18px 16px 4px}
+ .sec,.exo{margin:18px 10px 0}
+ .secbody{padding:16px 13px 20px}.exbody{padding:14px 13px 18px}
+ .two,.three{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr;gap:10px}
+ .card{height:330px}
+ .fw .w{font-size:15.5px}.bw{font-size:15.5px}.back{padding:11px 10px}
+ .match{grid-template-columns:.9fr 1.1fr;gap:8px}.mi{font-size:13.5px;padding:8px 9px}
+ .lab h2{font-size:18px}
+}
+@media (max-width:480px){.cards{grid-template-columns:1fr}.card{height:300px}.fw .w{font-size:18px}.bw{font-size:18px}.back{padding:15px 14px}}
+
+/* cahier de liaison */
+.cahier{background:#fffef8 repeating-linear-gradient(#fffef8 0 31px,#cfe6f3 31px 32px);border-radius:12px;padding:18px 18px 18px 54px;position:relative;box-shadow:inset 0 0 0 1px #e6efe9,0 6px 16px rgba(0,0,0,.06);font-family:var(--serif);font-size:16.5px;line-height:32px}
+.cahier:before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:#f19a9a}
+.cahier .who{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--a3d);margin-top:6px;line-height:26px}
+.cahier .who.p{color:var(--a4d)}
+.cahier p{margin:0 0 4px}
+.cahier .sig{font-family:"Caveat",cursive;font-size:22px;color:#2b5a9c}
+.cahier .blank input{background:rgba(255,255,255,.9)}
+/* phonétique */
+.mouth{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 16px}
+.step{border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.step .big{font-size:34px;font-weight:800;color:var(--deep);line-height:1.1}
+.step b{color:var(--deep)}.step span{font-size:14px}.step i{font-family:var(--serif);color:var(--muted);font-size:13.5px}
+.s1{background:var(--a3l)}.s2{background:var(--a1l)}.s3{background:var(--a2l)}
+.arrowrow{text-align:center;font-family:var(--serif);font-size:18px;color:var(--deep);margin:4px 0 14px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 6px}
+.pair{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
+.pair .w{display:flex;align-items:center;gap:6px;font-size:16px}
+.pair .w b{font-weight:700}
+.pair .w.y b{color:var(--a1d)}.pair .w.u b{color:var(--a4d)}
+.pair .vs{font-size:12px;color:var(--muted)}
+.pair .say{width:30px;height:30px;font-size:13px}
+.pair small{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:12px;line-height:1.2}
+.spell{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.spell>div{border-radius:16px;padding:12px 14px}
+.spell .sy{background:var(--a1l)}.spell .su{background:var(--a4l)}
+.spell h4{margin:0 0 6px;font-size:16px;color:var(--deep)}
+.spell p{margin:3px 0;font-size:15px}
+/* écoute */
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.play{border:0;background:linear-gradient(135deg,var(--a3d),var(--a3));color:#fff;width:46px;height:46px;border-radius:50%;font-size:19px;cursor:pointer;box-shadow:0 4px 10px rgba(36,112,168,.3)}
+.play.on{transform:scale(1.1)}
+.uou{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.uou .opt{font-size:16px;font-weight:700;min-width:58px}
+.wgap{font-family:var(--serif);font-size:19px;letter-spacing:.02em}
+.wgap u{text-decoration:none;display:inline-block;min-width:30px;border-bottom:2px solid var(--a1);text-align:center;color:var(--a1d);font-weight:700}
+/* enregistrement */
+.rec{display:flex;flex-direction:column;gap:10px}
+.recrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#f7fbfb;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.recrow p{margin:0;flex:1 1 220px;font-family:var(--serif);font-size:16.5px}
+.recrow p i{display:block;font-size:13.5px;color:var(--muted)}
+.rbtn{border:0;border-radius:30px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--a4l);color:var(--a4d)}
+.rbtn.on{background:var(--a4);color:#fff;animation:pulse 1s infinite}
+.rbtn.pl{background:var(--a1l);color:var(--a1d)}
+.rbtn:disabled{opacity:.4;cursor:default}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(240,124,90,.25)}}
+.recinfo{font-size:13.5px;color:var(--muted);font-style:italic}
+.qq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.qq>div{border-radius:18px;padding:14px 16px}
+.qq .qa{background:var(--a1l)}.qq .qb{background:var(--a3l)}
+.qq h4{margin:0 0 4px;font-size:26px;font-family:var(--disp);color:var(--deep)}
+.qq p{margin:3px 0;font-size:15px}
+.qq .sch{font-family:var(--serif);background:#fff;border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.qq .sch b{color:var(--a4d)}
+@media (max-width:680px){.mouth,.spell,.qq{grid-template-columns:1fr}.cahier{padding:14px 10px 14px 40px;font-size:15.5px}.cahier:before{left:28px}}
+
+/* === 3 décembre : ajouts === */
+.c5 .num{background:var(--a5)}.c5 .box{border-color:var(--a5l)}.c5 .mini{color:var(--a5d)}
+.k5 .back{background:linear-gradient(150deg,var(--a5d),var(--a5))}.k5 .front{border-color:var(--a5l)}
+.k1 .back{background:linear-gradient(150deg,#a87800,#e0a800)}
+.c1 .num{background:var(--a1d)}
+.btn{background:linear-gradient(120deg,var(--deep),var(--a4));box-shadow:0 6px 14px rgba(58,45,107,.25)}
+.toc a.go{background:var(--deep);border-color:var(--deep)}
+.hero{background-position:center 50%}
+.htitle{border-left-color:var(--a1)}
+.hdate{color:var(--a3d)}
+.rainbow{background:linear-gradient(90deg,var(--a1),var(--a3),var(--a4),var(--a5),var(--a2))}
+.fw .sub{display:flex;align-items:center;justify-content:center;gap:6px}
+.fw .sub .say{width:28px;height:28px;font-size:12px}
+.fw .sub span{font-size:11.5px;letter-spacing:.04em}
+.ph.emo{display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff 0,var(--a5l) 45%,var(--a2l) 100%)}
+.k5:nth-child(2n) .ph.emo{background:radial-gradient(circle at 30% 25%,#fff 0,var(--a1l) 45%,var(--a3l) 100%)}
+.k5:nth-child(3n) .ph.emo{background:radial-gradient(circle at 30% 25%,#fff 0,var(--a4l) 45%,var(--a5l) 100%)}
+.ph.emo span{font-size:86px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
+.note{background:rgba(255,255,255,.2)}
+.gbox{background:#fff!important;border:2px solid var(--a4l)!important;border-top:8px solid var(--a4)!important}
+.gbox:nth-of-type(2){border-top-color:var(--a2)!important}
+.gbox:nth-of-type(3){border-top-color:var(--a3)!important}
+.gbox:nth-of-type(4){border-top-color:var(--a5)!important}
+.gbox:nth-of-type(5){border-top-color:var(--a1)!important}
+.gbox h3{font-size:19px}
+.gbox .box.nest{margin:12px 0 0;background:var(--a5l);border-left-color:var(--a5)}
+.gbox .box.nest h3{font-size:16px}
+.gbox .box.nest li{margin:4px 0}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.four>div{border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:3px}
+.four>div:nth-child(1){background:var(--a1l)}.four>div:nth-child(2){background:var(--a2l)}.four>div:nth-child(3){background:var(--a3l)}.four>div:nth-child(4){background:var(--a4l)}
+.four b{color:var(--deep)}.four i{font-family:var(--serif);color:var(--muted);font-size:13.5px}
+.scale{display:flex;align-items:center;gap:0;margin:12px 0 6px;flex-wrap:wrap}
+.scale span{padding:6px 14px;font-weight:700;color:#fff;font-size:14px}
+.scale span:nth-child(1){background:#f6c94a;border-radius:20px 0 0 20px;color:var(--deep)}
+.scale span:nth-child(2){background:var(--a3)}
+.scale span:nth-child(3){background:var(--a3d);border-radius:0 20px 20px 0}
+.scale:after{content:"❤️ de plus en plus fort";font-size:12.5px;color:var(--muted);margin-left:10px;font-family:var(--serif);font-style:italic}
+.conjs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.conjt{border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.conjt h4{margin:0;padding:9px 12px;background:var(--a1l);color:var(--deep);font-size:16px}
+.conjt h4 i{font-family:var(--serif);font-weight:400;color:var(--muted);font-size:13.5px}
+.conjt:nth-child(2) h4{background:var(--a2l)}.conjt:nth-child(3) h4{background:var(--a3l)}
+.cr{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 4px 12px;border-top:1px solid var(--line);font-size:15px}
+.cr .say{width:28px;height:28px;font-size:12px}
+/* téléphone */
+.phone{max-width:560px;margin:0 auto;border-radius:30px;background:#f4efe6;border:8px solid #2c2a3a;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.15)}
+.ptop{display:flex;gap:10px;align-items:center;background:#fff;padding:10px 14px;border-bottom:1px solid #e8e1d4}
+.ptop small{display:block;color:#2fb98f;font-size:12px}
+.pav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a3),var(--a1));color:#fff;display:grid;place-items:center;font-weight:800}
+.chat{padding:14px 12px 16px;display:flex;flex-direction:column;gap:12px;background:#f4efe6 radial-gradient(circle at 10px 10px,rgba(0,0,0,.025) 2px,transparent 2px) 0 0/22px 22px}
+.bub{max-width:88%;padding:10px 13px 9px;border-radius:18px;box-shadow:0 2px 4px rgba(0,0,0,.07);position:relative}
+.bub.m{align-self:flex-start;background:#fff;border-bottom-left-radius:5px}
+.bub.a{align-self:flex-end;background:#dcf5d4;border-bottom-right-radius:5px}
+.bub .qt{font-size:16px;margin:0 0 7px}
+.bub .who{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.bub.m .who{color:var(--a3d)}.bub.a .who{color:#2b8a4b}
+.bub .opts{gap:6px}.bub .opt{padding:5px 12px;font-size:14.5px}
+.bub .qit{margin:6px 0 0;display:none}.bub.done .qit{display:block}
+.bub .time{display:block;text-align:right;font-size:11px;color:#9a948a;margin-top:4px}
+/* conjugaison */
+.cj{padding:12px 0;border-bottom:1px dashed var(--line)}
+.cj:last-child{border-bottom:0}
+.cj .qt{line-height:2.1}
+.cj .vb{display:inline-block;background:var(--a2l);color:var(--a2d);font-weight:700;border-radius:20px;padding:0 10px;font-family:var(--sans);font-size:14px;margin:0 3px}
+.cj .tin{width:170px}
+.cj .tok{margin-left:3px}
+.cj .fb{display:block;font-size:13px;color:#b4442b;min-height:0}
+.cj .qit{margin:2px 0 0}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.acc button{border:1px solid var(--line);background:#fffaf0;border-radius:8px;min-width:30px;height:30px;font-size:16px;cursor:pointer;font-family:var(--sans);color:var(--ink);padding:0 6px}
+.acc button:active{background:var(--a1l)}
+textarea#prod{min-height:390px}
+@media (max-width:680px){.four{grid-template-columns:1fr 1fr}.conjs{grid-template-columns:1fr}.phone{border-width:6px;border-radius:24px}.ph.emo span{font-size:72px}}
+@media print{.phone,.cj,.acc{display:none!important}.conjs{grid-template-columns:1fr 1fr 1fr!important}.conjt,.four>div,.gbox .box.nest{break-inside:avoid}.ph.emo{height:95px!important;flex:none!important}.ph.emo span{font-size:54px}.fw .sub span{display:none}.cr .say{display:none}.scale:after{content:""}}
+</style></head><body>
+<div class="score" id="score"><span>⭐</span><b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+<main class="paper">
+<header class="hero" style="background-image:url(img/hero.jpg)"><div class="htag">Vocabulaire · expressions · grammaire</div>
+<div class="htitle"><p class="hdate">Annamaria · 3 décembre</p><h1>C'est parti !</h1>
+<p class="hsub">s'engager, voyager, cuisiner · aucun, aucune · je veux bien · ce qui</p></div></header><div class="rainbow"></div>
+<div class="intro"><p>Annamaria, voici ta leçon. <b>Retourne les cartes</b> pour découvrir les mots, touche <b>🔊</b> pour écouter, puis fais les exercices. Tes réponses restent enregistrées : tu peux fermer la page et revenir quand tu veux.</p>
+<nav class="toc"><a href="#s1">S&#x27;engager pour les autres</a><a href="#s2">Dans mon sac de voyage</a><a href="#s3">Sorties, achats et loisirs</a><a href="#s4">En cuisine : le clafoutis</a><a href="#s5">Petits mots pour parler</a><a href="#s6">Grammaire</a><a href="#e1" class="go">Exercices ✏️</a></nav></div>
+<section class="sec c2" id="s1"><div class="sechead" style="background-image:url(img/s1.jpg)"><div class="lab"><span class="num">01</span><div><h2>S&#x27;engager pour les autres</h2><p>impegnarsi, mobilitarsi, l&#x27;aiuto, i senzatetto, candidarsi</p></div></div></div><div class="secbody"><p class="lead">Les mots pour parler du bénévolat et de la solidarité.</p><div class="cards"><div class="card k2" tabindex="0" id="r-engager"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_engager.jpg)"></div><div class="fw"><span class="w">s&#x27;engager</span><span class="sub"><button class="say" data-say="s&#x27;engager" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">s&#x27;engager</span><span class="cat">verbe pronominal</span><span class="tr">impegnarsi</span><div class="bex"><button class="say" data-say="Marzia s&#x27;engage dans une association d&#x27;entraide." aria-label="Écouter">🔊</button><div><p class="fr">Marzia <b class='k'>s'engage</b> dans une association d'entraide.</p><p class="it">Marzia <b class='k'>si impegna</b> in un'associazione di mutuo aiuto.</p></div></div><p class="note"><b>s'engager à</b> + infinitif = impegnarsi a… · nous nous <b>engageons</b></p></div></div></div><div class="card k2" tabindex="0" id="r-engage"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_engage.jpg)"></div><div class="fw"><span class="w">être engagé(e)</span><span class="sub"><button class="say" data-say="être engagé" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">être engagé(e)</span><span class="cat">expression</span><span class="tr">essere impegnato/a (in una causa)</span><div class="bex"><button class="say" data-say="C&#x27;est une femme très engagée pour l&#x27;environnement." aria-label="Écouter">🔊</button><div><p class="fr">C'est une femme très <b class='k'>engagée</b> pour l'environnement.</p><p class="it">È una donna molto <b class='k'>impegnata</b> per l'ambiente.</p></div></div><p class="note">« Sono impegnata, non ho tempo » = <b>je suis occupée</b>.</p></div></div></div><div class="card k2" tabindex="0" id="r-mobiliser"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_mobiliser.jpg)"></div><div class="fw"><span class="w">se mobiliser</span><span class="sub"><button class="say" data-say="se mobiliser" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">se mobiliser</span><span class="cat">verbe pronominal</span><span class="tr">mobilitarsi</span><div class="bex"><button class="say" data-say="Tout le quartier s&#x27;est mobilisé pour aider la famille." aria-label="Écouter">🔊</button><div><p class="fr">Tout le quartier <b class='k'>s'est mobilisé</b> pour aider la famille.</p><p class="it">Tutto il quartiere <b class='k'>si è mobilitato</b> per aiutare la famiglia.</p></div></div><p class="note">la mobilisation = la mobilitazione</p></div></div></div><div class="card k2" tabindex="0" id="r-aide"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_aide.jpg)"></div><div class="fw"><span class="w">l&#x27;aide</span><span class="sub"><button class="say" data-say="l&#x27;aide" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">l&#x27;aide</span><span class="cat">nom féminin</span><span class="tr">l&#x27;aiuto</span><div class="bex"><button class="say" data-say="Merci beaucoup pour ton aide !" aria-label="Écouter">🔊</button><div><p class="fr">Merci beaucoup pour ton <b class='k'>aide</b> !</p><p class="it">Grazie mille per il tuo <b class='k'>aiuto</b>!</p></div></div><p class="note">En français, aide est <b>féminin</b> : une aide précieuse.</p></div></div></div><div class="card k2" tabindex="0" id="r-entraide"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_entraide.jpg)"></div><div class="fw"><span class="w">l&#x27;entraide</span><span class="sub"><button class="say" data-say="l&#x27;entraide" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">l&#x27;entraide</span><span class="cat">nom féminin</span><span class="tr">il mutuo aiuto, l&#x27;aiuto reciproco</span><div class="bex"><button class="say" data-say="Dans ce village, l&#x27;entraide entre voisins est très forte." aria-label="Écouter">🔊</button><div><p class="fr">Dans ce village, l'<b class='k'>entraide</b> entre voisins est très forte.</p><p class="it">In questo paese l'<b class='k'>aiuto reciproco</b> tra vicini è molto forte.</p></div></div><p class="note">s'entraider = aiutarsi a vicenda</p></div></div></div><div class="card k2" tabindex="0" id="r-soutien"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_soutien.jpg)"></div><div class="fw"><span class="w">le soutien</span><span class="sub"><button class="say" data-say="le soutien" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">le soutien</span><span class="cat">nom masculin</span><span class="tr">il sostegno, l&#x27;appoggio</span><div class="bex"><button class="say" data-say="Merci pour ton soutien, ça me touche beaucoup." aria-label="Écouter">🔊</button><div><p class="fr">Merci pour ton <b class='k'>soutien</b>, ça me touche beaucoup.</p><p class="it">Grazie per il tuo <b class='k'>sostegno</b>, mi commuove molto.</p></div></div><p class="note">soutenir quelqu'un = sostenere qualcuno</p></div></div></div><div class="card k2" tabindex="0" id="r-sansabri"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_sansabri.jpg)"></div><div class="fw"><span class="w">les sans-abri</span><span class="sub"><button class="say" data-say="les sans-abri" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">les sans-abri</span><span class="cat">nom invariable</span><span class="tr">i senzatetto</span><div class="bex"><button class="say" data-say="L&#x27;hiver, des bénévoles apportent des repas chauds aux sans-abri." aria-label="Écouter">🔊</button><div><p class="fr">L'hiver, des bénévoles apportent des repas chauds aux <b class='k'>sans-abri</b>.</p><p class="it">D'inverno dei volontari portano pasti caldi ai <b class='k'>senzatetto</b>.</p></div></div><p class="note">Invariable : un sans-abri, des <b>sans-abri</b> (sans s).</p></div></div></div><div class="card k2" tabindex="0" id="r-ravitailler"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_ravitailler.jpg)"></div><div class="fw"><span class="w">ravitailler</span><span class="sub"><button class="say" data-say="ravitailler" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">ravitailler</span><span class="cat">verbe</span><span class="tr">rifornire (di viveri, d&#x27;acqua)</span><div class="bex"><button class="say" data-say="Les bénévoles ravitaillent les coureurs pendant le marathon." aria-label="Écouter">🔊</button><div><p class="fr">Les bénévoles <b class='k'>ravitaillent</b> les coureurs pendant le marathon.</p><p class="it">I volontari <b class='k'>riforniscono</b> i corridori durante la maratona.</p></div></div><p class="note">le ravitaillement = il rifornimento</p></div></div></div><div class="card k2" tabindex="0" id="r-temps"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_temps.jpg)"></div><div class="fw"><span class="w">donner de son temps libre</span><span class="sub"><button class="say" data-say="donner de son temps libre" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">donner de son temps libre</span><span class="cat">expression</span><span class="tr">dedicare un po&#x27; del proprio tempo libero</span><div class="bex"><button class="say" data-say="Le samedi, je donne de mon temps libre à une association." aria-label="Écouter">🔊</button><div><p class="fr">Le samedi, je <b class='k'>donne de mon temps libre</b> à une association.</p><p class="it">Il sabato <b class='k'>dedico un po' del mio tempo libero</b> a un'associazione.</p></div></div><p class="note"><b>donner de</b> + possessif = una parte : donner de son temps, de son énergie.</p></div></div></div><div class="card k2" tabindex="0" id="r-postuler"><div class="inner"><div class="face front"><div class="ph emo"><span>📝</span></div><div class="fw"><span class="w">postuler</span><span class="sub"><button class="say" data-say="postuler" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">postuler</span><span class="cat">verbe</span><span class="tr">candidarsi</span><div class="bex"><button class="say" data-say="J&#x27;ai postulé pour être bénévole au festival." aria-label="Écouter">🔊</button><div><p class="fr">J'ai <b class='k'>postulé</b> pour être bénévole au festival.</p><p class="it">Mi sono <b class='k'>candidata</b> per fare la volontaria al festival.</p></div></div><p class="note">postuler <b>à</b> un poste, <b>pour</b> un emploi</p></div></div></div><div class="card k2" tabindex="0" id="r-mineurs"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_mineurs.jpg)"></div><div class="fw"><span class="w">les mineurs</span><span class="sub"><button class="say" data-say="les mineurs" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">les mineurs</span><span class="cat">nom masculin pluriel</span><span class="tr">i minorenni</span><div class="bex"><button class="say" data-say="Les mineurs doivent venir avec un adulte." aria-label="Écouter">🔊</button><div><p class="fr">Les <b class='k'>mineurs</b> doivent venir avec un adulte.</p><p class="it">I <b class='k'>minorenni</b> devono venire con un adulto.</p></div></div><p class="note">un mineur ≠ un majeur. Un mineur, c'est aussi un minatore !</p></div></div></div><div class="card k2" tabindex="0" id="r-renseigner"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_renseigner.jpg)"></div><div class="fw"><span class="w">se renseigner</span><span class="sub"><button class="say" data-say="se renseigner" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">se renseigner</span><span class="cat">verbe pronominal</span><span class="tr">informarsi</span><div class="bex"><button class="say" data-say="Je vais me renseigner sur les horaires du musée." aria-label="Écouter">🔊</button><div><p class="fr">Je vais <b class='k'>me renseigner</b> sur les horaires du musée.</p><p class="it">Mi <b class='k'>informerò</b> sugli orari del museo.</p></div></div><p class="note">se renseigner <b>sur</b> quelque chose · un renseignement = un'informazione</p></div></div></div><div class="card k2" tabindex="0" id="r-environnement"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_environnement.jpg)"></div><div class="fw"><span class="w">l&#x27;environnement</span><span class="sub"><button class="say" data-say="l&#x27;environnement" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">l&#x27;environnement</span><span class="cat">nom masculin</span><span class="tr">l&#x27;ambiente</span><div class="bex"><button class="say" data-say="Paolo fait attention à l&#x27;environnement : il trie ses déchets." aria-label="Écouter">🔊</button><div><p class="fr">Paolo fait attention à l'<b class='k'>environnement</b> : il trie ses déchets.</p><p class="it">Paolo fa attenzione all'<b class='k'>ambiente</b>: fa la raccolta differenziata.</p></div></div><p class="note">Orthographe : enviro<b>nn</b>ement, avec deux n.</p></div></div></div></div></div></section><section class="sec c1" id="s2"><div class="sechead" style="background-image:url(img/s2.jpg)"><div class="lab"><span class="num">02</span><div><h2>Dans mon sac de voyage</h2><p>la borraccia, il kit da toilette, lo spazzolino, il dentifricio</p></div></div></div><div class="secbody"><p class="lead">Pour préparer la valise du voyage à Paris.</p><div class="cards"><div class="card k1" tabindex="0" id="r-gourde"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_gourde.jpg)"></div><div class="fw"><span class="w">une gourde</span><span class="sub"><button class="say" data-say="une gourde" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">une gourde</span><span class="cat">nom féminin</span><span class="tr">una borraccia</span><div class="bex"><button class="say" data-say="Pour visiter Paris à pied, j&#x27;emporte toujours une gourde." aria-label="Écouter">🔊</button><div><p class="fr">Pour visiter Paris à pied, j'emporte toujours une <b class='k'>gourde</b>.</p><p class="it">Per visitare Parigi a piedi porto sempre una <b class='k'>borraccia</b>.</p></div></div><p class="note">Familier : <i>quelle gourde !</i> = che sciocca !</p></div></div></div><div class="card k1" tabindex="0" id="r-kit"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_kit.jpg)"></div><div class="fw"><span class="w">un kit de toilette</span><span class="sub"><button class="say" data-say="un kit de toilette" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">un kit de toilette</span><span class="cat">nom masculin</span><span class="tr">un kit da toilette, un set di cortesia</span><div class="bex"><button class="say" data-say="À l&#x27;hôtel, il y a un kit de toilette dans la salle de bains." aria-label="Écouter">🔊</button><div><p class="fr">À l'hôtel, il y a un <b class='k'>kit de toilette</b> dans la salle de bains.</p><p class="it">In albergo c'è un <b class='k'>kit da toilette</b> in bagno.</p></div></div><p class="note">la trousse de toilette = il beauty-case</p></div></div></div><div class="card k1" tabindex="0" id="r-brosse"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_brosse.jpg)"></div><div class="fw"><span class="w">une brosse à dents</span><span class="sub"><button class="say" data-say="une brosse à dents" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">une brosse à dents</span><span class="cat">nom féminin</span><span class="tr">uno spazzolino da denti</span><div class="bex"><button class="say" data-say="J&#x27;ai oublié ma brosse à dents à l&#x27;hôtel !" aria-label="Écouter">🔊</button><div><p class="fr">J'ai oublié ma <b class='k'>brosse à dents</b> à l'hôtel !</p><p class="it">Ho dimenticato lo <b class='k'>spazzolino</b> in albergo!</p></div></div><p class="note">Pluriel : des <b>brosses</b> à dents</p></div></div></div><div class="card k1" tabindex="0" id="r-dentifrice"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_dentifrice.jpg)"></div><div class="fw"><span class="w">le dentifrice</span><span class="sub"><button class="say" data-say="le dentifrice" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">le dentifrice</span><span class="cat">nom masculin</span><span class="tr">il dentifricio</span><div class="bex"><button class="say" data-say="Paolo, mets juste un peu de dentifrice sur ta brosse à dents." aria-label="Écouter">🔊</button><div><p class="fr">Paolo, mets juste un peu de <b class='k'>dentifrice</b> sur ta brosse à dents.</p><p class="it">Paolo, metti solo un po' di <b class='k'>dentifricio</b> sullo spazzolino.</p></div></div><p class="note">un tube de dentifrice = un tubetto di dentifricio</p></div></div></div><div class="card k1" tabindex="0" id="r-placer"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_placer.jpg)"></div><div class="fw"><span class="w">se placer</span><span class="sub"><button class="say" data-say="se placer" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">se placer</span><span class="cat">verbe pronominal</span><span class="tr">mettersi, posizionarsi</span><div class="bex"><button class="say" data-say="Au cinéma, j&#x27;aime me placer au milieu de la salle." aria-label="Écouter">🔊</button><div><p class="fr">Au cinéma, j'aime <b class='k'>me placer</b> au milieu de la salle.</p><p class="it">Al cinema mi piace <b class='k'>mettermi</b> al centro della sala.</p></div></div><p class="note"><i>Placez-vous ici, s'il vous plaît.</i> = Si metta qui, per favore.</p></div></div></div></div></div></section><section class="sec c3" id="s3"><div class="sechead" style="background-image:url(img/s3.jpg)"><div class="lab"><span class="num">03</span><div><h2>Sorties, achats et loisirs</h2><p>il tempo libero, la consegna, le spese, la mancia, imperdibile</p></div></div></div><div class="secbody"><p class="lead">Au restaurant, au marché, en ligne… et pendant le temps libre.</p><div class="cards"><div class="card k3" tabindex="0" id="r-loisirs"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_loisirs.jpg)"></div><div class="fw"><span class="w">les loisirs</span><span class="sub"><button class="say" data-say="les loisirs" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">les loisirs</span><span class="cat">nom masculin pluriel</span><span class="tr">il tempo libero, gli hobby</span><div class="bex"><button class="say" data-say="Mes loisirs ? Le dessin, l&#x27;équitation et la mer !" aria-label="Écouter">🔊</button><div><p class="fr">Mes <b class='k'>loisirs</b> ? Le dessin, l'équitation et la mer !</p><p class="it">I miei <b class='k'>hobby</b>? Il disegno, l'equitazione e il mare!</p></div></div><p class="note">Souvent au pluriel · un centre de loisirs</p></div></div></div><div class="card k3" tabindex="0" id="r-livraison"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_livraison.jpg)"></div><div class="fw"><span class="w">la livraison</span><span class="sub"><button class="say" data-say="la livraison" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">la livraison</span><span class="cat">nom féminin</span><span class="tr">la consegna</span><div class="bex"><button class="say" data-say="La livraison est prévue demain entre 9 h et 12 h." aria-label="Écouter">🔊</button><div><p class="fr">La <b class='k'>livraison</b> est prévue demain entre 9 h et 12 h.</p><p class="it">La <b class='k'>consegna</b> è prevista domani tra le 9 e le 12.</p></div></div><p class="note">livrer = consegnare · un livreur = un fattorino</p></div></div></div><div class="card k3" tabindex="0" id="r-frais"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_frais.jpg)"></div><div class="fw"><span class="w">les frais</span><span class="sub"><button class="say" data-say="les frais" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">les frais</span><span class="cat">nom masculin pluriel</span><span class="tr">le spese</span><div class="bex"><button class="say" data-say="Les frais de livraison sont offerts dès 50 euros." aria-label="Écouter">🔊</button><div><p class="fr">Les <b class='k'>frais</b> de livraison sont offerts dès 50 euros.</p><p class="it">Le <b class='k'>spese</b> di spedizione sono gratuite a partire da 50 euro.</p></div></div><p class="note">Toujours au pluriel. L'adjectif <b>frais</b> = fresco !</p></div></div></div><div class="card k3" tabindex="0" id="r-surplace"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_surplace.jpg)"></div><div class="fw"><span class="w">sur place</span><span class="sub"><button class="say" data-say="sur place" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">sur place</span><span class="cat">locution</span><span class="tr">sul posto, qui</span><div class="bex"><button class="say" data-say="Sur place ou à emporter ?" aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Sur place</b> ou à emporter ?</p><p class="it">Da consumare <b class='k'>qui</b> o da portare via?</p></div></div><p class="note">à emporter = da asporto</p></div></div></div><div class="card k3" tabindex="0" id="r-pourboire"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_pourboire.jpg)"></div><div class="fw"><span class="w">un pourboire</span><span class="sub"><button class="say" data-say="un pourboire" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">un pourboire</span><span class="cat">nom masculin</span><span class="tr">una mancia</span><div class="bex"><button class="say" data-say="Le service était parfait : on a laissé un pourboire." aria-label="Écouter">🔊</button><div><p class="fr">Le service était parfait : on a laissé un <b class='k'>pourboire</b>.</p><p class="it">Il servizio era perfetto: abbiamo lasciato una <b class='k'>mancia</b>.</p></div></div><p class="note">laisser un pourboire = lasciare la mancia</p></div></div></div><div class="card k3" tabindex="0" id="r-saison"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_saison.jpg)"></div><div class="fw"><span class="w">un produit de saison</span><span class="sub"><button class="say" data-say="un produit de saison" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">un produit de saison</span><span class="cat">nom masculin</span><span class="tr">un prodotto di stagione</span><div class="bex"><button class="say" data-say="Au marché, j&#x27;achète surtout des produits de saison." aria-label="Écouter">🔊</button><div><p class="fr">Au marché, j'achète surtout des <b class='k'>produits de saison</b>.</p><p class="it">Al mercato compro soprattutto <b class='k'>prodotti di stagione</b>.</p></div></div><p class="note">les fruits de saison, les légumes de saison</p></div></div></div><div class="card k3" tabindex="0" id="r-incontournable"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_incontournable.jpg)"></div><div class="fw"><span class="w">incontournable</span><span class="sub"><button class="say" data-say="incontournable" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">incontournable</span><span class="cat">adjectif</span><span class="tr">imperdibile, immancabile</span><div class="bex"><button class="say" data-say="Le musée d&#x27;Orsay est incontournable pour les amoureux des impressionnistes." aria-label="Écouter">🔊</button><div><p class="fr">Le musée d'Orsay est <b class='k'>incontournable</b> pour les amoureux des impressionnistes.</p><p class="it">Il museo d'Orsay è <b class='k'>imperdibile</b> per chi ama gli impressionisti.</p></div></div><p class="note">Même forme au masculin et au féminin.</p></div></div></div></div></div></section><section class="sec c4" id="s4"><div class="sechead" style="background-image:url(img/s4.jpg)"><div class="lab"><span class="num">04</span><div><h2>En cuisine : le clafoutis</h2><p>rompere le uova, mescolare, lo stampo, snocciolato</p></div></div></div><div class="secbody"><p class="lead">Une recette française très simple : le clafoutis aux cerises.</p><div class="cards"><div class="card k4" tabindex="0" id="r-oeufs"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_oeufs.jpg)"></div><div class="fw"><span class="w">casser des œufs</span><span class="sub"><button class="say" data-say="casser des œufs" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">casser des œufs</span><span class="cat">expression</span><span class="tr">rompere le uova</span><div class="bex"><button class="say" data-say="Casse trois œufs dans un saladier." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Casse</b> trois <b class='k'>œufs</b> dans un saladier.</p><p class="it"><b class='k'>Rompi</b> tre <b class='k'>uova</b> in un'insalatiera.</p></div></div><p class="note">Écoute : un œuf [œf], des œufs [ø], le f ne se prononce pas.</p></div></div></div><div class="card k4" tabindex="0" id="r-melanger"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_melanger.jpg)"></div><div class="fw"><span class="w">mélanger</span><span class="sub"><button class="say" data-say="mélanger" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">mélanger</span><span class="cat">verbe</span><span class="tr">mescolare</span><div class="bex"><button class="say" data-say="Mélange bien la farine et le sucre." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Mélange</b> bien la farine et le sucre.</p><p class="it"><b class='k'>Mescola</b> bene la farina e lo zucchero.</p></div></div><p class="note">nous <b>mélangeons</b> (avec un e)</p></div></div></div><div class="card k4" tabindex="0" id="r-moule"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_moule.jpg)"></div><div class="fw"><span class="w">un moule</span><span class="sub"><button class="say" data-say="un moule" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">un moule</span><span class="cat">nom masculin</span><span class="tr">uno stampo, una teglia</span><div class="bex"><button class="say" data-say="Beurre le moule avant de verser la pâte." aria-label="Écouter">🔊</button><div><p class="fr">Beurre le <b class='k'>moule</b> avant de verser la pâte.</p><p class="it">Imburra lo <b class='k'>stampo</b> prima di versare l'impasto.</p></div></div><p class="note">Attention : <b>une</b> moule = una cozza (les moules-frites) !</p></div></div></div><div class="card k4" tabindex="0" id="r-denoyaute"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_denoyaute.jpg)"></div><div class="fw"><span class="w">dénoyauté(e)</span><span class="sub"><button class="say" data-say="dénoyauté" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">dénoyauté(e)</span><span class="cat">adjectif</span><span class="tr">snocciolato/a</span><div class="bex"><button class="say" data-say="Pour le clafoutis, j&#x27;utilise des cerises dénoyautées." aria-label="Écouter">🔊</button><div><p class="fr">Pour le clafoutis, j'utilise des cerises <b class='k'>dénoyautées</b>.</p><p class="it">Per il clafoutis uso ciliegie <b class='k'>snocciolate</b>.</p></div></div><p class="note">le noyau = il nocciolo · des olives dénoyautées</p></div></div></div></div></div></section><section class="sec c5" id="s5"><div class="sechead" style="background-image:url(img/s5.jpg)"><div class="lab"><span class="num">05</span><div><h2>Petits mots pour parler</h2><p>si parte, cos&#x27;è, soprattutto, la maggior parte, ho voglia di</p></div></div></div><div class="secbody"><p class="lead">Des mots et des expressions très utiles à l&#x27;oral.</p><div class="cards"><div class="card k5" tabindex="0" id="r-parti"><div class="inner"><div class="face front"><div class="ph emo"><span>🚀</span></div><div class="fw"><span class="w">C&#x27;est parti !</span><span class="sub"><button class="say" data-say="C&#x27;est parti !" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">C&#x27;est parti !</span><span class="cat">expression</span><span class="tr">Si parte! Andiamo! Via!</span><div class="bex"><button class="say" data-say="Les valises sont prêtes ? C&#x27;est parti pour Paris !" aria-label="Écouter">🔊</button><div><p class="fr">Les valises sont prêtes ? <b class='k'>C'est parti</b> pour Paris !</p><p class="it">Le valigie sono pronte? <b class='k'>Si parte</b> per Parigi!</p></div></div><p class="note">On le dit au début d'une activité ou d'un voyage.</p></div></div></div><div class="card k5" tabindex="0" id="r-quoi"><div class="inner"><div class="face front"><div class="ph emo"><span>❓</span></div><div class="fw"><span class="w">C&#x27;est quoi ?</span><span class="sub"><button class="say" data-say="C&#x27;est quoi ?" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">C&#x27;est quoi ?</span><span class="cat">expression familière</span><span class="tr">Cos&#x27;è?</span><div class="bex"><button class="say" data-say="C&#x27;est quoi, ce petit gâteau ? C&#x27;est une madeleine !" aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>C'est quoi</b>, ce petit gâteau ? C'est une madeleine !</p><p class="it"><b class='k'>Cos'è</b> questo dolcetto? È una madeleine!</p></div></div><p class="note">À l'écrit ou plus poli : <i>Qu'est-ce que c'est ?</i></p></div></div></div><div class="card k5" tabindex="0" id="r-surtout"><div class="inner"><div class="face front"><div class="ph emo"><span>⭐</span></div><div class="fw"><span class="w">surtout</span><span class="sub"><button class="say" data-say="surtout" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">surtout</span><span class="cat">adverbe</span><span class="tr">soprattutto · mi raccomando</span><div class="bex"><button class="say" data-say="J&#x27;aime les peintres, surtout les impressionnistes." aria-label="Écouter">🔊</button><div><p class="fr">J'aime les peintres, <b class='k'>surtout</b> les impressionnistes.</p><p class="it">Amo i pittori, <b class='k'>soprattutto</b> gli impressionisti.</p></div></div><p class="note"><i>Surtout, n'oublie pas ta gourde !</i> = Mi raccomando, non dimenticare la borraccia!</p></div></div></div><div class="card k5" tabindex="0" id="r-plupart"><div class="inner"><div class="face front"><div class="ph emo"><span>👥</span></div><div class="fw"><span class="w">la plupart (des)</span><span class="sub"><button class="say" data-say="la plupart" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">la plupart (des)</span><span class="cat">nom féminin</span><span class="tr">la maggior parte (di)</span><div class="bex"><button class="say" data-say="La plupart des musées sont fermés un jour par semaine." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>La plupart des</b> musées sont fermés un jour par semaine.</p><p class="it"><b class='k'>La maggior parte dei</b> musei è chiusa un giorno alla settimana.</p></div></div><p class="note">la plupart des + nom pluriel + verbe au <b>pluriel</b></p></div></div></div><div class="card k5" tabindex="0" id="r-envie"><div class="inner"><div class="face front"><div class="ph emo"><span>💛</span></div><div class="fw"><span class="w">j&#x27;ai envie de</span><span class="sub"><button class="say" data-say="j&#x27;ai envie de" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">j&#x27;ai envie de</span><span class="cat">expression</span><span class="tr">ho voglia di</span><div class="bex"><button class="say" data-say="J&#x27;ai envie de faire une balade à cheval au bord de la mer." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>J'ai envie de</b> faire une balade à cheval au bord de la mer.</p><p class="it"><b class='k'>Ho voglia di</b> fare una passeggiata a cavallo in riva al mare.</p></div></div><p class="note">avoir envie de + infinitif ou + nom : <i>j'ai envie d'une glace</i></p></div></div></div><div class="card k5" tabindex="0" id="r-facon"><div class="inner"><div class="face front"><div class="ph emo"><span>🎨</span></div><div class="fw"><span class="w">la façon (de)</span><span class="sub"><button class="say" data-say="la façon" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">la façon (de)</span><span class="cat">nom féminin</span><span class="tr">il modo (di)</span><div class="bex"><button class="say" data-say="J&#x27;adore la façon de peindre de Monet : quelle lumière !" aria-label="Écouter">🔊</button><div><p class="fr">J'adore la <b class='k'>façon</b> de peindre de Monet : quelle lumière !</p><p class="it">Adoro il <b class='k'>modo</b> di dipingere di Monet: che luce!</p></div></div><p class="note">de cette façon = in questo modo · synonyme : la manière</p></div></div></div><div class="card k5" tabindex="0" id="r-exhaustif"><div class="inner"><div class="face front"><div class="ph emo"><span>📋</span></div><div class="fw"><span class="w">exhaustif, exhaustive</span><span class="sub"><button class="say" data-say="exhaustif, exhaustive" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">exhaustif, exhaustive</span><span class="cat">adjectif</span><span class="tr">esaustivo, esaustiva</span><div class="bex"><button class="say" data-say="Cette liste n&#x27;est pas exhaustive : ajoute tes idées !" aria-label="Écouter">🔊</button><div><p class="fr">Cette liste n'est pas <b class='k'>exhaustive</b> : ajoute tes idées !</p><p class="it">Questo elenco non è <b class='k'>esaustivo</b>: aggiungi le tue idee!</p></div></div><p class="note">Féminin en <b>-ive</b>, comme sportif → sportive.</p></div></div></div></div></div></section><section class="sec c4" id="s6"><div class="sechead" style="background-image:url(img/sg.jpg)"><div class="lab"><span class="num">06</span><div><h2>Grammaire</h2><p>aucun · une fois par semaine · je veux bien · ce qui · le présent</p></div></div></div><div class="secbody"><p class="lead">Cinq petits points de grammaire, avec beaucoup d'exemples.</p><div class="box gbox" id="r-aucun"><h3>Aucun, aucune : nessun, nessuna</h3>
+<p><b>Aucun / aucune</b> veut dire <i class="t">nessun / nessuna</i>. C'est une négation : on l'utilise <b>avec ne</b>, sans article, devant un nom.</p>
+<div class="formula"><span>ne</span> + verbe + <span class="y">aucun / aucune</span> + nom</div>
+<div class="two"><div><p class="mini">Masculin</p><p><b>aucun</b> problème</p><i>nessun problema</i></div><div><p class="mini">Féminin</p><p><b>aucune</b> contamination</p><i>nessuna contaminazione</i></div></div>
+<div class="exs"><div class="ex"><button class="say" data-say="Il n&#x27;y a aucune contamination : l&#x27;eau est potable." aria-label="Écouter">🔊</button><div><p class="fr">Il n'y a <b class='k'>aucune</b> contamination : l'eau est potable.</p><p class="it">Non c'è <b class='k'>nessuna</b> contaminazione: l'acqua è potabile.</p></div></div><div class="ex"><button class="say" data-say="Aucun bénévole n&#x27;est arrivé en retard." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Aucun</b> bénévole n'est arrivé en retard.</p><p class="it"><b class='k'>Nessun</b> volontario è arrivato in ritardo.</p></div></div><div class="ex"><button class="say" data-say="Je n&#x27;ai aucune idée de l&#x27;heure du rendez-vous." aria-label="Écouter">🔊</button><div><p class="fr">Je n'ai <b class='k'>aucune</b> idée de l'heure du rendez-vous.</p><p class="it">Non ho <b class='k'>nessuna</b> idea dell'ora dell'appuntamento.</p></div></div></div>
+<div class="box nest"><h3>Ce qui change par rapport à l'italien</h3>
+<ul>
+<li><b>Le ne est toujours là</b>, même quand aucun est au début de la phrase : <i>Aucun bénévole <b>n'</b>est venu.</i> <i class="t">(Nessun volontario è venuto.)</i></li>
+<li><b>Jamais de pas</b> avec aucun : ne… aucun suffit. <i>Je <b>n'</b>ai <b>aucune</b> idée.</i></li>
+<li>Pour les personnes en général, on dit <b>personne</b> : <i>Personne n'est venu.</i> <i class="t">(Nessuno è venuto.)</i> <b>Aucun</b> seul se dit pour un groupe précis : <i>Aucun de mes amis n'est venu.</i></li>
+<li>Dans une réponse courte, sans verbe, pas de ne : <i>Aucun problème ! Aucune idée !</i></li>
+</ul></div></div><div class="box gbox" id="r-par"><h3>Combien de fois ? Une fois par semaine</h3>
+<p>Pour la fréquence, le français utilise <b>par</b> + nom <b>sans article</b>. L'italien dit <i class="t">al giorno, alla settimana, all'anno</i>.</p>
+<div class="four"><div><b>une fois par jour</b><i>una volta al giorno</i></div><div><b>deux fois par semaine</b><i>due volte alla settimana</i></div><div><b>une fois par mois</b><i>una volta al mese</i></div><div><b>trois fois par an</b><i>tre volte all'anno</i></div></div>
+<div class="exs"><div class="ex"><button class="say" data-say="Paolo va au basket deux fois par semaine." aria-label="Écouter">🔊</button><div><p class="fr">Paolo va au basket <b class='k'>deux fois par semaine</b>.</p><p class="it">Paolo va a basket <b class='k'>due volte alla settimana</b>.</p></div></div><div class="ex"><button class="say" data-say="Je vais à la mer une fois par mois, même en hiver." aria-label="Écouter">🔊</button><div><p class="fr">Je vais à la mer <b class='k'>une fois par mois</b>, même en hiver.</p><p class="it">Vado al mare <b class='k'>una volta al mese</b>, anche d'inverno.</p></div></div><div class="ex"><button class="say" data-say="Tu fais du cheval combien de fois par semaine ?" aria-label="Écouter">🔊</button><div><p class="fr">Tu fais du cheval <b class='k'>combien de fois par semaine</b> ?</p><p class="it">Quante volte alla settimana vai a cavallo?</p></div></div></div>
+<p class="tip">💡 Pour demander : <b>Combien de fois par semaine… ?</b> · Une habitude : <b>le samedi</b> = ogni sabato.</p></div><div class="box gbox" id="r-bien"><h3>Je veux bien, j&#x27;aime bien : le petit mot bien</h3>
+<p>Après <b>vouloir</b> et <b>aimer</b>, le petit mot <b>bien</b> change le sens de la phrase.</p>
+<div class="two"><div><p class="mini">Je veux bien</p><p>= j'accepte gentiment une proposition.</p><i>volentieri, sì grazie, va bene</i><p style="margin-top:6px">Plus doux que <b>je veux</b>, qui est direct (voglio).</p></div>
+<div><p class="mini">J'aime bien</p><p>= ça me plaît, sans passion.</p><i>mi piace, mi è simpatico/a</i><p style="margin-top:6px">Avec une personne, <b>j'aime</b> = amo, voglio bene ; <b>j'aime bien</b> = mi è simpatica.</p></div></div>
+<div class="scale"><span>j'aime bien</span><span>j'aime beaucoup</span><span>j'adore</span></div>
+<div class="exs"><div class="ex"><button class="say" data-say="Un café ? Oui, je veux bien, merci !" aria-label="Écouter">🔊</button><div><p class="fr">Un café ? Oui, <b class='k'>je veux bien</b>, merci !</p><p class="it">Un caffè? Sì, <b class='k'>volentieri</b>, grazie!</p></div></div><div class="ex"><button class="say" data-say="Je voudrais bien visiter le jardin de Monet à Giverny." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Je voudrais bien</b> visiter le jardin de Monet à Giverny.</p><p class="it"><b class='k'>Mi piacerebbe proprio</b> visitare il giardino di Monet a Giverny.</p></div></div><div class="ex"><button class="say" data-say="J&#x27;aime bien ma nouvelle voisine : elle est très sympa." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>J'aime bien</b> ma nouvelle voisine : elle est très sympa.</p><p class="it">La mia nuova vicina <b class='k'>mi è simpatica</b>: è molto gentile.</p></div></div></div></div><div class="box gbox" id="r-cequi"><h3>Ce qui : ciò che, quello che</h3>
+<p><b>Ce qui</b> = <i class="t">ciò che, quello che, la cosa che</i>. Comme <b>qui</b>, il est <b>sujet</b> du verbe qui suit : <b>ce qui + verbe</b>.</p>
+<div class="formula"><span>ce qui</span> + <span class="y">verbe</span> &nbsp;·&nbsp; ce qui <b>me plaît</b>, ce qui <b>est beau</b>, ce qui <b>se passe</b></div>
+<div class="three"><div><p class="mini">Pour mettre en relief</p><p><b>Ce qui me plaît</b>, c'est le dessin.</p><i>Ciò che mi piace è il disegno.</i></div><div><p class="mini">Après un verbe</p><p>Dis-moi <b>ce qui</b> ne va pas.</p><i>Dimmi che cosa non va.</i></div><div><p class="mini">Pour reprendre une phrase</p><p>Il pleut, <b>ce qui</b> est dommage.</p><i>Piove, il che è un peccato.</i></div></div>
+<div class="exs"><div class="ex"><button class="say" data-say="Ce qui lui plaît, à Paolo, c&#x27;est la batterie." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Ce qui lui plaît</b>, à Paolo, c'est la batterie.</p><p class="it"><b class='k'>Ciò che gli piace</b>, a Paolo, è la batteria.</p></div></div><div class="ex"><button class="say" data-say="À Paris, ce qui est beau, ce sont les petites rues." aria-label="Écouter">🔊</button><div><p class="fr">À Paris, <b class='k'>ce qui est beau</b>, ce sont les petites rues.</p><p class="it">A Parigi, <b class='k'>ciò che è bello</b> sono le stradine.</p></div></div><div class="ex"><button class="say" data-say="Tout ce qui brille n&#x27;est pas or." aria-label="Écouter">🔊</button><div><p class="fr">Tout <b class='k'>ce qui</b> brille n'est pas or.</p><p class="it">Non è tutto oro <b class='k'>quel che</b> luccica.</p></div></div></div>
+<div class="box nest"><h3>Ce qui ou ce que ?</h3><p><b>ce qui</b> + verbe : <i>ce qui <b>me plaît</b></i> · <b>ce que</b> + sujet + verbe : <i>ce que <b>j'aime</b></i>. C'est la même règle que <b>qui / que</b> !</p>
+<p>Avec <b>plaire</b> : ce qui <b>me</b> plaît, ce qui <b>te</b> plaît, ce qui <b>lui</b> plaît, ce qui <b>nous</b> plaît, ce qui <b>vous</b> plaît, ce qui <b>leur</b> plaît.</p></div></div><div class="box gbox" id="r-conj"><h3>Conjuguer les verbes de la leçon au présent</h3>
+<p>Les verbes pronominaux ont <b>deux pronoms</b> : je <b>me</b> renseigne, tu <b>te</b> renseignes… Les verbes en <b>-ger</b> gardent un <b>e</b> avec nous : nous mangeons, nous <b>mélangeons</b>.</p>
+<div class="conjs"><div class="conjt"><h4>se renseigner <i>informarsi</i></h4><div class="cr"><span>je me renseigne</span><button class="say" data-say="je me renseigne" aria-label="Écouter">🔊</button></div><div class="cr"><span>tu te renseignes</span><button class="say" data-say="tu te renseignes" aria-label="Écouter">🔊</button></div><div class="cr"><span>il / elle se renseigne</span><button class="say" data-say="il se renseigne" aria-label="Écouter">🔊</button></div><div class="cr"><span>nous nous renseignons</span><button class="say" data-say="nous nous renseignons" aria-label="Écouter">🔊</button></div><div class="cr"><span>vous vous renseignez</span><button class="say" data-say="vous vous renseignez" aria-label="Écouter">🔊</button></div><div class="cr"><span>ils / elles se renseignent</span><button class="say" data-say="ils se renseignent" aria-label="Écouter">🔊</button></div></div><div class="conjt"><h4>s&#x27;engager <i>impegnarsi</i></h4><div class="cr"><span>je m&#x27;engage</span><button class="say" data-say="je m&#x27;engage" aria-label="Écouter">🔊</button></div><div class="cr"><span>tu t&#x27;engages</span><button class="say" data-say="tu t&#x27;engages" aria-label="Écouter">🔊</button></div><div class="cr"><span>il / elle s&#x27;engage</span><button class="say" data-say="il s&#x27;engage" aria-label="Écouter">🔊</button></div><div class="cr"><span>nous nous engageons</span><button class="say" data-say="nous nous engageons" aria-label="Écouter">🔊</button></div><div class="cr"><span>vous vous engagez</span><button class="say" data-say="vous vous engagez" aria-label="Écouter">🔊</button></div><div class="cr"><span>ils / elles s&#x27;engagent</span><button class="say" data-say="ils s&#x27;engagent" aria-label="Écouter">🔊</button></div></div><div class="conjt"><h4>mélanger <i>mescolare</i></h4><div class="cr"><span>je mélange</span><button class="say" data-say="je mélange" aria-label="Écouter">🔊</button></div><div class="cr"><span>tu mélanges</span><button class="say" data-say="tu mélanges" aria-label="Écouter">🔊</button></div><div class="cr"><span>il / elle mélange</span><button class="say" data-say="il mélange" aria-label="Écouter">🔊</button></div><div class="cr"><span>nous mélangeons</span><button class="say" data-say="nous mélangeons" aria-label="Écouter">🔊</button></div><div class="cr"><span>vous mélangez</span><button class="say" data-say="vous mélangez" aria-label="Écouter">🔊</button></div><div class="cr"><span>ils / elles mélangent</span><button class="say" data-say="ils mélangent" aria-label="Écouter">🔊</button></div></div></div>
+<p class="tip">💡 Même modèle : se mobiliser, se placer (nous nous plaçons, avec ç), postuler, ravitailler, casser (comme parler).</p></div></div></section>
+<div class="exzone"><div class="exintro" id="e1"><h2>Exercices ✏️</h2><p>Trois petits exercices et une mise en situation facultative. Le score en haut à droite compte tes bonnes réponses du premier coup.</p></div>
+<section class="exo x1" id="ex1s"><div class="exhead"><div class="ext"><span class="exn">1</span><div><p class="ety">Vocabulaire · SMS</p><h3>Complète les SMS entre Marzia et Annamaria.</h3><p class="eit">Scegli la parola giusta tra le tre proposte.</p></div></div></div><div class="exbody"><div class="phone"><div class="ptop"><span class="pav">M</span><div><b>Marzia</b><small>en ligne</small></div></div><div class="chat" id="ex1"></div></div></div></section><section class="exo x4" id="ex2s"><div class="exhead"><div class="ext"><span class="exn">2</span><div><p class="ety">Grammaire · QCM</p><h3>Choisis la bonne réponse.</h3><p class="eit">aucun, une fois par…, je veux bien, ce qui: scegli tra le tre proposte.</p></div></div></div><div class="exbody"><div id="ex2"></div></div></section><section class="exo x2" id="ex3s"><div class="exhead"><div class="ext"><span class="exn">3</span><div><p class="ety">Conjugaison · présent</p><h3>Conjugue le verbe au présent.</h3><p class="eit">Scrivi il verbo al presente, poi tocca ✓. Le lettere accentate sono sotto ogni campo.</p></div></div></div><div class="exbody"><div id="ex3"></div></div></section><section class="exo x5" id="ex4s"><div class="exhead"><div class="exph" style="background-image:url(img/prod.jpg)"></div><div class="ext"><span class="exn">✍️</span><div><p class="ety">Mise en situation · facultative</p><h3>Tu veux devenir bénévole : écris à l'association.</h3><p class="eit">Facoltativo, se hai tempo: non conta nel punteggio.</p></div></div></div><div class="exbody"><div class="sujet"><p>Dans ton quartier, l'association <b>« Les Mains Solidaires »</b> cherche des bénévoles pour préparer et servir des repas chauds aux sans-abri, le samedi matin. Tu as envie de donner un peu de ton temps libre, et Paolo aimerait bien venir avec toi.</p>
+<p class="it">Nel tuo quartiere l'associazione « Les Mains Solidaires » cerca volontari per preparare e servire pasti caldi ai senzatetto, il sabato mattina. Hai voglia di dedicare un po' del tuo tempo libero, e a Paolo piacerebbe venire con te.</p>
+<p><b>Écris un court message à l'association pour te renseigner (8 à 10 lignes).</b></p><p class="it">Scrivi un breve messaggio all'associazione per informarti (8-10 righe).</p></div>
+<div class="chips"><span>se renseigner</span><span>s'engager</span><span>donner de son temps libre</span><span>une fois par semaine</span><span>je veux bien</span><span>ce qui me plaît</span><span>les mineurs</span><span>l'entraide</span><span>postuler</span><span>aucune expérience</span></div>
+<div class="plan">
+<div><span class="pn">1</span><p><b>Salue et présente-toi.</b><br><i>Bonjour, je m'appelle Annamaria et j'habite dans le quartier…</i></p></div>
+<div><span class="pn">2</span><p><b>Explique pourquoi tu écris.</b><br><i>J'ai envie de… · Ce qui me plaît dans votre association, c'est…</i></p></div>
+<div><span class="pn">3</span><p><b>Pose deux ou trois questions.</b><br><i>Combien de fois par mois… ? · Est-ce que les mineurs peuvent… ? · Je n'ai aucune expérience : est-ce que c'est un problème ?</i></p></div>
+<div><span class="pn">4</span><p><b>Termine poliment.</b><br><i>Merci d'avance pour votre réponse. · Bien cordialement, Annamaria</i></p></div></div>
+<textarea id="prod" placeholder="Bonjour, …"></textarea>
+<div class="prodbar"><span id="wc">0 mot</span><button id="copy" class="btn">📋 Copier pour Irène</button></div>
+<p class="copyhelp" id="copyhelp">Le texte est copié : colle-le dans un message pour Irène.</p>
+<p class="tip">Ton message est envoyé à Irène avec tes résultats (bouton en bas de la page). Il ne compte pas dans le score : Irène le corrige à part.</p>
+</div></section>
+<div class="printbox"><p>🖨️ Tu veux garder la leçon sur papier ? Imprime seulement la partie didactique, sans les exercices. Tu peux aussi choisir « Enregistrer en PDF ».</p><button class="btn" type="button" onclick="window.print()">Imprimer la leçon</button></div>
+<section class="exo x5" id="revoir"><div class="exhead"><div class="ext"><span class="exn">★</span><div><p class="ety">À revoir</p><h3>Les points à relire</h3><p class="eit">Tocca un punto per tornare alla regola.</p></div></div></div><div class="exbody"><div id="revlist"></div>
+<div class="send" id="send"><h4>📩 Envoyer mes résultats à Irène</h4><p>Le bouton ouvre ta messagerie avec un e-mail déjà écrit pour Irène : ton score, tes erreurs (ta réponse et la bonne réponse) et ton message. Tu n'as plus qu'à appuyer sur « Envoyer ».</p>
+<label for="sname">Ton prénom</label><input id="sname" type="text" value="Annamaria" autocomplete="given-name">
+<button class="btn" id="sendbtn" type="button">Envoyer à Irène</button><p class="st" id="sendst" role="status"></p></div>
+<button class="btn ghost" id="reset">Recommencer les exercices</button></div></section></div>
+</main>
+<div class="paper" style="background:transparent;box-shadow:none;margin-top:0;margin-bottom:0"><details class="credits"><summary>Crédits photos</summary><ul><li>ARE - Fruit stall at San Camilo Market in Arequipa, Peru, 2013 · Josep M. Gracia · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:ARE_-_Fruit_stall_at_San_Camilo_Market_in_Arequipa,_Peru,_2013.jpg">Wikimedia Commons</a></li><li>Angers, Les restos du coeur, octobre 2015 · Als33120 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Angers,_Les_restos_du_coeur,_octobre_2015.JPG">Wikimedia Commons</a></li><li>Suitcase Overflowing When Packing · Familydestinationsguide.com Images · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Suitcase_Overflowing_When_Packing.jpg">Wikimedia Commons</a></li><li>Terrasse du café, Paris July 30, 2010 · zoetnet · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Terrasse_du_caf%C3%A9,_Paris_July_30,_2010.jpg">Wikimedia Commons</a></li><li>Clafoutis cerises · Popo le Chien · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Clafoutis_cerises.jpg">Wikimedia Commons</a></li><li>Person serving coffee into two cups at a wooden table indoors · Shixart1985 · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Person_serving_coffee_into_two_cups_at_a_wooden_table_indoors.jpg">Wikimedia Commons</a></li><li>Giverny - Jardin Monet (14) · Remi Jouan · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Giverny_-_Jardin_Monet_(14).JPG">Wikimedia Commons</a></li><li>Thanksgiving dinner served in Boston · FEMA/Dennis Pinkham · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Thanksgiving_dinner_served_in_Boston.jpg">Wikimedia Commons</a></li><li>Volunteers working together (6076552875) · Virginia State Parks staff · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Volunteers_working_together_(6076552875).jpg">Wikimedia Commons</a></li><li>Climate change protesters march in Paris streets (45260151602) · Jeanne Menjoulet from Paris, France · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Climate_change_protesters_march_in_Paris_streets_(45260151602).jpg">Wikimedia Commons</a></li><li>Oregon-spring-beach-cleanup-projects-by-ocean-blue-project · Ocean Blue Project, Inc. · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Oregon-spring-beach-cleanup-projects-by-ocean-blue-project.jpg">Wikimedia Commons</a></li><li>Working together (54053000139) · BLM Alaska · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Working_together_(54053000139).jpg">Wikimedia Commons</a></li><li>Jardin partagé Guilvinec108 · Claude PERON · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Jardin_partag%C3%A9_Guilvinec108.JPG">Wikimedia Commons</a></li><li>Friends, Jimma (10923360765) · Rod Waddington from Kergunyah, Australia · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Friends,_Jimma_(10923360765).jpg">Wikimedia Commons</a></li><li>Autobus Les Restos du coeur, Metz · Kevin.B · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Autobus_Les_Restos_du_coeur,_Metz.jpg">Wikimedia Commons</a></li><li>Team Souda supports Crete Marathon (8349591) · U.S. Navy photo by Nicholas Tenorio · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Team_Souda_supports_Crete_Marathon_(8349591).jpg">Wikimedia Commons</a></li><li>November 15, 2012 Volunteers at the Food Bank of Delaware sort through donations. (8266408915) · USEPA Environmental-Protection-Agency · Public domain · <a href="https://commons.wikimedia.org/wiki/File:November_15,_2012_Volunteers_at_the_Food_Bank_of_Delaware_sort_through_donations._(8266408915).jpg">Wikimedia Commons</a></li><li>Big brother holding little brother&#x27;s hand walking home from school, Shiraz, Iran (15515926721) · Julia Maudlin from Lake Oswego, Oregon, USA · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Big_brother_holding_little_brother%27s_hand_walking_home_from_school,_Shiraz,_Iran_(15515926721).jpg">Wikimedia Commons</a></li><li>Office Tourisme Marcigny 3 · Chabe01 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Office_Tourisme_Marcigny_3.jpg">Wikimedia Commons</a></li><li>Sunlight in the forest · Antoloji · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Sunlight_in_the_forest.jpg">Wikimedia Commons</a></li><li>Niksun stainless steel water bottle · Jonathan Schilling · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Niksun_stainless_steel_water_bottle.jpg">Wikimedia Commons</a></li><li>Kulturbeutel1 · Peng · CC BY 2.5 · <a href="https://commons.wikimedia.org/wiki/File:Kulturbeutel1.jpg">Wikimedia Commons</a></li><li>Toothbrush x3 20050716 002 · Jonas Bergsten · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Toothbrush_x3_20050716_002.jpg">Wikimedia Commons</a></li><li>Toothpasteonbrush · Thegreenj · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Toothpasteonbrush.jpg">Wikimedia Commons</a></li><li>Cinema seats in blue · Laura Billings from London, UK · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Cinema_seats_in_blue.jpg">Wikimedia Commons</a></li><li>Recreational horse riding on Noosa North Shore beach, Queensland, January 2019, 01 · Kgbo · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Recreational_horse_riding_on_Noosa_North_Shore_beach,_Queensland,_January_2019,_01.jpg">Wikimedia Commons</a></li><li>Livreur Deliveroo à vélo en France en janvier 2024 · Benoît Prieur · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Livreur_Deliveroo_%C3%A0_v%C3%A9lo_en_France_en_janvier_2024.JPG">Wikimedia Commons</a></li><li>ReceiptSwiss · Audrius Meskauskas (Audriusa) · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:ReceiptSwiss.jpg">Wikimedia Commons</a></li><li>Un croissant sur le comptoir du Café du Palais (Belley) · Benoît Prieur · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Un_croissant_sur_le_comptoir_du_Caf%C3%A9_du_Palais_(Belley).jpg">Wikimedia Commons</a></li><li>Tip jar at Sherwood Gourmet Deli · Ser Amantio di Nicolao · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Tip_jar_at_Sherwood_Gourmet_Deli.jpg">Wikimedia Commons</a></li><li>Cerises au marché d&#x27;Orange · jean-louis zimmermann · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Cerises_au_march%C3%A9_d%27Orange.jpg">Wikimedia Commons</a></li><li>L0373 - Musée d&#x27;Orsay - Horloge · Lomita · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:L0373_-_Mus%C3%A9e_d%27Orsay_-_Horloge.JPG">Wikimedia Commons</a></li><li>Woman preparing food in a kitchen while cracking an egg into a bowl · Shixart1985 · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Woman_preparing_food_in_a_kitchen_while_cracking_an_egg_into_a_bowl.jpg">Wikimedia Commons</a></li><li>Child mixes yellow batter in a bowl at a kitchen table during baking · Shixart1985 · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Child_mixes_yellow_batter_in_a_bowl_at_a_kitchen_table_during_baking.jpg">Wikimedia Commons</a></li><li>Pans (113563802) · Tracy Hunter from Kabul,, Afghanistan · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Pans_(113563802).jpg">Wikimedia Commons</a></li><li>Cherry &amp; Olive Pitter · MBatthish · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Cherry_%26_Olive_Pitter.jpg">Wikimedia Commons</a></li></ul></details></div>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+<script>const AUDIO={"Après, on commande des pizzas ? Ce soir, les frais de livraison sont offerts.": "2493d5acd1.mp3", "Au cinéma, j'aime me placer au milieu de la salle.": "22f1da38ee.mp3", "Au marché, j'achète surtout des produits de saison.": "9cece34c8f.mp3", "Aucun bénévole n'est arrivé en retard.": "b869425c39.mp3", "Beurre le moule avant de verser la pâte.": "242de6f093.mp3", "Bonne idée ! Pour le dessert, je fais un clafoutis dans mon nouveau moule.": "6aa3bfe882.mp3", "C'est parti !": "f261befcc6.mp3", "C'est quoi ?": "25f9993754.mp3", "C'est quoi, ce petit gâteau ? C'est une madeleine !": "df1ba4f667.mp3", "C'est une femme très engagée pour l'environnement.": "b29b204e7a.mp3", "Casse trois œufs dans un saladier.": "7edb19fed1.mp3", "Ce qui lui plaît, à Paolo, c'est la batterie.": "da8f9439b9.mp3", "Ce qui me plaît à Paris, ce sont les petits musées.": "2abfc0f6ba.mp3", "Cette liste n'est pas exhaustive : ajoute tes idées !": "dddd8b3053.mp3", "Dans ce village, l'entraide entre voisins est très forte.": "02b05fe82b.mp3", "Dis-moi ce qui ne va pas.": "284bc8da0d.mp3", "Il fait beau, ce qui est parfait pour une balade à cheval.": "4b4991cbd6.mp3", "Il n'y a aucune contamination : l'eau est potable.": "4200d5e24a.mp3", "J'adore la façon de peindre de Monet : quelle lumière !": "735efbce2f.mp3", "J'ai envie de faire une balade à cheval au bord de la mer.": "ef21923193.mp3", "J'ai oublié ma brosse à dents à l'hôtel !": "5dad75b411.mp3", "J'ai postulé pour être bénévole au festival.": "a5ed01b082.mp3", "J'aime bien ma nouvelle voisine : elle est très sympa.": "6a4b69e7fa.mp3", "J'aime les peintres, surtout les impressionnistes.": "0e572bb161.mp3", "Je n'ai aucune idée de l'heure du rendez-vous.": "84d2b7a7a2.mp3", "Je n'ai aucune idée.": "2319668662.mp3", "Je vais me renseigner sur les horaires du musée.": "d9722a46e2.mp3", "Je vais à la mer une fois par mois, même en hiver.": "b8f1c2a91a.mp3", "Je voudrais bien visiter le jardin de Monet à Giverny.": "4017c8a144.mp3", "L'hiver, des bénévoles apportent des repas chauds aux sans-abri.": "bd9cb95f6b.mp3", "La livraison est prévue demain entre 9 h et 12 h.": "d15372b9d0.mp3", "La plupart des musées sont fermés un jour par semaine.": "653bd19875.mp3", "Le musée d'Orsay est incontournable pour les amoureux des impressionnistes.": "d711a546ed.mp3", "Le samedi, je donne de mon temps libre à une association.": "8a113cf097.mp3", "Le samedi, je me renseigne sur les activités pour Paolo.": "d19d9317dd.mp3", "Le service était parfait : on a laissé un pourboire.": "6c868ee314.mp3", "Les bénévoles ravitaillent les coureurs pendant le marathon.": "dcffaa6547.mp3", "Les bénévoles ravitaillent les coureurs.": "ad759767d5.mp3", "Les frais de livraison sont offerts dès 50 euros.": "08c525fb58.mp3", "Les mineurs doivent venir avec un adulte.": "92adc17f24.mp3", "Les valises sont prêtes ? C'est parti pour Paris !": "427b7e6352.mp3", "Marzia et moi, nous nous engageons dans une association d'entraide.": "f6de2a09d5.mp3", "Marzia s'engage dans une association d'entraide.": "8b8f1107ba.mp3", "Merci beaucoup pour ton aide !": "5ff75c3b6e.mp3", "Merci pour ton soutien, ça me touche beaucoup.": "9ca262fd17.mp3", "Mes loisirs ? Le dessin, l'équitation et la mer !": "b6b5f927f0.mp3", "Mélange bien la farine et le sucre.": "3de32ff446.mp3", "Nous mélangeons la farine et les œufs.": "2eb739504d.mp3", "Nous partons en vacances trois fois par an.": "e9212006f2.mp3", "Oui, avec un parent. Et surtout, prends une gourde : il fera chaud dans la salle !": "67cb35e844.mp3", "Oui, je veux bien ! Ça me fait plaisir de donner de mon temps.": "e8047c2154.mp3", "Paolo fait attention à l'environnement : il trie ses déchets.": "0a864c6c0f.mp3", "Paolo peut venir aussi ? Les mineurs sont acceptés ?": "d2de0274b1.mp3", "Paolo va au basket deux fois par semaine.": "bea87e20ac.mp3", "Paolo, mets juste un peu de dentifrice sur ta brosse à dents.": "6e66d5fa28.mp3", "Parfait ! Rendez-vous samedi à 9 h. C'est parti !": "f646a35848.mp3", "Pour le clafoutis, j'utilise des cerises dénoyautées.": "b023fb27b1.mp3", "Pour visiter Paris à pied, j'emporte toujours une gourde.": "29715b00b4.mp3", "Salut ! Samedi, l'association du quartier organise une collecte pour les sans-abri. Tu viens ?": "87b79fad01.mp3", "Super ! Je vais me renseigner sur les horaires et je te dis.": "6bed45ac5e.mp3", "Sur place ou à emporter ?": "44b9321241.mp3", "Tout ce qui brille n'est pas or.": "c399553df4.mp3", "Tout le quartier s'est mobilisé pour aider la famille.": "50314ef86d.mp3", "Tout le quartier se mobilise pour les sans-abri.": "ff8cd1f847.mp3", "Tu fais du cheval combien de fois par semaine ?": "9612e50086.mp3", "Tu te places devant moi dans la file ?": "0b0d28c896.mp3", "Tu veux un thé ? Oui, je veux bien, merci !": "1ad8cc06de.mp3", "Un café ? Oui, je veux bien, merci !": "9516548a96.mp3", "Vous postulez pour être bénévoles ?": "e7a5c4cb08.mp3", "casser des œufs": "6c29122f5a.mp3", "donner de son temps libre": "5ddad4780c.mp3", "dénoyauté": "e1405abb0e.mp3", "exhaustif, exhaustive": "1197e2906d.mp3", "il mélange": "34610c48c4.mp3", "il s'engage": "713a09a740.mp3", "il se renseigne": "ab507a6411.mp3", "ils mélangent": "2a1b18d700.mp3", "ils s'engagent": "25a3551b20.mp3", "ils se renseignent": "5c5bc2bfa7.mp3", "incontournable": "8b795c0b1b.mp3", "j'ai envie de": "e845e77c46.mp3", "je m'engage": "24f288f301.mp3", "je me renseigne": "06d32d10d2.mp3", "je mélange": "29effaf085.mp3", "l'aide": "a2c282546e.mp3", "l'entraide": "17802eebe6.mp3", "l'environnement": "91e7f78f92.mp3", "la façon": "35d1d6658d.mp3", "la livraison": "9d878c0acb.mp3", "la plupart": "23d7b2f591.mp3", "le dentifrice": "60ad7d5b9c.mp3", "le soutien": "b7e4a78037.mp3", "les frais": "bfe58ed561.mp3", "les loisirs": "b3ca3a5cd6.mp3", "les mineurs": "c5e6e050cc.mp3", "les sans-abri": "3041b898cc.mp3", "mélanger": "fc95a20dfa.mp3", "nous mélangeons": "29d6607d8f.mp3", "nous nous engageons": "ad00de914b.mp3", "nous nous renseignons": "58e7551bcd.mp3", "postuler": "c8d854d3ba.mp3", "ravitailler": "c8957fdc00.mp3", "s'engager": "ee5ad3a63a.mp3", "se mobiliser": "2e794ff4d2.mp3", "se placer": "e03c4dd63f.mp3", "se renseigner": "555fa12f83.mp3", "sur place": "c8c1d7f608.mp3", "surtout": "be996568f6.mp3", "tu mélanges": "14fcbf4ff0.mp3", "tu t'engages": "0b91fc5b23.mp3", "tu te renseignes": "92c61a1a06.mp3", "un kit de toilette": "5503c986a8.mp3", "un moule": "a255e0f4c8.mp3", "un pourboire": "7208125ab4.mp3", "un produit de saison": "122ad45e87.mp3", "une brosse à dents": "c42ea3cd3d.mp3", "une gourde": "39b214fdaf.mp3", "vous mélangez": "0c56d6bc17.mp3", "vous vous engagez": "01d5231b98.mp3", "vous vous renseignez": "7d39174776.mp3", "À Paris, ce qui est beau, ce sont les petites rues.": "c95a771a98.mp3", "À l'hôtel, il y a un kit de toilette dans la salle de bains.": "1f2a25a2b6.mp3", "être engagé": "bd67727087.mp3"};</script>
+<script>const DATA={"sms": [["m", "Salut ! Samedi, l'association du quartier organise une collecte pour les ___. Tu viens ?", ["mineurs", "sans-abri", "loisirs"], 1, "r-sansabri", "Ciao! Sabato l'associazione del quartiere organizza una raccolta per i senzatetto. Vieni?", "Salut ! Samedi, l'association du quartier organise une collecte pour les sans-abri. Tu viens ?"], ["a", "Oui, je veux ___ ! Ça me fait plaisir de donner de mon temps.", ["beaucoup", "surtout", "bien"], 2, "r-bien", "Sì, volentieri! Mi fa piacere dedicare un po' del mio tempo.", "Oui, je veux bien ! Ça me fait plaisir de donner de mon temps."], ["m", "Super ! Je vais ___ sur les horaires et je te dis.", ["me mobiliser", "me placer", "me renseigner"], 2, "r-renseigner", "Fantastico! Mi informo sugli orari e ti dico.", "Super ! Je vais me renseigner sur les horaires et je te dis."], ["a", "Paolo peut venir aussi ? Les ___ sont acceptés ?", ["frais", "pourboires", "mineurs"], 2, "r-mineurs", "Può venire anche Paolo? I minorenni sono accettati?", "Paolo peut venir aussi ? Les mineurs sont acceptés ?"], ["m", "Oui, avec un parent. Et ___, prends une gourde : il fera chaud dans la salle !", ["aucun", "la plupart", "surtout"], 2, "r-surtout", "Sì, con un genitore. E mi raccomando, prendi una borraccia: farà caldo nella sala!", "Oui, avec un parent. Et surtout, prends une gourde : il fera chaud dans la salle !"], ["a", "Après, on commande des pizzas ? Ce soir, les frais de ___ sont offerts.", ["livraison", "façon", "saison"], 0, "r-livraison", "Dopo ordiniamo le pizze? Stasera la consegna è gratis.", "Après, on commande des pizzas ? Ce soir, les frais de livraison sont offerts."], ["m", "Bonne idée ! Pour le dessert, je fais un clafoutis dans mon nouveau ___.", ["kit", "pourboire", "moule"], 2, "r-moule", "Buona idea! Per il dolce faccio un clafoutis nel mio nuovo stampo.", "Bonne idée ! Pour le dessert, je fais un clafoutis dans mon nouveau moule."], ["a", "Parfait ! Rendez-vous samedi à 9 h. C'est ___ !", ["place", "parti", "quoi"], 1, "r-parti", "Perfetto! Appuntamento sabato alle 9. Si parte!", "Parfait ! Rendez-vous samedi à 9 h. C'est parti !"]], "gq": [["Je n'ai ___ idée.", ["aucun", "aucune", "pas aucune"], 1, "r-aucun", "Non ho nessuna idea."], ["___ bénévole n'est arrivé en retard.", ["Personne", "Aucun", "Aucune"], 1, "r-aucun", "Nessun volontario è arrivato in ritardo."], ["Paolo va au basket deux fois ___ semaine.", ["la", "à la", "par"], 2, "r-par", "Paolo va a basket due volte alla settimana."], ["Nous partons en vacances trois fois ___.", ["à l'an", "chaque an", "par an"], 2, "r-par", "Andiamo in vacanza tre volte all'anno."], ["Tu veux un thé ? Oui, je ___, merci !", ["aime bien", "veux bien", "veux"], 1, "r-bien", "Vuoi un tè? Sì, volentieri, grazie!"], ["___ me plaît à Paris, ce sont les petits musées.", ["Qui", "Ce que", "Ce qui"], 2, "r-cequi", "Ciò che mi piace a Parigi sono i piccoli musei."], ["Dis-moi ___ ne va pas.", ["qui", "ce que", "ce qui"], 2, "r-cequi", "Dimmi che cosa non va."], ["Il fait beau, ___ est parfait pour une balade à cheval.", ["ce que", "qui", "ce qui"], 2, "r-cequi", "Fa bel tempo, il che è perfetto per una passeggiata a cavallo."]], "cj": [["Le samedi, je", "se renseigner", "sur les activités pour Paolo.", ["me renseigne"], "Le samedi, je me renseigne sur les activités pour Paolo.", "Il sabato mi informo sulle attività per Paolo."], ["Marzia et moi, nous", "s'engager", "dans une association d'entraide.", ["nous engageons"], "Marzia et moi, nous nous engageons dans une association d'entraide.", "Marzia e io ci impegniamo in un'associazione di mutuo aiuto."], ["Tout le quartier", "se mobiliser", "pour les sans-abri.", ["se mobilise"], "Tout le quartier se mobilise pour les sans-abri.", "Tutto il quartiere si mobilita per i senzatetto."], ["Vous", "postuler", "pour être bénévoles ?", ["postulez"], "Vous postulez pour être bénévoles ?", "Vi candidate per fare i volontari?"], ["Nous", "mélanger", "la farine et les œufs.", ["mélangeons"], "Nous mélangeons la farine et les œufs.", "Mescoliamo la farina e le uova."], ["Tu", "se placer", "devant moi dans la file ?", ["te places"], "Tu te places devant moi dans la file ?", "Ti metti davanti a me nella fila?"], ["Les bénévoles", "ravitailler", "les coureurs.", ["ravitaillent"], "Les bénévoles ravitaillent les coureurs.", "I volontari riforniscono i corridori."]]};</script>
+<script>(function(){
+const KEY="annamaria-3-decembre-v1";
+
+let S={items:{},prod:"",tri:{},match:{},ord:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<7;i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*45;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+/* voix */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i,/julie/i,/female|femme/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name)&&/fr-FR/i.test(v.lang))||vs.find(v=>p.test(v.name));if(v){VOICE=v;return;}}
+ VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+function akey(t){return t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();}
+function speak(t,btn){const f=(typeof AUDIO!=="undefined")&&AUDIO[akey(t)];
+ if(CUR){CUR.pause();}if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t).replace(/___/g,""));
+ u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.9;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}
+ speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/-/g," ");
+
+/* QCM : list = [texte avec ___, options, index bonne, règle, (traduction)] */
+function qcm(box,list,prefix,exn,long){
+ list.forEach((q,i)=>{const [txt,opts,ans,r,itl]=q;const id=prefix+i;
+  const full=txt.includes("___")?txt.replace("___",opts[ans]):opts[ans];
+  reg(id,r,txt,opts[ans],exn,i+1);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(txt).replace("___",'<span class="gap">&nbsp;</span>')}</p>${itl?`<span class="qit">${esc(itl)}</span>`:""}<div class="opts"></div>`;
+  const o=$(".opts",d);const x=it(id);x.t=x.t||[];
+  const finish=()=>{const g=$(".gap",d);if(g)g.textContent=opts[ans];o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt"+(long?" long":"");b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);}};
+   o.appendChild(b);});
+  if(x.ok)finish();
+  box.appendChild(d);});
+}
+/* associations : L=[[fr,it,regle]], order = permutation */
+function matchEx(box,L,order,prefix,exn){
+ L.forEach((p,i)=>reg(prefix+i,p[2],p[0]+" → …",p[1],exn,i+1));
+ box.innerHTML='<div class="match"><div class="mcol ml"></div><div class="mcol mr"></div></div>';
+ const ml=$(".ml",box),mr=$(".mr",box);let sel=null;S.match[prefix]=S.match[prefix]||[];
+ L.forEach((p,i)=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.innerHTML=`<b>${esc(p[0])}</b>`;
+  b.onclick=()=>{if(b.classList.contains("done"))return;$$(".mi",ml).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i;speak(p[0]);};ml.appendChild(b);});
+ order.forEach(i=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.textContent=L[i][1];
+  b.onclick=()=>{if(sel===null||b.classList.contains("done"))return;const l=$(`.mi[data-i="${sel}"]`,ml);
+   if(sel===i){done(i);good(prefix+i,b);}else{bad(prefix+sel,l,L[i][1]);b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");}};
+  mr.appendChild(b);});
+ function done(i){if(S.match[prefix].indexOf(i)<0){S.match[prefix].push(i);save();}
+  [$(`.mi[data-i="${i}"]`,ml),$(`.mi[data-i="${i}"]`,mr)].forEach(b=>{b.classList.remove("sel");b.classList.add("done");if(!b.querySelector(".tag"))b.insertAdjacentHTML("afterbegin",`<span class="tag">✓</span>`);});sel=null;}
+ S.match[prefix].forEach(i=>done(i));
+}
+/* texte à trous : lignes avec [[rep|alt]]{indice} ; line=[html avant, texte, regle] */
+function blanksIn(container,txt,prefix,rule,exn,counter,labelPrefix){
+ const RX=/\[\[(.+?)\]\](?:\{(.+?)\})?/g;const bl=[];let r;while((r=RX.exec(txt))){bl.push({ans:r[1].split("|"),hint:r[2]||""});}
+ let j=0;const plain=txt.replace(RX,(m,a)=>a.split("|")[0]);
+ bl.forEach((b,k)=>{let jj=0;const lab=(labelPrefix||"")+"« "+txt.replace(RX,(m,a)=>(jj++===k?"___":a.split("|")[0]))+" »";counter.n++;reg(prefix+"_"+k,rule,lab,b.ans[0],exn,counter.n);});
+ container.innerHTML=esc(txt).replace(/\[\[(.+?)\]\](?:\{(.+?)\})?/g,()=>{const id=prefix+"_"+j,b=bl[j];j++;
+   if(it(id).ok)return `<span class="filled">${esc(b.ans[0])}</span>`;
+   return `<span class="blank" data-id="${id}" data-k="${j-1}"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="réponse"><button>✓</button></span>${b.hint?` <span class="hint">(${esc(b.hint)})</span>`:""}`;})
+  +`<span class="msgfb"></span>`;
+ const after=()=>{if(!$(".blank",container)){$$(".hint",container).forEach(h=>h.remove());if(!$(".say",container))container.insertAdjacentHTML("beforeend"," "+sayBtn(plain));}};
+ $$(".blank",container).forEach(sp=>{const id=sp.dataset.id,b=bl[+sp.dataset.k],inp=$("input",sp);
+  const check=()=>{const v=norm(inp.value);if(!v)return;const fb=$(".msgfb",container);fb.textContent="";
+   if(b.ans.some(a=>norm(a)===v)){const h=sp.nextElementSibling;if(h&&h.classList.contains("hint"))h.remove();sp.outerHTML=`<span class="filled">${esc(b.ans[0])}</span>`;good(id,container);after();return;}
+   if(b.ans.some(a=>noacc(norm(a))===noacc(v))){fb.textContent="Presque ! Vérifie les accents.";return;}
+   sp.classList.add("bad");bad(id,sp,inp.value);fb.innerHTML=`Essaie encore… <button class="sol">voir la réponse</button>`;
+   $(".sol",fb).onclick=()=>{inp.value=b.ans[0];check();};};
+  $("button",sp).onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+  inp.addEventListener("input",()=>sp.classList.remove("bad"));});
+ after();
+}
+/* phrases en désordre : list=[[phrase,regle,(traduction)]] */
+function orderEx(box,list,prefix,exn){
+ list.forEach((q,i)=>{const id=prefix+i;reg(id,q[1],"Phrase en désordre n° "+(i+1),q[0],exn,i+1);const x=it(id);
+  const words=q[0].split(" ");const sh=words.map((w,k)=>({w,k}));
+  for(let a=sh.length-1;a>0;a--){const b=(a*7+i*3+1)%(a+1);[sh[a],sh[b]]=[sh[b],sh[a]];}
+  if(sh.every((o,k)=>o.k===k))sh.reverse();
+  const d=document.createElement("div");d.className="ord";
+  d.innerHTML=`<p class="qt" style="margin:0 0 6px"><span class="qn">${i+1}</span>${q[2]?`<span class="hint">${esc(q[2])}</span>`:""}</p><div class="line"></div><div class="tiles"></div><button class="small">effacer</button>`;
+  const line=$(".line",d),tiles=$(".tiles",d),clr=$(".small",d);
+  if(x.ok){line.classList.add("good");line.innerHTML=words.map(w=>`<span class="tile">${esc(w)}</span>`).join("")+sayBtn(q[0]);tiles.remove();clr.remove();box.appendChild(d);return;}
+  sh.forEach(o=>{const t=document.createElement("button");t.className="tile";t.textContent=o.w;
+   t.onclick=()=>{if(t.classList.contains("used"))return;t.classList.add("used");const c=document.createElement("button");c.className="tile";c.textContent=o.w;
+    c.onclick=()=>{c.remove();t.classList.remove("used");};line.appendChild(c);
+    if($$(".tile",line).length===words.length){const s=$$(".tile",line).map(e=>e.textContent).join(" ");
+     if(s===q[0]){line.classList.add("good");$$(".tile",line).forEach(e=>e.onclick=null);tiles.remove();clr.remove();line.insertAdjacentHTML("beforeend",sayBtn(q[0]));good(id,line);speak(q[0]);}
+     else{bad(id,line,s);setTimeout(reset,900);}}};
+   tiles.appendChild(t);});
+  function reset(){line.innerHTML="";$$(".tile",tiles).forEach(t=>t.classList.remove("used"));}
+  clr.onclick=reset;box.appendChild(d);});
+}
+/* tri : bins=[[cle,titre,sous-titre,couleur]], items=[[texte,cle,regle]] */
+function triEx(box,bins,items,prefix,exn,speakItems){
+ box.innerHTML=`<div class="items"></div><div class="bins"></div><p class="tri-msg"></p>`;
+ const iz=$(".items",box),bz=$(".bins",box),msg=$(".tri-msg",box);let sel=null;S.tri[prefix]=S.tri[prefix]||{};
+ bins.forEach(b=>{const e=document.createElement("button");e.className="bin";e.style.background=b[3];e.dataset.b=b[0];
+  e.innerHTML=`<span class="lid"></span><b>${b[1]}</b><small>${b[2]}</small><span class="in"></span>`;
+  e.onclick=()=>{if(sel===null)return;const o=items[sel],id=prefix+sel;
+   if(o[1]===b[0]){S.tri[prefix][sel]=1;save();place(sel);msg.textContent=`Oui : « ${o[0]} » → ${b[1]}`;good(id,e);}
+   else{bad(id,e,b[1]);msg.textContent="Non, pas dans cette boîte… Écoute encore !";}};
+  bz.appendChild(e);});
+ items.forEach((o,i)=>{reg(prefix+i,o[2],`Classe « ${o[0]} »`,bins.find(b=>b[0]===o[1])[1],exn,i+1);
+  const e=document.createElement("button");e.className="item";e.dataset.i=i;e.textContent=o[0];
+  e.onclick=()=>{$$(".item",iz).forEach(x=>x.classList.remove("sel"));e.classList.add("sel");sel=i;if(speakItems)speak(o[0]);};iz.appendChild(e);});
+ function place(i){const el=$(`.item[data-i="${i}"]`,iz);if(el)el.classList.add("done");const inn=$(`.bin[data-b="${items[i][1]}"] .in`,bz);inn.textContent+=(inn.textContent?" · ":"")+items[i][0];sel=null;
+  if(Object.keys(S.tri[prefix]).length===items.length)msg.textContent="Bravo, tout est classé !";}
+ Object.keys(S.tri[prefix]).forEach(i=>place(+i));
+}
+/* production */
+function production(title,head){const ta=$("#prod"),wc=$("#wc");ta.value=S.prod||"";
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot");return n;};count();
+ let t;ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(()=>{S.prod=ta.value;save();},150);});
+ window.addEventListener("pagehide",()=>{S.prod=ta.value;save();});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){S.prod=ta.value;save();}});
+ ta.addEventListener("blur",()=>{S.prod=ta.value;save();});
+ $("#copy").onclick=()=>{S.prod=ta.value;save();
+  const txt=`${head}\n${title}\n\n${ta.value.trim()}\n\n(${count()} mots)`;
+  const ok=()=>{const h=$("#copyhelp");h.classList.add("on");setTimeout(()=>h.classList.remove("on"),5000);};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();ok();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fallback);else fallback();};}
+/* à revoir */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);if(!t)return r;const h=t.querySelector("h3")||t.querySelector(".bw")||t.querySelector("h2");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();let t=document.getElementById(a.dataset.r);if(!t)return;
+  const card=t.closest(".card");if(card&&!card.classList.contains("flip"))card.classList.add("flip");
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+function resetBtn(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuie encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ const p=S.prod;S={items:{},prod:p,tri:{},match:{},ord:{}};save();location.reload();};}
+function rapport(name){const ids=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ return ids.map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse écrite)";
+  return "• Exercice "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});}
+function sender(lesson,subjectDate,prodTitle,extra){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");if(!b)return;
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Tu peux les renvoyer si tu as refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Annamaria";const lines=rapport(name);
+  const prod=(($("#prod")&&$("#prod").value)||S.prod||"").trim();const nw=prod?(prod.match(/[\wÀ-ÿ'’-]+/g)||[]).length:0;
+  let body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : "+lesson+"\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir 🎉");
+  if(extra){const x=extra();if(x)body+="\n\n"+x;}
+  body+="\n\n=== PRODUCTION ÉCRITE · "+prodTitle+" ===\n"+(prod?("("+nw+" mots)\n\n"+prod):"(pas encore écrite)")+"\n\n"+name;
+  const subject="Résultats de "+name+" · "+subjectDate;
+  const copied=()=>{st.className="st ok";st.textContent="Ta messagerie s'ouvre avec le message déjà écrit : appuie sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, colle-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};}
+
+
+/* barre d'accents */
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ô","œ","ë","ï","É","À","Ç"];
+function accBar(el){const d=document.createElement("div");d.className="acc";
+ ACC.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("mousedown",e=>e.preventDefault());
+  b.onclick=()=>{if(!el||el.disabled)return;const s=el.selectionStart??el.value.length,en=el.selectionEnd??el.value.length;
+   el.value=el.value.slice(0,s)+c+el.value.slice(en);el.focus();try{el.setSelectionRange(s+1,s+1);}catch(e){}el.dispatchEvent(new Event("input"));};d.appendChild(b);});
+ return d;}
+
+/* ex 1 · SMS */
+(function(){const box=$("#ex1");const hh=["18:02","18:03","18:05","18:06","18:08","18:09","18:11","18:12"];
+ DATA.sms.forEach((q,i)=>{const [who,txt,opts,ans,r,itl,full]=q;const id="s"+i;
+  reg(id,r,"SMS : "+txt,opts[ans],1,i+1);const x=it(id);x.t=x.t||[];
+  const d=document.createElement("div");d.className="bub "+who;
+  d.innerHTML=`<span class="who">${who==="m"?"Marzia":"Annamaria"}</span><p class="qt">${esc(txt).replace("___",'<span class="gap">&nbsp;</span>')}</p><div class="opts"></div><span class="qit">${esc(itl)}</span><span class="time">${hh[i]}${who==="a"?" ✓✓":""}</span>`;
+  const o=$(".opts",d);
+  const finish=()=>{$(".gap",d).textContent=opts[ans];d.classList.add("done");if(!$(".say",o))o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);}};
+   o.appendChild(b);});
+  if(x.ok)finish();
+  box.appendChild(d);});
+})();
+
+/* ex 2 · grammaire */
+qcm($("#ex2"),DATA.gq,"g",2);
+
+/* ex 3 · conjugaison */
+(function(){const box=$("#ex3");
+ DATA.cj.forEach((q,i)=>{const [a,v,b,ans,full,itl]=q;const id="c"+i;
+  reg(id,"r-conj",a+" ___ ("+v+") "+b,ans[0],3,i+1);const x=it(id);
+  const d=document.createElement("div");d.className="cj";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(a)} <span class="slot"></span> <span class="vb">${esc(v)}</span> ${esc(b)}</p><span class="fb"></span><span class="qit" style="display:none">${esc(itl)}</span>`;
+  const slot=$(".slot",d),fb=$(".fb",d);
+  const done=()=>{slot.innerHTML=`<span class="filled">${esc(ans[0])}</span>`;const ac=$(".acc",d);if(ac)ac.remove();fb.textContent="";$(".qit",d).style.display="block";if(!$(".say",d))$(".qt",d).insertAdjacentHTML("beforeend"," "+sayBtn(full));};
+  if(x.ok){done();box.appendChild(d);return;}
+  slot.innerHTML=`<input class="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="réponse"><button class="tok">✓</button>`;
+  const inp=$("input",slot);
+  const check=()=>{const v2=norm(inp.value);if(!v2)return;fb.textContent="";
+   if(ans.some(z=>norm(z)===v2)){done();good(id,d);speak(full);return;}
+   if(ans.some(z=>noacc(norm(z))===noacc(v2))){fb.textContent="Presque ! Vérifie les accents.";return;}
+   inp.classList.add("bad");bad(id,inp,inp.value);fb.innerHTML=`Essaie encore… <button class="sol">voir la réponse</button>`;
+   $(".sol",fb).onclick=()=>{inp.value=ans[0];check();};};
+  $(".tok",slot).onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+  inp.addEventListener("input",()=>inp.classList.remove("bad"));
+  box.appendChild(d);d.insertBefore(accBar(inp),fb);});
+})();
+
+/* ex 4 · mise en situation */
+production("Message à l'association","Annamaria · Mise en situation · 3 décembre");
+(function(){const ta=$("#prod");ta.parentNode.insertBefore(accBar(ta),ta.nextSibling);})();
+resetBtn();
+sender("Annamaria · 3 décembre · C'est parti !","Leçon du 3 décembre","Message à l'association");
+upd();
+
+})();</script>
+</body></html>
