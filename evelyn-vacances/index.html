@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le grand voyage de Pompon · Révisions des vacances</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4FBFF;--ink:#2F3352;--soft:#767A98;--c:#3FA7D6;--cl:#E2F3FB;--ok:#22A56B;--ko:#E0526A;--sun:#FFC94D;--shadow:0 10px 28px rgba(40,60,110,.12),0 2px 6px rgba(40,60,110,.06)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;font-weight:800;color:var(--ink);font-size:24px;line-height:1.4;overflow-x:hidden;
+ background:radial-gradient(700px 460px at 0 0,#FFE6F0 0,transparent 70%),radial-gradient(640px 480px at 100% 10%,#E3F6EE 0,transparent 70%),radial-gradient(700px 520px at 50% 100%,#EAE6FF 0,transparent 70%),var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0}
+button{font-family:inherit}
+.en{color:var(--soft);font-style:italic;font-weight:600;font-size:.8em}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px 40px}
+.topbar{display:flex;align-items:center;padding:14px 0 4px}
+.topbar img{width:92px;height:92px}
+#score{position:fixed;top:12px;right:12px;z-index:60;background:#fff;border:3px solid var(--sun);border-radius:999px;padding:5px 18px;font-family:Fredoka;font-size:26px;box-shadow:var(--shadow);transition:transform .2s}
+#score.bump{transform:scale(1.22)}
+.i3{width:84px;height:84px;object-fit:contain;display:inline-block;vertical-align:middle;filter:drop-shadow(0 6px 8px rgba(40,60,110,.18))}
+.i3.s{width:54px;height:54px}.i3.l{width:118px;height:118px}.i3.xl{width:160px;height:160px}
+.grp{display:inline-flex;align-items:flex-end;gap:2px;flex-wrap:nowrap;justify-content:center}
+.card{background:#fff;border-radius:30px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px;position:relative;overflow:hidden;overflow:clip}
+.play{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:var(--c);color:#fff;font-size:25px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.play:active{transform:scale(.92)}
+.big .play{width:88px;height:88px;font-size:40px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(63,167,214,.4)}50%{box-shadow:0 0 0 16px rgba(63,167,214,0)}}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes wig{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes jump{0%,100%{transform:translateY(0)}30%{transform:translateY(-36px) scale(1.06)}55%{transform:translateY(0) scale(1.04,.94)}75%{transform:translateY(-12px)}}
+@keyframes dance{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-16px)}}
+.view{animation:fade .35s}
+
+/* ---------- home ---------- */
+.hero{margin:6px 0 16px;border-radius:34px;overflow:hidden;overflow:clip;box-shadow:var(--shadow);display:grid;grid-template-columns:1.1fr 1fr;background:linear-gradient(135deg,#FFF0F6,#E9F4FF 60%,#EFFFF6)}
+.hero .t{padding:26px 24px 24px 30px;align-self:center}
+.tag{display:inline-block;background:#fff;color:#C2417A;border-radius:999px;padding:3px 14px;font-size:15px;letter-spacing:.08em;font-family:Fredoka;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.hero h1{font-size:48px;color:#3C3F8F;line-height:1.05;margin:10px 0 6px}
+.hero h1 span{color:#E8618C}
+.hero p{margin:0;font-size:20px}
+.hero img.ph{width:100%;height:320px;object-fit:cover;object-position:50% 40%;display:block}
+.pompon{display:flex;gap:12px;align-items:center;background:#fff;border-radius:26px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:18px}
+.pompon img{width:86px;height:86px;animation:bob 2.6s ease-in-out infinite;flex:none}
+.pompon .b{flex:1;font-size:21px}
+.isles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.isle{border:0;padding:0;background:#fff;border-radius:28px;box-shadow:var(--shadow);cursor:pointer;text-align:left;color:var(--ink);overflow:hidden;overflow:clip;position:relative;transition:transform .2s}
+.isle:hover{transform:translateY(-3px)}
+.isle .ph{width:100%;height:150px;object-fit:cover;display:block}
+.isle .num{position:absolute;top:12px;left:12px;width:46px;height:46px;border-radius:50%;background:var(--ic);color:#fff;font:700 26px Fredoka;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.isle .stk{position:absolute;top:8px;right:10px;width:70px;height:70px;animation:bob 2.4s ease-in-out infinite}
+.isle .in{padding:12px 16px 16px}
+.isle h3{font-size:25px;color:var(--ic)}
+.isle .ls{font-size:15px;color:var(--soft);font-weight:700}
+.bar{height:14px;border-radius:999px;background:#EEF0F6;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ic);border-radius:999px;transition:width .6s}
+.plan{background:#FFFBEA;border:3px dashed #F6C94D;border-radius:24px;padding:12px 18px;margin-bottom:18px;font-size:19px}
+.plan b{font-family:Fredoka;color:#B5830F}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool{border:0;border-radius:24px;background:#fff;box-shadow:var(--shadow);padding:14px 8px;cursor:pointer;font:600 21px Fredoka;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px}
+.tool img{width:58px;height:58px}
+.tool small{font:italic 600 14px Nunito;color:var(--soft)}
+
+/* ---------- island ---------- */
+.ihead{display:flex;align-items:center;gap:12px;border-radius:28px;padding:12px 16px;margin:6px 0 12px;background:var(--cl);border:3px solid var(--c)}
+.ihead img.ic{width:62px;height:62px;animation:wig 3s ease-in-out infinite}
+.ihead h2{font-size:30px;color:var(--c);line-height:1.1}
+.back{margin-left:auto;border:0;border-radius:999px;background:#fff;color:var(--c);font:600 19px Fredoka;padding:8px 16px;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.08);white-space:nowrap}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.steps button{flex:1;min-width:96px;border:3px solid transparent;border-radius:18px;background:#fff;color:var(--ink);font:600 17px Fredoka;padding:6px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.1;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.steps button img{width:32px;height:32px}
+.steps button.on{border-color:var(--c);background:var(--cl)}
+.steps button.done::after{content:"✓";color:var(--ok);font-size:18px;line-height:1}
+.shead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.shead img{width:60px;height:60px;animation:wig 3s ease-in-out infinite}
+.shead h2{font-size:31px}
+.instr{display:flex;gap:12px;align-items:center;background:#FFF6DC;border-radius:20px;padding:10px 14px;margin-bottom:12px}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0 12px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#E3E4EE}
+.dots i.ok{background:var(--ok)}.dots i.ko{background:var(--ko)}.dots i.cur{outline:3px solid var(--sun);outline-offset:2px}
+.sent{text-align:center;font-family:Fredoka;font-size:36px;margin:10px 0;line-height:1.25}
+.gap{display:inline-block;min-width:90px;border-bottom:5px solid var(--c);color:var(--c);padding:0 6px}
+.tr{text-align:center;min-height:30px}
+.choices{display:grid;gap:12px;margin-top:12px}
+.choices.c2{grid-template-columns:1fr 1fr}.choices.c3{grid-template-columns:repeat(3,1fr)}.choices.c1{grid-template-columns:1fr}
+.ch{border:4px solid #E4E2F0;background:#fff;border-radius:22px;padding:14px 10px;font:600 30px Fredoka;color:var(--ink);cursor:pointer;transition:transform .15s}
+.ch.long{font-size:25px;text-align:left;padding:12px 18px}
+.ch:hover{transform:translateY(-2px)}
+.ch.good{border-color:var(--ok);background:#E3F7EC;animation:pop .4s}.ch.bad{border-color:var(--ko);background:#FDE6EA;text-decoration:line-through;animation:shake .4s}
+.ch:disabled{cursor:default}
+.next{display:block;margin:16px auto 0;border:0;border-radius:999px;background:var(--c);color:#fff;font:600 26px Fredoka;padding:12px 34px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.15);visibility:hidden}
+.next.show{visibility:visible;animation:pop .4s}
+.star{position:fixed;z-index:100;pointer-events:none;font-size:30px;animation:sp 1s ease-out forwards}
+@keyframes sp{0%{transform:translate(0,0) scale(.3);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(140deg);opacity:0}}
+.no-wrap{position:relative;display:inline-block}
+.no-wrap::after{content:"";position:absolute;inset:-4px;background:url(img/3d/cross.png) center/contain no-repeat;opacity:.9}
+
+/* rules */
+.rule{border-radius:24px;padding:14px 18px;margin-bottom:16px;border:3px solid var(--c);background:#fff}
+.rule h3{color:var(--c);font-size:27px;margin-bottom:8px}
+.rl{display:flex;gap:10px;align-items:center;margin:8px 0}
+.rl .play{width:46px;height:46px;font-size:20px}
+.rl .en{display:block}
+.rule.flash{animation:flash 1.4s 2}
+@keyframes flash{50%{box-shadow:0 0 0 10px var(--c)}}
+.conj{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1}
+.conj div{background:var(--cl);border-radius:16px;padding:8px 10px;text-align:center;font:600 27px Fredoka}
+.conj div span{display:block;font:italic 600 15px Nunito;color:var(--soft)}
+.note{display:inline-block;background:#FFF3C9;border-radius:14px;padding:4px 14px;font:600 22px Fredoka;margin:6px 0}
+.note .en{font-size:16px}
+.newwords{font-size:17px;color:var(--soft);font-style:italic;font-weight:600;margin-top:6px}
+.pairs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0}
+.pair{border:3px solid var(--cl);border-radius:18px;background:#fff;padding:6px 4px;text-align:center;cursor:pointer;color:var(--ink);font:inherit}
+.pair img{width:54px;height:54px}
+.pair b{display:block;font:600 19px Fredoka;color:#3B7BD9}
+.pair b.f{color:#D9487E}
+.pair .en{font-size:14px}
+.sandwich{display:flex;flex-direction:column;align-items:center;gap:3px;margin:8px auto}
+.sandwich span{display:block;min-width:200px;text-align:center;font:700 26px Fredoka;border-radius:22px;padding:4px 18px}
+.sandwich .br{background:#F3C77A;color:#7A4A12;box-shadow:inset 0 -6px 0 #E0A951}
+.sandwich .fi{background:#9BD67A;color:#245712;border-radius:8px;min-width:170px}
+.places{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0}
+.place{border:3px solid var(--cl);border-radius:18px;background:#fff;padding:5px;cursor:pointer;font:inherit;color:var(--ink);text-align:center}
+.place img{width:100%;height:86px;object-fit:cover;border-radius:12px;display:block}
+.place b{display:block;font:600 18px Fredoka;margin-top:3px}
+.place .en{font-size:13px}
+.preps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0}
+.prep{border:3px solid var(--cl);border-radius:18px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);padding:4px 4px 8px;text-align:center}
+.prep b{font:700 26px Fredoka;color:var(--c)}
+.mini{width:150px;height:130px;overflow:hidden;margin:0 auto}.mini .scene{transform:scale(.5);transform-origin:top left}
+.prep .en{display:block;font-size:14px}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0}
+.mcard{border:3px solid var(--cl);border-radius:20px;background:#fff;padding:8px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center}
+.mcard b{font:700 38px Fredoka;color:var(--c)}
+.mcard .ex{font:600 20px Fredoka}
+.mcard .en{font-size:14px}
+.bodyw{display:grid;grid-template-columns:240px 1fr;gap:14px;align-items:center}
+.bodyw svg{width:100%;height:auto}
+.blabels{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.blabel{border:3px solid var(--cl);border-radius:16px;background:#fff;padding:6px 10px;cursor:pointer;font:600 22px Fredoka;color:var(--ink);text-align:left}
+.blabel .en{display:block;font-size:14px}
+.hl{animation:hl 1.2s 2}
+@keyframes hl{50%{filter:drop-shadow(0 0 10px #FFD400) brightness(1.25)}}
+
+/* stage common */
+.stage{position:relative;border-radius:26px;overflow:hidden;overflow:clip;min-height:230px;display:flex;align-items:center;justify-content:center;gap:18px;padding:14px}
+/* photo */
+.studio{background:linear-gradient(180deg,#FFE7F1,#FFF5E6)}
+.studio::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:repeating-linear-gradient(90deg,#F7A1C4 0 26px,#FFD48A 26px 52px,#A7DBF5 52px 78px)}
+.studio .emo{width:96px;height:96px;animation:bob 2.2s ease-in-out infinite}
+.studio .cam{position:absolute;right:16px;bottom:10px;width:70px;height:70px}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:fl .6s ease-out}
+@keyframes fl{0%{opacity:.75}100%{opacity:0}}
+.strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;min-height:84px}
+.pola{background:#fff;padding:5px 5px 14px;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.15);transform:rotate(var(--r));display:flex;gap:0;align-items:center}
+.pola img{width:34px;height:34px}
+.pola.new{animation:drop .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes drop{from{transform:translateY(-90px) rotate(0) scale(1.5);opacity:0}to{transform:rotate(var(--r));opacity:1}}
+/* robot */
+.lab{background:linear-gradient(180deg,#E6F0FF,#F3EEFF)}
+.robo img{width:130px;height:130px}
+.robo.no img{animation:no .35s 3}
+@keyframes no{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.saybub{background:#fff;border-radius:22px;padding:10px 16px;font:600 28px Fredoka;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center}
+.nob{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:700 40px Fredoka;color:var(--ko);opacity:0}
+.nob.show{animation:nob 1.4s}
+@keyframes nob{0%{opacity:0;transform:translate(-50%,10px) scale(.5)}20%{opacity:1;transform:translate(-50%,0) scale(1.2)}80%{opacity:1}100%{opacity:0}}
+.swz{min-height:130px;display:flex;align-items:center;justify-content:center}
+.swz .sandwich span{animation:drop .6s cubic-bezier(.3,1.4,.5,1) both}
+.swz .sandwich span:nth-child(2){animation-delay:.25s}.swz .sandwich span:nth-child(3){animation-delay:.5s}
+/* miroir */
+.salon{background:linear-gradient(180deg,#F3EEFF,#FFF0F6)}
+.mirror{position:relative;width:150px;height:190px}
+.mirror>img{width:150px;height:190px;object-fit:contain}
+.mirror .refl{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) scale(0);width:70px;height:70px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.mirror.shine .refl{transform:translate(-50%,-50%) scale(1)}
+.mirror.shine::after{content:"";position:absolute;inset:-20px;background:radial-gradient(closest-side,rgba(255,230,120,.6),transparent);animation:glow 1.2s ease-in-out infinite alternate;z-index:-1}
+@keyframes glow{from{opacity:.5}to{opacity:1}}
+/* montgolfière */
+.sky{background:linear-gradient(180deg,#9ED8FF 0%,#D9F1FF 100%);flex-direction:column;justify-content:flex-start;padding:10px 10px 12px}
+.sky .cl{position:absolute;width:90px;opacity:.85;animation:drift 18s linear infinite}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(980px)}}
+.balloonw{position:relative;height:120px;width:100%}
+.balloon{position:absolute;top:4px;left:50%;width:90px;transform:translateX(-50%);transition:left 1.2s cubic-bezier(.4,1.2,.5,1);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{margin-top:-8px}}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.tile{border:5px solid #fff;border-radius:22px;padding:0;overflow:hidden;cursor:pointer;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12);position:relative}
+.tile img{width:100%;height:130px;object-fit:cover;display:block}
+.tile span{display:block;font:600 18px Fredoka;padding:3px 0;color:var(--ink)}
+.tile.good{border-color:var(--ok)}.tile.bad{border-color:var(--ko);opacity:.6}
+.tile:disabled{cursor:default}
+.who{display:flex;align-items:center;gap:10px;justify-content:center;margin:8px 0}
+/* cachette */
+.garden{background:linear-gradient(180deg,#DFF3FF 0%,#F0FAFF 55%,#BFE7A6 56%,#9DD67F 100%);height:290px}
+.scene{position:relative;width:300px;height:260px}
+.scene img{position:absolute}
+.scene .an.joy{animation:jump .9s}
+.qline{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.qline .q{font:600 30px Fredoka}
+/* cartes */
+.desk{background:linear-gradient(135deg,#F5E9DA,#FBF4EA);padding:18px}
+.postcard{position:relative;display:grid;grid-template-columns:1fr 1.1fr;width:100%;max-width:640px;background:#FFFDF8;border-radius:12px;box-shadow:0 8px 20px rgba(80,50,20,.18);overflow:hidden;transform:rotate(-1.2deg)}
+.postcard img.ph{width:100%;height:100%;min-height:210px;object-fit:cover}
+.postcard .tx{padding:16px 18px;position:relative;border-left:2px dashed #E0D2BF}
+.postcard .hi{font:600 22px Fredoka;color:#C2417A;margin-right:74px}
+.postcard .msg{font:600 27px Fredoka;margin:34px 0 10px;line-height:1.3}
+.postcard .bye{font:600 20px Fredoka;color:#C2417A}
+.stamp{position:absolute;top:10px;right:10px;width:60px;height:70px;border:3px dashed #C9B79C;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.stamp img{width:46px;height:46px;opacity:0}
+.stamp.on{border:4px solid #fff;outline:3px solid #E8618C;background:#FFE4EF}
+.stamp.on img{opacity:1;animation:stampin .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes stampin{from{transform:scale(2.5) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+/* ballons */
+.fete{background:linear-gradient(180deg,#FFF1F7,#FFF8E5);min-height:260px}
+.nbub{font:700 56px Fredoka;color:#fff;background:#E8618C;border-radius:50%;width:104px;height:104px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(232,97,140,.35)}
+.bl{position:absolute;bottom:-140px;width:70px;text-align:center}
+.bl img{width:70px;height:70px}
+.bl b{position:absolute;top:14px;left:0;right:0;font:700 22px Fredoka;color:#fff}
+.bl.up{animation:up 2.6s ease-in forwards}
+@keyframes up{to{bottom:340px;transform:rotate(8deg)}}
+/* train */
+.rails{background:linear-gradient(180deg,#E9F7FF 0%,#F7FCFF 70%,#D7E7C8 71%,#C5DDB2 100%);flex-direction:column;padding:14px 8px 16px}
+.wcard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:8px 18px;box-shadow:var(--shadow);font:600 34px Fredoka}
+.trainrow{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-top:16px;transition:transform 2.6s cubic-bezier(.6,0,.9,.5)}
+.trainrow.go{transform:translateX(130%)}
+.trainrow .loco{width:110px;height:110px}
+.wag{border:0;border-radius:16px 16px 10px 10px;min-width:150px;min-height:110px;padding:6px 6px 26px;cursor:pointer;color:#fff;font:700 30px Fredoka;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+.wag::before,.wag::after{content:"";position:absolute;bottom:-14px;width:26px;height:26px;border-radius:50%;background:#555A75;border:5px solid #9AA0BB}
+.wag::before{left:16px}.wag::after{right:16px}
+.wag.mon{background:#4C9BE8}.wag.ma{background:#E8618C}.wag.mes{background:#22A56B}
+.wag .load{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:150px}
+.wag .load span{background:#fff;color:var(--ink);font:600 13px Nunito;border-radius:8px;padding:0 6px;animation:pop .4s}
+.wag.bad{animation:shake .4s}
+.wag:disabled{cursor:default}
+.wag.hint{outline:5px solid var(--sun)}
+.smoke{position:absolute;font-size:30px;opacity:0}
+.trainrow.go .smoke{animation:smoke 1s 3}
+@keyframes smoke{0%{opacity:.8;transform:translate(0,0)}100%{opacity:0;transform:translate(-30px,-60px) scale(2)}}
+/* valise */
+.room{background:linear-gradient(180deg,#EAF3FF,#F8F3FF);min-height:260px}
+.suit{position:relative;width:250px;height:170px;background:linear-gradient(#3D8FDD,#2F74BE);border-radius:22px;border:6px solid #1F5A99;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:10px;box-shadow:0 10px 18px rgba(30,80,140,.25)}
+.suit::before{content:"";position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:80px;height:34px;border:8px solid #1F5A99;border-bottom:0;border-radius:20px 20px 0 0}
+.suit .lbl{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font:600 18px Fredoka;color:#1F5A99}
+.suit img{width:56px;height:56px}
+.suit img.new{animation:drop .8s cubic-bezier(.3,1.4,.5,1)}
+.qobj{display:flex;flex-direction:column;align-items:center}
+.qobj .qm{font:700 50px Fredoka;color:var(--c);line-height:1}
+.qobj.fly img{animation:flyin .8s ease-in forwards}
+@keyframes flyin{to{transform:translate(-190px,30px) scale(.4);opacity:0}}
+.qobj.poof img{animation:poof .8s ease-out forwards}
+@keyframes poof{50%{transform:scale(1.3);opacity:.6}100%{transform:scale(0);opacity:0}}
+/* monstres */
+.lagoon{background:linear-gradient(180deg,#EDE8FF,#FFF0FA);flex-direction:column}
+.mons{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+.mon{border:5px solid #fff;border-radius:26px;background:rgba(255,255,255,.75);cursor:pointer;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.mon svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.mon b{display:block;text-align:center;font:600 22px Fredoka;color:var(--c)}
+.mon.good{border-color:var(--ok);background:#E9FAF0}.mon.good svg{animation:dance 1s ease-in-out 3}
+.mon.bad{border-color:var(--ko);opacity:.55}
+.mon:disabled{cursor:default}
+/* docteur */
+.clinic{background:linear-gradient(180deg,#E8FBF6,#F4FBFF)}
+.clinic::before{content:"";position:absolute;top:14px;left:16px;width:40px;height:40px;background:linear-gradient(#E0526A,#E0526A) center/12px 40px no-repeat,linear-gradient(#E0526A,#E0526A) center/40px 12px no-repeat;opacity:.7}
+.patient{position:relative}
+.patient .bd{position:absolute;right:-6px;top:-6px;width:60px;height:60px;transform:scale(0) rotate(-30deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.patient.healed .bd{transform:scale(1) rotate(-20deg)}
+.patient.healed>img.i3{animation:jump .9s}
+.ouch{background:#fff;border-radius:50%;width:110px;height:110px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);position:relative}
+.ouch::before{content:"Aïe !";position:absolute;top:-30px;font:700 22px Fredoka;color:var(--ko)}
+.ouch img{width:76px;height:76px}
+/* bulles */
+.bubbles{background:linear-gradient(180deg,#F2FFF4,#EEF5FF);flex-direction:column}
+.bubrow{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;width:100%}
+.bub{border:4px solid #DDE3F0;background:#fff;border-radius:28px;padding:16px;font:600 25px Fredoka;color:var(--ink);cursor:pointer;position:relative;line-height:1.25}
+.bub.l::after,.bub.r::after{content:"";position:absolute;top:45%;border:12px solid transparent}
+.bub.l::after{right:-26px;border-left:16px solid #DDE3F0}.bub.r::after{left:-26px;border-right:16px solid #DDE3F0}
+.bub.good{border-color:var(--ok);background:#E3F7EC;animation:pop .4s}.bub.bad{border-color:var(--ko);background:#FDE6EA;text-decoration:line-through}
+.bub:disabled{cursor:default}
+.giant{transform:scale(1.35);transform-origin:bottom center;margin:0 18px}
+.center-c{display:flex;flex-direction:column;align-items:center}
+.center-c.joy .grp{animation:jump .9s}
+
+/* pause / fin */
+.jac{text-align:center}
+.jac .emo img{width:160px;height:160px;animation:dance 1.4s ease-in-out infinite}
+.fin{text-align:center}
+.fin .sticker{width:190px;height:190px;animation:spinin 1.2s cubic-bezier(.3,1.4,.5,1)}
+@keyframes spinin{from{transform:scale(0) rotate(-360deg)}to{transform:none}}
+.album{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0}
+.slot{border:4px dashed #D9DCEA;border-radius:24px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FBFBFF;text-align:center;padding:6px}
+.slot img{width:80%;max-width:110px}
+.slot.got{border:4px solid var(--sun);background:#FFFBEA}
+.slot .q{font:700 50px Fredoka;color:#D9DCEA}
+.slot small{font:600 14px Fredoka;color:var(--soft)}
+
+/* revoir / send */
+.rv{border-left:6px solid var(--ko);background:#fff;border-radius:16px;padding:10px 14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.rv .a{color:var(--ok)}.rv .w{color:var(--ko);font-size:.9em}
+.rv button{margin-top:6px;border:3px solid #E4E2F0;background:#fff;color:#5A55C9;border-radius:999px;font:600 18px Fredoka;padding:4px 14px;cursor:pointer}
+.send{margin-top:18px;background:#F0EEFF;border-radius:22px;padding:16px;text-align:center}
+.send h3{color:#5A55C9;font-size:26px}
+.send .go{border:0;border-radius:999px;background:#6C63E0;color:#fff;font:600 24px Fredoka;padding:12px 30px;cursor:pointer;margin-top:8px}
+.reset{border:3px solid #E3E4EE;background:#fff;color:var(--soft);border-radius:999px;font:600 18px Fredoka;padding:8px 18px;cursor:pointer;margin-top:12px}
+.printbtn{display:block;margin:14px auto 0;border:3px solid #E3E4EE;background:#fff;color:var(--ink);border-radius:999px;font:600 20px Fredoka;padding:8px 22px;cursor:pointer}
+
+/* parade + hearts */
+#parade{position:fixed;left:0;right:0;bottom:6px;height:0;z-index:55;pointer-events:none}
+.walker{position:fixed;bottom:8px;left:-140px;width:96px;height:96px;cursor:pointer;pointer-events:auto;border:0;background:none;padding:0;animation:walk 7s linear forwards}
+.walker img{width:96px;height:96px;animation:hop .5s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.walker.fly{bottom:auto;top:30%}
+.walker.fly img{animation:flap .4s ease-in-out infinite}
+@keyframes walk{to{left:calc(100vw + 40px)}}
+@keyframes hop{50%{transform:translateY(-10px)}}
+@keyframes flap{50%{transform:translateY(-14px) rotate(-6deg)}}
+.heart{position:fixed;z-index:101;pointer-events:none;font-size:26px;animation:heart 1.6s ease-out forwards}
+@keyframes heart{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-120px) scale(1.2)}}
+.sign{text-align:center;padding:26px 16px 30px}
+.sign img{width:100%;max-width:300px;height:auto}
+#printzone{display:none}
+
+@media(max-width:700px){body{font-size:20px}.hero{grid-template-columns:1fr}.hero img.ph{height:200px;order:-1}.hero h1{font-size:36px}
+ .isles{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr 1fr}.tool{font-size:17px}
+ .sent{font-size:28px}.ch{font-size:24px}.ch.long{font-size:20px}.choices.c3{grid-template-columns:1fr 1fr 1fr}
+ .steps button{min-width:70px;font-size:14px}.ihead h2{font-size:23px}
+ .conj{grid-template-columns:1fr 1fr}.pairs{grid-template-columns:repeat(3,1fr)}.places{grid-template-columns:repeat(3,1fr)}.preps{grid-template-columns:repeat(2,1fr)}.mini{width:120px;height:104px}.mini .scene{transform:scale(.4)}.mcards{grid-template-columns:1fr}
+ .bodyw{grid-template-columns:1fr}.bodyw svg{max-width:220px;margin:0 auto;display:block}
+ .i3{width:64px;height:64px}.i3.l{width:90px;height:90px}.i3.xl{width:120px;height:120px}
+ .postcard{grid-template-columns:1fr}.postcard img.ph{min-height:140px;max-height:150px}.postcard .msg{font-size:25px}
+ .tile img{height:90px}.wag{min-width:92px;font-size:24px}.trainrow .loco{width:70px;height:70px}
+ .bubrow{grid-template-columns:1fr}.bub.l::after,.bub.r::after{display:none}.giant{transform:scale(1.15)}
+ .album{grid-template-columns:repeat(2,1fr)}.suit{width:200px}.scene{transform:scale(.9)}
+ .pompon{flex-wrap:wrap}.pompon img{width:58px;height:58px}.pompon .b{font-size:18px;min-width:200px}
+ .ihead{flex-wrap:wrap}.ihead .back{margin-left:0}.ihead h2{font-size:22px}#score{font-size:20px;padding:3px 12px}.instr{font-size:18px}.shead h2{font-size:25px}}
+@media print{
+ body{background:#fff;font-size:15px}
+ body>*:not(#printzone){display:none!important}
+ #printzone{display:block!important}
+ #printzone .rule{break-inside:avoid;border-width:2px;padding:8px 12px;margin-bottom:10px}
+ #printzone .rule h3{font-size:20px}
+ #printzone .play{display:none}
+ #printzone .conj div{font-size:18px}
+ #printzone h2{font-size:24px;margin:14px 0 8px}
+ #printzone .pairs img,#printzone .i3{width:36px;height:36px}
+ #printzone .place img{height:60px}
+ #printzone .sandwich span{font-size:18px;min-width:120px}
+ #printzone .bodyw{grid-template-columns:170px 1fr}
+ #printzone .blabel{font-size:16px;padding:3px 8px}
+ #printzone .mini{width:105px;height:91px}#printzone .mini .scene{transform:scale(.35)}#printzone .preps{grid-template-columns:repeat(6,1fr)}
+ #printzone .logo{width:70px}
+ #printzone .signp{text-align:center;margin-top:14px}#printzone .signp img{width:220px}
+}
+</style>
+</head>
+<body>
+<div id="score">⭐ <span id="sc">0</span> / <span id="tot">0</span></div>
+<div class="wrap">
+ <div class="topbar"><img src="../marque/logo-irene.png" alt="Le français avec Irène"></div>
+ <div id="app"></div>
+</div>
+<div id="parade"></div>
+<div class="sign"><img src="../marque/signature-irene.png" alt="Le français avec Irène · Cours de français en ligne"></div>
+<div id="printzone"></div>
+<script>
+const D = {"ISL": [{"id": "i1", "name": "L'île des émotions", "en": "The island of feelings", "c": "#E8618C", "cl": "#FDE4EC", "ic": "smiling", "photo": "i1", "lesson": "Leçon 1 · être + les émotions", "rules": [{"id": "r1a", "t": "Le verbe être", "en": "The verb être (to be)", "conj": [["je suis", "I am"], ["tu es", "you are"], ["il / elle est", "he / she is"], ["nous sommes", "we are"], ["vous êtes", "you are"], ["ils / elles sont", "they are"]], "lines": [["Le loup est fatigué.", "The wolf is tired. (un loup = a wolf)", "c7b1df4a8d"], ["Vous êtes malades ?", "Are you ill?", "6d18777b95"]], "conjau": "f29ef436c3"}, {"id": "r1b", "t": "Garçon ou fille ?", "en": "Boy word or girl word?", "pairs": [["content", "contente", "happy", "beaming", "0c87c78769"], ["fâché", "fâchée", "cross", "pouting", "61002708e1"], ["fatigué", "fatiguée", "tired", "yawning", "8965814e7e"], ["triste", "triste", "sad", "crying", "535500fa8e"], ["malade", "malade", "ill", "ill", "72f0ec89b8"]], "lines": [["Il est content. Elle est contente.", "He is happy. She is happy.", "dfeda0d2c1"], ["Ils sont fatigués.", "They are tired.", "230bad789b"]], "note": ["plusieurs → + s : contents, contentes", "more than one → add -s"]}, {"id": "r1c", "t": "Ne … pas : le sandwich", "en": "Ne … pas: the sandwich", "sandwich": ["ne", "suis", "pas"], "lines": [["Je ne suis pas triste.", "I am not sad.", "4ddae0b129"], ["Il n'est pas malade.", "He isn't ill.", "4ed3ffe805"]], "note": ["ne + es / est → n'es / n'est", "before a vowel, ne → n'"]}], "steps": [["rappel"], ["game", "photo"], ["game", "robot"], ["pause", "p1"], ["game", "miroir"], ["fin"]]}, {"id": "i2", "name": "L'île des cachettes", "en": "The island of hiding places", "c": "#21A99A", "cl": "#DDF5F1", "ic": "tent", "photo": "i2", "lesson": "Leçon 2 · être + où ?", "rules": [{"id": "r2a", "t": "Où ? Les lieux", "en": "Where? Places", "places": [["mer", "à la mer", "at the seaside", "c0f019ffd9"], ["montagne", "à la montagne", "in the mountains", "56e342f55a"], ["campagne", "à la campagne", "in the countryside", "9606436062"], ["ville", "en ville", "in town", "d5a18dc08f"], ["maison", "à la maison", "at home", "a8c5d8bd6a"]], "lines": [["Où est Pompon ? Il est à la mer.", "Where is Pompon? He is at the seaside.", "e93ccc40ea"]]}, {"id": "r2b", "t": "Les petits mots", "en": "The little words", "preps": [["sur", "on", "cat", "package", "Pompon est sur la boîte.", "d6719e5148"], ["dans", "in", "cat", "package", "Pompon est dans la boîte.", "c5217f4c94"], ["sous", "under", "cat", "umbrella", "Pompon est sous le parapluie.", "295dedb78a"], ["devant", "in front of", "cat", "package", "Pompon est devant la boîte.", "e50c7dcc4f"], ["derrière", "behind", "cat", "package", "Pompon est derrière la boîte.", "d9389c2df9"], ["entre", "between", "cat", "gift", "Pompon est entre les cadeaux.", "ae466a858e"]], "new": "Nouveaux mots · New words : une boîte = a box · un parapluie = an umbrella · un cadeau = a present", "lines": []}], "steps": [["rappel"], ["game", "ballon"], ["game", "cachette"], ["pause", "p2"], ["game", "cartes"], ["fin"]]}, {"id": "i3", "name": "L'île des familles", "en": "The island of families", "c": "#F08A3C", "cl": "#FFE9D6", "ic": "house", "photo": "i3", "lesson": "Leçon 3 · avoir : l'âge, la famille, les animaux", "rules": [{"id": "r3a", "t": "Le verbe avoir", "en": "The verb avoir (to have)", "conj": [["j'ai", "I have"], ["tu as", "you have"], ["il / elle a", "he / she has"], ["nous avons", "we have"], ["vous avez", "you have"], ["ils / elles ont", "they have"]], "lines": [["Le koala a un bébé.", "The koala has a baby.", "7e375e3aa7"], ["Vous avez un vélo ?", "Do you have a bike?", "f3a91b1152"]], "conjau": "3134f08b0e"}, {"id": "r3b", "t": "Mon âge : avoir … ans", "en": "My age: in French, you HAVE your years!", "lines": [["Quel âge as-tu ?", "How old are you?", "04c0fda1ed"], ["Mon chaton a un an.", "My kitten is one. (un chaton = a kitten)", "dedb6734ab"]], "note": ["I am seven → J'ai sept ans", "avoir + … ans"]}, {"id": "r3c", "t": "Mon, ma, mes", "en": "My", "cards": [["mon", "+ boy word", "mon vélo · mon livre", "my bike · my book", "bike", "79d7aa6445"], ["ma", "+ girl word", "ma trousse · ma maison", "my pencil case · my house", "house", "795107cef5"], ["mes", "+ more than one", "mes amis · mes crayons", "my friends · my pencils", "pencil", "c496503042"]], "lines": []}, {"id": "r3d", "t": "Ne … pas de", "en": "Not … any", "lines": [["Il a un manteau. → Il n'a pas de manteau.", "He has a coat. → He doesn't have a coat. (un manteau = a coat)", "5406e14228"], ["Nous avons des chaussettes. → Nous n'avons pas de chaussettes.", "We have socks. → We don't have any socks. (des chaussettes = socks)", "c54713005c"]], "note": ["un, une, des → de", "after « ne … pas » : a / an / some → de"]}], "steps": [["rappel"], ["game", "ballons"], ["game", "train"], ["pause", "p3"], ["game", "valise"], ["fin"]]}, {"id": "i4", "name": "L'île des monstres rigolos", "en": "The island of funny monsters", "c": "#7C6BE0", "cl": "#ECE9FC", "ic": "alienmonster", "photo": "i4", "lesson": "Leçon 4 · avoir pour décrire et pour sentir", "rules": [{"id": "r4a", "t": "Mon corps", "en": "My body", "body": [["la tête", "head", "05bf311fbd"], ["les cheveux", "hair", "8be52cd96a"], ["les yeux", "eyes", "92ca49f562"], ["le nez", "nose", "3bf9c9d79d"], ["la bouche", "mouth", "c057b10ddb"], ["les oreilles", "ears", "5255540ae7"], ["les bras", "arms", "a24d05b39d"], ["les mains", "hands", "21ab704069"], ["les jambes", "legs", "c851fbe2a9"], ["les pieds", "feet", "6afb8489f6"]], "note": ["un œil → deux yeux", "one eye → two eyes"], "lines": []}, {"id": "r4b", "t": "Décrire avec avoir", "en": "Describing with avoir", "lines": [["Le monstre a trois yeux.", "The monster has three eyes.", "33785fa20e"], ["Il a un grand nez et une petite bouche.", "He has a big nose and a small mouth.", "90e099df0f"]], "note": ["grand, petit → AVANT le mot : un grand nez, une petite bouche", "big / small go BEFORE the word"]}, {"id": "r4c", "t": "J'ai peur ! J'ai mal !", "en": "I'm scared! It hurts!", "lines": [["J'ai peur !", "I'm scared!", "6ee9aa52f0"], ["J'ai mal au pied.", "My foot hurts.", "6ba39a685f"], ["J'ai mal à la tête.", "I've got a headache.", "0e2f390a94"], ["J'ai mal aux dents.", "I've got toothache. (les dents = teeth)", "ad2042ed44"]], "note": ["à + le → au · à + la → à la · à + les → aux", "in English you ARE scared, in French you HAVE fear: j'ai peur"]}], "steps": [["rappel"], ["game", "monstres"], ["game", "docteur"], ["pause", "p4"], ["game", "bulles"], ["fin"]]}], "GAMES": {"photo": {"t": "Le studio photo", "en": "The photo studio", "ic": "camera", "isl": "i1", "ins": ["Evelyn, regarde l'image et choisis le bon mot. Clic ! On fait la photo !", "Evelyn, look at the picture and choose the right word. Click! We take the photo!"], "items": [{"who": ["clown"], "emo": "crying", "s": "Le clown ___ triste.", "o": ["est", "es", "sont"], "a": "est", "en": "The clown is sad.", "r": "r1a", "full": "Le clown est triste.", "au": "dfb7401bc6"}, {"who": ["girl-d", "boy-l"], "emo": "beaming", "s": "Nous ___ très contents !", "o": ["sont", "sommes", "êtes"], "a": "sommes", "en": "We are very happy!", "r": "r1a", "full": "Nous sommes très contents !", "au": "8eae47a22e"}, {"who": ["girl-l"], "emo": "yawning", "s": "Tu ___ fatiguée, Evelyn ?", "o": ["suis", "est", "es"], "a": "es", "en": "Are you tired, Evelyn?", "r": "r1a", "full": "Tu es fatiguée, Evelyn ?", "au": "13c15a4c23"}, {"who": ["firefighter-f", "firefighter-m"], "emo": "pouting", "s": "Les pompiers ___ fâchés.", "o": ["sont", "est", "sommes"], "a": "sont", "en": "The firefighters are cross. (un pompier = a firefighter)", "r": "r1a", "full": "Les pompiers sont fâchés.", "au": "dd7dcfee76"}, {"who": ["girl-m"], "emo": "ill", "s": "Je ___ malade.", "o": ["es", "suis", "est"], "a": "suis", "en": "I am ill.", "r": "r1a", "full": "Je suis malade.", "au": "94918b7c0a"}, {"who": ["penguin", "penguin"], "emo": "smiling", "s": "Vous ___ contents, les pingouins ?", "o": ["sommes", "sont", "êtes"], "a": "êtes", "en": "Are you happy, penguins? (un pingouin = a penguin)", "r": "r1a", "full": "Vous êtes contents, les pingouins ?", "au": "553e61a057"}], "insau": "bd5fc2e0f7"}, "robot": {"t": "Le robot qui dit non", "en": "The robot who says no", "ic": "robot", "isl": "i1", "ins": ["Evelyn, le robot dit toujours non ! Écoute la phrase et choisis la bonne phrase avec ne … pas.", "Evelyn, the robot always says no! Listen and choose the right sentence with ne … pas."], "items": [{"pic": ["dino"], "emo": "pouting", "base": "Le dinosaure est fâché.", "o": ["Le dinosaure ne pas est fâché.", "Le dinosaure n'est pas fâché.", "Le dinosaure n'est fâché pas."], "a": 1, "en": "The dinosaur isn't cross.", "sw": ["n'", "est", "pas"], "r": "r1c", "full": "Le dinosaure n'est pas fâché.", "bau": "cfa940f5f8", "au": "38552fc1f2"}, {"pic": ["boy-m", "girl-ml"], "emo": "crying", "base": "Nous sommes tristes.", "o": ["Nous ne sommes pas tristes.", "Nous sommes ne pas tristes.", "Nous ne pas sommes tristes."], "a": 0, "en": "We aren't sad.", "sw": ["ne", "sommes", "pas"], "r": "r1c", "full": "Nous ne sommes pas tristes.", "bau": "0d6b69eff7", "au": "e6b1414401"}, {"pic": ["child-m"], "emo": "ill", "base": "Tu es malade.", "o": ["Tu ne es pas malade.", "Tu n'es malade pas.", "Tu n'es pas malade."], "a": 2, "en": "You aren't ill.", "sw": ["n'", "es", "pas"], "r": "r1c", "full": "Tu n'es pas malade.", "bau": "b396cacb01", "au": "9ef545998b"}, {"pic": ["rabbit", "rabbit"], "emo": "yawning", "base": "Les lapins sont fatigués.", "o": ["Les lapins ne sont pas fatigués.", "Les lapins ne pas sont fatigués.", "Les lapins sont pas ne fatigués."], "a": 0, "en": "The rabbits aren't tired.", "sw": ["ne", "sont", "pas"], "r": "r1c", "full": "Les lapins ne sont pas fatigués.", "bau": "de79f369aa", "au": "a2ae5aa19e"}, {"pic": ["girl-md"], "emo": "crying", "base": "Je suis triste.", "o": ["Je suis ne pas triste.", "Je ne suis pas triste.", "Je ne pas suis triste."], "a": 1, "en": "I am not sad.", "sw": ["ne", "suis", "pas"], "r": "r1c", "full": "Je ne suis pas triste.", "bau": "ce24398ab8", "au": "4ddae0b129"}, {"pic": ["princess"], "emo": "smiling", "base": "La princesse est contente.", "o": ["La princesse n'est contente pas.", "La princesse ne est pas contente.", "La princesse n'est pas contente."], "a": 2, "en": "The princess isn't happy. (une princesse = a princess)", "sw": ["n'", "est", "pas"], "r": "r1c", "full": "La princesse n'est pas contente.", "bau": "c5fec98e8f", "au": "a151a4fe29"}], "insau": "a60e31e078"}, "miroir": {"t": "Le miroir magique", "en": "The magic mirror", "ic": "mirror", "isl": "i1", "ins": ["Evelyn, un garçon, une fille ou plusieurs ? Choisis le bon mot. Le miroir magique va briller !", "Evelyn, a boy, a girl or more than one? Choose the right word. The magic mirror will shine!"], "items": [{"who": ["girl-ml"], "emo": "yawning", "s": "Léa est ___.", "o": ["fatigué", "fatiguée"], "a": "fatiguée", "en": "Léa is tired.", "r": "r1b", "full": "Léa est fatiguée.", "au": "4c42b5e384"}, {"who": ["boy-d"], "emo": "beaming", "s": "Tom est ___.", "o": ["contente", "content"], "a": "content", "en": "Tom is happy.", "r": "r1b", "full": "Tom est content.", "au": "78b63e877b"}, {"who": ["teacher-f"], "emo": "pouting", "s": "La maîtresse est ___.", "o": ["fâchée", "fâché"], "a": "fâchée", "en": "The teacher is cross. (la maîtresse = the primary school teacher)", "r": "r1b", "full": "La maîtresse est fâchée.", "au": "8ff594494a"}, {"who": ["cat", "cat"], "emo": "smiling", "s": "Les chatons sont ___.", "o": ["content", "contents"], "a": "contents", "en": "The kittens are happy. (un chaton = a kitten)", "r": "r1b", "full": "Les chatons sont contents.", "au": "6ce1456598"}, {"who": ["pilot-m"], "emo": "yawning", "s": "Le pilote est ___.", "o": ["fatigué", "fatiguée"], "a": "fatigué", "en": "The pilot is tired.", "r": "r1b", "full": "Le pilote est fatigué.", "au": "125a49b547"}, {"who": ["girl-d", "girl-ml"], "emo": "crying", "s": "Mes amies sont ___.", "o": ["tristes", "triste"], "a": "tristes", "en": "My friends are sad.", "r": "r1b", "full": "Mes amies sont tristes.", "au": "a334af4ccc"}], "insau": "6fec1a526f"}, "ballon": {"t": "La montgolfière", "en": "The hot-air balloon", "ic": "balloon", "isl": "i2", "ins": ["Evelyn, écoute la phrase. Où va la montgolfière ? Touche la bonne photo.", "Evelyn, listen to the sentence. Where is the hot-air balloon going? Tap the right photo. (une montgolfière = a hot-air balloon)"], "items": [{"who": ["surfer"], "s": "Le surfeur est à la mer.", "o": ["ville", "mer", "maison"], "a": "mer", "en": "The surfer is at the seaside. (un surfeur = a surfer)", "r": "r2a", "full": "Le surfeur est à la mer.", "au": "f51fd3012c"}, {"who": ["skier"], "s": "Le skieur est à la montagne.", "o": ["montagne", "campagne", "mer"], "a": "montagne", "en": "The skier is in the mountains. (un skieur = a skier)", "r": "r2a", "full": "Le skieur est à la montagne.", "au": "1e9a3d36a0"}, {"who": ["taxi"], "s": "Le taxi est en ville.", "o": ["campagne", "montagne", "ville"], "a": "ville", "en": "The taxi is in town.", "r": "r2a", "full": "Le taxi est en ville.", "au": "04b3fbbbab"}, {"who": ["cow", "cow"], "s": "Les vaches sont à la campagne.", "o": ["campagne", "ville", "mer"], "a": "campagne", "en": "The cows are in the countryside. (une vache = a cow)", "r": "r2a", "full": "Les vaches sont à la campagne.", "au": "480e381361"}, {"who": ["cat"], "s": "Le chaton est à la maison.", "o": ["mer", "maison", "montagne"], "a": "maison", "en": "The kitten is at home.", "r": "r2a", "full": "Le chaton est à la maison.", "au": "36f86e6da8"}, {"who": ["boy-md", "girl-l"], "s": "Vous êtes en ville ?", "o": ["maison", "campagne", "ville"], "a": "ville", "en": "Are you in town?", "r": "r2a", "full": "Vous êtes en ville ?", "au": "e230522934"}], "insau": "a3d28875d4"}, "cachette": {"t": "Cache-cache", "en": "Hide-and-seek", "ic": "eyes", "isl": "i2", "ins": ["Evelyn, les animaux jouent à cache-cache ! Où sont-ils ? Choisis le bon petit mot.", "Evelyn, the animals are playing hide-and-seek! Where are they? Choose the right little word."], "items": [{"an": "dog", "obj": "basket", "p": "dans", "s": "Le chiot est ___ le panier.", "q": "Où est le chiot ?", "o": ["sur", "dans", "derrière"], "a": "dans", "en": "The puppy is in the basket. (un chiot = a puppy · un panier = a basket)", "r": "r2b", "full": "Le chiot est dans le panier.", "qau": "3195b5fcc7", "au": "2f68874103"}, {"an": "cat", "obj": "luggage", "p": "sur", "s": "Le chaton est ___ la valise.", "q": "Où est le chaton ?", "o": ["sur", "sous", "entre"], "a": "sur", "en": "The kitten is on the suitcase. (une valise = a suitcase)", "r": "r2b", "full": "Le chaton est sur la valise.", "qau": "d8960278a2", "au": "41a742a604"}, {"an": "rabbit", "obj": "umbrella", "p": "sous", "s": "Le lapin est ___ le parapluie.", "q": "Où est le lapin ?", "o": ["dans", "devant", "sous"], "a": "sous", "en": "The rabbit is under the umbrella.", "r": "r2b", "full": "Le lapin est sous le parapluie.", "qau": "e56227f406", "au": "0baac7e61a"}, {"an": "hatching", "obj": "gift", "p": "derrière", "s": "Le poussin est ___ le cadeau.", "q": "Où est le poussin ?", "o": ["derrière", "sur", "devant"], "a": "derrière", "en": "The chick is behind the present. (un poussin = a chick)", "r": "r2b", "full": "Le poussin est derrière le cadeau.", "qau": "4a7cb24713", "au": "895bb06659"}, {"an": "hedgehog", "obj": "tree", "p": "entre", "s": "Le hérisson est ___ les arbres.", "q": "Où est le hérisson ?", "o": ["sous", "entre", "dans"], "a": "entre", "en": "The hedgehog is between the trees. (un hérisson = a hedgehog · un arbre = a tree)", "r": "r2b", "full": "Le hérisson est entre les arbres.", "qau": "447ef7ced1", "au": "e7d2b805cb"}, {"an": "panda", "obj": "tent", "p": "devant", "s": "Le panda est ___ la tente.", "q": "Où est le panda ?", "o": ["derrière", "sur", "devant"], "a": "devant", "en": "The panda is in front of the tent. (une tente = a tent)", "r": "r2b", "full": "Le panda est devant la tente.", "qau": "2efcc5b045", "au": "9fc5817ba3"}], "insau": "569c1b576a"}, "cartes": {"t": "Les cartes postales", "en": "Postcards", "ic": "envelope", "isl": "i2", "ins": ["Evelyn, tes amis t'envoient des cartes postales. Choisis le bon mot. Le timbre arrive !", "Evelyn, your friends are sending you postcards. Choose the right word. Here comes the stamp!"], "items": [{"ph": "campagne", "s": "Mes grands-parents ___ à la campagne.", "o": ["est", "sont", "sommes"], "a": "sont", "en": "My grandparents are in the countryside.", "r": "r1a", "full": "Mes grands-parents sont à la campagne.", "au": "010171028d"}, {"ph": "montagne", "s": "Je ___ à la montagne avec papa.", "o": ["suis", "es", "est"], "a": "suis", "en": "I am in the mountains with Dad.", "r": "r1a", "full": "Je suis à la montagne avec papa.", "au": "0a3a52fd8c"}, {"ph": "ville", "s": "Tu ___ en ville ?", "o": ["êtes", "est", "es"], "a": "es", "en": "Are you in town?", "r": "r1a", "full": "Tu es en ville ?", "au": "8e9d56746c"}, {"ph": "maison", "s": "Nous ___ à la maison.", "o": ["sommes", "sont", "êtes"], "a": "sommes", "en": "We are at home.", "r": "r1a", "full": "Nous sommes à la maison.", "au": "4883085a3c"}, {"ph": "mer", "s": "Mon amie Chloé ___ à la mer.", "o": ["es", "est", "sont"], "a": "est", "en": "My friend Chloé is at the seaside.", "r": "r1a", "full": "Mon amie Chloé est à la mer.", "au": "71ab04bc32"}, {"ph": "montagne", "s": "Vous ___ à la montagne, les enfants ?", "o": ["sont", "sommes", "êtes"], "a": "êtes", "en": "Are you in the mountains, children?", "r": "r1a", "full": "Vous êtes à la montagne, les enfants ?", "au": "4749df81ab"}], "insau": "708f59bfb1"}, "ballons": {"t": "Les ballons d'anniversaire", "en": "Birthday balloons", "ic": "party", "isl": "i3", "ins": ["Evelyn, c'est l'anniversaire ! Quel âge ? Choisis la bonne phrase. Les ballons vont s'envoler !", "Evelyn, it's a birthday! How old? Choose the right sentence. The balloons will fly away!"], "items": [{"who": ["dog"], "n": "2", "o": ["Le chiot a deux ans.", "Le chiot est deux ans.", "Le chiot as deux ans."], "a": 0, "en": "The puppy is two.", "r": "r3b", "full": "Le chiot a deux ans.", "au": "92733d77bd"}, {"who": ["boy-md"], "n": "8", "o": ["Sami est huit ans.", "Sami a huit ans.", "Sami ai huit ans."], "a": 1, "en": "Sami is eight.", "r": "r3b", "full": "Sami a huit ans.", "au": "e4f8b35db9"}, {"who": ["girl-m", "girl-l"], "n": "11", "o": ["Mes cousines sont onze ans.", "Mes cousines a onze ans.", "Mes cousines ont onze ans."], "a": 2, "en": "My cousins are eleven. (une cousine = a girl cousin)", "r": "r3a", "full": "Mes cousines ont onze ans.", "au": "734c77e12a"}, {"who": ["child-m"], "n": "9", "o": ["Tu es neuf ans ?", "Tu as neuf ans ?", "Tu a neuf ans ?"], "a": 1, "en": "Are you nine?", "r": "r3b", "full": "Tu as neuf ans ?", "au": "fcbabdefa5"}, {"who": ["boy-d", "girl-ml"], "n": "10", "o": ["Nous avons dix ans.", "Nous sommes dix ans.", "Nous ont dix ans."], "a": 0, "en": "We are ten.", "r": "r3a", "full": "Nous avons dix ans.", "au": "3928727d48"}, {"who": ["turtle"], "n": "12", "o": ["La tortue de Max est douze ans.", "La tortue de Max ont douze ans.", "La tortue de Max a douze ans."], "a": 2, "en": "Max's tortoise is twelve.", "r": "r3b", "full": "La tortue de Max a douze ans.", "au": "08ef349d01"}], "insau": "7d945a77ad"}, "train": {"t": "Le petit train", "en": "The little train", "ic": "loco", "isl": "i3", "ins": ["Evelyn, mon, ma ou mes ? Mets chaque mot dans le bon wagon !", "Evelyn, mon, ma or mes? Put each word in the right carriage!"], "items": [{"pic": ["teddy"], "w": "nounours", "a": "mon", "full": "mon nounours", "en": "my teddy bear (un nounours = a teddy bear)", "r": "r3c", "au": "7ca7a8dc2c"}, {"pic": ["unicorn"], "w": "licorne", "a": "ma", "full": "ma licorne", "en": "my unicorn (une licorne = a unicorn)", "r": "r3c", "au": "169a7099f3"}, {"pic": ["socks"], "w": "chaussettes", "a": "mes", "full": "mes chaussettes", "en": "my socks (des chaussettes = socks)", "r": "r3c", "au": "74d3cd5293"}, {"pic": ["robot"], "w": "robot", "a": "mon", "full": "mon robot", "en": "my robot (un robot)", "r": "r3c", "au": "98fdbddf34"}, {"pic": ["turtle"], "w": "tortue", "a": "ma", "full": "ma tortue", "en": "my tortoise (une tortue)", "r": "r3c", "au": "b4ce87a88e"}, {"pic": ["girl-d", "boy-ml"], "w": "amis", "a": "mes", "full": "mes amis", "en": "my friends (des amis)", "r": "r3c", "au": "6e0993b505"}], "insau": "8768b27736"}, "valise": {"t": "La valise de Nina", "en": "Nina's suitcase", "ic": "luggage", "isl": "i3", "ins": ["Evelyn, regarde la valise de Nina. Écoute la question et choisis la bonne réponse.", "Evelyn, look at Nina's suitcase. Listen to the question and choose the right answer."], "inbag": ["scarf", "gloves", "teddy", "coat"], "items": [{"obj": "scarf", "q": "Nina a une écharpe ?", "qen": "Does Nina have a scarf? (une écharpe = a scarf)", "yes": true, "o": ["Oui, elle a une écharpe.", "Oui, elle est une écharpe.", "Non, elle n'a pas une écharpe."], "a": 0, "en": "Yes, she has a scarf.", "r": "r3a", "full": "Oui, elle a une écharpe.", "qau": "e0e9d21d14", "au": "ce2a68dc19"}, {"obj": "sunglasses", "q": "Nina a des lunettes de soleil ?", "qen": "Does Nina have sunglasses? (des lunettes de soleil = sunglasses)", "yes": false, "o": ["Non, elle n'a pas des lunettes de soleil.", "Non, elle n'a pas de lunettes de soleil.", "Oui, elle a des lunettes de soleil."], "a": 1, "en": "No, she doesn't have any sunglasses.", "r": "r3d", "full": "Non, elle n'a pas de lunettes de soleil.", "qau": "3f2a96abbe", "au": "2bdf35ea41"}, {"obj": "gloves", "q": "Nina a des gants ?", "qen": "Does Nina have gloves? (des gants = gloves)", "yes": true, "o": ["Non, elle n'a pas de gants.", "Oui, elle ont des gants.", "Oui, elle a des gants."], "a": 2, "en": "Yes, she has gloves.", "r": "r3a", "full": "Oui, elle a des gants.", "qau": "e1d2fb9b63", "au": "6df755a11d"}, {"obj": "book", "q": "Nina a un livre ?", "qen": "Does Nina have a book?", "yes": false, "o": ["Non, elle n'a pas de livre.", "Non, elle n'a pas un livre.", "Oui, elle a un livre."], "a": 0, "en": "No, she doesn't have a book.", "r": "r3d", "full": "Non, elle n'a pas de livre.", "qau": "18bbd07409", "au": "f2aec6369e"}, {"obj": "teddy", "q": "Nina a un nounours ?", "qen": "Does Nina have a teddy bear?", "yes": true, "o": ["Oui, elle as un nounours.", "Oui, elle a un nounours.", "Non, elle n'a pas de nounours."], "a": 1, "en": "Yes, she has a teddy bear.", "r": "r3a", "full": "Oui, elle a un nounours.", "qau": "78e7905e7a", "au": "9a0dd8e8a6"}, {"obj": "skate", "q": "Nina a des patins à glace ?", "qen": "Does Nina have ice skates? (des patins à glace = ice skates)", "yes": false, "o": ["Oui, elle a des patins à glace.", "Non, elle n'a pas de patins à glace.", "Non, elle n'a pas des patins à glace."], "a": 1, "en": "No, she doesn't have any ice skates.", "r": "r3d", "full": "Non, elle n'a pas de patins à glace.", "qau": "673849242b", "au": "5e8f09fea1"}], "insau": "b71db9acb3"}, "monstres": {"t": "Les monstres rigolos", "en": "The funny monsters", "ic": "alienmonster", "isl": "i4", "ins": ["Evelyn, écoute et regarde bien. Quel est le bon monstre ? Touche-le !", "Evelyn, listen and look carefully. Which one is the right monster? Tap it!"], "items": [{"s": "Gloups a un œil et une grande bouche.", "en": "Gloups has one eye and a big mouth.", "ok": {"c": "#7BD389", "eyes": 1, "mouth": "big"}, "ko": {"c": "#7BD389", "eyes": 2, "mouth": "big"}, "kd": "le monstre avec deux yeux", "r": "r4b", "full": "Gloups a un œil et une grande bouche.", "au": "be6636afde"}, {"s": "Zaza a trois yeux et un petit nez.", "en": "Zaza has three eyes and a small nose.", "ok": {"c": "#F49AC1", "eyes": 3, "nose": "small"}, "ko": {"c": "#F49AC1", "eyes": 3, "nose": "big"}, "kd": "le monstre avec un grand nez", "r": "r4b", "full": "Zaza a trois yeux et un petit nez.", "au": "4cbaf1a9bc"}, {"s": "Bidule a deux grandes oreilles.", "en": "Bidule has two big ears.", "ok": {"c": "#7FC8F8", "ears": "big"}, "ko": {"c": "#7FC8F8", "ears": "small"}, "kd": "le monstre avec des petites oreilles", "r": "r4b", "full": "Bidule a deux grandes oreilles.", "au": "033ed273ca"}, {"s": "Pimpa a quatre bras.", "en": "Pimpa has four arms.", "ok": {"c": "#FFC857", "arms": 4}, "ko": {"c": "#FFC857", "arms": 2}, "kd": "le monstre avec deux bras", "r": "r4a", "full": "Pimpa a quatre bras.", "au": "e78110c18c"}, {"s": "Krok a trois jambes.", "en": "Krok has three legs.", "ok": {"c": "#B79CED", "legs": 3}, "ko": {"c": "#B79CED", "legs": 2}, "kd": "le monstre avec deux jambes", "r": "r4a", "full": "Krok a trois jambes.", "au": "3d3ae0186d"}, {"s": "Lulu a une petite bouche et un grand nez.", "en": "Lulu has a small mouth and a big nose.", "ok": {"c": "#FF9F6E", "mouth": "small", "nose": "big"}, "ko": {"c": "#FF9F6E", "mouth": "big", "nose": "big"}, "kd": "le monstre avec une grande bouche", "r": "r4b", "full": "Lulu a une petite bouche et un grand nez.", "au": "b0afec5111"}], "insau": "2407fde3fe"}, "docteur": {"t": "Chez le docteur", "en": "At the doctor's", "ic": "stetho", "isl": "i4", "ins": ["Evelyn, aide le docteur ! Au, à la ou aux ? Choisis le bon petit mot.", "Evelyn, help the doctor! Au, à la or aux? Choose the right little word."], "items": [{"an": "kangaroo", "part": "foot", "s": "Le kangourou a mal ___ pied.", "o": ["à la", "au", "aux"], "a": "au", "en": "The kangaroo's foot hurts. (un kangourou = a kangaroo)", "r": "r4c", "full": "Le kangourou a mal au pied.", "au": "bf88f47b6e"}, {"an": "giraffe", "part": "headbandage", "s": "La girafe a mal ___ tête.", "o": ["à la", "aux", "au"], "a": "à la", "en": "The giraffe has a headache. (une girafe = a giraffe)", "r": "r4c", "full": "La girafe a mal à la tête.", "au": "8736cebe72"}, {"an": "crocodile", "part": "tooth", "s": "Le crocodile a mal ___ dents.", "o": ["au", "à la", "aux"], "a": "aux", "en": "The crocodile has toothache.", "r": "r4c", "full": "Le crocodile a mal aux dents.", "au": "ebf1cde5a7"}, {"an": "monkey", "part": "hand", "s": "Le singe a mal ___ main.", "o": ["aux", "à la", "au"], "a": "à la", "en": "The monkey's hand hurts. (un singe = a monkey)", "r": "r4c", "full": "Le singe a mal à la main.", "au": "9ded99b50d"}, {"an": "robot", "part": "mecharm", "s": "Le robot a mal ___ bras.", "o": ["au", "aux", "à la"], "a": "au", "en": "The robot's arm hurts.", "r": "r4c", "full": "Le robot a mal au bras.", "au": "e98ad749ce"}, {"an": "owl", "part": "eyes", "s": "Le hibou a mal ___ yeux.", "o": ["à la", "au", "aux"], "a": "aux", "en": "The owl's eyes hurt. (un hibou = an owl)", "r": "r4c", "full": "Le hibou a mal aux yeux.", "au": "4e9a197d12"}], "insau": "abd1693a95"}, "bulles": {"t": "Les deux bulles", "en": "The two bubbles", "ic": "sparkles", "isl": "i4", "ins": ["Evelyn, deux bulles, une seule bonne phrase ! Touche la bonne bulle.", "Evelyn, two bubbles, only one right sentence! Tap the right bubble."], "items": [{"who": ["man-d"], "big": true, "o": ["Le géant a un nez grand.", "Le géant a un grand nez."], "a": 1, "en": "The giant has a big nose. (un géant = a giant)", "r": "r4b", "full": "Le géant a un grand nez.", "au": "1531a18fc9"}, {"who": ["mouse"], "emo": "fearful", "o": ["La souris a peur !", "La souris est peur !"], "a": 0, "en": "The mouse is scared!", "r": "r4c", "full": "La souris a peur !", "au": "a66e3b077e"}, {"who": ["dino"], "o": ["Le dinosaure a une tête petite.", "Le dinosaure a une petite tête."], "a": 1, "en": "The dinosaur has a small head.", "r": "r4b", "full": "Le dinosaure a une petite tête.", "au": "7820969d9f"}, {"who": ["girl-l", "boy-m"], "emo": "fearful", "o": ["Nous avons peur du noir.", "Nous sommes peur du noir."], "a": 0, "en": "We are scared of the dark. (le noir = the dark)", "r": "r4c", "full": "Nous avons peur du noir.", "au": "47a3ab4159"}, {"who": ["rabbit"], "o": ["Le lapin a une petite queue.", "Le lapin a une queue petite."], "a": 0, "en": "The rabbit has a small tail. (une queue = a tail)", "r": "r4b", "full": "Le lapin a une petite queue.", "au": "ba29affc91"}, {"who": ["witch"], "o": ["La magicienne a un chapeau grand.", "La magicienne a un grand chapeau."], "a": 1, "en": "The magician has a big hat. (une magicienne = a (female) magician)", "r": "r4b", "full": "La magicienne a un grand chapeau.", "au": "cfadd25765"}], "insau": "0fb026476b"}}, "PAUSES": {"p1": {"t": "Pause des yeux", "en": "Eye break", "steps": [["Ferme les yeux. Respire doucement. Un, deux, trois.", "Close your eyes. Breathe gently. One, two, three.", "cloud", "efa66463d7"], ["Ouvre les yeux. Regarde par la fenêtre, très loin !", "Open your eyes. Look out of the window, very far away!", "window", "69d5b1bfff"], ["Cherche quelque chose de vert. Tu as trouvé ? Bravo !", "Look for something green. Did you find it? Well done!", "tree", "26fc4cc788"], ["Fais un grand sourire : tu es contente !", "Give a big smile: you are happy!", "smiling", "17a4b62a71"]]}, "p2": {"t": "Bouge !", "en": "Move!", "steps": [["Tu es à la mer : nage, nage !", "You are at the seaside: swim, swim!", "wave", "1416bd01b8"], ["Tu es à la montagne : monte, monte, monte !", "You are in the mountains: climb, climb, climb!", "mountain", "7d89b6c6f4"], ["Tu es à la maison : assieds-toi sur une chaise.", "You are at home: sit down on a chair.", "chair", "0921f05b9e"], ["Ferme les yeux et compte jusqu'à cinq. Ouvre les yeux !", "Close your eyes and count to five. Open your eyes!", "glowstar", "b85034131e"]]}, "p3": {"t": "Comme les animaux", "en": "Like the animals", "steps": [["Marche comme un chat, tout doucement.", "Walk like a cat, very quietly.", "cat", "f92be52ebe"], ["Saute comme un kangourou !", "Jump like a kangaroo!", "kangaroo", "958ceac1eb"], ["Étire-toi comme un chien qui se réveille.", "Stretch like a dog waking up.", "dog", "bd75355fe3"], ["Ferme les yeux et fais un câlin à ton nounours.", "Close your eyes and give your teddy bear a cuddle.", "teddy", "f0501ec051"]]}, "p4": {"t": "Touche !", "en": "Touch!", "steps": [["Touche ton nez !", "Touch your nose!", "nose", "3c398fe062"], ["Touche tes oreilles !", "Touch your ears!", "ear", "3c78e861c5"], ["Lève les bras, très haut !", "Raise your arms, very high!", "biceps", "c7afe8df4a"], ["Tape des pieds : un, deux, trois !", "Stamp your feet: one, two, three!", "foot", "62f5fd2050"], ["Ferme les yeux… et ouvre les yeux !", "Close your eyes… and open your eyes!", "eyes", "37a2b3bcf8"]]}}, "TXT": {"home": ["Coucou Evelyn ! Moi, c'est Pompon, le chaton. Viens avec moi sur les quatre îles ! Une île par jour, c'est parfait.", "Hello Evelyn! I'm Pompon the kitten. Come with me to the four islands! One island a day is perfect.", "c257d1f35f"], "rappel": ["Evelyn, écoute et regarde. Touche les haut-parleurs ! Après, on joue.", "Evelyn, listen and look. Tap the speakers! Then we play.", "1fe9d6aa85"], "pause": ["Evelyn, c'est la pause ! Ne regarde pas l'écran : écoute et fais comme moi.", "Evelyn, it's break time! Don't look at the screen: listen and do as I say.", "16ee99ec1b"], "fin": ["Bravo Evelyn ! Voici un autocollant pour ton album !", "Well done Evelyn! Here is a sticker for your album!", "375f4ac522"], "end": ["Bravo Evelyn ! Tu as fini les quatre îles. Pompon est très content !", "Well done Evelyn! You have finished the four islands. Pompon is very happy!", "b77262317d"]}};
+const KEY = "evelyn-vacances-v1";
+let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) { S = null; }
+if (!S || !S.res) S = {res:{}, idx:{}, view:"home", isl:"i1", step:0, hugs:0, seen:{}, said:{}};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const I = (k,c) => `<img class="i3 ${c||""}" src="img/3d/${k}.png" alt="">`;
+const G = (arr,c) => `<span class="grp">${arr.map(k=>I(k,c)).join("")}</span>`;
+const ISL = id => D.ISL.find(x=>x.id===id);
+const GAMEIDS = []; D.ISL.forEach(x=>x.steps.forEach(s=>{ if(s[0]==="game") GAMEIDS.push(s[1]); }));
+const TOTAL = GAMEIDS.reduce((a,g)=>a+D.GAMES[g].items.length,0);
+document.getElementById("tot").textContent = TOTAL;
+
+/* ---------- sons ---------- */
+let cur=null;
+function play(k){ if(!k) return; try{ if(cur) cur.pause(); cur=new Audio("audio/"+k+".mp3"); cur.play().catch(()=>{}); }catch(e){} }
+let actx=null;
+function ac(){ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); return actx; }
+function tone(freqs,type,step,vol,len){ try{ const a=ac(); freqs.forEach((f,i)=>{ const o=a.createOscillator(),g=a.createGain(); o.type=type; o.frequency.value=f; o.connect(g); g.connect(a.destination);
+  const t=a.currentTime+i*step; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+len); o.start(t); o.stop(t+len+.05); }); }catch(e){} }
+const chime = good => good ? tone([659,880,1175,1568],"sine",.08,.11,.35) : tone([330,262],"triangle",.14,.07,.35);
+function sweep(f1,f2,d,type,vol){ try{ const a=ac(),o=a.createOscillator(),g=a.createGain(); o.type=type||"sine"; const t=a.currentTime;
+  o.frequency.setValueAtTime(f1,t); o.frequency.exponentialRampToValueAtTime(f2,t+d); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.07,t+.05); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+d+.05);}catch(e){} }
+const sparkle = () => [1319,1568,1760,2093].forEach((f,i)=>setTimeout(()=>sweep(f,f*1.03,.22,"sine",.045),i*70));
+
+/* ---------- effets ---------- */
+function stars(el){ const r=el.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2; const sym=["⭐","✨","🌟","💖","⭐","✨","🌈","⭐","✨","🌟"];
+  sym.forEach((s,i)=>{ const e=document.createElement("span"); e.className="star"; e.textContent=s; const a=Math.PI*2*i/sym.length, d=70+Math.random()*60;
+  e.style.left=cx+"px"; e.style.top=cy+"px"; e.style.setProperty("--dx",Math.cos(a)*d+"px"); e.style.setProperty("--dy",Math.sin(a)*d-20+"px"); e.style.animationDelay=(i*25)+"ms"; document.body.appendChild(e); setTimeout(()=>e.remove(),1200); });
+  const sc=document.getElementById("score"); sc.classList.add("bump"); setTimeout(()=>sc.classList.remove("bump"),250); }
+function hearts(x,y,n){ const sym=["💖","💗","💕","🩷","💜","💛"]; for(let i=0;i<(n||7);i++){ const e=document.createElement("span"); e.className="heart"; e.textContent=sym[i%sym.length];
+  e.style.left=(x-12+Math.random()*30)+"px"; e.style.top=(y-10)+"px"; e.style.setProperty("--dx",(Math.random()*120-60)+"px"); e.style.animationDelay=(i*80)+"ms"; document.body.appendChild(e); setTimeout(()=>e.remove(),2000);} }
+
+/* ---------- la parade des surprises ---------- */
+const WALKERS=[["cat",0],["unicorn",0],["dog",0],["catlove",0],["rabbit",0],["hedgehog",0],["butterfly",1],["panda",0],["hatching",0],["unicorn",0],["catgrin",0],["poodle",0]];
+let wk=0, okRun=0;
+function parade(){ if(document.querySelector("#parade .walker")) return; const w=WALKERS[(S.hugs+wk++)%WALKERS.length]; const b=document.createElement("button"); b.className="walker"+(w[1]?" fly":""); b.innerHTML=`<img src="img/3d/${w[0]}.png" alt="">`;
+  b.setAttribute("aria-label","Coucou !");
+  b.onclick=e=>{ e.stopPropagation(); const r=b.getBoundingClientRect(); hearts(r.left+48,r.top+20,9); sparkle(); S.hugs=(S.hugs||0)+1; save(); b.style.pointerEvents="none"; };
+  document.getElementById("parade").appendChild(b); setTimeout(()=>b.remove(),7200); }
+
+/* ---------- monstres (SVG) ---------- */
+function shade(hex,amt){ const n=parseInt(hex.slice(1),16); let r=(n>>16)+amt,g=((n>>8)&255)+amt,b=(n&255)+amt; r=Math.max(0,Math.min(255,r)); g=Math.max(0,Math.min(255,g)); b=Math.max(0,Math.min(255,b)); return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
+function monster(p, ids){ p=Object.assign({c:"#7BD389",eyes:2,nose:"small",mouth:"small",ears:"small",arms:2,legs:2,hair:"#6C4BD8"},p); const d=shade(p.c,-60), id=k=>ids?` id="mp-${k}"`:"";
+  let s=`<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">`;
+  // jambes + pieds
+  const lx = p.legs===3?[72,100,128]:[80,120]; s+=`<g${id("legs")}>`+lx.map(x=>`<rect x="${x-9}" y="186" width="18" height="38" rx="9" fill="${p.c}" stroke="${d}" stroke-width="3"/>`).join("")+`</g>`;
+  s+=`<g${id("feet")}>`+lx.map(x=>`<ellipse cx="${x}" cy="228" rx="17" ry="9" fill="${d}"/>`).join("")+`</g>`;
+  // bras + mains
+  let arms=[[62,150,26,182],[138,150,174,182]]; if(p.arms===4) arms=arms.concat([[62,132,24,108],[138,132,176,108]]);
+  s+=`<g${id("arms")}>`+arms.map(a=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="${d}" stroke-width="15" stroke-linecap="round"/><line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="${p.c}" stroke-width="9" stroke-linecap="round"/>`).join("")+`</g>`;
+  s+=`<g${id("hands")}>`+arms.map(a=>`<circle cx="${a[2]}" cy="${a[3]}" r="10" fill="${p.c}" stroke="${d}" stroke-width="3"/>`).join("")+`</g>`;
+  // corps
+  s+=`<ellipse cx="100" cy="158" rx="44" ry="40" fill="${p.c}" stroke="${d}" stroke-width="3"/><ellipse cx="100" cy="166" rx="24" ry="20" fill="#fff" opacity=".35"/>`;
+  // oreilles
+  const er = p.ears==="big"?[17,26]:[8,8], ex = p.ears==="big"?[44,156]:[54,146];
+  s+=`<g${id("ears")}>`+ex.map(x=>`<ellipse cx="${x}" cy="${p.ears==="big"?62:70}" rx="${er[0]}" ry="${er[1]}" fill="${p.c}" stroke="${d}" stroke-width="3"/><ellipse cx="${x}" cy="${p.ears==="big"?62:70}" rx="${er[0]*.5}" ry="${er[1]*.5}" fill="#FFB3C7"/>`).join("")+`</g>`;
+  // tête
+  s+=`<circle${id("head")} cx="100" cy="74" r="48" fill="${p.c}" stroke="${d}" stroke-width="3"/>`;
+  // cheveux
+  s+=`<path${id("hair")} d="M66 40 Q72 14 84 34 Q92 8 102 30 Q112 6 118 32 Q130 12 134 40 Q100 26 66 40Z" fill="${p.hair}" stroke="${shade(p.hair,-40)}" stroke-width="2"/>`;
+  // yeux
+  const ey = {1:[100],2:[82,118],3:[72,100,128]}[p.eyes]; const rr=p.eyes===1?15:(p.eyes===3?10:12);
+  s+=`<g${id("eyes")}>`+ey.map(x=>`<circle cx="${x}" cy="64" r="${rr}" fill="#fff" stroke="${d}" stroke-width="2.5"/><circle cx="${x+2}" cy="66" r="${rr*.48}" fill="#2F3352"/><circle cx="${x+4}" cy="62" r="${rr*.18}" fill="#fff"/>`).join("")+`</g>`;
+  // nez
+  s+= p.nose==="big" ? `<ellipse${id("nose")} cx="100" cy="88" rx="19" ry="14" fill="${shade(p.c,-70)}"/>` : `<circle${id("nose")} cx="100" cy="86" r="4.5" fill="${shade(p.c,-70)}"/>`;
+  // bouche
+  s+= p.mouth==="big" ? `<path${id("mouth")} d="M72 98 Q100 132 128 98 Z" fill="#8E2A45" stroke="${d}" stroke-width="2.5"/><rect x="92" y="98" width="8" height="8" fill="#fff"/><rect x="101" y="98" width="8" height="8" fill="#fff"/>`
+                       : `<path${id("mouth")} d="M92 101 Q100 110 108 101" fill="none" stroke="#8E2A45" stroke-width="4" stroke-linecap="round"/>`;
+  return s+`</svg>`; }
+
+/* ---------- scènes « où ? » ---------- */
+function scene(p, an, obj){ // renvoie html d'une petite scène 300x260
+  const A=`img/3d/${an}.png`, O=`img/3d/${obj}.png`; let h="";
+  if(p==="dans"){ const top = obj==="basket"?100:(obj==="package"?118:110); h=`<img src="${O}" style="left:60px;bottom:6px;width:180px;z-index:1"><div style="position:absolute;left:85px;bottom:${top}px;width:130px;height:120px;overflow:hidden;z-index:2"><img class="an" src="${A.replace(/(dog|cat)\.png/,"$1face.png")}" style="left:17px;bottom:-34px;width:96px"></div>`; }
+  if(p==="sur") h=`<img src="${O}" style="left:80px;bottom:4px;width:140px;z-index:1"><img class="an" src="${A}" style="left:102px;bottom:136px;width:96px;z-index:2">`;
+  if(p==="sous") h=`<img src="${O}" style="left:55px;bottom:86px;width:190px;z-index:1"><img class="an" src="${A}" style="left:110px;bottom:8px;width:82px;z-index:2">`;
+  if(p==="derrière") h=`<img class="an" src="${A}" style="left:136px;bottom:100px;width:92px;z-index:1"><img src="${O}" style="left:70px;bottom:6px;width:150px;z-index:2">`;
+  if(p==="devant") h=`<img src="${O}" style="left:40px;bottom:46px;width:200px;z-index:1;opacity:.95"><img class="an" src="${A}" style="left:150px;bottom:2px;width:104px;z-index:2">`;
+  if(p==="entre") h=`<img src="${O}" style="left:0;bottom:6px;width:115px;z-index:1"><img src="${O}" style="right:0;bottom:6px;width:115px;z-index:1"><img class="an" src="${A}" style="left:110px;bottom:6px;width:80px;z-index:2">`;
+  return `<div class="scene">${h}</div>`; }
+
+/* ---------- règles ---------- */
+function ruleHTML(r){
+  let h=`<div class="rule" id="${r.id}"><h3>${esc(r.t)} <span class="en">· ${esc(r.en)}</span></h3>`;
+  if(r.conj) h+=`<div class="rl"><button class="play" data-a="${r.conjau}">🔊</button><div class="conj">${r.conj.map(c=>`<div>${esc(c[0])}<span>${esc(c[1])}</span></div>`).join("")}</div></div>`;
+  if(r.pairs) h+=`<div class="pairs">${r.pairs.map(p=>`<button class="pair" data-a="${p[4]}"><img src="img/3d/${p[3]}.png" alt=""><b>${esc(p[0])}</b><b class="f">${esc(p[1])}</b><span class="en">${esc(p[2])}</span></button>`).join("")}</div>`;
+  if(r.sandwich) h+=`<div class="sandwich"><span class="br">ne / n'</span><span class="fi">être</span><span class="br">pas</span></div>`;
+  if(r.places) h+=`<div class="places">${r.places.map(p=>`<button class="place" data-a="${p[3]}"><img src="img/${p[0]}.jpg" alt=""><b>${esc(p[1])}</b><span class="en">${esc(p[2])}</span></button>`).join("")}</div>`;
+  if(r.preps) h+=`<div class="preps">${r.preps.map(p=>`<button class="prep" data-a="${p[5]}"><div class="mini">${scene(p[0],p[2],p[3])}</div><b>${esc(p[0])}</b><span class="en">${esc(p[1])}</span></button>`).join("")}</div>`;
+  if(r.cards) h+=`<div class="mcards">${r.cards.map(c=>`<button class="mcard" data-a="${c[5]}">${I(c[4],"s")}<b>${esc(c[0])}</b><span class="en">${esc(c[1])}</span><span class="ex">${esc(c[2])}</span><span class="en">${esc(c[3])}</span></button>`).join("")}</div>`;
+  if(r.body) h+=`<div class="bodyw"><div>${monster({c:"#9ED8A8",eyes:2,ears:"big",nose:"big",mouth:"big",hair:"#F08A3C"},true)}</div><div class="blabels">${r.body.map((b,k)=>`<button class="blabel" data-a="${b[2]}" data-part="${["head","hair","eyes","nose","mouth","ears","arms","hands","legs","feet"][k]}">${esc(b[0])}<span class="en">${esc(b[1])}</span></button>`).join("")}</div></div>`;
+  h+=(r.lines||[]).map(l=>`<div class="rl"><button class="play" data-a="${l[2]}">🔊</button><div>${esc(l[0])}<span class="en">${esc(l[1])}</span></div></div>`).join("");
+  if(r.note) h+=`<div class="note">${esc(r.note[0])} <span class="en">· ${esc(r.note[1])}</span></div>`;
+  if(r.new) h+=`<div class="newwords">${esc(r.new)}</div>`;
+  return h+`</div>`; }
+
+/* ---------- navigation ---------- */
+const app = document.getElementById("app");
+function go(view, isl, step){ S.view=view; if(isl) S.isl=isl; if(step!==undefined) S.step=step; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function islColors(x){ document.documentElement.style.setProperty("--c",x?x.c:"#3FA7D6"); document.documentElement.style.setProperty("--cl",x?x.cl:"#E2F3FB"); }
+function answered(gid){ const n=D.GAMES[gid].items.length; let a=0,o=0; for(let k=0;k<n;k++){ const r=S.res[gid+k]; if(r){a++; if(r.ok)o++;} } return {a,o,n}; }
+function islandStats(x){ let a=0,o=0,n=0; x.steps.forEach(s=>{ if(s[0]==="game"){ const t=answered(s[1]); a+=t.a;o+=t.o;n+=t.n; } }); return {a,o,n}; }
+function stickerOf(id){ return {i1:"rainbow",i2:"unicorn",i3:"catlove",i4:"dogface"}[id]; }
+function refresh(){ let n=0; Object.values(S.res).forEach(r=>{ if(r.ok) n++; }); document.getElementById("sc").textContent=n; }
+function render(){ refresh(); if(S.view==="isl") return renderIsl(); if(S.view==="album") return renderAlbum(); if(S.view==="revoir") return renderRevoir(); renderHome(); }
+
+/* ---------- accueil ---------- */
+function renderHome(){ islColors(null);
+  const T=D.TXT.home;
+  app.innerHTML=`<div class="view">
+  <section class="hero"><div class="t"><span class="tag">RÉVISIONS DES VACANCES · LEÇONS 1 À 4</span><h1>Le grand voyage <span>de Pompon</span></h1><p>Quatre îles, des jeux et des surprises ! <span class="en">· Four islands, games and surprises!</span></p></div><img class="ph" src="img/hero.jpg" alt=""></section>
+  <div class="pompon"><img src="img/3d/catface.png" alt=""><div class="b">${esc(T[0])}<div class="en">${esc(T[1])}</div></div><button class="play" data-a="${T[2]}">🔊</button></div>
+  <div class="isles">${D.ISL.map((x,k)=>{ const st=islandStats(x), done=st.a===st.n; return `<button class="isle" style="--ic:${x.c}" data-isl="${x.id}"><img class="ph" src="img/${x.photo}.jpg" alt=""><span class="num">${k+1}</span>${done?`<img class="stk" src="img/3d/${stickerOf(x.id)}.png" alt="">`:""}
+    <div class="in"><h3>${esc(x.name)}</h3><div class="en">${esc(x.en)}</div><div class="ls">${esc(x.lesson)}</div><div class="bar"><i style="width:${Math.round(st.a/st.n*100)}%"></i></div><div class="ls">⭐ ${st.o} / ${st.n}</div></div></button>`; }).join("")}</div>
+  <div class="plan"><b>Mon programme · My plan</b><br>Semaine 1 : île 1 et île 2. Semaine 2 : île 3 et île 4. Une île par jour, environ 20 minutes. Les autres jours : une page du cahier à écrire !<div class="en">Week 1: islands 1 and 2. Week 2: islands 3 and 4. One island a day, about 20 minutes. On the other days: one page of the writing booklet!</div></div>
+  <div class="tools"><button class="tool" data-v="album"><img src="img/3d/sparkheart.png" alt="">Mon album<small>My album</small></button><button class="tool" data-v="revoir"><img src="img/3d/glowstar.png" alt="">À revoir<small>To review</small></button><button class="tool" id="pr"><img src="img/3d/printer.png" alt="">Les règles<small>Print the rules</small></button></div></div>`;
+  app.querySelectorAll("[data-isl]").forEach(b=>b.onclick=()=>{ const x=ISL(b.dataset.isl); let st=0; go("isl",x.id,st); setTimeout(parade,900); });
+  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>go(b.dataset.v));
+  document.getElementById("pr").onclick=printRules; }
+
+/* ---------- île ---------- */
+function stepIcon(s){ if(s[0]==="rappel") return "sparkles"; if(s[0]==="pause") return "notes"; if(s[0]==="fin") return "trophy"; return D.GAMES[s[1]].ic; }
+function stepName(s){ if(s[0]==="rappel") return ["Rappel","Reminder"]; if(s[0]==="pause") return [D.PAUSES[s[1]].t, D.PAUSES[s[1]].en]; if(s[0]==="fin") return ["Bravo !","Well done!"]; const g=D.GAMES[s[1]]; return [g.t,g.en]; }
+function stepDone(s){ if(s[0]==="game"){ const t=answered(s[1]); return t.a===t.n; } return !!S.seen[S.isl+s[0]+(s[1]||"")]; }
+function renderIsl(){ const x=ISL(S.isl); islColors(x); const st=x.steps[S.step]||x.steps[0];
+  app.innerHTML=`<div class="view"><div class="ihead"><img class="ic" src="img/3d/${x.ic}.png" alt=""><div><h2>${esc(x.name)}</h2><div class="en">${esc(x.en)} · ${esc(x.lesson)}</div></div><button class="back" id="bk">← La carte <span class="en">· Map</span></button></div>
+  <div class="steps">${x.steps.map((s,k)=>`<button class="${k===S.step?"on":""} ${stepDone(s)?"done":""}" data-st="${k}"><img src="img/3d/${stepIcon(s)}.png" alt="">${esc(stepName(s)[0])}</button>`).join("")}</div>
+  <div id="stage"></div></div>`;
+  document.getElementById("bk").onclick=()=>go("home");
+  app.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>go("isl",null,+b.dataset.st));
+  const el=document.getElementById("stage");
+  if(st[0]==="rappel") renderRappel(el,x); else if(st[0]==="pause") renderPause(el,x,st[1]); else if(st[0]==="fin") renderFin(el,x); else renderGame(el,st[1]); }
+function nextStep(){ const x=ISL(S.isl); if(S.step<x.steps.length-1) go("isl",null,S.step+1); else go("home"); }
+function head(ic,t,en){ return `<div class="shead"><img src="img/3d/${ic}.png" alt=""><div><h2>${esc(t)}</h2><div class="en">${esc(en)}</div></div></div>`; }
+function instr(txt){ return `<div class="instr"><button class="play" data-a="${txt[2]}">🔊</button><div>${esc(txt[0])}<div class="en">${esc(txt[1])}</div></div></div>`; }
+
+function renderRappel(el,x){ S.seen[x.id+"rappel"]=1; save();
+  el.innerHTML=`<div class="card">${head("sparkles","Rappel","Reminder")}${instr(D.TXT.rappel)}${x.rules.map(ruleHTML).join("")}
+   <button class="next show" id="nx">On joue ! ▶ <span style="font-size:.7em">Let's play!</span></button><button class="printbtn" id="pr">🖨️ Imprimer les règles <span class="en">· Print the rules</span></button></div>`;
+  document.getElementById("nx").onclick=nextStep; document.getElementById("pr").onclick=printRules;
+  el.querySelectorAll(".blabel").forEach(b=>b.addEventListener("click",()=>{ const p=document.getElementById("mp-"+b.dataset.part); if(p){ p.classList.remove("hl"); void p.getBBox(); p.classList.add("hl"); } })); }
+
+function renderPause(el,x,pid){ const P=D.PAUSES[pid]; const k="pz"+pid; let i=S.idx[k]||0; if(i>=P.steps.length) i=0; const it=P.steps[i];
+  el.innerHTML=`<div class="card jac">${head("notes",P.t,P.en)}${instr(D.TXT.pause)}
+   <div class="emo"><img src="img/3d/${it[2]}.png" alt=""></div>
+   <div class="big" style="margin:10px 0"><button class="play" data-a="${it[3]}">🔊</button></div>
+   <div class="sent" style="font-size:30px">${esc(it[0])}</div><div class="en">${esc(it[1])}</div>
+   <button class="next show" id="nx">${i<P.steps.length-1?"Suivant ▶ <span style='font-size:.7em'>Next</span>":"Jeu suivant ▶ <span style='font-size:.7em'>Next game</span>"}</button></div>`;
+  setTimeout(()=>play(it[3]),400);
+  document.getElementById("nx").onclick=()=>{ if(i<P.steps.length-1){ S.idx[k]=i+1; save(); renderPause(el,x,pid); } else { S.idx[k]=0; S.seen[x.id+"pause"+pid]=1; save(); nextStep(); } }; }
+
+function renderFin(el,x){ const st=islandStats(x); const done=st.a===st.n; if(done){ S.seen[x.id+"fin"]=1; save(); }
+  const all=D.ISL.every(y=>{ const t=islandStats(y); return t.a===t.n; });
+  el.innerHTML=`<div class="card fin">${head("trophy","Bravo !","Well done!")}
+   ${done?`<img class="sticker" src="img/3d/${stickerOf(x.id)}.png" alt=""><div class="sent" style="font-size:30px">${esc(D.TXT.fin[0])}</div><div class="en">${esc(D.TXT.fin[1])}</div><div class="big" style="margin:10px 0"><button class="play" data-a="${D.TXT.fin[2]}">🔊</button></div>`
+     :`<p>Il reste des jeux à finir sur cette île. <span class="en">· There are still some games to finish on this island.</span></p>`}
+   <p style="font-family:Fredoka;font-size:30px">⭐ ${st.o} / ${st.n}</p>
+   ${all?`<div class="sent" style="font-size:28px;color:var(--c)">${esc(D.TXT.end[0])}</div><div class="en">${esc(D.TXT.end[1])}</div>`:""}
+   <button class="next show" id="nx">La carte ▶ <span style="font-size:.7em">Map</span></button>
+   <button class="printbtn" id="rv">À revoir <span class="en">· To review</span></button></div>`;
+  if(done){ setTimeout(()=>{ const s=el.querySelector(".sticker"); if(s){ stars(s); const r=s.getBoundingClientRect(); hearts(r.left+r.width/2,r.top+40,10); sparkle(); play(all?D.TXT.end[2]:D.TXT.fin[2]); } parade(); },500); }
+  document.getElementById("nx").onclick=()=>go("home"); document.getElementById("rv").onclick=()=>go("revoir"); }
+
+/* ---------- jeux ---------- */
+function dots(gid,n,i){ let h='<div class="dots">'; for(let k=0;k<n;k++){ const r=S.res[gid+k]; h+=`<i class="${r?(r.ok?"ok":"ko"):""} ${k===i?"cur":""}"></i>`; } return h+"</div>"; }
+function gapSent(s,r,a){ return esc(s).replace("___",`<span class="gap" id="gp">${r?esc(a):"…"}</span>`); }
+function okCount(gid){ return answered(gid).o; }
+
+const STAGE = {
+ photo:(it,r,gid)=>{ let pol=""; D.GAMES[gid].items.forEach((x,k)=>{ const rr=S.res[gid+k]; if(rr&&rr.ok) pol+=`<div class="pola" style="--r:${(k%2?4:-5)}deg">${x.who.map(w=>`<img src="img/3d/${w}.png" alt="">`).join("")}<img src="img/3d/${x.emo}.png" alt=""></div>`; });
+   return `<div class="stage studio" id="stg">${G(it.who,"l")}<img class="emo" src="img/3d/${it.emo}.png" alt=""><img class="cam" src="img/3d/camera.png" alt=""><div class="flash" id="fl"></div></div><div class="strip" id="strip">${pol}</div>`; },
+ robot:(it,r)=>`<div class="stage lab" id="stg"><div class="robo" id="rb"><img src="img/3d/robot.png" alt=""></div><div class="nob" id="nob">Non !</div>
+   <div class="center-c">${G(it.pic,"l")}${I(it.emo,"s")}</div></div>
+   <div class="qline"><div class="saybub"><button class="play" data-a="${it.bau}">🔊</button>${esc(it.base)}</div></div>
+   <div class="swz" id="swz">${r&&r.ok?sw(it.sw):""}</div>`,
+ miroir:(it,r)=>`<div class="stage salon" id="stg">${G(it.who,"l")}<div class="mirror ${r&&r.ok?"shine":""}" id="mir"><img src="img/3d/mirror.png" alt=""><img class="refl" src="img/3d/${it.emo}.png" alt=""></div></div>`,
+ ballon:(it,r)=>`<div class="stage sky" id="stg"><img class="cl" src="img/3d/cloud.png" style="top:10px" alt=""><img class="cl" src="img/3d/cloud.png" style="top:60px;animation-delay:-9s;width:70px" alt="">
+   <div class="balloonw"><div class="balloon" id="bal">${balloonSVG()}</div></div>
+   <div class="tiles">${it.o.map(o=>`<button class="tile ${r&&o===it.a?"good":""} ${r&&!r.ok&&o===r.c?"bad":""}" data-o="${o}" ${r?"disabled":""}><img src="img/${o}.jpg" alt=""><span>${placeName(o)}</span></button>`).join("")}</div></div>
+   <div class="who">${G(it.who,"")}<button class="play" data-a="${it.au}">🔊</button><span class="sent" style="font-size:30px;margin:0">${esc(it.s)}</span></div>`,
+ cachette:(it,r)=>`<div class="stage garden" id="stg">${scene(it.p,it.an,it.obj)}</div><div class="qline"><button class="play" data-a="${it.qau}">🔊</button><span class="q">${esc(it.q)}</span></div>`,
+ cartes:(it,r)=>`<div class="stage desk" id="stg"><div class="postcard"><img class="ph" src="img/${it.ph}.jpg" alt=""><div class="tx"><div class="stamp ${r&&r.ok?"on":""}" id="stp"><img src="img/3d/${["unicorn","catface","rainbow","sun","butterfly","dogface"][D.GAMES.cartes.items.indexOf(it)%6]}.png" alt=""></div>
+   <div class="hi">Coucou Evelyn !</div><div class="msg">${gapSent(it.s,r,it.a)}</div><div class="bye">Bisous !</div><div class="en" style="font-size:14px">Bisous ! = Love and kisses!</div></div></div></div>`,
+ ballons:(it,r)=>`<div class="stage fete" id="stg"><div class="center-c" id="cc">${G(it.who,"l")}</div><div class="nbub">${esc(it.n)}</div><div id="bls"></div></div>`,
+ train:(it,r,gid)=>{ const load={mon:[],ma:[],mes:[]}; D.GAMES[gid].items.forEach((x,k)=>{ const rr=S.res[gid+k]; if(rr) load[x.a].push(x.w); });
+   return `<div class="stage rails" id="stg"><div class="wcard">${G(it.pic,"s")}<span><span class="gap" id="gp" style="min-width:70px">${r?esc(it.a):"…"}</span> ${esc(it.w)}</span><button class="play" data-a="${it.au}" style="${r?"":"visibility:hidden"}" id="wau">🔊</button></div>
+   <div class="trainrow" id="trn"><span class="smoke" style="right:40px;top:-10px">☁️</span>${["mon","ma","mes"].map(w=>`<button class="wag ${w} ${r&&w===it.a?"hint":""}" data-o="${w}" ${r?"disabled":""}>${w.toUpperCase()}<div class="load">${load[w].map(t=>`<span>${esc(t)}</span>`).join("")}</div></button>`).join("")}<img class="loco" src="img/3d/loco.png" alt="" style="transform:scaleX(-1)"></div></div>`; },
+ valise:(it,r,gid)=>{ const inb=D.GAMES[gid].inbag; return `<div class="stage room" id="stg"><div class="suit" id="suit">${inb.map(k=>`<img src="img/3d/${k}.png" alt="">`).join("")}<div class="lbl">La valise de Nina</div></div>
+   <div class="qobj ${r?(it.yes?"":"")+"":""}" id="qo">${r?"":`<span class="qm">?</span>`}<img class="i3 l" src="img/3d/${it.obj}.png" alt="" style="${r?"opacity:.35":""}"></div></div>
+   <div class="qline"><button class="play" data-a="${it.qau}">🔊</button><span class="q">${esc(it.q)}</span></div><div class="en" style="text-align:center">${esc(it.qen)}</div>`; },
+ monstres:(it,r,gid,i)=>{ const order=i%2?["ko","ok"]:["ok","ko"];
+   return `<div class="stage lagoon" id="stg"><div class="qline" style="margin:0 0 8px"><button class="play" data-a="${it.au}">🔊</button><span class="q">${esc(it.s)}</span></div>
+   <div class="mons">${order.map(o=>`<button class="mon ${r&&o==="ok"?"good":""} ${r&&!r.ok&&o==="ko"?"bad":""}" data-o="${o}" ${r?"disabled":""}>${monster(it[o])}</button>`).join("")}</div></div>`; },
+ docteur:(it,r)=>`<div class="stage clinic" id="stg">${I("doctor","l")}<div class="patient ${r&&r.ok?"healed":""}" id="pat">${I(it.an,"xl")}<img class="bd" src="img/3d/bandage.png" alt=""></div><div class="ouch">${it.part==="headbandage"?`<img src="img/3d/headbandage.png" alt="">`:`<img src="img/3d/${it.part}.png" alt="">`}</div></div>`,
+ bulles:(it,r,gid,i)=>{ const b=k=>`<button class="bub ${k?"r":"l"} ${r&&k===it.a?"good":""} ${r&&!r.ok&&it.o[k]===r.c?"bad":""}" data-k="${k}" ${r?"disabled":""}>${esc(it.o[k])}</button>`;
+   return `<div class="stage bubbles" id="stg"><div class="bubrow">${b(0)}<div class="center-c" id="cc"><div class="${it.big?"giant":""}">${G(it.who,"l")}</div>${it.emo?I(it.emo,"s"):""}</div>${b(1)}</div></div>`; },
+};
+function sw(a){ return `<div class="sandwich"><span class="br">${esc(a[0])}</span><span class="fi">${esc(a[1])}</span><span class="br">${esc(a[2])}</span></div>`; }
+function placeName(o){ return {mer:"la mer",montagne:"la montagne",campagne:"la campagne",ville:"la ville",maison:"la maison"}[o]; }
+function balloonSVG(){ return `<svg viewBox="0 0 100 130" width="90" height="117"><defs><clipPath id="bc"><ellipse cx="50" cy="45" rx="40" ry="44"/></clipPath></defs>
+  <g clip-path="url(#bc)"><rect x="0" y="0" width="100" height="100" fill="#FF7BA9"/><rect x="18" y="0" width="16" height="100" fill="#FFD166"/><rect x="42" y="0" width="16" height="100" fill="#7CD3F7"/><rect x="66" y="0" width="16" height="100" fill="#9BE07B"/></g>
+  <ellipse cx="50" cy="45" rx="40" ry="44" fill="none" stroke="#C2417A" stroke-width="2"/><line x1="24" y1="80" x2="38" y2="106" stroke="#8A5A2B" stroke-width="2"/><line x1="76" y1="80" x2="62" y2="106" stroke="#8A5A2B" stroke-width="2"/>
+  <rect x="36" y="104" width="28" height="20" rx="4" fill="#B07A3B" stroke="#7A4E1E" stroke-width="2"/></svg>`; }
+
+const CHOICES = { // type de boutons
+ photo:"w", robot:"s", miroir:"w", ballon:"none", cachette:"w", cartes:"w", ballons:"s", train:"none", valise:"s", monstres:"none", docteur:"w", bulles:"none" };
+
+function renderGame(el,gid){ const Gm=D.GAMES[gid], n=Gm.items.length; let i=S.idx[gid]||0; if(i>=n) i=n-1; const it=Gm.items[i], r=S.res[gid+i];
+  const ty=CHOICES[gid]; let ch="";
+  if(ty==="w") ch=`<div class="choices ${it.o.length===2?"c2":"c3"}">${it.o.map(o=>`<button class="ch ${r&&o===it.a?"good":""} ${r&&!r.ok&&o===r.c?"bad":""}" data-o="${esc(o)}" ${r?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+  if(ty==="s") ch=`<div class="choices c1">${it.o.map((o,k)=>`<button class="ch long ${r&&k===it.a?"good":""} ${r&&!r.ok&&o===r.c?"bad":""}" data-k="${k}" ${r?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+  const showSent = (ty==="w" && gid!=="cartes");
+  el.innerHTML=`<div class="card">${head(Gm.ic,Gm.t,Gm.en)}${instr([Gm.ins[0],Gm.ins[1],Gm.insau])}${dots(gid,n,i)}
+   ${STAGE[gid](it,r,gid,i)}
+   ${showSent?`<div class="sent">${gapSent(it.s,r,it.a)}</div>`:""}
+   ${ch}
+   <div class="tr" id="tr">${r?`<div class="sent" style="font-size:27px;margin:8px 0 0;color:var(--ok)">${esc(it.full)}</div><div class="en">${esc(it.en)}</div>`:""}</div>
+   <button class="next ${r?"show":""}" id="nx">${i<n-1?"Suivant ▶ <span style='font-size:.7em'>Next</span>":"Jeu suivant ▶ <span style='font-size:.7em'>Next game</span>"}</button></div>`;
+  // audio automatique (questions à écouter)
+  if(!r){ const auto = {robot:it.bau, ballon:it.au, monstres:it.au, valise:it.qau, cachette:it.qau}[gid]; if(auto) setTimeout(()=>{ if(S.view==="isl" && (S.idx[gid]||0)===i) play(auto); },500); }
+  const answer=(ok,c,btn)=>{ if(S.res[gid+i]) return; S.res[gid+i]={ok,c}; save(); refresh();
+    if(ok){ chime(true); stars(btn); okRun++; if(okRun%3===0) setTimeout(parade,1200); } else chime(false);
+    document.getElementById("tr").innerHTML=`<div class="sent" style="font-size:27px;margin:8px 0 0;color:var(--ok)">${esc(it.full)}</div><div class="en">${esc(it.en)}</div>`;
+    const gp=document.getElementById("gp"); if(gp) gp.textContent=it.a;
+    EFFECT[gid] && EFFECT[gid](ok,it,el,gid,i,c);
+    setTimeout(()=>play(it.au), ok?800:500);
+    document.getElementById("nx").classList.add("show");
+    const st=document.querySelector(`.steps button.on`); if(answered(gid).a===n && st) st.classList.add("done"); };
+  if(ty==="w") el.querySelectorAll(".ch").forEach(b=>b.onclick=()=>{ const ok=b.dataset.o===it.a; el.querySelectorAll(".ch").forEach(x=>{ x.disabled=true; if(x.dataset.o===it.a) x.classList.add("good"); }); if(!ok) b.classList.add("bad"); answer(ok,b.dataset.o,b); });
+  if(ty==="s") el.querySelectorAll(".ch").forEach(b=>b.onclick=()=>{ const k=+b.dataset.k, ok=k===it.a; el.querySelectorAll(".ch").forEach(x=>{ x.disabled=true; if(+x.dataset.k===it.a) x.classList.add("good"); }); if(!ok) b.classList.add("bad"); answer(ok,it.o[k],b); });
+  if(gid==="ballon") el.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{ const ok=b.dataset.o===it.a; const bal=document.getElementById("bal"), stg=document.getElementById("stg");
+    const br=b.getBoundingClientRect(), sr=stg.getBoundingClientRect(); bal.style.left=(br.left-sr.left+br.width/2)+"px"; sweep(300,500,.8,"sine",.05);
+    el.querySelectorAll(".tile").forEach(x=>{ x.disabled=true; }); setTimeout(()=>{ el.querySelectorAll(".tile").forEach(x=>{ if(x.dataset.o===it.a) x.classList.add("good"); }); if(!ok) b.classList.add("bad"); answer(ok,placeName(b.dataset.o),b); },1100); });
+  if(gid==="monstres") el.querySelectorAll(".mon").forEach(b=>b.onclick=()=>{ const ok=b.dataset.o==="ok"; el.querySelectorAll(".mon").forEach(x=>{ x.disabled=true; if(x.dataset.o==="ok") x.classList.add("good"); }); if(!ok) b.classList.add("bad"); answer(ok, ok?it.s:it.kd, b); });
+  if(gid==="bulles") el.querySelectorAll(".bub").forEach(b=>b.onclick=()=>{ const k=+b.dataset.k, ok=k===it.a; el.querySelectorAll(".bub").forEach(x=>{ x.disabled=true; if(+x.dataset.k===it.a) x.classList.add("good"); }); if(!ok) b.classList.add("bad"); answer(ok,it.o[k],b); });
+  if(gid==="train") el.querySelectorAll(".wag").forEach(b=>b.onclick=()=>{ const ok=b.dataset.o===it.a; el.querySelectorAll(".wag").forEach(x=>{ x.disabled=true; if(x.dataset.o===it.a) x.classList.add("hint"); }); if(!ok) b.classList.add("bad");
+    const ld=el.querySelector(`.wag.${it.a} .load`); const sp=document.createElement("span"); sp.textContent=it.w; ld.appendChild(sp); document.getElementById("wau").style.visibility="visible"; answer(ok,b.dataset.o+" "+it.w,b); });
+  document.getElementById("nx").onclick=()=>{ if(i<n-1){ S.idx[gid]=i+1; save(); renderGame(el,gid); el.scrollIntoView({behavior:"smooth"}); } else nextStep(); }; }
+
+const EFFECT = {
+ photo:(ok,it,el,gid)=>{ if(!ok) return; const f=document.getElementById("fl"); f.classList.add("go"); sweep(2000,1200,.12,"square",.03);
+   setTimeout(()=>{ const p=document.createElement("div"); p.className="pola new"; p.style.setProperty("--r",(Math.random()*10-5)+"deg"); p.innerHTML=it.who.map(w=>`<img src="img/3d/${w}.png" alt="">`).join("")+`<img src="img/3d/${it.emo}.png" alt="">`; document.getElementById("strip").appendChild(p); },400); },
+ robot:(ok,it)=>{ const rb=document.getElementById("rb"); rb.classList.add("no"); document.getElementById("nob").classList.add("show"); sweep(500,300,.25,"square",.04); setTimeout(()=>sweep(500,300,.25,"square",.04),280);
+   if(ok) setTimeout(()=>{ document.getElementById("swz").innerHTML=sw(it.sw); },300); },
+ miroir:(ok)=>{ if(ok){ document.getElementById("mir").classList.add("shine"); sparkle(); } },
+ ballon:(ok)=>{ if(ok){ const b=document.getElementById("bal"); b.style.animation="jump .9s"; } },
+ cachette:(ok)=>{ if(ok){ const a=document.querySelector("#stg .an"); a.classList.add("joy"); const r=a.getBoundingClientRect(); hearts(r.left+r.width/2,r.top,8); } },
+ cartes:(ok)=>{ if(ok){ document.getElementById("stp").classList.add("on"); sweep(180,90,.15,"triangle",.1); } },
+ ballons:(ok,it)=>{ if(!ok) return; const box=document.getElementById("bls"), stg=document.getElementById("stg"); const cols=["balloon","balloon","balloon"];
+   cols.forEach((c,k)=>{ const b=document.createElement("div"); b.className="bl up"; b.style.left=(15+k*30+Math.random()*8)+"%"; b.style.animationDelay=(k*.25)+"s"; b.style.filter=`hue-rotate(${k*110}deg)`; b.innerHTML=`<img src="img/3d/balloon.png" alt=""><b>${esc(it.n)}</b>`; stg.appendChild(b); setTimeout(()=>b.remove(),3400); });
+   document.getElementById("cc").style.animation="jump .9s"; sweep(400,900,.5,"sine",.05); },
+ train:(ok,it,el,gid)=>{ if(answered(gid).a===D.GAMES[gid].items.length){ setTimeout(()=>{ document.getElementById("trn").classList.add("go"); sweep(600,560,.6,"square",.04); setTimeout(()=>sweep(700,650,.6,"square",.04),700); },1600); } },
+ valise:(ok,it)=>{ const q=document.getElementById("qo"); if(!ok) return; if(it.yes){ q.classList.add("fly"); setTimeout(()=>{ const s=document.getElementById("suit"); const im=document.createElement("img"); im.src=`img/3d/${it.obj}.png`; im.className="new"; im.style.outline="4px solid #FFD400"; im.style.borderRadius="12px"; s.appendChild(im); },700); } else { q.classList.add("poof"); sweep(900,150,.5,"triangle",.06); } },
+ monstres:()=>{},
+ docteur:(ok)=>{ if(ok){ document.getElementById("pat").classList.add("healed"); const r=document.getElementById("pat").getBoundingClientRect(); hearts(r.left+r.width/2,r.top+20,8); } },
+ bulles:(ok)=>{ if(ok) document.getElementById("cc").classList.add("joy"); },
+};
+
+/* ---------- album ---------- */
+function renderAlbum(){ islColors(null);
+  app.innerHTML=`<div class="view card">${head("sparkheart","Mon album","My album")}
+   <p>Finis une île et gagne un autocollant ! <span class="en">· Finish an island and win a sticker!</span></p>
+   <div class="album">${D.ISL.map((x,k)=>{ const st=islandStats(x), done=st.a===st.n; return `<div class="slot ${done?"got":""}">${done?`<img src="img/3d/${stickerOf(x.id)}.png" alt="">`:`<span class="q">${k+1}</span>`}<small>${esc(x.name)}</small></div>`; }).join("")}</div>
+   ${D.ISL.every(y=>{ const t=islandStats(y); return t.a===t.n; })?`<div style="text-align:center"><img src="img/3d/trophy.png" alt="" style="width:120px;animation:bob 2s infinite"><div class="sent" style="font-size:28px">Le trophée de Pompon !</div><div class="en">Pompon's trophy!</div></div>`:""}
+   <p style="text-align:center;font-family:Fredoka;font-size:26px">💖 Câlins aux animaux : ${S.hugs||0} <span class="en">· Cuddles for the animals (tap the animals passing by!)</span></p>
+   <button class="next show" id="nx">La carte ▶ <span style="font-size:.7em">Map</span></button></div>`;
+  document.getElementById("nx").onclick=()=>go("home"); }
+
+/* ---------- à revoir + envoi ---------- */
+function ruleName(id){ for(const x of D.ISL) for(const r of x.rules) if(r.id===id) return [x.id,r.t]; return ["i1",""]; }
+function qText(gid,it){ if(it.s) return it.s; if(gid==="robot") return "Dis non : "+it.base; if(gid==="ballons") return "("+it.n+" ans) ?"; if(gid==="train") return "___ "+it.w; if(gid==="valise") return it.q; if(gid==="bulles") return it.o.join(" / "); return ""; }
+function wrongList(){ const W=[]; GAMEIDS.forEach(gid=>{ const Gm=D.GAMES[gid]; Gm.items.forEach((it,k)=>{ const r=S.res[gid+k]; if(r&&!r.ok) W.push({gid,g:Gm.t,isl:Gm.isl,q:qText(gid,it),c:r.c,a:it.full,r:it.r}); }); }); return W; }
+function renderRevoir(){ islColors(null); const W=wrongList(); const ok=Object.values(S.res).filter(r=>r.ok).length, n=Object.keys(S.res).length;
+  app.innerHTML=`<div class="view card">${head("glowstar","À revoir","To review")}
+   <p style="margin:0 0 6px;font-family:Fredoka;font-size:30px;text-align:center">⭐ ${ok} / ${TOTAL}</p>
+   <p style="margin:0 0 10px">Evelyn, voici les phrases à revoir. Touche le bouton pour relire la règle. <span class="en">· Evelyn, here are the sentences to review. Tap the button to read the rule again.</span></p>
+   ${W.length?W.map(w=>`<div class="rv"><div class="en">${esc(ISL(w.isl).name)} · ${esc(w.g)}</div><div>${esc(w.q)}</div><div class="w">✗ ${esc(w.c)}</div><div class="a">✓ ${esc(w.a)}</div><button data-rule="${w.r}">↑ ${esc(ruleName(w.r)[1])}</button></div>`).join("")
+     :`<p class="en">${n?"Rien à revoir ! Bravo ! · Nothing to review! Well done!":"Joue d'abord aux jeux. · Play the games first."}</p>`}
+   <div class="send"><h3>Envoyer mes résultats à Irène</h3><div class="en">Send my results to Irène</div><button class="go" id="sendbtn">Envoyer à Irène ✉️</button><p id="sendst" role="status" style="margin:8px 0 0;font-size:18px"></p></div>
+   <div style="text-align:center"><button class="next show" id="nx">La carte ▶ <span style="font-size:.7em">Map</span></button><button class="reset" id="rs">↺ Recommencer · Start again</button></div></div>`;
+  app.querySelectorAll("[data-rule]").forEach(b=>b.onclick=()=>goRule(b.dataset.rule));
+  document.getElementById("nx").onclick=()=>go("home");
+  document.getElementById("sendbtn").onclick=sendResults;
+  if(S.sentAt){ const st=document.getElementById("sendst"); st.style.color="var(--ok)"; st.textContent="Résultats déjà envoyés le "+S.sentAt+". Tu peux les renvoyer si tu as continué."; }
+  document.getElementById("rs").onclick=e=>{ const b=e.currentTarget; if(b.dataset.sure){ localStorage.removeItem(KEY); location.reload(); } else { b.dataset.sure=1; b.textContent="Sûre ? Touche encore · Sure? Tap again"; } }; }
+function goRule(id){ const isl=ruleName(id)[0]; go("isl",isl,0); setTimeout(()=>{ const e=document.getElementById(id); if(!e) return; e.scrollIntoView({behavior:"smooth",block:"center"}); e.classList.remove("flash"); void e.offsetWidth; e.classList.add("flash"); },350); }
+function sendResults(){ const ok=Object.values(S.res).filter(r=>r.ok).length, n=Object.keys(S.res).length;
+  const per=D.ISL.map(x=>x.name+" : "+x.steps.filter(s=>s[0]==="game").map(s=>{ const t=answered(s[1]); return D.GAMES[s[1]].t+" "+t.o+"/"+t.n; }).join(" · ")).join("\n");
+  const W=wrongList().map(w=>"• "+w.g+" : "+w.q+"\n   ✗ Réponse d'Evelyn : "+w.c+"\n   ✓ Bonne réponse : "+w.a+"\n   → Règle : "+ruleName(w.r)[1]);
+  const body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : Evelyn\nRévisions des vacances · Le grand voyage de Pompon (leçons 1 à 4)\nScore : "+ok+" / "+TOTAL+" (questions faites : "+n+" / "+TOTAL+")\n\n"+per+"\n\nÀ revoir :\n"+(W.length?W.join("\n\n"):"Rien à revoir !")+"\n\nCâlins aux animaux : "+(S.hugs||0)+"\n\nEvelyn";
+  const subj="Résultats d'Evelyn · Révisions des vacances";
+  try{ navigator.clipboard && navigator.clipboard.writeText(body); }catch(e){}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}); save();
+  const st=document.getElementById("sendst"); st.style.color="var(--ok)"; st.textContent="Ta messagerie s'ouvre : touche « Envoyer ». (Le texte est aussi copié.) · Your email opens: tap Send.";
+  location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body); }
+
+/* ---------- impression des règles ---------- */
+function printRules(){ const z=document.getElementById("printzone");
+  z.innerHTML=`<img class="logo" src="../marque/logo-irene.png" alt=""><h1 style="font-size:28px;color:#3C3F8F">Le grand voyage de Pompon · Les règles</h1><div class="en">Holiday revision · The rules</div>`+
+   D.ISL.map(x=>`<section style="--c:${x.c};--cl:${x.cl}"><h2 style="color:${x.c}">${esc(x.name)} <span class="en">· ${esc(x.lesson)}</span></h2>${x.rules.map(ruleHTML).join("")}</section>`).join("")+`<div class="signp"><img src="../marque/signature-irene.png" alt=""></div>`;
+  setTimeout(()=>window.print(),400); }
+
+document.addEventListener("click",e=>{ const p=e.target.closest("[data-a]"); if(p && p.dataset.a) play(p.dataset.a); });
+render();
+</script>
+</body>
+</html>
