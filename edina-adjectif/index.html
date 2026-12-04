@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un grand homme ou un homme grand ? · La place de l'adjectif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--sans:Outfit;--disp:"Playfair Display";--serif:Lora;--ink:#2d2433;--muted:#6f6577;--deep:#3d1f3f;
+--a1:#b8325a;--a1d:#8a1f40;--a1l:#fbe4eb;--a2:#1f7a8c;--a2d:#145866;--a2l:#dcf0f3;--a3:#c9952b;--a3d:#8f6514;--a3l:#fbf0d6;
+--a4:#7a68c9;--a4d:#5543a3;--a4l:#ece8fa;--a5:#4f9a6a;--a5d:#357050;--a5l:#e2f2e7;--line:#eadfe3;--paper:#fffdfb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans),system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;background:linear-gradient(160deg,#fbe4eb 0%,#fff8f1 45%,#e9e5fb 100%) fixed}
+.brand{max-width:980px;margin:0 auto;padding:14px 22px 0;display:flex;justify-content:flex-start}
+.brand img{width:92px;height:92px;display:block}
+.paper{max-width:980px;margin:10px auto 40px;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(61,31,63,.16)}
+b.k{color:var(--a1d);font-weight:700}
+.en{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14.5px;margin-top:2px}
+/* hero */
+.hero{position:relative;height:360px;background-size:cover;background-position:center 45%;display:flex;align-items:flex-end;padding:26px}
+.htag{position:absolute;top:20px;left:22px;background:#fff;color:var(--a1d);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.htitle{background:rgba(255,255,255,.94);border-radius:20px;padding:16px 22px;max-width:620px;box-shadow:0 8px 24px rgba(0,0,0,.18);border-left:6px solid var(--a1)}
+.hero h1{margin:0 0 4px;font-family:var(--disp);font-size:38px;line-height:1.12;color:var(--deep)}
+.hero h1 em{color:var(--a1);font-style:italic}
+.hsub{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.credit{position:absolute;right:14px;bottom:10px;color:#fff;font-size:11px;text-shadow:0 1px 3px #000;opacity:.9}
+.rainbow{height:6px;background:linear-gradient(90deg,var(--a1),var(--a3),var(--a2),var(--a4),var(--a5))}
+.intro{padding:24px 34px 6px}
+.intro p{margin:0 0 6px;font-size:17px}
+.intro .en{margin-bottom:16px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.toc a{text-decoration:none;font-size:13px;padding:6px 13px;border-radius:30px;background:#fff;border:1.5px solid var(--line);color:var(--deep);font-weight:600}
+.toc a:hover{border-color:var(--a1)}
+.toc a.go{background:var(--a1);border-color:var(--a1);color:#fff}
+/* sections */
+.sec{margin:28px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(61,31,63,.07)}
+.sechead{position:relative;height:210px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px}
+.sechead .credit{top:8px;bottom:auto}
+.lab{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.lab h2{margin:0;font-family:var(--disp);font-size:23px;line-height:1.2;color:var(--deep)}
+.lab p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.num{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;background:var(--a1)}
+.c2 .num{background:var(--a2)}.c3 .num{background:var(--a3)}.c4 .num{background:var(--a4)}.c5 .num{background:var(--a5)}
+.secbody{padding:22px 24px 26px}
+.lead{margin:0 0 16px;font-size:17px}
+.gbox{border-radius:18px;padding:16px 18px;margin:0 0 18px;background:#fff;border:2px solid var(--line);border-top:8px solid var(--a1)}
+.gbox.b2{border-top-color:var(--a2)}.gbox.b3{border-top-color:var(--a3)}.gbox.b4{border-top-color:var(--a4)}.gbox.b5{border-top-color:var(--a5)}
+.gbox h3{margin:0 0 2px;font-size:19px;color:var(--deep);font-family:var(--disp)}
+.gbox h3+.en{margin:0 0 10px}
+.gbox ul{margin:6px 0 10px;padding-left:20px}.gbox li{margin:5px 0}
+.nest{border-radius:14px;padding:12px 16px;margin:14px 0 0;background:var(--a4l);border-left:6px solid var(--a4)}
+.nest.n2{background:var(--a3l);border-left-color:var(--a3)}.nest.n3{background:var(--a2l);border-left-color:var(--a2)}
+.nest h4{margin:0 0 4px;font-size:16px;color:var(--deep)}
+.nest p{margin:4px 0}
+.mini{font-size:11.5px;letter-spacing:.14em;font-weight:700;color:var(--a1d);margin:0 0 4px!important;text-transform:uppercase}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 12px}
+.two>div{background:#fff;border-radius:14px;padding:12px 14px;border:1.5px solid var(--line)}
+.two>div:first-child{background:var(--a2l);border-color:transparent}.two>div:last-child{background:var(--a1l);border-color:transparent}
+.two p{margin:3px 0}
+.formula{background:#fff;border:1.5px dashed var(--a1);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15.5px;line-height:2}
+.formula span{display:inline-block;background:var(--a1);color:#fff;border-radius:20px;padding:0 11px;font-weight:600;margin:1px 2px;line-height:1.8}
+.formula span.y{background:var(--a2)}.formula span.b{background:var(--a3)}.formula span.p{background:var(--a4)}.formula span.g{background:var(--a5)}
+.tip{background:var(--a3l);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.tip b{color:var(--a3d)}
+.exs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ex{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.ex p{margin:0}.ex .fr{font-family:var(--serif);font-size:16.5px}.ex .t{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.say{flex:none;border:0;background:var(--a1l);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;transition:transform .15s}
+.say:active,.say.on{transform:scale(1.15);background:var(--a2l)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pair{background:#fff;border-radius:12px;padding:9px 12px;border:1px solid rgba(0,0,0,.06)}
+.pair p{margin:0;display:flex;gap:8px;align-items:center;font-family:var(--serif);font-size:15.5px}
+.pair .say{width:28px;height:28px;font-size:12px}
+.pair i{display:block;font-family:var(--serif);color:var(--muted);font-size:13.5px;margin:1px 0 6px 36px}
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:10px}
+.card{perspective:1100px;height:440px;cursor:pointer;outline:none}
+.cards.warm{grid-template-columns:repeat(4,1fr)}
+.cards.warm .card{height:330px}
+.cards.warm .fw .w{font-size:19px}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.25,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(61,31,63,.16)}
+.front{background:#fff;display:flex;flex-direction:column;border:3px solid var(--a1l)}
+.front .ph{flex:1;background-size:cover;background-position:center;position:relative}
+.fw{padding:11px 12px 13px;text-align:center}
+.fw .w{display:block;font-family:var(--disp);font-weight:700;font-size:24px;line-height:1.2;color:var(--deep)}
+.fw .sub{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-family:var(--serif);font-style:italic}
+.turn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-weight:700;color:var(--deep);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.back{transform:rotateY(180deg);padding:13px 12px;display:flex;flex-direction:column;gap:7px;color:#fff;background:linear-gradient(150deg,var(--a1d),var(--a1));overflow:auto}
+.k2 .back{background:linear-gradient(150deg,var(--a2d),var(--a2))}.k3 .back{background:linear-gradient(150deg,var(--a3d),var(--a3))}.k4 .back{background:linear-gradient(150deg,var(--a4d),var(--a4))}.k5 .back{background:linear-gradient(150deg,var(--a5d),var(--a5))}
+.k2 .front{border-color:var(--a2l)}.k3 .front{border-color:var(--a3l)}.k4 .front{border-color:var(--a4l)}.k5 .front{border-color:var(--a5l)}
+.bw{font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.2}
+.mean{background:rgba(255,255,255,.96);color:var(--ink);border-radius:12px;padding:8px 9px}
+.mean .tag{display:inline-block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;border-radius:20px;padding:1px 8px;margin-bottom:3px}
+.mean .tag.ap{background:var(--a2l);color:var(--a2d)}.mean .tag.av{background:var(--a1l);color:var(--a1d)}
+.mean .g{display:block;font-weight:700;color:var(--deep);font-size:15.5px}
+.mean .g small{font-weight:400;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13px}
+.mean .x{display:flex;gap:7px;align-items:flex-start;margin-top:4px}
+.mean .x p{margin:0;font-family:var(--serif);font-size:14px;line-height:1.35}
+.mean .x .say{width:28px;height:28px;font-size:12px}
+.mean i{font-family:var(--serif);color:var(--muted);font-size:12.5px;display:block}
+.back .note{font-size:12.5px;background:rgba(0,0,0,.16);border-radius:10px;padding:6px 9px;line-height:1.4}
+.warm .back{background:linear-gradient(150deg,var(--deep),var(--a4d))}
+.warm .back .adj{display:flex;flex-wrap:wrap;gap:5px}
+.warm .back .adj span{background:rgba(255,255,255,.2);border-radius:20px;padding:2px 9px;font-size:13px}
+.pcap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 5px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:10.5px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+/* oral */
+.oral{background:linear-gradient(135deg,#fff7ee,#fbe9ef);border:2px dashed var(--a1);border-radius:18px;padding:16px 18px;margin:22px 0 0}
+.oral .olab{display:inline-flex;align-items:center;gap:6px;background:var(--a1);color:#fff;border-radius:20px;padding:3px 13px;font-size:12px;letter-spacing:.14em;font-weight:700}
+.oral ol{margin:10px 0 0;padding-left:22px}
+.oral li{margin:10px 0;font-size:16px}
+.oral li::marker{color:var(--a1);font-weight:700}
+.oral .help{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.oral .help span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:13.5px;color:var(--deep)}
+.model{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:6px 10px;margin-top:6px;font-family:var(--serif);font-size:15px}
+.model .say{width:28px;height:28px;font-size:12px}
+/* exercices écrits */
+.wex{margin:22px 0 0;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.ext{display:flex;gap:14px;align-items:center;padding:13px 18px;color:#fff;background:linear-gradient(120deg,var(--a1d),var(--a1))}
+.x2 .ext{background:linear-gradient(120deg,var(--a2d),var(--a2))}.x3 .ext{background:linear-gradient(120deg,var(--a3d),var(--a3))}.x4 .ext{background:linear-gradient(120deg,var(--a4d),var(--a4))}.x5 .ext{background:linear-gradient(120deg,var(--a5d),var(--a5))}.x6 .ext{background:linear-gradient(120deg,var(--deep),var(--a1d))}
+.exn{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:23px;font-weight:700}
+.ety{margin:0;font-size:11.5px;letter-spacing:.16em;opacity:.92;text-transform:uppercase}
+.ext h3{margin:0;font-size:17.5px;line-height:1.3}
+.eit{margin:0;font-family:var(--serif);font-style:italic;opacity:.94;font-size:14px}
+.exbody{padding:14px 18px 18px}
+.q{padding:11px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.qt{margin:0 0 8px;font-family:var(--serif);font-size:17px;line-height:1.9}
+.qt .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--a1l);text-align:center;color:var(--a1d);font-weight:700;font-family:var(--sans);line-height:1.4}
+.qit{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin:-4px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid var(--line);background:#fff;border-radius:30px;padding:6px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--deep)}
+.opt.long{border-radius:14px;text-align:left;font-family:var(--serif);font-size:15.5px}
+.opt.good{background:#dff5ee;border-color:#2fb98f;color:#13704f;font-weight:600}
+.opt.bad{background:#fde5df;border-color:#ec8a74;color:#b4442b;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a1l);color:var(--deep);font-size:12px;font-weight:700;margin-right:6px;font-family:var(--sans);vertical-align:2px;line-height:1}
+.match{display:grid;grid-template-columns:1fr 1.3fr;gap:10px 16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.mcol.mr .mi{font-family:var(--serif);font-style:italic}
+.mi.sel{border-color:var(--a2);background:var(--a2l)}
+.mi.done{border-color:#2fb98f;background:#e5f7f1;cursor:default}
+.mi .tag{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#2fb98f;color:#fff;font-size:12px;text-align:center;margin-right:6px;font-style:normal}
+.blank{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.blank input{font:inherit;font-size:15px;border:2px solid var(--a1l);border-radius:10px;padding:2px 7px;width:190px;background:#fff;color:var(--deep)}
+.blank button{border:0;background:var(--a1);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700}
+.blank.bad input{border-color:#ec8a74;background:#fde5df}
+.hint{font-size:12.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.msgfb{font-size:12.5px;color:#b4442b;display:block;line-height:1.4}
+.sol{border:0;background:none;color:var(--a4d);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+.filled{color:#13704f;font-weight:700;background:#e5f7f1;border-radius:6px;padding:0 5px}
+.ord{padding:12px 0;border-bottom:1px dashed var(--line)}
+.ord:last-child{border-bottom:0}
+.line{min-height:46px;border:2px dashed var(--a1l);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;background:#fffafb}
+.line.good{border:2px solid #2fb98f;background:#e5f7f1}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer;background:var(--a4l);color:var(--deep);font-weight:600;box-shadow:0 2px 0 var(--a4)}
+.line .tile{background:#fff;box-shadow:0 2px 0 var(--line)}
+.tile.used{visibility:hidden}
+.small{font-size:13px;border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline}
+.items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.item{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 14px;font:inherit;font-size:16px;cursor:pointer;font-family:var(--serif)}
+.item.sel{border-color:var(--a3);background:var(--a3l);transform:translateY(-2px)}
+.item.done{display:none}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{border:0;border-radius:18px 18px 12px 12px;padding:14px 8px 12px;color:#fff;cursor:pointer;font:inherit;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bin b{font-size:17px;line-height:1.2}.bin small{font-size:12.5px;opacity:.95}
+.bin .lid{width:70%;height:8px;border-radius:6px;background:rgba(0,0,0,.18);margin-bottom:8px}
+.bin .in{font-size:14px;margin-top:6px;line-height:1.4;font-family:var(--serif)}
+.tri-msg{min-height:26px;margin-top:12px;font-family:var(--serif);font-style:italic;color:var(--deep);text-align:center}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.acc button{border:1px solid var(--line);background:#fffaf6;border-radius:8px;min-width:30px;height:30px;font-size:16px;cursor:pointer;font-family:var(--sans);color:var(--ink);padding:0 6px}
+.acc button:active{background:var(--a1l)}
+/* réflexion */
+.sujet{background:var(--a4l);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.sujet p{margin:0 0 6px;font-family:var(--serif);font-size:17px}
+.quote{font-family:var(--disp);font-style:italic;font-size:20px;color:var(--deep);text-align:center;margin:6px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chips span{background:var(--a3l);border-radius:20px;padding:4px 11px;font-size:13.5px;color:var(--deep)}
+.chips span i{font-family:var(--serif);color:var(--muted);font-size:12.5px}
+.prompt{background:var(--a2l);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.prompt h4,.plan h4{margin:0 0 4px;color:var(--deep)}
+.prompt ul{margin:6px 0 0;padding-left:20px}.prompt li{margin:5px 0;font-size:15px}
+.plan{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.plan>div{display:flex;gap:10px;align-items:flex-start;background:#fbf8fb;border-radius:14px;padding:10px 12px}
+.plan p{margin:0;font-size:15px}.plan i{font-family:var(--serif);color:var(--muted)}
+.pn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.defi{border:2px dashed var(--a5);border-radius:14px;padding:8px 12px;background:var(--a5l);font-size:15px;margin-bottom:12px}
+textarea{width:100%;min-height:600px;border:2px solid var(--a4l);border-radius:16px;font:16px/30px var(--serif);color:var(--ink);padding:8px 14px;background:#fff repeating-linear-gradient(#fff 0 29px,var(--a4l) 29px 30px);background-attachment:local;resize:vertical}
+.prodbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+#wc{font-size:13px;color:var(--muted)}
+.btn{border:0;background:linear-gradient(120deg,var(--deep),var(--a1));color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:30px;cursor:pointer;box-shadow:0 6px 14px rgba(61,31,63,.25)}
+.btn.ghost{background:#fff;color:var(--muted);border:1.5px solid #ddd;box-shadow:none;font-weight:500;font-size:14px;margin-top:14px}
+.copyhelp{display:none;color:#13704f;font-size:14px;margin:8px 0 0}.copyhelp.on{display:block}
+.printbox{margin:28px 26px 0;padding:16px 18px;border-radius:18px;background:#fff;border:2px dashed var(--a3);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.printbox p{margin:0;font-size:14.5px;color:var(--muted);flex:1 1 220px}
+.send{margin-top:18px;padding:16px;border-radius:16px;background:var(--a1l);border:1.5px solid var(--line)}
+.send h4{margin:0 0 4px;color:var(--deep);font-size:17px}
+.send p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.send label{display:block;font-size:14px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.send input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+.send .btn{width:100%}
+.send .st{margin:10px 0 0;font-size:14px;font-weight:700}
+.send .st.ok{color:#13704f}
+#revlist a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--a2l);border:1.5px solid var(--a2);border-radius:14px;padding:9px 12px;margin-bottom:8px}
+#revlist a b{color:var(--a1d)}
+#revlist a span.ar{margin-left:auto;color:var(--a2d);font-weight:700}
+#revlist .ok{color:var(--muted);font-style:italic}
+.revsec{margin:28px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(61,31,63,.07)}
+.score{position:fixed;top:12px;right:12px;z-index:50;background:rgba(255,255,255,.97);border-radius:30px;padding:6px 14px;box-shadow:0 6px 18px rgba(61,31,63,.22);display:flex;align-items:center;gap:6px;font-weight:700;color:var(--deep)}
+.score b{font-size:19px}.score small{color:var(--muted)}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.star{position:fixed;pointer-events:none;z-index:60;font-size:17px;color:var(--a3);animation:fly 1s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg)}}
+.flash{animation:flash 1.4s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--a3)}100%{box-shadow:none}}
+.credits{font-size:11.5px;color:var(--muted);padding:14px 26px 0}.credits summary{cursor:pointer}.credits ul{padding-left:18px;margin:6px 0}.credits li{margin:2px 0}.credits a{color:var(--muted)}
+.fai-sign{text-align:center;padding:26px 16px 30px}.fai-sign img{width:100%;max-width:300px;height:auto;display:inline-block}
+@media (max-width:680px){
+ .paper{margin:6px 0 0;border-radius:0}
+ .brand{padding:10px 12px 0}.brand img{width:70px;height:70px}
+ .hero{height:290px;padding:16px}.hero h1{font-size:27px}.hsub{font-size:13.5px}.htitle{padding:12px 16px}
+ .intro{padding:18px 16px 4px}
+ .sec,.revsec,.printbox{margin:18px 10px 0}
+ .secbody{padding:16px 13px 20px}.exbody{padding:12px 12px 16px}
+ .two,.pairs{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr}.cards.warm{grid-template-columns:1fr 1fr}.cards.warm .card{height:300px}.cards.warm .fw .w{font-size:16px}
+ .match{grid-template-columns:.9fr 1.1fr;gap:8px}.mi{font-size:13.5px;padding:8px 9px}
+ .lab h2{font-size:19px}.sechead{height:180px}
+ .blank input{width:160px}
+}
+@media print{
+ @page{size:A4;margin:10mm 11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html{scroll-behavior:auto}
+ body{background:#fff!important}
+ .brand,.paper,.fai-sign{zoom:.7}
+ .score,.toc,.wex,.oral,.printbox,.say,.turn,.credits,.revsec,#reflexion,.pcap,.hero .credit,.sechead .credit,.intro .en.go{display:none!important}
+ .paper{box-shadow:none!important;margin:0!important;max-width:none;border-radius:0;background:#fff}
+ .hero{height:180px;padding:14px}
+ .sec{margin:14px 0 0!important;box-shadow:none;border:1.5px solid var(--line)}
+ .sechead{height:100px!important;padding:10px}
+ .nest,.ex,.card,.pair,.two>div,.formula,.tip{break-inside:avoid}.gbox{break-inside:auto}
+ .gbox h3,.lab{break-after:avoid}
+ .cards{grid-template-columns:1fr 1fr!important;gap:8px}
+ .card{height:auto!important;perspective:none}
+ .card .inner{transform:none!important;height:auto;display:flex;flex-direction:column}
+ .face{position:relative!important;inset:auto;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none!important}
+ .front{border-radius:12px 12px 0 0;border-bottom:0}.front .ph{height:90px!important;flex:none!important}
+ .back{transform:none!important;border-radius:0 0 12px 12px;padding:8px!important;overflow:visible}
+ a{color:inherit;text-decoration:none}
+}
+</style></head>
+<body>
+<div class="score" id="score">⭐ <b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+<div class="paper">
+
+<div class="hero" style="background-image:url(img/hero.jpg)">
+ <span class="htag">Grammaire &amp; expression</span>
+ <div class="htitle"><h1>Un <em>grand homme</em> ou un <em>homme grand</em> ?</h1>
+ <p class="hsub">La place de l'adjectif · Where the adjective goes, and why it matters</p></div>
+ <span class="credit" data-credit="hero"></span>
+</div>
+<div class="rainbow"></div>
+
+<div class="intro">
+ <p>Bonjour Edina ! Aujourd'hui, on joue avec la place de l'adjectif. Avant ou après le nom, la phrase ne dit pas toujours la même chose : parfois, c'est une question de rythme et d'élégance ; parfois, le sens change complètement. Regarde, écoute… et surtout, parle !</p>
+ <span class="en">Hello Edina! Today we are playing with the position of the adjective. Before or after the noun, a sentence doesn't always say the same thing: sometimes it's about rhythm and elegance; sometimes the meaning changes completely. Look, listen… and above all, speak!</span>
+ <nav class="toc"><a class="go" href="#s0">Échauffement</a><a href="#s1">1 · Après ou avant ?</a><a href="#s2">2 · Dernier, prochain, bref</a><a href="#s3">3 · Le sens change</a><a href="#s4">4 · Effets de style</a><a href="#reflexion">Réflexion</a><a href="#revoir">À revoir</a></nav>
+</div>
+
+<!-- ÉCHAUFFEMENT -->
+<section class="sec c5" id="s0">
+ <div class="sechead" style="background-image:url(img/w2.jpg)"><div class="lab"><span class="num">✦</span><div><h2>Échauffement · Regarde et décris</h2><p>Warm-up · Look and describe</p></div></div><span class="credit" data-credit="w2"></span></div>
+ <div class="secbody">
+  <p class="lead">Choisis une photo et décris-la pendant une minute, avec au moins quatre adjectifs. Ne réfléchis pas encore à leur place : fais confiance à ton oreille ! Ensuite, retourne la carte et compare avec la phrase modèle.<span class="en">Choose a photo and describe it for one minute, using at least four adjectives. Don't think about their position yet: trust your ear! Then flip the card and compare with the model sentence.</span></p>
+  <div class="cards warm">
+   <div class="card" tabindex="0"><div class="inner">
+    <div class="face front"><div class="ph" style="background-image:url(img/w1.jpg)"><span class="turn">↻</span><span class="pcap" data-credit="w1"></span></div><div class="fw"><span class="w">Le Mont-Saint-Michel</span><span class="sub">Normandie</span></div></div>
+    <div class="face back"><span class="bw">Des idées ?</span><div class="adj"><span>médiéval</span><span>immense</span><span>gris</span><span>argenté</span><span>perché</span><span>mystérieux</span></div>
+     <div class="mean"><div class="x"><button class="say" data-say="Une abbaye médiévale perchée sur un rocher, au milieu d'une immense baie argentée.">🔊</button><p>Une abbaye médiévale perchée sur un rocher, au milieu d'une immense baie argentée.<i>A medieval abbey perched on a rock, in the middle of a vast silvery bay.</i></p></div></div></div>
+   </div></div>
+   <div class="card" tabindex="0"><div class="inner">
+    <div class="face front"><div class="ph" style="background-image:url(img/w2.jpg)"><span class="turn">↻</span><span class="pcap" data-credit="w2"></span></div><div class="fw"><span class="w">Les champs de lavande</span><span class="sub">Valensole, Provence</span></div></div>
+    <div class="face back"><span class="bw">Des idées ?</span><div class="adj"><span>long</span><span>violet</span><span>parfumé</span><span>provençal</span><span>paisible</span><span>lumineux</span></div>
+     <div class="mean"><div class="x"><button class="say" data-say="De longues rangées violettes sous un ciel lumineux : un paysage provençal et paisible.">🔊</button><p>De longues rangées violettes sous un ciel lumineux : un paysage provençal et paisible.<i>Long purple rows under a bright sky: a peaceful Provençal landscape.</i></p></div></div></div>
+   </div></div>
+   <div class="card" tabindex="0"><div class="inner">
+    <div class="face front"><div class="ph" style="background-image:url(img/w3.jpg)"><span class="turn">↻</span><span class="pcap" data-credit="w3"></span></div><div class="fw"><span class="w">Un ballet</span><span class="sub">Le Lac des cygnes</span></div></div>
+    <div class="face back"><span class="bw">Des idées ?</span><div class="adj"><span>gracieux</span><span>léger</span><span>blanc</span><span>émouvant</span><span>jeune</span><span>parfait</span></div>
+     <div class="mean"><div class="x"><button class="say" data-say="De jeunes danseuses gracieuses, des tutus blancs et légers, une musique émouvante.">🔊</button><p>De jeunes danseuses gracieuses, des tutus blancs et légers, une musique émouvante.<i>Graceful young dancers, light white tutus, moving music.</i></p></div></div></div>
+   </div></div>
+   <div class="card" tabindex="0"><div class="inner">
+    <div class="face front"><div class="ph" style="background-image:url(img/w4.jpg)"><span class="turn">↻</span><span class="pcap" data-credit="w4"></span></div><div class="fw"><span class="w">Rocamadour</span><span class="sub">Lot, Occitanie</span></div></div>
+    <div class="face back"><span class="bw">Des idées ?</span><div class="adj"><span>petit</span><span>médiéval</span><span>accroché</span><span>vert</span><span>profond</span><span>spectaculaire</span></div>
+     <div class="mean"><div class="x"><button class="say" data-say="Un petit village médiéval accroché à la falaise, au-dessus d'une vallée verte et profonde.">🔊</button><p>Un petit village médiéval accroché à la falaise, au-dessus d'une vallée verte et profonde.<i>A small medieval village clinging to the cliff, above a deep green valley.</i></p></div></div></div>
+   </div></div>
+  </div>
+ </div>
+</section>
+
+<!-- POINT 1 -->
+<section class="sec c1" id="s1">
+ <div class="sechead" style="background-image:url(img/s1.jpg)"><div class="lab"><span class="num">1</span><div><h2>Après ou avant le nom ?</h2><p>After or before the noun? The general rule</p></div></div><span class="credit" data-credit="s1"></span></div>
+ <div class="secbody">
+  <p class="lead">En français, la plupart des adjectifs se placent <b class="k">après</b> le nom. Mais un petit groupe d'adjectifs très courts et très fréquents préfère se placer <b class="k">devant</b>.<span class="en">In French, most adjectives go after the noun. But a small group of very short, very common adjectives prefers to go before it.</span></p>
+
+  <div class="gbox b2" id="r-apres"><h3>Après le nom : le cas le plus fréquent</h3><span class="en">After the noun: the most common case</span>
+   <ul>
+    <li><b>les couleurs</b> et <b>les formes</b> : une écharpe <b class="k">bleue</b>, un miroir <b class="k">ovale</b>, une table <b class="k">ronde</b><span class="en">colours and shapes</span></li>
+    <li><b>les nationalités, les régions, les religions</b> : un peintre <b class="k">hollandais</b>, un village <b class="k">breton</b>, une fête <b class="k">catholique</b><span class="en">nationalities, regions, religions</span></li>
+    <li><b>les participes présents et passés</b> : une tenue <b class="k">provocante</b>, des meubles <b class="k">abîmés</b><span class="en">present and past participles</span></li>
+    <li><b>les adjectifs longs ou suivis d'un complément</b> : une écoute <b class="k">attentive</b>, une décision <b class="k">difficile à prendre</b><span class="en">long adjectives, or adjectives followed by a complement</span></li>
+   </ul>
+   <div class="exs">
+    <div class="ex"><button class="say" data-say="Elle porte une écharpe bleue et un manteau gris.">🔊</button><div><p class="fr">Elle porte une écharpe <b class="k">bleue</b> et un manteau <b class="k">gris</b>.</p><p class="t">She's wearing a blue scarf and a grey coat.</p></div></div>
+    <div class="ex"><button class="say" data-say="Dans l'entrée, il y a un grand miroir ovale.">🔊</button><div><p class="fr">Dans l'entrée, il y a un grand miroir <b class="k">ovale</b>.</p><p class="t">In the hall, there is a large oval mirror.</p></div></div>
+    <div class="ex"><button class="say" data-say="Ce peintre hollandais travaillait la lumière comme personne.">🔊</button><div><p class="fr">Ce peintre <b class="k">hollandais</b> travaillait la lumière comme personne.</p><p class="t">This Dutch painter worked with light like no one else.</p></div></div>
+    <div class="ex"><button class="say" data-say="Les patients ont besoin d'une écoute attentive.">🔊</button><div><p class="fr">Les patients ont besoin d'une écoute <b class="k">attentive</b>.</p><p class="t">Patients need attentive listening.</p></div></div>
+    <div class="ex"><button class="say" data-say="C'est une décision difficile à prendre.">🔊</button><div><p class="fr">C'est une décision <b class="k">difficile à prendre</b>.</p><p class="t">It's a difficult decision to make.</p></div></div>
+   </div>
+  </div>
+
+  <div class="gbox" id="r-avant"><h3>Avant le nom : des adjectifs courts et courants</h3><span class="en">Before the noun: short, everyday adjectives</span>
+   <p>Ce sont souvent des adjectifs d'une ou deux syllabes, très fréquents.<span class="en">They are usually adjectives of one or two syllables, used very often.</span></p>
+   <div class="formula"><span>beau</span> <span>joli</span> <span class="y">jeune</span> <span class="y">vieux</span> <span class="y">nouveau</span> <span class="b">bon</span> <span class="b">mauvais</span> <span class="p">grand</span> <span class="p">petit</span> <span class="p">gros</span> <span class="p">long</span> <span class="p">haut</span></div>
+   <p class="tip"><b>Astuce B.A.G.S.</b> : <b>B</b>eauty (beau, joli), <b>A</b>ge (jeune, vieux, nouveau), <b>G</b>oodness (bon, mauvais), <b>S</b>ize (grand, petit, gros, long). Ces adjectifs se placent en général devant le nom.<span class="en">Memory trick B.A.G.S.: beauty, age, goodness, size. These adjectives usually go before the noun.</span></p>
+   <div class="exs">
+    <div class="ex"><button class="say" data-say="Annecy est une belle petite ville au bord d'un lac.">🔊</button><div><p class="fr">Annecy est une <b class="k">belle petite</b> ville au bord d'un lac.</p><p class="t">Annecy is a lovely little town on the shore of a lake.</p></div></div>
+    <div class="ex"><button class="say" data-say="Nous avons fait une longue promenade dans les vignes.">🔊</button><div><p class="fr">Nous avons fait une <b class="k">longue</b> promenade dans les vignes.</p><p class="t">We went for a long walk through the vineyards.</p></div></div>
+    <div class="ex"><button class="say" data-say="C'est un jeune médecin très prometteur.">🔊</button><div><p class="fr">C'est un <b class="k">jeune</b> médecin très prometteur.</p><p class="t">He's a young, very promising doctor.</p></div></div>
+   </div>
+   <div class="nest" id="r-de"><h4>« Des » devient « de » devant un adjectif</h4><span class="en">"Des" becomes "de" before an adjective: elegant French</span>
+    <p>À l'écrit et dans une langue soignée, on dit : <b class="k">de</b> belles photos, <b class="k">de</b> mauvaises idées, <b class="k">de</b> longues promenades. À l'oral, on entend souvent « des belles photos » : c'est courant, mais moins élégant.<span class="en">In writing and in careful speech: "de belles photos". In everyday speech you often hear "des belles photos": it's common, but less elegant.</span></p>
+    <div class="exs"><div class="ex"><button class="say" data-say="Nous avons pris de belles photos à Étretat.">🔊</button><div><p class="fr">Nous avons pris <b class="k">de belles</b> photos à Étretat.</p><p class="t">We took some beautiful photos in Étretat.</p></div></div></div>
+   </div>
+   <div class="nest n2" id="r-bel"><h4>Beau, nouveau, vieux devant une voyelle</h4><span class="en">Beau, nouveau, vieux before a vowel sound</span>
+    <p>Devant un nom masculin qui commence par une voyelle ou un h muet : <b class="k">bel</b>, <b class="k">nouvel</b>, <b class="k">vieil</b>.<span class="en">Before a masculine noun starting with a vowel or a silent h, they become bel, nouvel, vieil.</span></p>
+    <div class="exs"><div class="ex"><button class="say" data-say="Ils habitent dans un vieil hôtel particulier, à Bordeaux.">🔊</button><div><p class="fr">Ils habitent dans un <b class="k">vieil</b> hôtel particulier, à Bordeaux.</p><p class="t">They live in an old private mansion in Bordeaux.</p></div></div>
+    <div class="ex"><button class="say" data-say="C'est un bel opéra, mais un peu long.">🔊</button><div><p class="fr">C'est un <b class="k">bel</b> opéra, mais un peu long.</p><p class="t">It's a beautiful opera, but a little long.</p></div></div></div>
+   </div>
+  </div>
+
+  <div class="wex x2"><div class="ext"><span class="exn">1</span><div><p class="ety">Exercice 1 · Classer</p><h3>Avant ou après le nom ? Touche un adjectif, puis la bonne boîte.</h3><p class="eit">Before or after the noun? Tap an adjective, then the right box.</p></div></div><div class="exbody" id="ex1"></div></div>
+  <div class="wex x4"><div class="ext"><span class="exn">2</span><div><p class="ety">Exercice 2 · Phrases en désordre</p><h3>Remets les mots dans l'ordre.</h3><p class="eit">Put the words back in the right order.</p></div></div><div class="exbody" id="ex2"></div></div>
+
+  <div class="oral"><span class="olab">🎙️ À L'ORAL</span>
+   <ol>
+    <li>Edina, décris un objet que tu aimes beaucoup chez toi : sa couleur, sa forme, sa matière, son origine, son âge… Utilise au moins cinq adjectifs.<span class="en">Describe an object you love at home: its colour, shape, material, origin, age… Use at least five adjectives.</span>
+     <div class="help"><span>un vieux…</span><span>un joli…</span><span>… en bois clair</span><span>… ancien</span><span>… italien</span><span>… rond</span></div></li>
+    <li>Portrait chinois : si tu étais une saison, une ville de France, un opéra, une couleur… Réponds avec deux adjectifs, un avant le nom et un après.<span class="en">"Chinese portrait": if you were a season, a French city, an opera, a colour… Answer with two adjectives, one before the noun and one after.</span>
+     <div class="model"><button class="say" data-say="Si j'étais une saison, je serais un long automne doré.">🔊</button>Si j'étais une saison, je serais un <b class="k">long</b> automne <b class="k">doré</b>.</div></li>
+    <li>Situation : une amie anglaise veut passer un week-end dans une petite ville française. Conseille-lui un lieu et décris-le pour lui donner envie d'y aller.<span class="en">Situation: an English friend wants to spend a weekend in a small French town. Recommend a place and describe it to make her want to go.</span></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- POINT 2 -->
+<section class="sec c3" id="s2">
+ <div class="sechead" style="background-image:url(img/s2.jpg)"><div class="lab"><span class="num">2</span><div><h2>Dernier, prochain, bref</h2><p>Last, next, brief: before or after?</p></div></div><span class="credit" data-credit="s2"></span></div>
+ <div class="secbody">
+  <p class="lead">Ces trois adjectifs se placent avant <b>ou</b> après le nom, et leur sens n'est pas le même. Avec <b>dernier</b> et <b>prochain</b>, pose-toi une question : est-ce que je parle d'une <b class="k">série</b>, ou du <b class="k">temps par rapport à aujourd'hui</b> ?<span class="en">These three adjectives can go before or after the noun, with a different meaning. With dernier and prochain, ask yourself: am I talking about a series, or about time in relation to today?</span></p>
+
+  <div class="gbox b3" id="r-dernier"><h3>Dernier</h3><span class="en">Last / latest</span>
+   <div class="two">
+    <div><p class="mini" style="color:var(--a2d)">Avant le nom · dans une série</p><p>C'est la <b class="k">dernière</b> fois. · la <b class="k">dernière</b> semaine de mai · le <b class="k">dernier</b> livre de Modiano</p><i class="en">the final one of a series (or the latest one)</i></div>
+    <div><p class="mini">Après le nom · le plus récent</p><p>dimanche <b class="k">dernier</b> · l'année <b class="k">dernière</b> · le mois <b class="k">dernier</b></p><i class="en">the most recent one, just before now</i></div>
+   </div>
+   <div class="exs">
+    <div class="ex"><button class="say" data-say="L'année dernière, nous sommes allés au festival d'Aix-en-Provence.">🔊</button><div><p class="fr">L'année <b class="k">dernière</b>, nous sommes allés au festival d'Aix-en-Provence.</p><p class="t">Last year, we went to the Aix-en-Provence festival.</p></div></div>
+    <div class="ex"><button class="say" data-say="Ce soir, c'est la dernière représentation de Carmen aux Chorégies d'Orange.">🔊</button><div><p class="fr">Ce soir, c'est la <b class="k">dernière</b> représentation de <i>Carmen</i> aux Chorégies d'Orange.</p><p class="t">Tonight is the final performance of Carmen at the Chorégies d'Orange.</p></div></div>
+   </div>
+  </div>
+
+  <div class="gbox b2" id="r-prochain"><h3>Prochain</h3><span class="en">Next</span>
+   <div class="two">
+    <div><p class="mini" style="color:var(--a2d)">Avant le nom · dans une série</p><p>à la <b class="k">prochaine</b> occasion · le <b class="k">prochain</b> numéro · la <b class="k">prochaine</b> station</p><i class="en">the next one in a series</i></div>
+    <div><p class="mini">Après le nom · sens temporel</p><p>mardi <b class="k">prochain</b> · la semaine <b class="k">prochaine</b> · l'année <b class="k">prochaine</b></p><i class="en">the coming one, counting from today</i></div>
+   </div>
+   <div class="exs">
+    <div class="ex"><button class="say" data-say="Mardi prochain, j'ai une réunion d'équipe à la clinique.">🔊</button><div><p class="fr">Mardi <b class="k">prochain</b>, j'ai une réunion d'équipe à la clinique.</p><p class="t">Next Tuesday, I have a team meeting at the clinic.</p></div></div>
+    <div class="ex"><button class="say" data-say="Le prochain ballet de la saison sera Giselle.">🔊</button><div><p class="fr">Le <b class="k">prochain</b> ballet de la saison sera <i>Giselle</i>.</p><p class="t">The next ballet of the season will be Giselle.</p></div></div>
+   </div>
+  </div>
+
+  <div class="gbox b4" id="r-bref"><h3>Bref</h3><span class="en">Brief, short</span>
+   <p>En général <b class="k">avant</b> le nom : une <b class="k">brève</b> interruption, un <b class="k">bref</b> instant. Mais on dit une voyelle <b class="k">brève</b> (en phonétique).<span class="en">Usually before the noun. But in phonetics: "une voyelle brève" (a short vowel).</span></p>
+   <div class="exs">
+    <div class="ex"><button class="say" data-say="Après une brève interruption, le concert a repris.">🔊</button><div><p class="fr">Après une <b class="k">brève</b> interruption, le concert a repris.</p><p class="t">After a brief interruption, the concert resumed.</p></div></div>
+   </div>
+   <div class="nest n3"><h4>Attention au piège !</h4><span class="en">Watch out!</span>
+    <p><b>la semaine dernière</b> = la semaine avant celle-ci · <b>la dernière semaine</b> (de mai, des vacances…) = la semaine qui termine une période.<span class="en">"la semaine dernière" = last week · "la dernière semaine" (of May, of the holidays…) = the final week of a period.</span></p>
+   </div>
+  </div>
+
+  <div class="wex x3"><div class="ext"><span class="exn">3</span><div><p class="ety">Exercice 3 · Choisir</p><h3>Choisis l'expression correcte.</h3><p class="eit">Choose the correct expression.</p></div></div><div class="exbody" id="ex3"></div></div>
+  <div class="wex x2"><div class="ext"><span class="exn">4</span><div><p class="ety">Exercice 4 · Associer</p><h3>Touche une expression, puis son sens en anglais.</h3><p class="eit">Tap an expression, then its meaning in English.</p></div></div><div class="exbody" id="ex4"></div></div>
+
+  <div class="oral"><span class="olab">🎙️ À L'ORAL</span>
+   <ol>
+    <li>Raconte le <b>dernier</b> spectacle que tu as vu : opéra, ballet, concert, exposition… Qu'est-ce qui t'a plu ? Et quel sera ton <b>prochain</b> spectacle ?<span class="en">Tell me about the last show you saw: opera, ballet, concert, exhibition… What did you like? And what will your next one be?</span></li>
+    <li>Qu'est-ce que tu as fait le week-end <b>dernier</b> ? Et que feras-tu pendant la <b>dernière</b> semaine de l'année ?<span class="en">What did you do last weekend? And what will you do during the last week of the year?</span></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- POINT 3 -->
+<section class="sec c4" id="s3">
+ <div class="sechead" style="background-image:url(img/s3.jpg)"><div class="lab"><span class="num">3</span><div><h2>Changement de place = changement de sens</h2><p>Change the position, change the meaning</p></div></div><span class="credit" data-credit="s3"></span></div>
+ <div class="secbody">
+  <p class="lead">Avec certains adjectifs, la place change tout. <b class="k">En général</b>, après le nom, l'adjectif garde son <b>sens propre</b> : concret, objectif. Avant le nom, il prend un <b>sens figuré</b> : moral, subjectif, affectif.<span class="en">With some adjectives, the position changes everything. As a rule, after the noun the adjective keeps its literal meaning: concrete, objective. Before the noun, it takes on a figurative meaning: moral, subjective, emotional.</span></p>
+  <div class="formula"><span class="y">nom + adjectif</span> = sens propre, concret &nbsp;·&nbsp; <span>adjectif + nom</span> = sens figuré, subjectif</div>
+  <p>Retourne les cartes : chacune te montre les deux sens, avec un exemple à écouter.<span class="en">Flip the cards: each one shows both meanings, with an example to listen to.</span></p>
+  <div class="cards" id="cards3"></div>
+
+  <div class="gbox b4" id="r-autres" style="margin-top:20px"><h3>D'autres adjectifs à double sens</h3><span class="en">More adjectives with two meanings</span>
+   <div class="pairs" id="pairs3"></div>
+  </div>
+
+  <div class="wex x4"><div class="ext"><span class="exn">5</span><div><p class="ety">Exercice 5 · Comprendre</p><h3>Quel est le sens de la phrase ?</h3><p class="eit">What does the sentence mean?</p></div></div><div class="exbody" id="ex5"></div></div>
+  <div class="wex x1"><div class="ext"><span class="exn">6</span><div><p class="ety">Exercice 6 · Écrire</p><h3>Une soirée à Lyon : écris le nom et l'adjectif dans le bon ordre, avec le bon accord.</h3><p class="eit">An evening in Lyon: write the noun and the adjective in the right order, with the right agreement.</p></div></div><div class="exbody" id="ex6"></div></div>
+
+  <div class="oral"><span class="olab">🎙️ À L'ORAL</span>
+   <ol>
+    <li>Explique avec tes propres exemples la différence entre : <b>un homme grand / un grand homme</b> · <b>une femme seule / une seule femme</b> · <b>ma chambre propre / ma propre chambre</b>.<span class="en">Explain the difference with your own examples.</span></li>
+    <li>Pour toi, qui est <b>un grand homme</b> ou <b>une grande dame</b> ? Pourquoi ?<span class="en">Who is a great man or a great woman for you? Why?</span></li>
+    <li>Dans ton travail, qu'est-ce qui serait pour toi <b>un certain succès</b> ? Et qu'est-ce qui serait <b>un succès certain</b> ?<span class="en">In your work, what would count as "some success"? And what would be "a sure success"?</span></li>
+    <li>Le jeu du miroir : Irène te dit une phrase (« C'est une drôle d'histoire »). Tu réponds avec la phrase miroir (« C'est une histoire drôle ») et tu expliques en une phrase la différence.<span class="en">Mirror game: Irène says a sentence; you answer with the mirror sentence (adjective on the other side) and explain the difference in one sentence.</span></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- POINT 4 -->
+<section class="sec c2" id="s4">
+ <div class="sechead" style="background-image:url(img/s4.jpg)"><div class="lab"><span class="num">4</span><div><h2>Effets de style</h2><p>Stylistic effects</p></div></div><span class="credit" data-credit="s4"></span></div>
+ <div class="secbody">
+  <div class="gbox b2" id="r-emph"><h3>Devant le nom, l'adjectif prend toute la lumière</h3><span class="en">Before the noun, the adjective takes centre stage</span>
+   <p>Beaucoup d'adjectifs qui expriment un jugement peuvent se placer avant ou après le nom, sans changer de sens : <b class="k">excellent, magnifique, superbe, splendide, extraordinaire, délicieux, horrible, grossier</b>… Placé <b>avant</b>, l'adjectif est entendu en premier : il domine, il devient plus expressif, plus littéraire.<span class="en">Many adjectives expressing a judgement can go before or after the noun with the same meaning. Placed before, the adjective is heard first: it dominates and becomes more expressive, more literary.</span></p>
+   <div class="two">
+    <div><p class="mini" style="color:var(--a2d)">Neutre · après</p><p>un film <b class="k">excellent</b></p><p>un crime <b class="k">horrible</b></p><p>une erreur <b class="k">grossière</b></p></div>
+    <div><p class="mini">Expressif · avant</p><p>un <b class="k">excellent</b> film</p><p>un <b class="k">horrible</b> crime</p><p>une <b class="k">grossière</b> erreur</p></div>
+   </div>
+   <div class="exs">
+    <div class="ex"><button class="say" data-say="Nous avons vu un excellent spectacle au Grand-Théâtre de Bordeaux.">🔊</button><div><p class="fr">Nous avons vu un <b class="k">excellent</b> spectacle au Grand-Théâtre de Bordeaux.</p><p class="t">We saw an excellent show at the Grand-Théâtre in Bordeaux.</p></div></div>
+    <div class="ex"><button class="say" data-say="Quelle magnifique aventure !">🔊</button><div><p class="fr">Quelle <b class="k">magnifique</b> aventure !</p><p class="t">What a magnificent adventure!</p></div></div>
+   </div>
+   <div class="nest"><h4>Lis à voix haute et compare</h4><span class="en">Read aloud and compare</span>
+    <div class="exs">
+     <div class="ex"><button class="say" data-say="Une découverte extraordinaire.">🔊</button><div><p class="fr">Une découverte <b class="k">extraordinaire</b>.</p><p class="t">Neutral: the information comes in order.</p></div></div>
+     <div class="ex"><button class="say" data-say="Une extraordinaire découverte !">🔊</button><div><p class="fr">Une <b class="k">extraordinaire</b> découverte !</p><p class="t">Emphatic: the emotion comes first.</p></div></div>
+     <div class="ex"><button class="say" data-say="Une découverte… extraordinaire !">🔊</button><div><p class="fr">Une découverte… <b class="k">extraordinaire</b> !</p><p class="t">Suspense: the adjective arrives at the end, as a surprise.</p></div></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="gbox b5" id="r-plus"><h3>Plusieurs adjectifs pour un seul nom</h3><span class="en">Several adjectives for one noun</span>
+   <ul>
+    <li>Chaque adjectif garde sa place habituelle : une <b class="k">jolie</b> femme <b class="k">intelligente et raffinée</b> (le plus courant).<span class="en">Each adjective keeps its usual position (the most common pattern).</span></li>
+    <li>Deux adjectifs courts avant le nom, sans « et » : une <b class="k">jolie petite</b> maison.<span class="en">Two short adjectives before the noun, without "et".</span></li>
+    <li>Deux adjectifs après le nom, reliés par « et » : un écrivain <b class="k">célèbre et talentueux</b>.<span class="en">Two adjectives after the noun, linked by "et".</span></li>
+    <li>Style soutenu : tous les adjectifs après le nom, pour insister : une femme <b class="k">jolie, intelligente et raffinée</b>.<span class="en">Formal style: all the adjectives after the noun, for emphasis.</span></li>
+   </ul>
+   <div class="exs">
+    <div class="ex"><button class="say" data-say="Nous avons loué une jolie petite maison bretonne.">🔊</button><div><p class="fr">Nous avons loué une <b class="k">jolie petite</b> maison <b class="k">bretonne</b>.</p><p class="t">We rented a pretty little Breton house.</p></div></div>
+    <div class="ex"><button class="say" data-say="C'est un chef d'orchestre célèbre et talentueux.">🔊</button><div><p class="fr">C'est un chef d'orchestre <b class="k">célèbre et talentueux</b>.</p><p class="t">He's a famous and talented conductor.</p></div></div>
+    <div class="ex"><button class="say" data-say="Elle portait une longue robe noire très élégante.">🔊</button><div><p class="fr">Elle portait une <b class="k">longue</b> robe <b class="k">noire</b> très élégante.</p><p class="t">She was wearing a long, very elegant black dress.</p></div></div>
+   </div>
+  </div>
+
+  <div class="wex x5"><div class="ext"><span class="exn">7</span><div><p class="ety">Exercice 7 · Phrases en désordre</p><h3>Plusieurs adjectifs : remets les mots dans l'ordre.</h3><p class="eit">Several adjectives: put the words back in order.</p></div></div><div class="exbody" id="ex7"></div></div>
+  <div class="wex x6"><div class="ext"><span class="exn">8</span><div><p class="ety">Exercice 8 · Mettre en valeur</p><h3>Place l'adjectif devant le nom pour donner plus de force à la phrase.</h3><p class="eit">Put the adjective before the noun to make the sentence more expressive.</p></div></div><div class="exbody" id="ex8"></div></div>
+
+  <div class="oral"><span class="olab">🎙️ À L'ORAL</span>
+   <ol>
+    <li>Tu es critique pour un magazine culturel. Présente en une minute un spectacle, un concert ou une exposition que tu as aimé. Utilise au moins trois adjectifs placés <b>avant</b> le nom pour donner de la force à ton discours.<span class="en">You are a critic for a cultural magazine. Present a show, concert or exhibition you loved in one minute. Use at least three adjectives before the noun to make your speech more powerful.</span>
+     <div class="help"><span>un superbe…</span><span>une magnifique…</span><span>un excellent…</span><span>une remarquable…</span><span>un splendide…</span></div></li>
+    <li>Décris une personne que tu admires avec un seul nom et plusieurs adjectifs, avant et après.<span class="en">Describe someone you admire with one noun and several adjectives, before and after it.</span>
+     <div class="model"><button class="say" data-say="C'est une femme discrète, généreuse et d'une grande intelligence.">🔊</button>C'est une femme <b class="k">discrète, généreuse</b> et d'une <b class="k">grande</b> intelligence.</div></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- RÉFLEXION -->
+<section class="sec c5" id="reflexion">
+ <div class="sechead" style="background-image:url(img/fin.jpg)"><div class="lab"><span class="num">✎</span><div><h2>Réflexion philosophique</h2><p>A philosophical reflection</p></div></div><span class="credit" data-credit="fin"></span></div>
+ <div class="secbody">
+  <p class="quote">« Aux grands hommes, la patrie reconnaissante. »</p>
+  <div class="sujet"><p>Être un <b>grand homme</b>, est-ce forcément être un homme <b>célèbre</b> ? Pour toi, où se trouve la vraie grandeur : dans les grandes actions, ou dans les petits gestes de chaque jour ?</p><span class="en">Is being a great man necessarily being a famous man? For you, where does true greatness lie: in great deeds, or in small everyday gestures?</span>
+  <p style="margin-top:10px;font-family:var(--sans);font-size:15px">D'abord, parles-en avec Irène. Ensuite, écris ton texte (environ 20 lignes).<span class="en">First, talk about it with Irène. Then write your text (about 20 lines).</span></p></div>
+  <div class="prompt"><h4>Pour trouver tes idées</h4><span class="en">To find your ideas</span><ul>
+   <li>Pense à une personne célèbre que tu admires. Qu'a-t-elle fait de grand ?<span class="en">Think of a famous person you admire. What great thing did they do?</span></li>
+   <li>Pense maintenant à une personne simple, pas célèbre, qui t'a marquée. Pourquoi ?<span class="en">Now think of an ordinary, unknown person who left a mark on you. Why?</span></li>
+   <li>Peut-on être une <b>grande</b> célébrité… et un <b>petit</b> homme ? Et un <b>simple</b> soignant, un <b>vrai</b> héros ?<span class="en">Can someone be a great celebrity… and a small person? And an ordinary carer, a real hero?</span></li>
+   <li>Si tu pouvais faire entrer quelqu'un au Panthéon, qui choisirais-tu ?<span class="en">If you could bring someone into the Panthéon, who would you choose?</span></li>
+  </ul></div>
+  <div class="plan"><h4>Organise ton texte</h4>
+   <div><span class="pn">1</span><p><b>Introduction</b> (3 lignes) : définis la grandeur et pose la question.<br><i>« On a souvent tendance à croire que… Mais qu'est-ce qu'un grand homme ? »</i></p></div>
+   <div><span class="pn">2</span><p><b>La grandeur visible</b> (6 lignes) : les grands hommes et les grandes dames de l'histoire, un exemple précis.<br><i>« Certes, des personnalités comme… ont accompli de grandes choses. »</i></p></div>
+   <div><span class="pn">3</span><p><b>La grandeur discrète</b> (6 lignes) : un brave homme, une simple infirmière, un vrai ami…<br><i>« Pourtant, la grandeur se cache aussi dans… »</i></p></div>
+   <div><span class="pn">4</span><p><b>Conclusion</b> (3 lignes) : ta position et une ouverture.<br><i>« Finalement, je pense que… Peut-être que la vraie question est… »</i></p></div>
+  </div>
+  <p class="mini" style="color:var(--a5d)">Mots utiles · Useful words</p>
+  <div class="chips"><span>la grandeur d'âme <i>greatness of soul</i></span><span>un geste simple / un simple geste</span><span>la modestie <i>modesty</i></span><span>la reconnaissance <i>gratitude, recognition</i></span><span>laisser une trace <i>to leave a mark</i></span><span>la postérité <i>posterity</i></span><span>une dure épreuve <i>a hard ordeal</i></span><span>un pur hasard <i>sheer chance</i></span><span>un brave homme <i>a good man</i></span><span>admirable</span><span>discret, discrète</span></div>
+  <p class="defi"><b>Défi :</b> utilise au moins <b>quatre adjectifs qui changent de sens</b> selon leur place, et <b>un adjectif d'appréciation devant le nom</b> (un magnifique…, une extraordinaire…).<span class="en">Challenge: use at least four adjectives that change meaning with their position, and one judgement adjective before the noun.</span></p>
+  <textarea id="prod" placeholder="Écris ici ton texte…" spellcheck="false"></textarea>
+  <div class="prodbar"><span id="wc">0 mot</span><button class="btn" id="copy" type="button">Copier mon texte</button></div>
+  <p class="copyhelp" id="copyhelp">Texte copié ! Il est aussi enregistré automatiquement sur cette page.</p>
+ </div>
+</section>
+
+<div class="printbox"><p>🖨️ Tu veux garder la leçon sur papier ? Imprime seulement la partie didactique, sans les exercices. Tu peux aussi choisir « Enregistrer en PDF ».</p><button class="btn" type="button" onclick="window.print()">Imprimer la leçon</button></div>
+
+<section class="revsec" id="revoir"><div class="ext" style="background:linear-gradient(120deg,var(--deep),var(--a4))"><span class="exn">★</span><div><p class="ety">À revoir</p><h3>Les points à relire</h3><p class="eit">Tap a point to go back to the rule.</p></div></div>
+ <div class="exbody"><div id="revlist"></div>
+  <div class="send" id="send"><h4>📩 Envoyer mes résultats à Irène</h4><p>Le bouton ouvre ta messagerie avec un e-mail déjà écrit pour Irène : ton score, tes erreurs (ta réponse et la bonne réponse) et ton texte. Tu n'as plus qu'à appuyer sur « Envoyer ».</p>
+  <label for="sname">Ton prénom</label><input id="sname" type="text" value="Edina" autocomplete="given-name">
+  <button class="btn" id="sendbtn" type="button">Envoyer à Irène</button><p class="st" id="sendst" role="status"></p></div>
+  <button class="btn ghost" id="reset">Recommencer les exercices</button>
+ </div>
+</section>
+
+<details class="credits"><summary>Crédits photos</summary><ul id="credlist"></ul></details>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+</div>
+
+<script id="credits" type="application/json">{"hero": {"title": "Bordeaux Grand Théatre Intérieur Lobby Escalier 1", "artist": "Zairon", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Bordeaux_Grand_Th%C3%A9atre_Int%C3%A9rieur_Lobby_Escalier_1.jpg"}, "w2": {"title": "Lavender field near Valensole 2", "artist": "Einaz80", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Lavender_field_near_Valensole_2.jpg"}}</script>
+<script>const AUDIO={"Annecy est une belle petite ville au bord d'un lac.": "265231ef3d.mp3", "Après une brève interruption, le concert a repris.": "8f3c53df55.mp3", "C'est la dernière fois que je te le dis : ne travaille pas si tard !": "9d905ec89e.mp3", "C'est un bel opéra, mais un peu long.": "dad7633aa0.mp3", "C'est un brave homme.": "e67daf60b3.mp3", "C'est un chef d'orchestre célèbre et talentueux.": "6a7cf4374c.mp3", "C'est un jeune danseur très talentueux.": "beb1288055.mp3", "C'est un jeune médecin très prometteur.": "a21a34b700.mp3", "C'est un jeune pianiste très talentueux.": "e3f6a76781.mp3", "C'est une décision difficile à prendre.": "56156b0cc4.mp3", "C'est une femme discrète, généreuse et d'une grande intelligence.": "8726a243e7.mp3", "C'est une femme grande et élégante.": "a40e04330f.mp3", "C'était un excellent film.": "fcc9b1edf7.mp3", "Ce chef nous a préparé un délicieux repas.": "0e00d2d149.mp3", "Ce concours a été une dure épreuve.": "dc6cd79f33.mp3", "Ce pauvre petit chat a froid !": "fa2ff50535.mp3", "Ce peintre hollandais travaillait la lumière comme personne.": "b9d6019917.mp3", "Ce soir, c'est la dernière représentation de Carmen aux Chorégies d'Orange.": "099afc36d5.mp3", "Dans l'entrée, il y a un grand miroir ovale.": "71bf65b61d.mp3", "De jeunes danseuses gracieuses, des tutus blancs et légers, une musique émouvante.": "9e3662ed09.mp3", "De longues rangées violettes sous un ciel lumineux : un paysage provençal et paisible.": "b9cc42dd0b.mp3", "Descendez à la prochaine station : c'est Bellecour.": "e75e618f8a.mp3", "Elle a acheté une jolie lampe ancienne.": "83b1a89f80.mp3", "Elle a enfin sa propre chambre.": "487870f118.mp3", "Elle m'a raconté une drôle d'histoire : son chat avait disparu pendant trois jours !": "b12cf1b02f.mp3", "Elle portait une longue robe noire très élégante.": "78b43aea42.mp3", "Elle portait une longue robe noire.": "9e08a3656e.mp3", "Elle porte une écharpe bleue et un manteau gris.": "66ee3c6d99.mp3", "En août, nous partons toujours la dernière semaine du mois.": "3a4bfbcd2a.mp3", "Ensuite, nous avons dîné dans une maison ancienne du Vieux-Lyon.": "a12eb515d0.mp3", "Il a commis une grossière erreur.": "ee68a61861.mp3", "Il m'est arrivé une drôle d'histoire ce matin.": "8a391876e1.mp3", "Il vient d'une famille pauvre.": "225833ce5d.mp3", "Ils habitent dans un vieil hôtel particulier, à Bordeaux.": "1f20d81571.mp3", "Ils habitent dans un vieil immeuble lyonnais.": "f5b8e26357.mp3", "Ils ont acheté une maison chère.": "cf81f6475c.mp3", "J'ai acheté une nouvelle voiture.": "fe126424c9.mp3", "J'ai pris de belles photos du Mont-Saint-Michel.": "840213d2cd.mp3", "J'ai vu un beau film italien hier soir.": "8e795720e2.mp3", "J'aime rentrer dans un salon propre et lumineux.": "668f81da7d.mp3", "Je suis allée à l'opéra samedi dernier : quelle soirée !": "eda7a96165.mp3", "L'année dernière, nous sommes allés au festival d'Aix-en-Provence.": "cec65f58f5.mp3", "La cathédrale de Chartres est un lieu sacré.": "35c7db6e2b.mp3", "La danseuse étoile, une femme grande et très fine, semblait voler.": "a32c4d15fb.mp3", "La pièce a eu un succès certain : la salle était pleine.": "b5a5c221e6.mp3", "Le ballet a été un pur bonheur.": "bbecc9aa37.mp3", "Le chêne est un bois dur et solide.": "b67c0998c9.mp3", "Le film a eu un certain succès.": "9dfb4e18f1.mp3", "Le prochain ballet de la saison sera Giselle.": "14848ff757.mp3", "Les falaises d'Étretat offrent un superbe spectacle.": "34dbc0256f.mp3", "Les patients ont besoin d'une écoute attentive.": "13569d2f72.mp3", "Mardi prochain, j'ai une réunion d'équipe à la clinique.": "e7cdd2b5a6.mp3", "Marie Curie est une grande dame de la science.": "ef60e352b2.mp3", "Mes chers amis, merci d'être venus !": "9fe8c17e44.mp3", "Mon ancien professeur m'a écrit.": "80f3237530.mp3", "Mon ancienne maison était plus petite.": "6af7d51db8.mp3", "Mon fils voudrait avoir sa propre chambre.": "7a32106eee.mp3", "Nous avons dîné dans un vieux restaurant lyonnais.": "53a914c10e.mp3", "Nous avons fait une extraordinaire découverte.": "1a764f0886.mp3", "Nous avons fait une longue promenade dans les vignes.": "147585e28f.mp3", "Nous avons loué une jolie petite maison bretonne.": "2d4af3cb5c.mp3", "Nous avons loué une maison ancienne dans un village médiéval.": "4dad8a3380.mp3", "Nous avons pris de belles photos à Étretat.": "00211e40de.mp3", "Nous avons visité un petit village breton.": "76f7ccca68.mp3", "Nous avons vu un excellent spectacle au Grand-Théâtre de Bordeaux.": "2b3257b4df.mp3", "Nous irons à Biarritz l'année prochaine.": "78182939b0.mp3", "Place Vendôme, on trouve des bijoux très chers.": "789848a1a6.mp3", "Quelle drôle d'idée !": "3712e71630.mp3", "Quelle magnifique aventure !": "cff687e3ed.mp3", "Quelle sacrée soirée !": "243a9ff9c5.mp3", "Raconte-moi une histoire drôle !": "34b1d22019.mp3", "Samedi, j'ai retrouvé mon ancienne collègue devant l'Opéra de Lyon.": "81df1f028c.mp3", "Si j'étais une saison, je serais un long automne doré.": "9ffc039b1d.mp3", "Son premier roman a eu un certain succès.": "12c65e6f3f.mp3", "Ton voyage en Bretagne ? Quelle sacrée aventure !": "2f70659ad5.mp3", "Tu as lu le dernier livre de Modiano ? Il vient de sortir.": "c4ab86e325.mp3", "Un petit village médiéval accroché à la falaise, au-dessus d'une vallée verte et profonde.": "64979ab38b.mp3", "Un simple message de ta part m'aurait suffi.": "f17e958dd5.mp3", "Une abbaye médiévale perchée sur un rocher, au milieu d'une immense baie argentée.": "e553fbc11d.mp3", "Une découverte extraordinaire.": "49e3f879f5.mp3", "Une découverte… extraordinaire !": "bd0be83bc7.mp3", "Une extraordinaire découverte !": "e072890b01.mp3", "Une femme seule regardait la mer.": "c824f8c73c.mp3", "Une seule personne a répondu à mon message.": "1c67cf26d8.mp3", "Une seule personne est venue.": "046c83837c.mp3", "Victor Hugo est un grand homme.": "bdeb0263e4.mp3", "de l'eau pure": "c86f730b01.mp3", "dimanche dernier": "e07ea593c8.mp3", "la dernière année de ses études": "3118da0a3d.mp3", "la prochaine fois": "f05b9b4181.mp3", "le dernier dimanche du mois": "fab205c3b5.mp3", "le jour même": "8e0abca810.mp3", "le même jour": "d626c27d1e.mp3", "mardi prochain": "52dafdbc9c.mp3", "un bon restaurant": "c5ba09deeb.mp3", "un brave homme": "341aa8874c.mp3", "un bref instant": "75b1094460.mp3", "un fils unique": "48aa2b177a.mp3", "un gros chat": "5c6864f3ec.mp3", "un homme brave": "937ad34965.mp3", "un livre abîmé": "dc203c1a40.mp3", "un livre passionnant": "447ed20d27.mp3", "un marché provençal": "d722d0d9f1.mp3", "un miroir ovale": "d8271a913e.mp3", "un peintre hollandais": "728760aab9.mp3", "un petit village": "d266a48b6a.mp3", "un pur bonheur": "36d78d9547.mp3", "un vrai ami": "c8db950ac2.mp3", "une belle vue": "f111496711.mp3", "une cour carrée": "a336810515.mp3", "une curieuse femme": "045b177463.mp3", "une femme curieuse": "97227b4e3a.mp3", "une histoire vraie": "f2abb23484.mp3", "une jeune danseuse": "671e71ed1f.mp3", "une mauvaise idée": "be0202fe94.mp3", "une robe rouge": "46bc4d5dd4.mp3", "une table ronde": "a694f48a72.mp3", "une unique fois": "bad032260d.mp3", "À Marseille, le Mucem propose une architecture nouvelle.": "17002d5283.mp3", "À la fin, une seule personne n'a pas applaudi : mon voisin, qui dormait !": "a627316172.mp3", "Écris un message simple et clair.": "b4b3dc331f.mp3"};</script>
+<script id="data" type="application/json">{"tri": [["belle", "av", "r-avant", "une belle vue"], ["ovale", "ap", "r-apres", "un miroir ovale"], ["hollandais", "ap", "r-apres", "un peintre hollandais"], ["jeune", "av", "r-avant", "une jeune danseuse"], ["abîmé", "ap", "r-apres", "un livre abîmé"], ["rouge", "ap", "r-apres", "une robe rouge"], ["petit", "av", "r-avant", "un petit village"], ["provençal", "ap", "r-apres", "un marché provençal"], ["mauvais", "av", "r-avant", "une mauvaise idée"], ["rond", "ap", "r-apres", "une table ronde"], ["gros", "av", "r-avant", "un gros chat"], ["passionnant", "ap", "r-apres", "un livre passionnant"], ["bon", "av", "r-avant", "un bon restaurant"], ["carré", "ap", "r-apres", "une cour carrée"]], "ord1": [["J'ai pris de belles photos du Mont-Saint-Michel.", "r-de", "I took some beautiful photos of Mont-Saint-Michel."], ["Nous avons visité un petit village breton.", "r-avant", "We visited a small Breton village."], ["Elle a acheté une jolie lampe ancienne.", "r-avant", "She bought a pretty antique lamp."], ["C'est un jeune danseur très talentueux.", "r-avant", "He's a very talented young dancer."], ["Ils habitent dans un vieil immeuble lyonnais.", "r-bel", "They live in an old building in Lyon."]], "q3": [["Je suis allée à l'opéra ___ : quelle soirée !", ["samedi dernier", "le dernier samedi"], 0, "r-dernier", "I went to the opera last Saturday: what an evening!"], ["En août, nous partons toujours ___ du mois.", ["la semaine dernière", "la dernière semaine"], 1, "r-dernier", "In August, we always go away in the last week of the month."], ["Descendez à la ___ : c'est Bellecour.", ["station prochaine", "prochaine station"], 1, "r-prochain", "Get off at the next stop: it's Bellecour."], ["Nous irons à Biarritz ___.", ["l'année prochaine", "la prochaine année"], 0, "r-prochain", "We'll go to Biarritz next year."], ["C'est ___ que je te le dis : ne travaille pas si tard !", ["la fois dernière", "la dernière fois"], 1, "r-dernier", "This is the last time I'm telling you: don't work so late!"], ["Tu as lu ___ de Modiano ? Il vient de sortir.", ["le livre dernier", "le dernier livre"], 1, "r-dernier", "Have you read Modiano's latest book? It has just come out."]], "m4": [["dimanche dernier", "last Sunday (the most recent one)", "r-dernier"], ["le dernier dimanche du mois", "the last Sunday of the month", "r-dernier"], ["mardi prochain", "next Tuesday (the coming one)", "r-prochain"], ["la prochaine fois", "next time", "r-prochain"], ["un bref instant", "a brief moment", "r-bref"], ["la dernière année de ses études", "the final year of his or her studies", "r-dernier"]], "cards": [["r-dur", "dur", "c_dur", ["un bois dur", "hard, solid", "Le chêne est un bois dur et solide.", "Oak is a hard, solid wood."], ["une dure épreuve", "a hard ordeal (moral)", "Ce concours a été une dure épreuve.", "This competitive exam was a hard ordeal."], ""], ["r-ancien", "ancien", "c_ancien", ["une maison ancienne", "old, historic", "Nous avons loué une maison ancienne dans un village médiéval.", "We rented an old house in a medieval village."], ["mon ancienne maison", "my former house", "Mon ancienne maison était plus petite.", "My former house was smaller."], ""], ["r-sacre", "sacré", "c_sacre", ["une histoire sacrée", "religious, holy", "La cathédrale de Chartres est un lieu sacré.", "Chartres Cathedral is a sacred place."], ["une sacrée histoire", "an incredible story", "Ton voyage en Bretagne ? Quelle sacrée aventure !", "Your trip to Brittany? What an adventure!"], "Avant le nom, « sacré » est familier : il renforce le nom."], ["r-grand", "grand", "c_grand", ["une femme grande", "tall", "C'est une femme grande et élégante.", "She's a tall, elegant woman."], ["une grande dame", "a great lady", "Marie Curie est une grande dame de la science.", "Marie Curie is a great lady of science."], "« Grand » se place en général avant le nom. On le met après seulement avec homme, femme, monsieur, dame, pour parler de la taille."], ["r-drole", "drôle", "c_drole", ["une histoire drôle", "funny", "Raconte-moi une histoire drôle !", "Tell me a funny story!"], ["une drôle d'histoire", "a strange story", "Il m'est arrivé une drôle d'histoire ce matin.", "Something strange happened to me this morning."], "« Drôle de » + nom = étonnant, bizarre. Pense au film « Drôle de drame », de Marcel Carné."], ["r-certain", "certain", "c_certain", ["un succès certain", "sure, obvious", "La pièce a eu un succès certain : la salle était pleine.", "The play was a sure success: the theatre was full."], ["un certain succès", "some success (relative)", "Son premier roman a eu un certain succès.", "Her first novel had some success."], ""], ["r-nouveau", "nouveau", "c_nouveau", ["une forme nouvelle", "new, innovative", "À Marseille, le Mucem propose une architecture nouvelle.", "In Marseille, the Mucem offers a new, innovative architecture."], ["une nouvelle forme", "a new, recent version", "J'ai acheté une nouvelle voiture.", "I've bought a new car (another one)."], "Une voiture nouvelle = un modèle qui vient de sortir. Une nouvelle voiture = une autre voiture que la précédente."], ["r-seul", "seul", "c_seul", ["une personne seule", "alone, without company", "Une femme seule regardait la mer.", "A woman on her own was looking at the sea."], ["une seule personne", "only one person", "Une seule personne a répondu à mon message.", "Only one person answered my message."], ""], ["r-simple", "simple", "c_simple", ["un message simple", "simple, not complicated", "Écris un message simple et clair.", "Write a simple, clear message."], ["un simple message", "just a message", "Un simple message de ta part m'aurait suffi.", "Just a message from you would have been enough."], ""], ["r-cher", "cher", "c_cher", ["un bijou cher", "expensive", "Place Vendôme, on trouve des bijoux très chers.", "On Place Vendôme, you find very expensive jewellery."], ["mon cher ami", "dear (affection)", "Mes chers amis, merci d'être venus !", "My dear friends, thank you for coming!"], ""], ["r-propre", "propre", "c_propre", ["un salon propre", "clean", "J'aime rentrer dans un salon propre et lumineux.", "I love coming home to a clean, bright living room."], ["ma propre chambre", "my own room", "Mon fils voudrait avoir sa propre chambre.", "My son would like to have his own room."], ""], ["r-pauvre", "pauvre", "c_pauvre", ["un homme pauvre", "poor (no money)", "Il vient d'une famille pauvre.", "He comes from a poor family."], ["un pauvre homme", "poor (to be pitied)", "Ce pauvre petit chat a froid !", "This poor little cat is cold!"], ""]], "pairs": [["r-brave", "un homme brave", "a brave, courageous man", "un brave homme", "a good, decent man"], ["r-curieux", "une femme curieuse", "a curious woman (who wants to know)", "une curieuse femme", "a strange woman"], ["r-meme", "le jour même", "that very day", "le même jour", "the same day"], ["r-vrai", "une histoire vraie", "a true story", "un vrai ami", "a real, genuine friend"], ["r-pur", "de l'eau pure", "pure water", "un pur bonheur", "sheer happiness"], ["r-unique", "un fils unique", "an only child", "une unique fois", "one single time"]], "q5": [["Victor Hugo est un grand homme.", ["Il est célèbre et admiré.", "Il mesure presque deux mètres."], 0, "r-grand", "Victor Hugo is a great man."], ["Mon ancien professeur m'a écrit.", ["Mon professeur d'avant", "Mon professeur très âgé"], 0, "r-ancien", "My former teacher wrote to me."], ["Quelle drôle d'idée !", ["Une idée amusante", "Une idée bizarre"], 1, "r-drole", "What a strange idea!"], ["Une seule personne est venue.", ["Une personne sans compagnon", "Une personne, pas plus"], 1, "r-seul", "Only one person came."], ["Ils ont acheté une maison chère.", ["Une maison qui coûte beaucoup", "Une maison qu'ils aiment"], 0, "r-cher", "They bought an expensive house."], ["Le film a eu un certain succès.", ["Un succès évident, total", "Un succès relatif"], 1, "r-certain", "The film had some success."], ["Elle a enfin sa propre chambre.", ["Une chambre bien rangée", "Une chambre à elle"], 1, "r-propre", "She finally has her own room."], ["C'est un brave homme.", ["Un homme gentil et honnête", "Un homme courageux"], 0, "r-brave", "He's a good, decent man."]], "b6": [["Samedi, j'ai retrouvé mon [[ancienne collègue]]{collègue · ancien → celle d'avant} devant l'Opéra de Lyon.", "r-ancien", "On Saturday, I met my former colleague in front of the Lyon Opera House."], ["Elle m'a raconté une [[drôle d'histoire]]{histoire · drôle → bizarre} : son chat avait disparu pendant trois jours !", "r-drole", "She told me a strange story: her cat had disappeared for three days!"], ["La danseuse étoile, une [[femme grande]]{femme · grand → par la taille} et très fine, semblait voler.", "r-grand", "The principal dancer, a tall and very slender woman, seemed to fly."], ["Le ballet a été un [[pur bonheur]]{bonheur · pur → total}.", "r-pur", "The ballet was sheer happiness."], ["À la fin, une [[seule personne]]{personne · seul → une, pas plus} n'a pas applaudi : mon voisin, qui dormait !", "r-seul", "At the end, only one person didn't applaud: my neighbour, who was asleep!"], ["Ensuite, nous avons dîné dans une [[maison ancienne]]{maison · ancien → qui date de plusieurs siècles} du Vieux-Lyon.", "r-ancien", "Then we had dinner in an old house in Vieux-Lyon."], ["Quelle [[sacrée soirée]]{soirée · sacré → extraordinaire} !", "r-sacre", "What an incredible evening!"]], "ord7": [["Nous avons loué une jolie petite maison bretonne.", "r-plus", "We rented a pretty little Breton house."], ["C'est un jeune pianiste très talentueux.", "r-plus", "He's a very talented young pianist."], ["Elle portait une longue robe noire.", "r-plus", "She was wearing a long black dress."], ["Nous avons dîné dans un vieux restaurant lyonnais.", "r-plus", "We had dinner in an old restaurant in Lyon."], ["J'ai vu un beau film italien hier soir.", "r-plus", "I saw a beautiful Italian film last night."]], "b8": [["C'était un [[excellent film]]{un film excellent}.", "r-emph", "It was an excellent film."], ["Quelle [[magnifique aventure]]{une aventure magnifique} !", "r-emph", "What a magnificent adventure!"], ["Il a commis une [[grossière erreur]]{une erreur grossière}.", "r-emph", "He made a gross error."], ["Nous avons fait une [[extraordinaire découverte]]{une découverte extraordinaire}.", "r-emph", "We made an extraordinary discovery."], ["Ce chef nous a préparé un [[délicieux repas]]{un repas délicieux}.", "r-emph", "This chef cooked us a delicious meal."], ["Les falaises d'Étretat offrent un [[superbe spectacle]]{un spectacle superbe}.", "r-emph", "The cliffs of Étretat offer a superb sight."]]}</script>
+<script>(function(){
+const KEY="edina-adjectif-v1";
+const DATA=JSON.parse(document.getElementById("data").textContent);
+let S={items:{},prod:"",tri:{},match:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* crédits */
+try{const C=JSON.parse(document.getElementById("credits").textContent);
+ $$("[data-credit]").forEach(e=>{const c=C[e.dataset.credit];if(c)e.textContent="© "+c.artist;});
+ const L=$("#credlist");Object.keys(C).forEach(k=>{const c=C[k];L.insertAdjacentHTML("beforeend",`<li>${esc(c.title)} · ${esc(c.artist)} · ${esc(c.lic)} · <a href="${esc(c.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></li>`);});}catch(e){}
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<6;i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=35+Math.random()*40;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+/* voix */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i,/julie/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name)&&/fr-FR/i.test(v.lang));if(v){VOICE=v;return;}}
+ VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+function akey(t){return t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();}
+function speak(t,btn){const f=AUDIO[akey(t)];
+ if(CUR){CUR.pause();}if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t));u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.92;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}
+ speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/-/g," ");
+/* accents */
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ô","œ","ë","ï","É","À","Ç"];
+function accBar(getEl){const d=document.createElement("div");d.className="acc";
+ ACC.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("mousedown",e=>e.preventDefault());
+  b.onclick=()=>{const el=getEl();if(!el||el.disabled)return;const s=el.selectionStart??el.value.length,en=el.selectionEnd??el.value.length;
+   el.value=el.value.slice(0,s)+c+el.value.slice(en);el.focus();try{el.setSelectionRange(s+1,s+1);}catch(e){}el.dispatchEvent(new Event("input"));};d.appendChild(b);});
+ return d;}
+
+/* cartes du point 3 */
+(function(){const box=$("#cards3");const K=["k4","k1","k2","k3","k5"];
+ DATA.cards.forEach((c,i)=>{const [id,word,img,ap,av,note]=c;
+  const mean=(m,cls,lab)=>`<div class="mean"><span class="tag ${cls}">${lab}</span><span class="g">${esc(m[0])} <small>${esc(m[1])}</small></span><div class="x">${sayBtn(m[2])}<p>${esc(m[2])}<i>${esc(m[3])}</i></p></div></div>`;
+  box.insertAdjacentHTML("beforeend",`<div class="card ${K[i%5]}" tabindex="0" id="${id}"><div class="inner">
+   <div class="face front"><div class="ph" style="background-image:url(img/${img}.jpg)"><span class="turn">↻</span><span class="pcap" data-credit="${img}"></span></div><div class="fw"><span class="w">${esc(word)}</span><span class="sub">${esc(ap[0])} · ${esc(av[0])}</span></div></div>
+   <div class="face back"><span class="bw">${esc(word)}</span>${mean(ap,"ap","Après le nom")}${mean(av,"av","Avant le nom")}${note?`<span class="note">${esc(note)}</span>`:""}</div>
+  </div></div>`);});
+ const pb=$("#pairs3");
+ DATA.pairs.forEach(p=>{const [id,a,ae,b,be]=p;pb.insertAdjacentHTML("beforeend",`<div class="pair" id="${id}"><p>${sayBtn(a)}${esc(a)}</p><i>${esc(ae)}</i><p>${sayBtn(b)}${esc(b)}</p><i>${esc(be)}</i></div>`);});
+ try{const C=JSON.parse(document.getElementById("credits").textContent);$$("#cards3 [data-credit]").forEach(e=>{const c=C[e.dataset.credit];if(c)e.textContent="© "+c.artist;});}catch(e){}
+})();
+
+/* QCM */
+function qcm(box,list,prefix,exn){
+ list.forEach((q,i)=>{const [txt,opts,ans,r,en]=q;const id=prefix+i;
+  const full=txt.includes("___")?txt.replace("___",opts[ans]):txt;
+  reg(id,r,txt,opts[ans],exn,i+1);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(txt).replace("___",'<span class="gap">&nbsp;</span>')}</p>${en?`<span class="qit" style="display:none">${esc(en)}</span>`:""}<div class="opts"></div>`;
+  const o=$(".opts",d);const x=it(id);x.t=x.t||[];
+  const finish=()=>{const g=$(".gap",d);if(g)g.textContent=opts[ans];const tq=$(".qit",d);if(tq)tq.style.display="block";if(!$(".say",o))o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt long";b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);}};
+   o.appendChild(b);});
+  if(x.ok)finish();
+  box.appendChild(d);});
+}
+/* associer */
+function matchEx(box,L,order,prefix,exn){
+ L.forEach((p,i)=>reg(prefix+i,p[2],p[0]+" → …",p[1],exn,i+1));
+ box.innerHTML='<div class="match"><div class="mcol ml"></div><div class="mcol mr"></div></div>';
+ const ml=$(".ml",box),mr=$(".mr",box);let sel=null;S.match[prefix]=S.match[prefix]||[];
+ L.forEach((p,i)=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.innerHTML=`<b>${esc(p[0])}</b>`;
+  b.onclick=()=>{if(b.classList.contains("done"))return;$$(".mi",ml).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i;speak(p[0]);};ml.appendChild(b);});
+ order.forEach(i=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.textContent=L[i][1];
+  b.onclick=()=>{if(sel===null||b.classList.contains("done"))return;const l=$(`.mi[data-i="${sel}"]`,ml);
+   if(sel===i){done(i);good(prefix+i,b);}else{bad(prefix+sel,l,L[i][1]);b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");}};
+  mr.appendChild(b);});
+ function done(i){if(S.match[prefix].indexOf(i)<0){S.match[prefix].push(i);save();}
+  [$(`.mi[data-i="${i}"]`,ml),$(`.mi[data-i="${i}"]`,mr)].forEach(b=>{b.classList.remove("sel");b.classList.add("done");if(!b.querySelector(".tag"))b.insertAdjacentHTML("afterbegin",`<span class="tag">✓</span>`);});sel=null;}
+ S.match[prefix].forEach(i=>done(i));
+}
+/* phrases à compléter : [texte avec [[rép|alt]]{indice}, règle, traduction] */
+function blanksEx(box,list,prefix,exn){
+ const RX=/\[\[(.+?)\]\](?:\{(.+?)\})?/g;
+ list.forEach((q,i)=>{const [txt,rule,en]=q;const id=prefix+i;const m=[...txt.matchAll(RX)][0];
+  const ans=m[1].split("|"),hint=m[2]||"";const plain=txt.replace(RX,(a,b)=>b.split("|")[0]);
+  reg(id,rule,txt.replace(RX,"___")+(hint?" ("+hint+")":""),ans[0],exn,i+1);
+  const d=document.createElement("div");d.className="q";const x=it(id);
+  const done=()=>{$(".qt",d).innerHTML=`<span class="qn">${i+1}</span>`+esc(txt).replace(/\[\[(.+?)\]\](?:\{(.+?)\})?/,`<span class="filled">${esc(ans[0])}</span>`)+" "+sayBtn(plain);const a=$(".acc",d);if(a)a.remove();$(".msgfb",d).textContent="";const t=$(".qit",d);if(t)t.style.display="block";};
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(txt).replace(/\[\[(.+?)\]\](?:\{(.+?)\})?/,`<span class="blank"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="réponse"><button>✓</button></span>${hint?` <span class="hint">(${esc(hint)})</span>`:""}`)}</p><span class="msgfb"></span>${en?`<span class="qit" style="display:none">${esc(en)}</span>`:""}`;
+  box.appendChild(d);
+  if(x.ok){done();return;}
+  const sp=$(".blank",d),inp=$("input",sp),fb=$(".msgfb",d);
+  d.insertBefore(accBar(()=>inp),fb);
+  const check=()=>{const v=norm(inp.value);if(!v)return;fb.textContent="";
+   if(ans.some(a=>norm(a)===v)){done();good(id,d);speak(plain);return;}
+   if(ans.some(a=>noacc(norm(a))===noacc(v))){fb.textContent="Presque ! Vérifie les accents.";return;}
+   sp.classList.add("bad");bad(id,sp,inp.value);fb.innerHTML=`Essaie encore… <button class="sol">voir la réponse</button>`;
+   $(".sol",fb).onclick=()=>{inp.value=ans[0];check();};};
+  $("button",sp).onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+  inp.addEventListener("input",()=>sp.classList.remove("bad"));});
+}
+/* désordre */
+function orderEx(box,list,prefix,exn){
+ list.forEach((q,i)=>{const id=prefix+i;reg(id,q[1],"Phrase en désordre n° "+(i+1)+" ("+q[2]+")",q[0],exn,i+1);const x=it(id);
+  const words=q[0].split(" ");const sh=words.map((w,k)=>({w,k}));
+  for(let a=sh.length-1;a>0;a--){const b=(a*7+i*3+1)%(a+1);[sh[a],sh[b]]=[sh[b],sh[a]];}
+  if(sh.every((o,k)=>o.k===k))sh.reverse();
+  const d=document.createElement("div");d.className="ord";
+  d.innerHTML=`<p class="qt" style="margin:0 0 6px"><span class="qn">${i+1}</span><span class="hint">${esc(q[2])}</span></p><div class="line"></div><div class="tiles"></div><button class="small">effacer</button>`;
+  const line=$(".line",d),tiles=$(".tiles",d),clr=$(".small",d);
+  if(x.ok){line.classList.add("good");line.innerHTML=words.map(w=>`<span class="tile">${esc(w)}</span>`).join("")+sayBtn(q[0]);tiles.remove();clr.remove();box.appendChild(d);return;}
+  sh.forEach(o=>{const t=document.createElement("button");t.className="tile";t.textContent=o.w;
+   t.onclick=()=>{if(t.classList.contains("used"))return;t.classList.add("used");const c=document.createElement("button");c.className="tile";c.textContent=o.w;
+    c.onclick=()=>{c.remove();t.classList.remove("used");};line.appendChild(c);
+    if($$(".tile",line).length===words.length){const s=$$(".tile",line).map(e=>e.textContent).join(" ");
+     if(s===q[0]){line.classList.add("good");$$(".tile",line).forEach(e=>e.onclick=null);tiles.remove();clr.remove();line.insertAdjacentHTML("beforeend",sayBtn(q[0]));good(id,line);speak(q[0]);}
+     else{bad(id,line,s);setTimeout(reset,900);}}};
+   tiles.appendChild(t);});
+  function reset(){line.innerHTML="";$$(".tile",tiles).forEach(t=>t.classList.remove("used"));}
+  clr.onclick=reset;box.appendChild(d);});
+}
+/* tri */
+function triEx(box,bins,items,prefix,exn){
+ box.innerHTML=`<div class="items"></div><div class="bins"></div><p class="tri-msg"></p>`;
+ const iz=$(".items",box),bz=$(".bins",box),msg=$(".tri-msg",box);let sel=null;S.tri[prefix]=S.tri[prefix]||{};
+ bins.forEach(b=>{const e=document.createElement("button");e.className="bin";e.style.background=b[3];e.dataset.b=b[0];
+  e.innerHTML=`<span class="lid"></span><b>${b[1]}</b><small>${b[2]}</small><span class="in"></span>`;
+  e.onclick=()=>{if(sel===null)return;const o=items[sel],id=prefix+sel;
+   if(o[1]===b[0]){S.tri[prefix][sel]=1;save();place(sel);msg.textContent=`Oui : ${o[3]}`;good(id,e);speak(o[3]);}
+   else{bad(id,e,b[1]);msg.textContent="Non, pas dans cette boîte… Essaie de le dire à voix haute !";}};
+  bz.appendChild(e);});
+ items.forEach((o,i)=>{reg(prefix+i,o[2],`Classe « ${o[0]} »`,bins.find(b=>b[0]===o[1])[1]+" : "+o[3],exn,i+1);
+  const e=document.createElement("button");e.className="item";e.dataset.i=i;e.textContent=o[0];
+  e.onclick=()=>{$$(".item",iz).forEach(x=>x.classList.remove("sel"));e.classList.add("sel");sel=i;};iz.appendChild(e);});
+ function place(i){const el=$(`.item[data-i="${i}"]`,iz);if(el)el.classList.add("done");const inn=$(`.bin[data-b="${items[i][1]}"] .in`,bz);inn.textContent+=(inn.textContent?" · ":"")+items[i][3];sel=null;
+  if(Object.keys(S.tri[prefix]).length===items.length)msg.textContent="Bravo, tout est classé !";}
+ Object.keys(S.tri[prefix]).forEach(i=>place(+i));
+}
+/* production */
+function production(title,head){const ta=$("#prod"),wc=$("#wc");ta.value=S.prod||"";
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot");return n;};count();
+ let t;ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(()=>{S.prod=ta.value;save();},150);});
+ window.addEventListener("pagehide",()=>{S.prod=ta.value;save();});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){S.prod=ta.value;save();}});
+ ta.addEventListener("blur",()=>{S.prod=ta.value;save();});
+ ta.parentNode.insertBefore(accBar(()=>ta),ta.nextSibling);
+ $("#copy").onclick=()=>{S.prod=ta.value;save();
+  const txt=`${head}\n${title}\n\n${ta.value.trim()}\n\n(${count()} mots)`;
+  const ok=()=>{const h=$("#copyhelp");h.classList.add("on");setTimeout(()=>h.classList.remove("on"),5000);};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();ok();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fallback);else fallback();};}
+/* à revoir */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);if(!t)return r;if(t.classList.contains("pair"))return t.querySelector("p").textContent.trim()+" / "+t.querySelectorAll("p")[1].textContent.trim();const h=t.querySelector("h3")||t.querySelector("h4")||t.querySelector(".bw");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b> · <small>${esc(ruleTitle(r.rule))}</small></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();let t=document.getElementById(a.dataset.r);if(!t)return;
+  if(t.classList.contains("card")&&!t.classList.contains("flip"))t.classList.add("flip");
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+function resetBtn(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuie encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ const p=S.prod;S={items:{},prod:p,tri:{},match:{}};save();location.reload();};}
+function rapport(name){const ids=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ return ids.map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse écrite)";
+  return "• Exercice "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});}
+function sender(lesson,subjectDate,prodTitle){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Tu peux les renvoyer si tu as refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Edina";const lines=rapport(name);
+  const prod=(($("#prod")&&$("#prod").value)||S.prod||"").trim();const nw=prod?(prod.match(/[\wÀ-ÿ'’-]+/g)||[]).length:0;
+  let body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : "+lesson+"\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir 🎉");
+  body+="\n\n=== PRODUCTION ÉCRITE · "+prodTitle+" ===\n"+(prod?("("+nw+" mots)\n\n"+prod):"(pas encore écrite)")+"\n\n"+name;
+  const subject="Résultats de "+name+" · "+subjectDate;
+  const copied=()=>{st.className="st ok";st.textContent="Ta messagerie s'ouvre avec le message déjà écrit : appuie sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, colle-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};}
+
+triEx($("#ex1"),[["av","Avant le nom","before the noun","linear-gradient(150deg,#8a1f40,#b8325a)"],["ap","Après le nom","after the noun","linear-gradient(150deg,#145866,#1f7a8c)"]],DATA.tri,"t",1);
+orderEx($("#ex2"),DATA.ord1,"o",2);
+qcm($("#ex3"),DATA.q3,"d",3);
+matchEx($("#ex4"),DATA.m4,[3,0,5,1,4,2],"m",4);
+qcm($("#ex5"),DATA.q5,"s",5);
+blanksEx($("#ex6"),DATA.b6,"b",6);
+orderEx($("#ex7"),DATA.ord7,"p",7);
+blanksEx($("#ex8"),DATA.b8,"e",8);
+production("Qu'est-ce qu'un grand homme ?","Edina · Réflexion philosophique · La place de l'adjectif");
+resetBtn();
+sender("Edina · La place de l'adjectif","La place de l'adjectif","Qu'est-ce qu'un grand homme ?");
+upd();
+})();</script>
+</body></html>
