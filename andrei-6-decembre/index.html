@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulaire, expressions et grammaire · 6 décembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>:root{--ink:#1d2433;--muted:#5f6675;--bg:#f5f2ec;--a1:#17695a;--a2:#b8336a;--a3:#e39b2d;--a4:#355c9b;--a5:#6d4c9f;--ok:#2b8a3e;--ko:#d63a3a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.6}
+main{max-width:880px;margin:0 auto;padding:4px 14px 30px}
+b{font-weight:700}
+.brand{max-width:880px;margin:0 auto;padding:10px 14px 4px}.brand img{width:90px;height:90px;display:block}
+#tr{position:fixed;top:10px;right:10px;z-index:60;display:flex;gap:8px;align-items:center;background:rgba(245,242,236,.93);backdrop-filter:blur(6px);padding:5px 6px;border-radius:99px;box-shadow:0 3px 12px rgba(29,36,51,.16)}
+#itall{border:0;border-radius:99px;padding:5px 12px;font:700 13px Poppins;background:#e3ece9;color:var(--a1);cursor:pointer}
+body.it-all #itall{background:var(--a1);color:#fff}
+#score{background:#fff;border:2px solid var(--a3);border-radius:99px;padding:2px 14px;font-size:17px;color:var(--a3)}#score b{color:var(--ink)}#score small{color:var(--muted)}
+#score.bump{animation:bump .45s}@keyframes bump{40%{transform:scale(1.22)}}
+.star{position:fixed;z-index:90;pointer-events:none;color:var(--a3);font-size:16px;animation:sp 1s ease-out forwards}
+@keyframes sp{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(140deg);opacity:0}}
+.line{margin:6px 0}.line .fr{display:flex;gap:8px;align-items:flex-start}.line .txt{flex:1}
+.btns{display:inline-flex;gap:5px;flex-shrink:0}
+.pb,.itb{border:0;cursor:pointer;border-radius:99px;height:26px;min-width:26px;padding:0 7px;font:700 11px Poppins}
+.pb{background:var(--a1);color:#fff}.pb.playing{box-shadow:0 0 0 3px rgba(227,155,45,.7)}
+.itb{background:#e7e9ef;color:#4a5161}.line.open .itb,body.it-all .itb{background:var(--a1);color:#fff}
+.it{display:none;font-style:italic;color:var(--muted);font-size:.9em;margin-top:2px;padding-left:10px;border-left:3px solid #d6dbe2}
+.line.open .it,body.it-all .it{display:block}
+.line.ex{background:#fff;border:1px solid #e2e4ea;border-radius:12px;padding:6px 10px}.line.ex .txt{font-family:Lora,serif;font-size:16.5px}
+.hero{position:relative;height:300px;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(29,36,51,.22)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.ht{position:absolute;left:16px;bottom:16px;right:16px}
+.tag{display:inline-block;background:var(--a3);color:#1d2433;font:700 11px Poppins;letter-spacing:2px;padding:4px 12px;border-radius:99px;margin-bottom:8px}
+.hero h1{margin:0;background:rgba(255,255,255,.95);display:inline-block;border-radius:16px;padding:10px 18px;font-size:27px;line-height:1.2;color:var(--a1);font-weight:700}
+.hero h1 span{display:block;font:italic 500 14px Lora,serif;color:var(--a2);margin-top:3px}
+.cap0{font-size:12px;font-style:italic;color:var(--muted);margin:5px 4px 0}
+.intro{background:#fff;border-radius:16px;padding:10px 16px;margin:14px 0;border:2px dashed #cfe0da;font-size:15px}.intro i{color:var(--muted)}
+.sh{display:flex;align-items:center;gap:12px;margin:34px 0 14px;scroll-margin-top:70px}
+.sh>span{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a4));color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px;flex-shrink:0}
+.sht{flex:1;border-bottom:3px solid #d7e6e1;padding-bottom:4px}.t1{font-size:23px;font-weight:700;color:var(--a1);line-height:1.2}.t2{font:italic 500 14px Lora,serif;color:var(--muted)}
+/* cartes */
+.cards{display:flex;flex-wrap:wrap;gap:14px}
+.fcard{flex:1 1 250px;perspective:1300px;cursor:pointer;scroll-margin-top:80px;outline:none}
+.finner{display:grid;transition:transform .7s cubic-bezier(.3,.75,.3,1);transform-style:preserve-3d}
+.fcard.flipped .finner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(29,36,51,.12);border-top:6px solid var(--a1);position:relative;display:flex;flex-direction:column}
+.k1 .face{border-top-color:var(--a2)}.k2 .face{border-top-color:var(--a3)}.k3 .face{border-top-color:var(--a4)}.k4 .face{border-top-color:var(--a5)}
+.front .ph{flex:1;min-height:180px}.front img{width:100%;height:100%;object-fit:cover;display:block}
+.fw{font-size:22px;font-weight:700;padding:10px 14px 0;color:var(--a1);line-height:1.2}
+.k1 .fw{color:var(--a2)}.k2 .fw{color:#b06f10}.k3 .fw{color:var(--a4)}.k4 .fw{color:var(--a5)}
+.fn{padding:2px 14px 34px}.fn{font-size:13px;color:var(--muted);font-style:italic}
+.tap{position:absolute;right:12px;bottom:8px;font-size:12px;color:var(--a2);font-weight:700}
+.back{transform:rotateY(180deg);padding:12px 14px 30px;background:linear-gradient(170deg,#fff,#f4f7f6)}
+.bw{font-size:19px;font-weight:700;color:var(--a1);line-height:1.25;margin-bottom:6px}.bw span{display:block;font:italic 500 14px Lora,serif;color:var(--a2)}
+.expl{background:#eef5f2;border-radius:10px;padding:5px 9px;font-size:14px}
+.back .line.ex .txt{font-size:15px}
+.note{background:#fdf3e1;border-radius:10px;padding:5px 10px;margin-top:8px;font-size:13.5px}
+/* grammaire */
+.gbox{background:#fff;border-radius:20px;margin:18px 0;overflow:hidden;border:2px solid;scroll-margin-top:70px}
+.gh{padding:12px 18px;color:#fff}.gt{font-size:22px;font-weight:700;line-height:1.2}.ge{font:italic 500 15px Lora,serif;opacity:.92}
+.gb{padding:10px 18px 16px}
+.c1{border-color:var(--a2)}.c1 .gh{background:linear-gradient(90deg,var(--a2),#d9667f)}
+.c2{border-color:var(--a4)}.c2 .gh{background:linear-gradient(90deg,var(--a4),#5f86c4)}
+.c3{border-color:var(--a5)}.c3 .gh{background:linear-gradient(90deg,var(--a5),#9a78c8)}
+.c4{border-color:var(--a1)}.c4 .gh{background:linear-gradient(90deg,var(--a1),#2e9a83)}
+.c1 .gb .line.ex b,.c1 .tab b{color:var(--a2)}.c2 .gb .line.ex b{color:var(--a4)}.c3 .gb .line.ex b{color:var(--a5)}.c4 .gb .line.ex b{color:var(--a1)}
+.gimg{float:right;width:230px;margin:4px 0 10px 16px}.gimg img{width:100%;height:170px;object-fit:cover;border-radius:14px;display:block;border:3px solid #fff;box-shadow:0 3px 10px rgba(29,36,51,.18)}
+.gimg figcaption{font-size:12px;font-style:italic;color:var(--muted);padding:3px 2px 0}
+.lab{display:inline-block;font-size:11px;letter-spacing:1.5px;background:#f0f1f5;border-radius:6px;padding:1px 7px;margin-right:4px;color:var(--ink)}
+.idea{font-size:15.5px}
+.formula{clear:both;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#1f2d3d;border-radius:14px;padding:12px;margin:10px 0}
+.fp{border-radius:99px;padding:4px 13px;font-weight:700;color:#fff;font-size:15px}.fp small{font-weight:400;opacity:.85}
+.fp.a{background:var(--a2)}.fp.b{background:var(--a4)}.fp.c{background:var(--a5)}.fp.d{background:var(--a1)}
+.plus{color:#e9c37f;font-weight:700}
+.tip{background:#fdf3e1;border-left:5px solid var(--a3);border-radius:12px;padding:7px 12px;margin:10px 0;font-size:14.5px;clear:both}
+.sub{clear:both;margin:16px 0 4px;color:var(--a1);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.c1 .sub{color:var(--a2)}.c2 .sub{color:var(--a4)}.c3 .sub{color:var(--a5)}
+table.tab{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0;border-radius:14px;overflow:hidden;border:1px solid #e2e4ea;clear:both}
+.tab th{background:#f1f3f7;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase;padding:7px 10px}
+.tab td{padding:6px 10px;border-top:1px solid #eef0f4;vertical-align:middle;background:#fff;font-size:15px}.tab .line{margin:0}
+.tab .tk{font-weight:700;color:var(--muted);font-size:13px}.tenses td b{color:var(--a1)}
+.nest{clear:both;border:2px solid #d7e6e1;border-left:6px solid var(--a1);background:#f7fbf9;border-radius:14px;padding:8px 14px;margin:14px 0;scroll-margin-top:80px}
+.nest.n2{border-color:#efd3df;border-left-color:var(--a2);background:#fdf7fa}.nest.n3{border-color:#d8e1f0;border-left-color:var(--a4);background:#f7f9fd}.nest.n4{border-color:#e4dcef;border-left-color:var(--a5);background:#faf8fd}
+.nt{font-weight:700;color:var(--a1);font-size:15.5px}.n2 .nt{color:var(--a2)}.n3 .nt{color:var(--a4)}.n4 .nt{color:var(--a5)}
+.nest p{margin:4px 0 8px;font-size:15px}
+.scale{display:flex;flex-direction:column;gap:5px;margin:10px 0}
+.sc{border-radius:12px;padding:2px 12px;color:#fff}.sc .line{margin:4px 0}.sc .it{color:#fff;border-color:rgba(255,255,255,.5)}.sc .itb{background:rgba(255,255,255,.25);color:#fff}.sc .pb{background:rgba(0,0,0,.22)}
+.s1{background:#c0392b;width:62%}.s2{background:#d9763a;width:74%}.s3{background:#d1a32a;width:84%}.s4{background:#4d9a5a;width:92%}.s5{background:#17695a;width:100%}
+.fam{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;clear:both}.fm{flex:1 1 200px;background:#f6f3fb;border:2px solid #e1d8ef;border-radius:14px;padding:6px 10px}.fm.big{flex-basis:100%;border-color:var(--a5);background:#fff}
+.fmh{font-weight:700;color:var(--a5);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{background:#fff;border:2px solid #e1d8ef;border-radius:99px;padding:3px 11px;font-size:14px}.chip i{color:var(--muted)}
+.c4 .chip{border-color:#cfe5de}
+.trf{clear:both;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:stretch;margin:8px 0;position:relative}
+.trf .st{border-radius:12px;padding:2px 10px;position:relative}.trf .line{margin:4px 0}
+.trf .q{background:#f1f3f7}.trf .l{background:#fff7ec;border:1px dashed #e9bd77}.trf .r{background:#e6f4ef;border:2px solid var(--a1)}
+.trf .st+.st::before{content:"→";position:absolute;left:-12px;top:8px;color:var(--a2);font-weight:700;background:#fff;border-radius:50%;width:18px;text-align:center;font-size:13px}
+.trf s{color:#c0392b;text-decoration-thickness:2px}.trf .en,.trf b.en{color:var(--a1);background:#c8ebe0;border-radius:6px;padding:0 4px}
+.tn{grid-column:1/-1;font-size:13px;color:var(--muted);text-align:right;margin-top:-2px}
+@media(max-width:640px){.trf{grid-template-columns:1fr}.trf .st+.st::before{content:"↓";left:12px;top:-13px}}
+.blk{display:flex;justify-content:center;gap:4px;margin:10px 0;flex-wrap:wrap}.bk{border-radius:10px;padding:6px 12px;font-weight:700;font-size:18px;color:#fff}
+.bk.il{background:#7b8494}.bk.ne{background:var(--a2)}.bk.y{background:var(--a4)}.bk.en{background:var(--a1)}.bk.a{background:var(--a5)}
+.dial{background:#fff;border:2px solid #d7e6e1;border-radius:14px;padding:4px 12px;margin:8px 0}
+.dial .line{border-left:4px solid #d7e6e1;padding-left:8px}.who{font-weight:700;margin-right:6px;font-size:14px}.w1{color:var(--a2)}.w2{color:var(--a4)}
+.dial b{color:var(--a1)}
+.didac::after{content:"";display:block;clear:both}
+/* exercices */
+.exo{background:#fff;border-radius:20px;margin:22px 0;overflow:hidden;box-shadow:0 4px 16px rgba(29,36,51,.08);scroll-margin-top:70px}
+.eh{display:flex;gap:14px;align-items:center;padding:12px 18px;color:#fff}
+.x1 .eh{background:linear-gradient(90deg,var(--a2),var(--a3))}.x2 .eh{background:linear-gradient(90deg,var(--a4),var(--a5))}.x3 .eh{background:linear-gradient(90deg,var(--a1),var(--a4))}
+.eh .en{font-size:36px;font-weight:700;opacity:.9;min-width:34px}.ek{font-size:11px;letter-spacing:2px;font-weight:700;opacity:.9}.et{font-weight:700;line-height:1.35}.ei{font:italic 500 14px Lora,serif;opacity:.9}
+.eb{padding:8px 16px 14px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;border:2px dashed #ecc3d4;border-radius:14px;padding:8px;margin:6px 0 4px;background:#fdf7fa}
+.bkw{background:#fff;border:2px solid var(--a2);color:var(--a2);border-radius:99px;padding:2px 11px;font-weight:600;font-size:14px}
+.storyintro{background:#f6f3fb;border-radius:12px;padding:2px 12px;margin:6px 0;font-family:Lora,serif}
+.item{border-bottom:1px solid #eceef3;padding:12px 0;scroll-margin-top:80px}.item:last-child{border-bottom:0}
+.iq{display:flex;gap:9px}.qq{flex:1;font-family:Lora,serif;font-size:16.5px;line-height:1.9}
+.n{flex-shrink:0;width:27px;height:27px;border-radius:50%;background:#f1f3f7;color:var(--a4);display:grid;place-items:center;font:700 13px Poppins;margin-top:3px}
+.who2{font-family:Poppins;font-weight:700;font-size:13px;color:var(--a5);margin-right:4px}
+.qq input{font:600 16px Poppins;color:var(--ink);border:0;border-bottom:2px dashed var(--a2);background:#fdf3f7;border-radius:8px 8px 0 0;padding:1px 8px;width:170px;max-width:100%}
+.qq input:focus{outline:none;background:#fff;border-bottom-style:solid}
+.qq input.okin{border-bottom:2px solid var(--ok);background:#eef8ef;color:#1d6b2f}.qq input.koin{border-bottom-color:var(--ko);background:#fdeeee}
+.hint{display:inline-block;font:500 12px Poppins;color:var(--a4);background:#eef2fa;border-radius:99px;padding:0 9px;margin-left:4px;line-height:1.7}
+.ctr{display:flex;flex-wrap:wrap;min-width:0;gap:6px;align-items:center;margin:6px 0 0 36px}
+.acc{display:flex;flex-wrap:nowrap;gap:3px;overflow-x:auto;max-width:100%;padding-bottom:2px;-webkit-overflow-scrolling:touch}.acc button{flex:0 0 auto;border:1px solid #dfe2ea;background:#fafbfc;border-radius:7px;min-width:28px;height:28px;font:600 15px Poppins;cursor:pointer;color:var(--ink);padding:0 4px}
+.acc button:active{background:#e3ece9}
+.chk{border:0;border-radius:99px;background:var(--a1);color:#fff;font:700 13px Poppins;padding:5px 14px;cursor:pointer}.chk:disabled{opacity:.35;cursor:default}
+.sol{border:0;border-radius:99px;background:#f1f3f7;color:var(--ink);font:600 13px Poppins;padding:5px 12px;cursor:pointer;display:none}.item.tried .sol{display:inline-block}.item.done .sol{display:none}
+.res{margin:6px 0 0 36px;font-weight:700;font-size:14px}.res.ok{color:var(--ok)}.res.ko{color:var(--ko)}
+.fb{display:none;margin:4px 0 0 36px}.item.done .fb{display:block}.fb .line.ok{background:#eef8ef;border:1px solid #bfe3c6;border-radius:12px;padding:5px 10px;font-family:Lora,serif}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* réflexion */
+.rimg{float:right;width:200px;margin:4px 0 8px 14px}.rimg img{width:100%;height:250px;object-fit:cover;border-radius:14px;display:block}.rimg figcaption{font-size:12px;font-style:italic;color:var(--muted)}
+.line.stim .txt{font-family:Lora,serif;font-style:italic;font-size:16.5px}
+.rt2{font:700 12.5px Poppins;letter-spacing:1px;color:var(--a1);margin:14px 0 2px;text-transform:uppercase}.rt2 i{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:500}
+.plan{display:grid;gap:7px;margin:6px 0;clear:both}.pst{display:flex;gap:10px;background:#eef5f2;border-radius:12px;padding:6px 10px}
+.pn{flex:0 0 28px;height:28px;border-radius:50%;background:var(--a1);color:#fff;display:grid;place-items:center;font-weight:700}.pc{flex:1;font-size:15px}.pc i{color:var(--muted)}
+.wds{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.wd{background:#fdf3e1;border:2px solid #f3d9a8;border-radius:12px;padding:3px 10px;font-size:14px}.wd i{display:block;color:var(--muted);font-size:12px}
+.defi{border:2px dashed var(--a2);border-radius:12px;padding:6px 12px;margin:10px 0;font-size:15px}.defi i{color:var(--muted)}
+#wtext{width:100%;border:2px solid #d9dde6;border-radius:14px;padding:12px;font:500 17px/1.8 Lora,serif;background:repeating-linear-gradient(#fff,#fff 29.6px,#eceef3 30.6px);resize:vertical;margin-top:6px}
+.wsaved{font-size:13px;color:var(--muted)}
+/* fin */
+.printbox{background:#fff;border-radius:18px;padding:10px 16px;border:2px solid #d9dde6;margin:22px 0;font-size:15px}.printbox i{color:var(--muted)}
+#revoir{background:#fff;border-radius:18px;padding:14px 18px;margin:22px 0 14px;border:3px solid var(--a3)}
+#revoir h2{margin:0;font-size:22px;color:#b06f10}.rvi{margin:2px 0 6px;font-size:14px}.rvi i{color:var(--muted)}
+.rv{display:block;border-bottom:1px solid #eceef3;padding:8px 0;text-decoration:none;color:var(--ink);font-size:14.5px}.rv small{color:var(--a1);font-weight:700}.rvnone{color:var(--ok);font-weight:700}
+.send{background:linear-gradient(135deg,#e9f3f0,#fdf3e1);border-radius:18px;padding:14px 18px;margin:14px 0;border:2px solid #cfe0da}
+.send h3{margin:0 0 4px;font-size:20px;color:var(--a1)}.send p{margin:4px 0;font-size:14.5px}.send i{color:var(--muted)}
+.send label{display:block;font-weight:700;font-size:14px;margin-top:8px}.send input{width:100%;max-width:300px;border:2px solid #d9dde6;border-radius:12px;padding:7px 11px;font:600 16px Poppins}
+.st{font-weight:700;font-size:14px;margin-top:8px}.st.ok{color:var(--ok)}
+.sbtn{border:0;border-radius:99px;padding:9px 18px;font:700 15px Poppins;cursor:pointer;background:var(--a1);color:#fff;margin:8px 6px 0 0}.sbtn.light{background:#eceef3;color:var(--ink)}.sbtn.confirm{background:var(--ko);color:#fff}
+.credits{font-size:12px;color:var(--muted);margin:10px 0}.credits a{color:var(--muted)}
+.flash{animation:flash 2.4s}@keyframes flash{0%,60%{box-shadow:0 0 0 6px rgba(227,155,45,.85)}100%{box-shadow:none}}
+.sign{text-align:center;padding:20px 16px 30px}.sign img{width:100%;max-width:300px;height:auto}
+@media(max-width:640px){.hero{height:240px}.hero h1{font-size:22px}.gimg,.rimg{float:none;width:100%;margin:4px 0 10px}.gimg img{height:190px}.rimg img{height:200px}.ctr,.res,.fb{margin-left:0}.brand img{width:76px;height:76px}.s1,.s2,.s3,.s4{width:100%}}
+@media print{
+ @page{size:A4;margin:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:12px}#tr,.intro,.exo,.printbox,#revoir,.send,.credits,.pb,.itb,.tap,#s-exos{display:none!important}
+ .it{display:block!important}.hero{height:170px}
+ .fcard{flex:1 1 45%;break-inside:avoid;perspective:none}.finner{transform:none!important;display:block}
+ .face{position:relative;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none;border:1px solid #ddd}
+ .back{transform:none!important;border-top:0!important;border-radius:0 0 18px 18px}.front{border-radius:18px 18px 0 0}.front .ph{height:110px}.fn{padding-bottom:6px}
+ .gbox{break-inside:auto}.nest,.line.ex,.trf,.tab{break-inside:avoid}
+}
+</style></head>
+<body>
+<div id="tr"><button id="itall" type="button">EN</button><div id="score">★ <b id="sc">0</b> <small>/ <span id="tot">0</span></small></div></div>
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+<main>
+<div class="hero"><img src="img/hero.jpg" alt=""><div class="ht"><div class="tag">VOCABULAIRE · EXPRESSIONS · GRAMMAIRE</div>
+<h1>Prendre des risques… ou pas ?<span>6 décembre 2026</span></h1></div></div>
+<p class="cap0">Saint-Cirq-Lapopie, dans le Lot, vu depuis le château</p>
+<div class="intro">Touchez une carte pour la retourner. Le bouton 🔊 lit la phrase, le bouton <b>EN</b> montre la traduction. <i>Tap a card to flip it. 🔊 reads the sentence aloud, EN shows the translation.</i></div>
+<div class="didac">
+<div class="sh" id="s-vocab"><span>1</span><div class="sht"><div class="t1">Vocabulaire</div><div class="t2">Vocabulary</div></div></div>
+<div class="cards"><div class="fcard k0" id="v-devouer" tabindex="0"><div class="finner">
+<div class="face front"><div class="ph"><img src="img/devouer.jpg" alt="" loading="lazy"></div>
+<div class="fw">se dévouer</div><div class="fn">verbe pronominal</div><span class="tap">Retourner ↻</span></div>
+<div class="face back"><div class="bw">se dévouer <span>to devote oneself · to volunteer</span></div>
+<div class="expl">Two uses: <b>se dévouer à</b> someone or something = to give your time and energy to them. <b>Se dévouer pour</b> + infinitive = to volunteer for a task nobody wants to do.</div><div class="line ex"><div class="fr"><div class="txt">Pendant trente ans, elle s'est <b>dévouée</b> à ses patients.</div><span class="btns"><button class="pb" data-a="97b9b8f2b5" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">For thirty years, she devoted herself to her patients.</div></div><div class="line ex"><div class="fr"><div class="txt">Il pleut à verse : qui se <b>dévoue</b> pour aller chercher les pizzas ?</div><span class="btns"><button class="pb" data-a="a6326bc732" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">It's pouring with rain: who'll volunteer to go and get the pizzas?</div></div><div class="note">Passé composé with <b>être</b>: elle s'est dévouée. Family: <b>le dévouement</b> (devotion), <b>dévoué(e)</b> (devoted).</div><span class="tap">↻</span></div>
+</div></div><div class="fcard k1" id="v-sortir" tabindex="0"><div class="finner">
+<div class="face front"><div class="ph"><img src="img/sortir.jpg" alt="" loading="lazy"></div>
+<div class="fw">être sorti d'affaire</div><div class="fn">expression</div><span class="tap">Retourner ↻</span></div>
+<div class="face back"><div class="bw">être sorti d'affaire <span>to be out of danger · out of the woods</span></div>
+<div class="expl">Used for a person after an accident or an illness, and also for a company or a situation after a crisis.</div><div class="line ex"><div class="fr"><div class="txt">Après deux jours à l'hôpital, le randonneur blessé est enfin <b>sorti d'affaire</b>.</div><span class="btns"><button class="pb" data-a="8b5864ef58" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">After two days in hospital, the injured hiker is finally out of danger.</div></div><div class="line ex"><div class="fr"><div class="txt">Grâce à ce nouveau contrat, l'entreprise est <b>sortie d'affaire</b>.</div><span class="btns"><button class="pb" data-a="db9ec341af" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Thanks to this new contract, the company is out of the woods.</div></div><div class="note">Always <b>affaire</b> in the singular. Same meaning: <b>être tiré d'affaire</b>, <b>être hors d'affaire</b>.</div><span class="tap">↻</span></div>
+</div></div><div class="fcard k2" id="v-degats" tabindex="0"><div class="finner">
+<div class="face front"><div class="ph"><img src="img/degats.jpg" alt="" loading="lazy"></div>
+<div class="fw">les dégâts</div><div class="fn">nom masculin pluriel</div><span class="tap">Retourner ↻</span></div>
+<div class="face back"><div class="bw">les dégâts <span>damage</span></div>
+<div class="expl">Material damage caused by a storm, a fire, an accident… In French, this word is almost always plural.</div><div class="line ex"><div class="fr"><div class="txt">La tempête a fait beaucoup de <b>dégâts</b> : des arbres sont tombés sur les voitures.</div><span class="btns"><button class="pb" data-a="e32f838a00" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">The storm caused a lot of damage: trees fell onto cars.</div></div><div class="line ex"><div class="fr"><div class="txt">On n'a pas pu tout sauver, mais on a limité les <b>dégâts</b>.</div><span class="btns"><button class="pb" data-a="a7f212a755" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">We couldn't save everything, but we limited the damage.</div></div><div class="note"><b>faire / causer des dégâts</b> · <b>limiter les dégâts</b> (also figurative: damage control). Insurance: <b>un dégât des eaux</b> = water damage.</div><span class="tap">↻</span></div>
+</div></div><div class="fcard k3" id="v-raler" tabindex="0"><div class="finner">
+<div class="face front"><div class="ph"><img src="img/raler.jpg" alt="" loading="lazy"></div>
+<div class="fw">râler</div><div class="fn">verbe · familier</div><span class="tap">Retourner ↻</span></div>
+<div class="face back"><div class="bw">râler <span>to grumble · to moan</span></div>
+<div class="expl">To complain, often about small things. Very frequent in everyday spoken French.</div><div class="line ex"><div class="fr"><div class="txt">Mon voisin <b>râle</b> tout le temps : contre le bruit, contre la météo, contre le prix du pain.</div><span class="btns"><button class="pb" data-a="c867581286" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">My neighbour moans all the time: about the noise, the weather, the price of bread.</div></div><div class="line ex"><div class="fr"><div class="txt">Arrête de <b>râler</b> et viens nous aider !</div><span class="btns"><button class="pb" data-a="14a882ba1c" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Stop moaning and come and help us!</div></div><div class="note"><b>un râleur, une râleuse</b> = a moaner. The French have a reputation for being « râleurs ».</div><span class="tap">↻</span></div>
+</div></div><div class="fcard k4" id="v-soin" tabindex="0"><div class="finner">
+<div class="face front"><div class="ph"><img src="img/soin.jpg" alt="" loading="lazy"></div>
+<div class="fw">soigneusement</div><div class="fn">adverbe</div><span class="tap">Retourner ↻</span></div>
+<div class="face back"><div class="bw">soigneusement <span>carefully · with care</span></div>
+<div class="expl">From the adjective <b>soigneux, soigneuse</b> (careful) + <b>-ment</b>. It describes how an action is done.</div><div class="line ex"><div class="fr"><div class="txt">L'horloger démonte <b>soigneusement</b> la montre, pièce par pièce.</div><span class="btns"><button class="pb" data-a="11c009b03c" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">The watchmaker carefully takes the watch apart, piece by piece.</div></div><div class="line ex"><div class="fr"><div class="txt">Relisez <b>soigneusement</b> le contrat avant de le signer.</div><span class="btns"><button class="pb" data-a="6cc8fbdc8c" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Read the contract carefully before signing it.</div></div><div class="note">Place: right after the verb. In the passé composé, before or after the past participle: il a <b>soigneusement</b> rangé / il a rangé <b>soigneusement</b>.</div><span class="tap">↻</span></div>
+</div></div><div class="fcard k0" id="v-evoluer" tabindex="0"><div class="finner">
+<div class="face front"><div class="ph"><img src="img/evol.jpg" alt="" loading="lazy"></div>
+<div class="fw">évoluer</div><div class="fn">verbe intransitif</div><span class="tap">Retourner ↻</span></div>
+<div class="face back"><div class="bw">évoluer <span>to evolve · to change · to progress (at work)</span></div>
+<div class="expl">The <b>subject itself</b> changes or moves forward. <b>Évoluer</b> never has a direct object.</div><div class="line ex"><div class="fr"><div class="txt">Dans cette entreprise, on peut <b>évoluer</b> rapidement quand on travaille bien.</div><span class="btns"><button class="pb" data-a="56d704c90c" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">In this company, you can move up quickly when you work well.</div></div><div class="line ex"><div class="fr"><div class="txt">La situation <b>évolue</b> chaque jour.</div><span class="btns"><button class="pb" data-a="f207061a47" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">The situation is changing every day.</div></div><div class="note">At work: <b>évoluer dans sa carrière</b>, <b>évoluer vers un poste de direction</b> (to move towards a management position).</div><span class="tap">↻</span></div>
+</div></div><div class="fcard k1" id="v-fevoluer" tabindex="0"><div class="finner">
+<div class="face front"><div class="ph"><img src="img/fevol.jpg" alt="" loading="lazy"></div>
+<div class="fw">faire évoluer sa carrière</div><div class="fn">expression</div><span class="tap">Retourner ↻</span></div>
+<div class="face back"><div class="bw">faire évoluer sa carrière <span>to develop · to advance one's career</span></div>
+<div class="expl"><b>Faire</b> + infinitive = to make something happen. Here, <b>you</b> act on your career to make it progress.</div><div class="line ex"><div class="fr"><div class="txt">Elle a repris ses études pour <b>faire évoluer</b> sa carrière.</div><span class="btns"><button class="pb" data-a="eca2739379" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">She went back to studying to advance her career.</div></div><div class="line ex"><div class="fr"><div class="txt">Les nouvelles technologies <b>font évoluer</b> nos métiers.</div><span class="btns"><button class="pb" data-a="4743a2f7b1" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">New technologies are changing our jobs.</div></div><div class="note"><b>Je veux évoluer.</b> = I want to progress (I am the one who changes). <b>Je veux faire évoluer ma carrière.</b> = I want to make my career progress (my career is the object).</div><span class="tap">↻</span></div>
+</div></div><div class="fcard k2" id="v-mesure" tabindex="0"><div class="finner">
+<div class="face front"><div class="ph"><img src="img/mesure.jpg" alt="" loading="lazy"></div>
+<div class="fw">être en mesure de</div><div class="fn">expression + infinitif</div><span class="tap">Retourner ↻</span></div>
+<div class="face back"><div class="bw">être en mesure de <span>to be in a position to · to be able to</span></div>
+<div class="expl">A more formal way of saying <b>pouvoir</b>. Very common in professional e-mails and official announcements.</div><div class="line ex"><div class="fr"><div class="txt">Nous serons <b>en mesure de</b> vous répondre d'ici vendredi.</div><span class="btns"><button class="pb" data-a="0f44be5c25" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">We will be in a position to reply to you by Friday.</div></div><div class="line ex"><div class="fr"><div class="txt">À cause du brouillard, le pilote n'était pas <b>en mesure d'</b>atterrir.</div><span class="btns"><button class="pb" data-a="5df11dc976" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Because of the fog, the pilot was not able to land.</div></div><div class="note">Only <b>être</b> is conjugated: je suis / j'étais / je serai <b>en mesure de</b> + infinitive.</div><span class="tap">↻</span></div>
+</div></div><div class="fcard k3" id="v-risque" tabindex="0"><div class="finner">
+<div class="face front"><div class="ph"><img src="img/risque.jpg" alt="" loading="lazy"></div>
+<div class="fw">comporter un risque</div><div class="fn">expression</div><span class="tap">Retourner ↻</span></div>
+<div class="face back"><div class="bw">comporter un risque <span>to involve · to carry a risk</span></div>
+<div class="expl"><b>Comporter</b> = to include, to contain. A plan, a decision or an operation <b>comporte</b> a risk.</div><div class="line ex"><div class="fr"><div class="txt">Toute décision importante <b>comporte</b> une part de risque.</div><span class="btns"><button class="pb" data-a="8b36d8dd8d" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Every important decision involves an element of risk.</div></div><div class="line ex"><div class="fr"><div class="txt">Cette opération <b>comporte</b> très peu de risques.</div><span class="btns"><button class="pb" data-a="e8042f226d" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">This operation carries very few risks.</div></div><div class="note">Also: <b>prendre un risque</b> (to take a risk), <b>courir un risque</b> (to run a risk). And: Le rapport <b>comporte</b> trois parties.</div><span class="tap">↻</span></div>
+</div></div></div>
+<div class="sh" id="s-expr"><span>2</span><div class="sht"><div class="t1">Expressions</div><div class="t2">Expressions · explained in English</div></div></div>
+<div class="gbox c1" id="g-quel"><div class="gh"><div class="gt">Quel que soit…</div><div class="ge">whatever · whichever · no matter what</div></div><div class="gb">
+<figure class="gimg"><img src="img/quel.jpg" alt="" loading="lazy"><figcaption>Sous la pluie, devant le Louvre : quel que soit le temps, les visiteurs viennent !</figcaption></figure>
+<p class="idea"><b class="lab">THE IDEA</b> You use <b>quel que soit</b> to say that something <b>does not change the result</b>. Whatever the price, the weather, the risk… the conclusion stays the same.</p>
+<div class="formula"><span class="fp a">quel</span><span class="plus">+</span><span class="fp b">que</span><span class="plus">+</span><span class="fp c">être <small>(subjonctif)</small></span><span class="plus">+</span><span class="fp d">nom</span></div>
+<p><b class="lab">HOW IT WORKS</b> Look at the <b>noun that comes after</b> first. <b>Quel</b> agrees with it in gender and number, and the verb <b>être</b> (in the subjunctive) agrees in number: <b>soit</b> (singular) or <b>soient</b> (plural).</p>
+<table class="tab"><tr><th></th><th>singular</th><th>plural</th></tr>
+<tr><td class="tk">masc.</td><td><div class="line "><div class="fr"><div class="txt"><b>quel que soit</b> le prix</div><span class="btns"><button class="pb" data-a="a3acd7b35e" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">whatever the price</div></div></td><td><div class="line "><div class="fr"><div class="txt"><b>quels que soient</b> les risques</div><span class="btns"><button class="pb" data-a="adeb11e95c" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">whatever the risks</div></div></td></tr>
+<tr><td class="tk">fém.</td><td><div class="line "><div class="fr"><div class="txt"><b>quelle que soit</b> la météo</div><span class="btns"><button class="pb" data-a="dc16c8ca95" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">whatever the weather</div></div></td><td><div class="line "><div class="fr"><div class="txt"><b>quelles que soient</b> vos raisons</div><span class="btns"><button class="pb" data-a="e04dbfc6dc" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">whatever your reasons</div></div></td></tr></table>
+<div class="tip"><b>Good to know:</b> quel, quelle, quels, quelles are all pronounced the same way [kɛl]. The difference is only in writing, so be careful when you write!</div>
+<div class="sub">Examples</div>
+<div class="line ex"><div class="fr"><div class="txt"><b>Quel que soit</b> le temps, nous partirons samedi matin.</div><span class="btns"><button class="pb" data-a="74026ea7d4" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Whatever the weather, we'll leave on Saturday morning.</div></div>
+<div class="line ex"><div class="fr"><div class="txt"><b>Quelle que soit</b> votre décision, je la respecterai.</div><span class="btns"><button class="pb" data-a="5042362467" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Whatever your decision is, I will respect it.</div></div>
+<div class="line ex"><div class="fr"><div class="txt"><b>Quels que soient</b> les risques, il veut créer son entreprise.</div><span class="btns"><button class="pb" data-a="51dc8bec7c" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Whatever the risks, he wants to start his own business.</div></div>
+<div class="line ex"><div class="fr"><div class="txt"><b>Quelles que soient</b> les difficultés, elle ne râle jamais.</div><span class="btns"><button class="pb" data-a="fabb4396ec" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Whatever the difficulties, she never complains.</div></div>
+<div class="nest"><div class="nt">With a pronoun</div><p>You can also use a personal pronoun: <b>quel qu'il soit</b>, <b>quelle qu'elle soit</b> = whatever it is, whoever he / she is.</p>
+<div class="line ex"><div class="fr"><div class="txt">Le problème, <b>quel qu'il soit</b>, nous le résoudrons ensemble.</div><span class="btns"><button class="pb" data-a="5e5dacaf57" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">The problem, whatever it is, we will solve it together.</div></div></div>
+<div class="nest n2"><div class="nt">Don't mix it up with « quoi que »</div><p><b>Quel que</b> + <b>être</b> + noun = whatever <i>the thing</i>. <b>Quoi que</b> + any verb in the subjunctive = whatever <i>you do, say, think</i>.</p>
+<div class="line ex"><div class="fr"><div class="txt"><b>Quoi que</b> tu fasses, fais-le soigneusement.</div><span class="btns"><button class="pb" data-a="3dbf7869be" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Whatever you do, do it carefully.</div></div></div>
+</div></div><div class="gbox c2" id="g-tort"><div class="gh"><div class="gt">Ne pas avoir tort</div><div class="ge">to have a point · not to be wrong</div></div><div class="gb">
+<figure class="gimg"><img src="img/tort.jpg" alt="" loading="lazy"><figcaption>Deux amies discutent : « Tu n'as pas tort ! »</figcaption></figure>
+<p class="idea"><b class="lab">THE IDEA</b> In French, you don't <i>are</i> right or wrong: you <b>have</b> it. <b>avoir raison</b> = to be right, <b>avoir tort</b> = to be wrong. No article: never « un tort » here.</p>
+<p><b>Tu n'as pas tort</b> is a polite, softer way to agree. It means « you have a point », often when you agree a little reluctantly, or only partly. It is very common in conversation.</p>
+<div class="scale"><div class="sc s1"><div class="line "><div class="fr"><div class="txt">Tu as tort.</div><span class="btns"><button class="pb" data-a="66b3f865ea" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">You're wrong.</div></div></div><div class="sc s2"><div class="line "><div class="fr"><div class="txt">Tu n'as pas tout à fait tort.</div><span class="btns"><button class="pb" data-a="5c68d46dd0" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">You're not entirely wrong.</div></div></div><div class="sc s3"><div class="line "><div class="fr"><div class="txt">Tu n'as pas tort.</div><span class="btns"><button class="pb" data-a="67d67f7b67" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">You have a point.</div></div></div><div class="sc s4"><div class="line "><div class="fr"><div class="txt">Tu as raison.</div><span class="btns"><button class="pb" data-a="56f2c651e9" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">You're right.</div></div></div><div class="sc s5"><div class="line "><div class="fr"><div class="txt">Tu as tout à fait raison.</div><span class="btns"><button class="pb" data-a="85c9ff040d" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">You're absolutely right.</div></div></div></div>
+<div class="formula"><span class="fp a">ne</span><span class="plus">+</span><span class="fp b">avoir</span><span class="plus">+</span><span class="fp a">pas</span><span class="plus">+</span><span class="fp c">tort</span><span class="plus">(+</span><span class="fp d">de + infinitif</span><span class="plus">)</span></div>
+<p><b class="lab">HOW IT WORKS</b> Only <b>avoir</b> changes. To say what someone was right or wrong to do, add <b>de</b> + infinitive.</p>
+<table class="tab"><tr><th>présent</th><th>passé composé</th><th>imparfait</th></tr>
+<tr><td>tu <b>n'as pas</b> tort</td><td>tu <b>n'as pas eu</b> tort</td><td>tu <b>n'avais pas</b> tort</td></tr>
+<tr><td>vous <b>n'avez pas</b> tort</td><td>vous <b>n'avez pas eu</b> tort</td><td>vous <b>n'aviez pas</b> tort</td></tr></table>
+<div class="sub">Examples</div>
+<div class="line ex"><div class="fr"><div class="txt">Tu <b>n'as pas tort</b> : ce projet comporte des risques.</div><span class="btns"><button class="pb" data-a="3c833a7e9d" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">You have a point: this project does involve risks.</div></div>
+<div class="line ex"><div class="fr"><div class="txt">Elle <b>n'avait pas tort de</b> se méfier de cette offre.</div><span class="btns"><button class="pb" data-a="bf07a8326d" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">She wasn't wrong to be wary of that offer.</div></div>
+<div class="line ex"><div class="fr"><div class="txt">Vous <b>avez eu tort de</b> signer sans lire le contrat.</div><span class="btns"><button class="pb" data-a="e74947bcc0" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">You were wrong to sign without reading the contract.</div></div>
+<div class="line ex"><div class="fr"><div class="txt">Je <b>n'ai pas tout à fait tort</b>, avoue-le !</div><span class="btns"><button class="pb" data-a="898272b556" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">I'm not completely wrong, admit it!</div></div>
+</div></div><div class="gbox c3" id="g-dici"><div class="gh"><div class="gt">D'ici à ce que + subjonctif</div><div class="ge">until · by the time (that)</div></div><div class="gb">
+<figure class="gimg"><img src="img/dici.jpg" alt="" loading="lazy"><figcaption>Le sable s'écoule… d'ici à ce que le sablier soit vide !</figcaption></figure>
+<p class="idea"><b class="lab">THE IDEA</b> <b>D'ici</b> means « from here, from now ». It measures the time <b>between now and a moment in the future</b>.</p>
+<div class="fam">
+<div class="fm"><div class="fmh">d'ici + date / durée</div><div class="line "><div class="fr"><div class="txt">Je vous envoie le rapport <b>d'ici jeudi</b>.</div><span class="btns"><button class="pb" data-a="e5d95187f9" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">I'll send you the report by Thursday.</div></div></div>
+<div class="fm"><div class="fmh">d'ici là</div><div class="line "><div class="fr"><div class="txt"><b>D'ici là</b>, n'hésitez pas à m'appeler.</div><span class="btns"><button class="pb" data-a="273fb7c03a" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">In the meantime, don't hesitate to call me.</div></div></div>
+<div class="fm big"><div class="fmh">d'ici à ce que + phrase</div><div class="line "><div class="fr"><div class="txt"><b>D'ici à ce qu'</b>il comprenne, il sera trop tard.</div><span class="btns"><button class="pb" data-a="199528c76b" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">By the time he understands, it'll be too late.</div></div></div></div>
+<div class="formula"><span class="fp a">d'ici à ce que</span><span class="plus">+</span><span class="fp b">sujet</span><span class="plus">+</span><span class="fp c">verbe au subjonctif</span></div>
+<p><b class="lab">WHY THE SUBJUNCTIVE?</b> The event has <b>not happened yet</b>: it is a future, uncertain moment. That's why French uses the subjunctive, exactly as with <b>avant que</b> and <b>jusqu'à ce que</b>. The other part of the sentence is often in the <b>future</b>.</p>
+<p>It often carries a small nuance: « it will take time », or « I doubt it will happen soon ». In everyday speech, you also hear <b>d'ici que</b> + subjunctive, with the same meaning.</p>
+<div class="sub">Useful subjunctives</div>
+<div class="chips"><span class="chip"><b>être</b> → qu'il soit</span><span class="chip"><b>avoir</b> → qu'il ait</span><span class="chip"><b>pouvoir</b> → qu'il puisse</span><span class="chip"><b>faire</b> → qu'il fasse</span><span class="chip"><b>venir</b> → qu'il vienne</span><span class="chip"><b>comprendre</b> → qu'il comprenne</span><span class="chip"><b>finir</b> → qu'il finisse</span><span class="chip"><b>baisser</b> → qu'il baisse</span></div>
+<div class="sub">Examples</div>
+<div class="line ex"><div class="fr"><div class="txt"><b>D'ici à ce que</b> les travaux <b>soient</b> terminés, nous travaillerons à la maison.</div><span class="btns"><button class="pb" data-a="668bae6e5f" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Until the work is finished, we'll work from home.</div></div>
+<div class="line ex"><div class="fr"><div class="txt">Il faudra attendre longtemps <b>d'ici à ce que</b> les prix <b>baissent</b>.</div><span class="btns"><button class="pb" data-a="fb0e84dfbb" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">We'll have to wait a long time before prices go down.</div></div>
+<div class="line ex"><div class="fr"><div class="txt"><b>D'ici à ce qu'</b>elle <b>puisse</b> faire évoluer sa carrière, elle devra encore se former.</div><span class="btns"><button class="pb" data-a="d1a48d1f3e" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Until she is able to advance her career, she'll have to keep training.</div></div>
+</div></div>
+<div class="sh" id="s-gram"><span>3</span><div class="sht"><div class="t1">Grammaire</div><div class="t2">Grammar · understanding « en »</div></div></div>
+<div class="gbox c4" id="g-en"><div class="gh"><div class="gt">Il y en a · il n'y en a pas</div><div class="ge">there is some · there are some · there isn't any</div></div><div class="gb">
+<figure class="gimg"><img src="img/yen.jpg" alt="" loading="lazy"><figcaption>Des croissants ? Oui, il y en a encore !</figcaption></figure>
+<p class="idea"><b class="lab">STEP 1 · WHAT IS « EN » ?</b> <b>En</b> is a small pronoun that <b>replaces a noun introduced by a quantity</b>: <b>du, de la, de l', des</b>, <b>de</b> after a negative, a number, <b>beaucoup de, peu de, trop de</b>… It avoids repeating the noun.</p>
+<p>In English, <b>en</b> is « some », « any », « of it », « of them »… and very often <b>nothing at all</b>. In French, it is <b>never optional</b>.</p>
+<div class="sub">Step 2 · Watch the noun disappear</div>
+<div class="trf"><div class="st q"><div class="line "><div class="fr"><div class="txt">Il y a <b>du pain</b> ?</div><span class="btns"><button class="pb" data-a="c95afe39e9" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Is there any bread?</div></div></div><div class="st l"><div class="line "><div class="fr"><div class="txt">Oui, il y a <s>du pain</s>.</div><span class="btns"><button class="itb">EN</button></span></div><div class="it">Yes, there is (some bread).</div></div></div><div class="st r"><div class="line "><div class="fr"><div class="txt">Oui, il <b class='en'>y en a</b>.</div><span class="btns"><button class="pb" data-a="4b265e3af2" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Yes, there is (some).</div></div></div><div class="tn"><b>en</b> = du pain</div></div>
+<div class="trf"><div class="st q"><div class="line "><div class="fr"><div class="txt">Il y a <b>des places</b> ?</div><span class="btns"><button class="pb" data-a="efcb6ad6e9" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Are there any seats?</div></div></div><div class="st l"><div class="line "><div class="fr"><div class="txt">Non, il n'y a pas <s>de places</s>.</div><span class="btns"><button class="itb">EN</button></span></div><div class="it">No, there aren't any (seats).</div></div></div><div class="st r"><div class="line "><div class="fr"><div class="txt">Non, il <b class='en'>n'y en a pas</b>.</div><span class="btns"><button class="pb" data-a="91a2cc1268" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">No, there aren't any.</div></div></div><div class="tn"><b>en</b> = de places</div></div>
+<div class="nest" id="g-en-q"><div class="nt">Step 3 · With a quantity: the quantity stays at the end!</div>
+<p><b>En</b> replaces only the noun. The number or the quantity word <b>stays</b>, after the verb. This is where English and French differ the most: English says « there are three », French <b>must</b> say « il y <b>en</b> a trois » (literally: there <i>of them</i> are three).</p>
+<div class="trf"><div class="st q"><div class="line "><div class="fr"><div class="txt">Il y a combien de chambres ?</div><span class="btns"><button class="pb" data-a="91ac773610" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">How many bedrooms are there?</div></div></div><div class="st l"><div class="line "><div class="fr"><div class="txt">Il y a trois <s>chambres</s>.</div><span class="btns"><button class="itb">EN</button></span></div><div class="it">There are three (bedrooms).</div></div></div><div class="st r"><div class="line "><div class="fr"><div class="txt">Il <b class='en'>y en a</b> <b>trois</b>.</div><span class="btns"><button class="pb" data-a="02d57a380c" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">There are three (of them).</div></div></div><div class="tn"><b>en</b> = chambres · <b>trois</b> stays</div></div>
+<div class="line ex"><div class="fr"><div class="txt">Il y a une pharmacie près d'ici ? Oui, il <b>y en a une</b> au coin de la rue.</div><span class="btns"><button class="pb" data-a="77882cbfe5" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Is there a chemist's near here? Yes, there's one on the corner of the street.</div></div>
+<div class="chips"><span class="chip">il y en a <b>un / une</b> <i>one</i></span><span class="chip">il y en a <b>deux</b> <i>two</i></span><span class="chip">il y en a <b>beaucoup</b> <i>a lot</i></span><span class="chip">il y en a <b>peu</b> <i>not many</i></span><span class="chip">il y en a <b>trop</b> <i>too many</i></span><span class="chip">il y en a <b>assez</b> <i>enough</i></span><span class="chip">il y en a <b>plusieurs</b> <i>several</i></span><span class="chip">il y en a <b>encore</b> <i>still some</i></span></div></div>
+<div class="nest n2" id="g-en-neg"><div class="nt">Step 4 · The word order: one solid block</div>
+<p><b>y</b> always comes <b>before</b> <b>en</b>. Think of <b>« y en a »</b> as one block. In the negative, <b>ne… pas</b> goes <b>around the block</b>, and <b>ne</b> becomes <b>n'</b> before <b>y</b>.</p>
+<div class="blk"><span class="bk il">il</span><span class="bk ne">n'</span><span class="bk y">y</span><span class="bk en">en</span><span class="bk a">a</span><span class="bk ne">pas</span></div>
+<div class="line ex"><div class="fr"><div class="txt">Des billets ? Il <b>n'y en a plus</b>.</div><span class="btns"><button class="pb" data-a="4e16074e99" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Tickets? There are none left.</div></div>
+<div class="line ex"><div class="fr"><div class="txt">Des regrets ? Il <b>n'y en a aucun</b>.</div><span class="btns"><button class="pb" data-a="236f3bfdcb" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Regrets? There aren't any.</div></div>
+<div class="line ex"><div class="fr"><div class="txt">Il <b>n'y en a jamais</b> assez pour tout le monde.</div><span class="btns"><button class="pb" data-a="903b2f20eb" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">There's never enough for everyone.</div></div></div>
+<div class="nest n3" id="g-en-temps"><div class="nt">Step 5 · All the tenses: only « a » changes</div>
+<p>The block <b>il y en</b> never moves. You conjugate only <b>avoir</b>. With another verb (aller, devoir, pouvoir), <b>y en</b> goes before <b>avoir</b>.</p>
+<table class="tab tenses"><tr><th>temps</th><th>affirmatif</th><th>négatif</th></tr>
+<tr><td class="tk">présent</td><td>il y en <b>a</b></td><td>il n'y en <b>a</b> pas</td></tr>
+<tr><td class="tk">imparfait</td><td>il y en <b>avait</b></td><td>il n'y en <b>avait</b> pas</td></tr>
+<tr><td class="tk">passé composé</td><td>il y en <b>a eu</b></td><td>il n'y en <b>a</b> pas <b>eu</b></td></tr>
+<tr><td class="tk">futur</td><td>il y en <b>aura</b></td><td>il n'y en <b>aura</b> pas</td></tr>
+<tr><td class="tk">conditionnel</td><td>il y en <b>aurait</b></td><td>il n'y en <b>aurait</b> pas</td></tr>
+<tr><td class="tk">subjonctif</td><td>qu'il y en <b>ait</b></td><td>qu'il n'y en <b>ait</b> pas</td></tr>
+<tr><td class="tk">+ verbe</td><td>il va <b>y en avoir</b></td><td>il ne doit pas <b>y en avoir</b></td></tr></table>
+<p><b>Questions:</b> Il y en a ? (spoken) · Est-ce qu'il y en a ? (neutral) · Y en a-t-il ? (formal)</p></div>
+<div class="nest n4"><div class="nt">Step 6 · A very French expression: « il y en a qui… »</div>
+<p><b>Il y en a qui</b> + verb = some people… (often with a little irony).</p>
+<div class="line ex"><div class="fr"><div class="txt"><b>Il y en a qui</b> râlent toujours, quel que soit le temps !</div><span class="btns"><button class="pb" data-a="a59f09837a" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Some people are always moaning, whatever the weather!</div></div></div>
+<div class="sub">Step 7 · In real life: at the bakery</div>
+<div class="dial">
+<div class="line "><div class="fr"><div class="txt"><span class='who w1'>Cliente</span> Bonjour ! Il vous reste des croissants ?</div><span class="btns"><button class="pb" data-a="5502c4ffe8" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Hello! Do you have any croissants left?</div></div>
+<div class="line "><div class="fr"><div class="txt"><span class='who w2'>Boulangère</span> Désolée, il <b>n'y en a plus</b>. Mais il <b>y en aura</b> d'autres dans dix minutes.</div><span class="btns"><button class="pb" data-a="97aab758b2" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Sorry, there are none left. But there will be more in ten minutes.</div></div>
+<div class="line "><div class="fr"><div class="txt"><span class='who w1'>Cliente</span> Et des pains au chocolat ?</div><span class="btns"><button class="pb" data-a="ac36bfa5c5" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">And pains au chocolat?</div></div>
+<div class="line "><div class="fr"><div class="txt"><span class='who w2'>Boulangère</span> Oui, il <b>y en a</b> encore trois.</div><span class="btns"><button class="pb" data-a="c197928345" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Yes, there are still three.</div></div>
+<div class="line "><div class="fr"><div class="txt"><span class='who w1'>Cliente</span> Parfait, j'<b>en</b> prends deux, s'il vous plaît.</div><span class="btns"><button class="pb" data-a="7ce5913369" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Perfect, I'll take two, please.</div></div>
+</div>
+<div class="tip"><b>Bonus:</b> <b>en</b> works the same way with all verbs: j'<b>en</b> prends deux, j'<b>en</b> veux, tu <b>en</b> as ? Il y en a is just the most frequent case.</div>
+</div></div>
+</div>
+<div class="sh" id="s-exos"><span>4</span><div class="sht"><div class="t1">Exercices</div><div class="t2">Exercises</div></div></div>
+
+<section class="exo x1" id="ex1"><div class="eh"><div class="en">1</div><div><div class="ek">EXERCICE · VOCABULAIRE</div>
+<div class="et">Complétez avec le bon mot ou la bonne expression. Adaptez la forme si nécessaire.</div><div class="ei">Complete with the right word or expression. Adapt the form if necessary.</div></div></div>
+<div class="eb"><div class="bank"><span class="bkw">se dévouer</span><span class="bkw">être sorti d'affaire</span><span class="bkw">les dégâts</span><span class="bkw">râler</span><span class="bkw">soigneusement</span><span class="bkw">évoluer</span><span class="bkw">faire évoluer</span><span class="bkw">être en mesure de</span><span class="bkw">comporter</span></div><div id="ex1list"></div></div></section>
+
+<section class="exo x2" id="ex2"><div class="eh"><div class="en">2</div><div><div class="ek">EXERCICE · GRAMMAIRE ET VERBES</div>
+<div class="et">Une décision risquée. Complétez l'histoire : conjuguez le verbe ou écrivez la bonne structure.</div><div class="ei">A risky decision. Complete the story: conjugate the verb or write the right structure.</div></div></div>
+<div class="eb"><div class="storyintro"><div class="line "><div class="fr"><div class="txt">Thomas, ingénieur à Lyon, rêve de créer sa propre entreprise de vélos électriques. Un soir, il en parle à sa compagne, Léa.</div><span class="btns"><button class="pb" data-a="31c2e53f8d" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Thomas, an engineer in Lyon, dreams of starting his own electric bike company. One evening, he talks about it with his partner, Léa.</div></div></div><div id="ex2list"></div></div></section>
+
+<section class="exo x3" id="ex3"><div class="eh"><div class="en">3</div><div><div class="ek">RÉFLEXION</div>
+<div class="et">Faut-il prendre des risques pour réussir sa vie ?</div><div class="ei">Do you have to take risks to succeed in life?</div></div></div>
+<div class="eb refl">
+<figure class="rimg"><img src="img/refl.jpg" alt=""><figcaption>Un chemin forestier en Lorraine</figcaption></figure>
+<div class="line stim"><div class="fr"><div class="txt">Changer de métier, partir vivre à l'étranger, créer son entreprise : toute décision importante comporte un risque. Certains préfèrent la sécurité, d'autres pensent qu'on ne progresse jamais sans oser. Et vous, qu'en pensez-vous ?</div><span class="btns"><button class="pb" data-a="24b9081426" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">Changing jobs, going to live abroad, starting your own business: every important decision involves a risk. Some people prefer security, others think you never move forward without daring. What do you think?</div></div>
+<div class="rt2">Pour trouver vos idées · To find your ideas</div>
+<div class="line "><div class="fr"><div class="txt">• Avez-vous déjà pris un risque important ? Qu'est-ce que cela vous a apporté ?</div><span class="btns"><button class="itb">EN</button></span></div><div class="it">Have you ever taken a big risk? What did it bring you?</div></div>
+<div class="line "><div class="fr"><div class="txt">• La sécurité nous protège-t-elle toujours, ou peut-elle nous empêcher d'évoluer ?</div><span class="btns"><button class="itb">EN</button></span></div><div class="it">Does security always protect us, or can it stop us from progressing?</div></div>
+<div class="line "><div class="fr"><div class="txt">• Y a-t-il des risques qu'il ne faut jamais prendre ?</div><span class="btns"><button class="itb">EN</button></span></div><div class="it">Are there risks you should never take?</div></div>
+<div class="rt2">Organisez votre texte · Organise your text <i>(8 à 12 lignes)</i></div>
+<div class="plan">
+<div class="pst"><div class="pn">1</div><div class="pc"><b>Introduction</b> <i>(2 lignes)</i><br>« On dit souvent que… Mais est-ce vrai ? »</div></div>
+<div class="pst"><div class="pn">2</div><div class="pc"><b>Votre avis et un exemple</b> <i>(5 à 7 lignes)</i><br>« Pour ma part, je pense que… Par exemple, … »</div></div>
+<div class="pst"><div class="pn">3</div><div class="pc"><b>Conclusion</b> <i>(2 lignes)</i><br>« Finalement, quels que soient les risques, … »</div></div></div>
+<div class="rt2">Mots utiles · Useful words</div>
+<div class="wds"><span class="wd"><b>oser</b><i>to dare</i></span><span class="wd"><b>se lancer</b><i>to take the plunge</i></span><span class="wd"><b>la sécurité</b><i>security</i></span><span class="wd"><b>le confort</b><i>comfort</i></span><span class="wd"><b>l'échec (m.)</b><i>failure</i></span><span class="wd"><b>la réussite</b><i>success</i></span><span class="wd"><b>regretter</b><i>to regret</i></span><span class="wd"><b>sortir de sa zone de confort</b><i>to step out of one's comfort zone</i></span></div>
+<div class="defi"><b>Défi :</b> utilisez <b>quel que soit</b>, <b>comporter un risque</b> et <b>ne pas avoir tort</b>. <i>Challenge: use these three structures.</i></div>
+<textarea id="wtext" rows="12" placeholder="Écrivez votre texte ici…" spellcheck="false"></textarea>
+<div class="wsaved">Votre texte est enregistré automatiquement. <i>Your text is saved automatically.</i> · <span id="wc">0 mot</span></div>
+</div></section>
+
+<div class="printbox"><p>🖨️ Vous voulez garder la leçon sur papier ? Imprimez seulement la partie didactique, sans les exercices. Vous pouvez aussi choisir « Enregistrer en PDF ». <i>Print only the lesson, without the exercises.</i></p><button class="sbtn" type="button" onclick="window.print()">Imprimer la leçon</button></div>
+<section id="revoir"><h2>★ À revoir</h2><p class="rvi">Touchez un point pour remonter à la règle. <i>Tap a point to go back to the rule.</i></p><div id="rvlist"></div></section>
+<section class="send"><h3>Envoyer mes résultats à Irène</h3>
+<p>Votre messagerie s'ouvre avec le message déjà écrit : score, points à revoir et votre texte. <i>Your e-mail app opens with the message already written.</i></p>
+<label for="sname">Votre prénom</label><input id="sname" value="Andrei">
+<button class="sbtn" id="sendbtn" type="button">Envoyer à Irène</button><div class="st" id="sendst"></div>
+<button class="sbtn light" id="reset" type="button">Recommencer les exercices</button></section>
+<details class="credits"><summary>Crédits photos</summary><ul><li>Saint-Cirq-Lapopie - View from castle - 1 · Benjamin Smith · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Saint-Cirq-Lapopie_-_View_from_castle_-_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>US Navy 040616-N-4808C-021 Food shelter employee Ms. Lorie Williams, second from right, instructs volunteers assigned to the amphibious assault ship USS Tarawa (LHA 1) on serving meals · U.S. Navy photo by Photographer’s Mate Airman Rayma Cooley · Public domain · <a href="https://commons.wikimedia.org/wiki/File:US_Navy_040616-N-4808C-021_Food_shelter_employee_Ms._Lorie_Williams,_second_from_right,_instructs_volunteers_assigned_to_the_amphibious_assault_ship_USS_Tarawa_(LHA_1)_on_serving_meals.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Helicopter rescue sancy · User:Fabien1309 · CC BY-SA 2.0 fr · <a href="https://commons.wikimedia.org/wiki/File:Helicopter_rescue_sancy.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>5 Boeing Test pilot · Tiger 240 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:5_Boeing_Test_pilot.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Tightrope walker in Hnaberd (2) · Armineaghayan · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Tightrope_walker_in_Hnaberd_(2).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Wooden hourglass 3 · User:S Sepp · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Wooden_hourglass_3.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Roville-aux-Chênes, chemin forestier 01 · Coyau · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Roville-aux-Ch%C3%AAnes,_chemin_forestier_01.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Embouteillages Boulevard de Magenta à Paris le 17 juillet 2015 - 1 · Lionel Allorge · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Embouteillages_Boulevard_de_Magenta_%C3%A0_Paris_le_17_juillet_2015_-_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Watchmaker uk · watch-school · CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Watchmaker_uk.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Business professional engages in note-taking during a meeting at a modern office desk · Shixart1985 · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Business_professional_engages_in_note-taking_during_a_meeting_at_a_modern_office_desk.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Visitors of the Louvre under the rain · Tangopaso · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Visitors_of_the_Louvre_under_the_rain.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Boulangerie Bardoulet (Contrevoz) - croissants et pains au chocolat · Benoît Prieur · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Boulangerie_Bardoulet_(Contrevoz)_-_croissants_et_pains_au_chocolat.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Damaged car with tree on top July 2026 wind storm damage · Wil540 art · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Damaged_car_with_tree_on_top_July_2026_wind_storm_damage.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Businessman on stairs (Unsplash) · Joshua Ness theexplorerdad · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Businessman_on_stairs_(Unsplash).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Two women in conversation on High Street by Holyoke City Hall (1941) · John Collier · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Two_women_in_conversation_on_High_Street_by_Holyoke_City_Hall_(1941).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li></ul></details>
+</main>
+<footer class="sign"><img src="../marque/signature-irene.png" alt="Le français avec Irène"></footer>
+<script id="data" type="application/json">{"ex": {"ex1": [{"id": "a1", "b": "Arrête de ", "a": " ! On a presque fini, et il ne pleut plus.", "ans": ["râler"], "rule": "v-raler", "en": "Stop moaning! We've almost finished, and it's stopped raining.", "full": "Arrête de râler ! On a presque fini, et il ne pleut plus.", "au": "0409f7bbc2"}, {"id": "a2", "b": "La grêle a causé d'importants ", "a": " dans les vignes de Bourgogne.", "ans": ["dégâts"], "rule": "v-degats", "en": "The hail caused serious damage in the Burgundy vineyards.", "full": "La grêle a causé d'importants dégâts dans les vignes de Bourgogne.", "au": "d7580710fc"}, {"id": "a3", "b": "Après une semaine en réanimation, le patient est enfin sorti d'", "a": ".", "ans": ["affaire"], "rule": "v-sortir", "en": "After a week in intensive care, the patient is finally out of danger.", "full": "Après une semaine en réanimation, le patient est enfin sorti d'affaire.", "au": "4124956c86"}, {"id": "a4", "b": "Avant le déménagement, elle a ", "a": " emballé les verres en cristal.", "ans": ["soigneusement"], "rule": "v-soin", "en": "Before the move, she carefully wrapped the crystal glasses.", "full": "Avant le déménagement, elle a soigneusement emballé les verres en cristal.", "au": "0002c6b1c0"}, {"id": "a5", "b": "Nous ne sommes pas encore en ", "a": " de vous donner une réponse définitive.", "ans": ["mesure"], "rule": "v-mesure", "en": "We are not yet in a position to give you a final answer.", "full": "Nous ne sommes pas encore en mesure de vous donner une réponse définitive.", "au": "66826ddd2c"}, {"id": "a6", "b": "Paul suit une formation en gestion pour ", "a": " sa carrière.", "ans": ["faire évoluer"], "rule": "v-fevoluer", "en": "Paul is taking a management course to advance his career.", "full": "Paul suit une formation en gestion pour faire évoluer sa carrière.", "au": "51957114eb"}, {"id": "a7", "b": "Investir toutes ses économies dans une seule entreprise ", "a": " un risque important.", "ans": ["comporte"], "rule": "v-risque", "en": "Investing all your savings in a single company involves a serious risk.", "full": "Investir toutes ses économies dans une seule entreprise comporte un risque important.", "au": "19dcf055b0"}, {"id": "a8", "b": "Personne ne voulait présenter le projet devant la direction, alors Claire s'est ", "a": ".", "ans": ["dévouée"], "rule": "v-devouer", "en": "Nobody wanted to present the project to the management, so Claire volunteered.", "full": "Personne ne voulait présenter le projet devant la direction, alors Claire s'est dévouée.", "au": "003b1287a9"}, {"id": "a9", "b": "Dans ce cabinet d'avocats, les jeunes juristes peuvent ", "a": " très vite.", "ans": ["évoluer"], "rule": "v-evoluer", "en": "In this law firm, young lawyers can move up very quickly.", "full": "Dans ce cabinet d'avocats, les jeunes juristes peuvent évoluer très vite.", "au": "69adc48749"}], "ex2": [{"id": "b1", "who": "Thomas", "b": "« ", "a": " les risques, je veux essayer ! »", "hint": "quel que + être · les risques", "ans": ["Quels que soient"], "rule": "g-quel", "en": "Whatever the risks, I want to try!", "full": "« Quels que soient les risques, je veux essayer ! »", "au": "c084bdb18a"}, {"id": "b2", "who": "Léa", "b": "« Tu ", "a": " : il y a de plus en plus de cyclistes en ville. »", "hint": "ne pas avoir tort · présent", "ans": ["n'as pas tort"], "rule": "g-tort", "en": "You have a point: there are more and more cyclists in town.", "full": "« Tu n'as pas tort : il y a de plus en plus de cyclistes en ville. »", "au": "608d2305b6"}, {"id": "b3", "who": "Léa", "b": "« Mais des clients prêts à payer trois mille euros, est-ce qu'il ", "a": " assez ? »", "hint": "il y a + en · présent", "ans": ["y en a"], "rule": "g-en", "en": "But customers ready to pay three thousand euros, are there enough of them?", "full": "« Mais des clients prêts à payer trois mille euros, est-ce qu'il y en a assez ? »", "au": "67c0059a2c"}, {"id": "b4", "who": "Thomas", "b": "« Aujourd'hui, peut-être pas. Mais dans cinq ans, il ", "a": " beaucoup plus ! »", "hint": "il y a + en · futur", "ans": ["y en aura"], "rule": "g-en-temps", "en": "Today, maybe not. But in five years, there will be many more of them!", "full": "« Aujourd'hui, peut-être pas. Mais dans cinq ans, il y en aura beaucoup plus ! »", "au": "66c16e4464"}, {"id": "b5", "who": "Léa", "b": "« D'accord. Mais d'ici à ce que ton entreprise ", "a": " rentable, nous vivrons avec mon seul salaire. »", "hint": "être", "ans": ["soit"], "rule": "g-dici", "en": "All right. But until your company is profitable, we'll live on my salary alone.", "full": "« D'accord. Mais d'ici à ce que ton entreprise soit rentable, nous vivrons avec mon seul salaire. »", "au": "f9fe5f5ab1"}, {"id": "b6", "who": "Léa", "b": "« Et d'ici à ce que nous ", "a": " repartir en vacances, il faudra être patients. »", "hint": "pouvoir", "ans": ["puissions"], "rule": "g-dici", "en": "And until we can go on holiday again, we'll have to be patient.", "full": "« Et d'ici à ce que nous puissions repartir en vacances, il faudra être patients. »", "au": "f06959f309"}, {"id": "b7", "who": "Léa", "b": "« Mais ", "a": " ta décision, je serai à tes côtés. »", "hint": "quel que + être · ta décision", "ans": ["quelle que soit"], "rule": "g-quel", "en": "But whatever your decision, I'll be by your side.", "full": "« Mais quelle que soit ta décision, je serai à tes côtés. »", "au": "dfc72e4819"}, {"id": "b8", "who": "", "b": "Au début, des commandes, il ", "a": " beaucoup : Thomas travaillait seul, nuit et jour.", "hint": "il y a + en · imparfait · négatif", "ans": ["n'y en avait pas"], "rule": "g-en-temps", "en": "At first, there weren't many orders: Thomas worked alone, night and day.", "full": "Au début, des commandes, il n'y en avait pas beaucoup : Thomas travaillait seul, nuit et jour.", "au": "c95233090d"}, {"id": "b9", "who": "", "b": "Puis l'entreprise ", "a": " très vite : aujourd'hui, elle compte quinze salariés.", "hint": "évoluer · passé composé", "ans": ["a évolué"], "rule": "v-evoluer", "en": "Then the company developed very fast: today it has fifteen employees.", "full": "Puis l'entreprise a évolué très vite : aujourd'hui, elle compte quinze salariés.", "au": "9337752ed1"}, {"id": "b10", "who": "", "b": "L'hiver dernier, une inondation a fait des dégâts dans l'atelier, mais toute l'équipe ", "a": " pour tout réparer en une semaine.", "hint": "se dévouer · passé composé", "ans": ["s'est dévouée"], "rule": "v-devouer", "en": "Last winter, a flood caused damage in the workshop, but the whole team gave their all to repair everything in a week.", "full": "L'hiver dernier, une inondation a fait des dégâts dans l'atelier, mais toute l'équipe s'est dévouée pour tout réparer en une semaine.", "au": "dd01a25ee6"}, {"id": "b11", "who": "", "b": "Des regrets ? Thomas sourit : « Il ", "a": " aucun ! »", "hint": "il y a + en · présent · négatif (ne… aucun)", "ans": ["n'y en a"], "rule": "g-en-neg", "en": "Any regrets? Thomas smiles: 'There aren't any!'", "full": "Des regrets ? Thomas sourit : « Il n'y en a aucun ! »", "au": "c8f4038592"}]}, "titles": {"v-devouer": "se dévouer", "v-sortir": "être sorti d'affaire", "v-degats": "les dégâts", "v-raler": "râler", "v-soin": "soigneusement", "v-evoluer": "évoluer", "v-fevoluer": "faire évoluer sa carrière", "v-mesure": "être en mesure de", "v-risque": "comporter un risque", "g-quel": "Quel que soit…", "g-tort": "Ne pas avoir tort", "g-dici": "D'ici à ce que + subjonctif", "g-en": "Il y en a : qu'est-ce que « en » ?", "g-en-q": "Il y en a + quantité", "g-en-neg": "L'ordre des mots : il n'y en a pas", "g-en-temps": "Il y en a à tous les temps"}}</script>
+<script>(function(){
+var KEY="andrei-6-decembre-v1";
+var D=JSON.parse(document.getElementById("data").textContent);
+var S={items:{},w:""};try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.items)S=o;}}catch(e){}
+if(!S.items)S.items={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(s,r){return(r||document).querySelector(s);}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+/* audio */
+var cur=null,cb=null;
+function play(b){if(cur){cur.pause();if(cb)cb.classList.remove("playing");if(cb===b){cur=null;cb=null;return;}}
+ cur=new Audio("audio/"+b.dataset.a+".mp3");cb=b;b.classList.add("playing");
+ cur.onended=cur.onerror=function(){b.classList.remove("playing");cur=null;cb=null;};cur.play().catch(function(){b.classList.remove("playing");});}
+document.addEventListener("click",function(ev){
+ var p=ev.target.closest(".pb");if(p){ev.stopPropagation();play(p);return;}
+ var b=ev.target.closest(".itb");if(b){ev.stopPropagation();b.closest(".line").classList.toggle("open");return;}
+},true);
+$("#itall").onclick=function(){document.body.classList.toggle("it-all");};
+$$(".fcard").forEach(function(c){c.onclick=function(){c.classList.toggle("flipped");};
+ c.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();c.classList.toggle("flipped");}};});
+/* score */
+var REG={},ORDER=[];
+function score(){var n=0;ORDER.forEach(function(id){var x=S.items[id];if(x&&x.ok&&!x.wrong)n++;});return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=ORDER.length;
+ if(bump){var b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ for(var i=0;i<7;i++){var s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  var a=Math.PI*2*i/7+Math.random()*.4,d=34+Math.random()*30;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  document.body.appendChild(s);setTimeout(function(z){z.remove();}.bind(null,s),1100);}}
+/* accents */
+var ACC=["é","è","ê","à","â","ç","ù","û","î","ô","œ","ë","ï","É","À"];
+function accBar(inp){var d=document.createElement("div");d.className="acc";
+ ACC.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("mousedown",function(e){e.preventDefault();});
+  b.onclick=function(){if(inp.disabled)return;var s=inp.selectionStart==null?inp.value.length:inp.selectionStart,en=inp.selectionEnd==null?inp.value.length:inp.selectionEnd;
+   inp.value=inp.value.slice(0,s)+c+inp.value.slice(en);inp.focus();try{inp.setSelectionRange(s+1,s+1);}catch(e){}};d.appendChild(b);});return d;}
+function norm(s){return s.toLowerCase().replace(/[’`´]/g,"'").replace(/\s*'\s*/g,"'").replace(/\s+/g," ").trim().replace(/[.!?…,;:]+$/,"").trim();}
+function noacc(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"");}
+/* items */
+function build(list,box,exn,withWho){list.forEach(function(q,i){
+ REG[q.id]={rule:q.rule,ans:q.ans[0],full:q.full,ex:exn,num:i+1};ORDER.push(q.id);
+ var el=document.createElement("div");el.className="item";el.id=q.id;
+ el.innerHTML='<div class="iq"><span class="n">'+(i+1)+'</span><div class="qq">'+(withWho&&q.who?'<span class="who2">'+esc(q.who)+'</span>':'')+esc(q.b)+'<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse">'+esc(q.a)+(q.hint?' <span class="hint">'+esc(q.hint)+'</span>':'')+'</div></div>'+
+  '<div class="ctr"></div><div class="fb"><div class="line ok"><div class="fr"><div class="txt">'+esc(q.full)+'</div><span class="btns"><button class="pb" data-a="'+q.au+'" aria-label="Écouter">🔊</button><button class="itb">EN</button></span></div><div class="it">'+esc(q.en)+'</div></div></div>';
+ box.appendChild(el);
+ var inp=$("input",el),ctr=$(".ctr",el);ctr.appendChild(accBar(inp));
+ var chk=document.createElement("button");chk.className="chk";chk.type="button";chk.textContent="Vérifier";ctr.appendChild(chk);
+ var sol=document.createElement("button");sol.className="sol";sol.type="button";sol.textContent="Voir la réponse";ctr.appendChild(sol);
+ function x(){return S.items[q.id]||(S.items[q.id]={});}
+ function msg(ok,t){var o=$(".res",el);if(o)o.remove();var r=document.createElement("div");r.className="res "+(ok?"ok":"ko");r.textContent=t;el.insertBefore(r,$(".fb",el));}
+ function finish(val,ok){inp.value=val;inp.disabled=true;chk.disabled=true;inp.classList.remove("koin");inp.classList.add(ok?"okin":"koin");el.classList.add("done");}
+ function check(){var v=inp.value;if(!v.trim()||inp.disabled)return;var it=x();
+  var ok=q.ans.some(function(a){return norm(a)===norm(v);});
+  if(ok){it.ok=true;save();finish(v,true);msg(true,it.wrong?"✓ C'est juste maintenant. · Now it's right.":"★ Juste ! · Correct!");if(!it.wrong)stars(inp);upd(!it.wrong);
+   var pb=$(".fb .pb",el);if(pb)setTimeout(function(){play(pb);},250);return;}
+  var acc=q.ans.some(function(a){return noacc(norm(a))===noacc(norm(v));});
+  it.wrong=true;it.g=it.g||[];if(it.g.indexOf(v.trim())<0&&it.g.length<6)it.g.push(v.trim());save();
+  el.classList.add("tried");inp.classList.add("koin");inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");
+  msg(false,acc?"✕ Presque ! Vérifiez les accents. · Almost! Check the accents.":"✕ Ce n'est pas ça. Réessayez ! · Not quite. Try again!");upd();}
+ chk.onclick=check;inp.onkeydown=function(e){if(e.key==="Enter")check();};inp.oninput=function(){inp.classList.remove("koin");};
+ sol.onclick=function(){var it=x();it.shown=true;it.wrong=true;save();finish(q.ans[0],false);inp.classList.remove("koin");msg(false,"La réponse : "+q.ans[0]);upd();};
+ var it0=S.items[q.id];
+ if(it0){if(it0.ok){finish(q.ans[0],true);msg(true,it0.wrong?"✓ Trouvé après une erreur. · Found after a mistake.":"★ Juste ! · Correct!");}
+  else if(it0.shown){finish(q.ans[0],false);inp.classList.remove("koin");msg(false,"La réponse : "+q.ans[0]);}
+  else if(it0.wrong){el.classList.add("tried");if(it0.g&&it0.g.length)inp.value=it0.g[it0.g.length-1];inp.classList.add("koin");}}
+});}
+build(D.ex.ex1,$("#ex1list"),1,false);
+build(D.ex.ex2,$("#ex2list"),2,true);
+/* à revoir */
+function wrong(){return ORDER.filter(function(id){var x=S.items[id];return x&&(x.wrong||x.shown);});}
+function renderRev(){var L=$("#rvlist"),w=wrong();
+ if(!w.length){L.innerHTML='<p class="rvnone">Rien à revoir pour l\'instant. · Nothing to review for now.</p>';return;}
+ L.innerHTML=w.map(function(id){var r=REG[id];return '<a class="rv" href="#'+r.rule+'" data-r="'+r.rule+'">Exercice '+r.ex+', n° '+r.num+' · <b>'+esc(r.full)+'</b><br><small>↑ Revoir : '+esc(D.titles[r.rule]||r.rule)+'</small></a>';}).join("");
+ $$("a",L).forEach(function(a){a.onclick=function(e){e.preventDefault();var t=document.getElementById(a.dataset.r);if(!t)return;
+  if(t.classList.contains("fcard"))t.classList.add("flipped");t.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(function(){t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");},350);};});}
+/* production */
+var wt=$("#wtext");function wc(){var n=(wt.value.trim().match(/\S+/g)||[]).length;$("#wc").textContent=n+(n>1?" mots":" mot");}
+wt.value=S.w||"";wc();wt.oninput=function(){S.w=wt.value;save();wc();};
+(function(){var h=wt.parentNode,bar=accBar(wt);bar.style.margin="4px 0";h.insertBefore(bar,wt.nextSibling);})();
+/* envoi */
+(function(){var b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Vous pouvez les renvoyer si vous avez continué.";}
+ b.onclick=function(){var name=(nm.value||"").trim()||"Andrei",tot=ORDER.length,done=ORDER.filter(function(id){var x=S.items[id];return x&&(x.ok||x.wrong||x.shown);}).length;
+  var lines=wrong().map(function(id){var r=REG[id],x=S.items[id];var g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse écrite)";
+   return "• Exercice "+r.ex+", n° "+r.num+" : "+r.full+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.ans+(x.shown?"\n   (solution affichée)":"")+"\n   → Règle : "+(D.titles[r.rule]||r.rule);});
+  var prod=(wt.value||"").trim(),nw=prod?(prod.match(/\S+/g)||[]).length:0;
+  var body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : Vocabulaire, expressions et grammaire · 6 décembre 2026\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir")+
+   "\n\n=== RÉFLEXION · Faut-il prendre des risques pour réussir sa vie ? ===\n"+(prod?"("+nw+" mots)\n\n"+prod:"(pas encore écrite)")+"\n\n"+name;
+  var subject="Résultats de "+name+" · 6 décembre";
+  function ok(){st.className="st ok";st.textContent="Votre messagerie s'ouvre avec le message déjà écrit : appuyez sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, collez-le dans un e-mail à irene.francais.facile@gmail.com.";}
+  function fb(){var a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();ok();}
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(ok,fb);else fb();}catch(e){fb();}
+  var d=new Date();S.sentAt=d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(function(){location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};})();
+var rb=$("#reset");rb.onclick=function(){if(!rb.classList.contains("confirm")){rb.classList.add("confirm");rb.textContent="Appuyez encore pour confirmer";setTimeout(function(){rb.classList.remove("confirm");rb.textContent="Recommencer les exercices";},4000);return;}
+ S.items={};save();location.reload();};
+upd();
+})();
+</script>
+</body></html>
