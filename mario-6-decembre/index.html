@@ -376,6 +376,10 @@ textarea{width:100%;min-height:610px;border:2px solid var(--a1l);border-radius:1
 .hyptext .hs .msgfb{display:block;font-family:var(--sans);font-size:13px}
 .hypit{font-style:italic;color:var(--muted);font-size:14px;margin:10px 4px 0}
 @media print{.hyprap,.hyptext,.hypit{display:none}}
+</style><style>
+.card{transition:height .35s ease}
+.face.back{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.face.back>*{flex-shrink:0}
+@media print{.card{height:auto!important}}
 </style></head><body>
 
 <div class="score" id="score"><span>⭐</span><b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
@@ -739,4 +743,14 @@ sender("Mario · 6 décembre · Vignerons, vendanges… et l'impératif","Leçon
 upd();
 })();
 </script>
+<script>(function(){
+function fit(c){const b=c.querySelector(".face.back");if(!b)return;
+ if(!c.dataset.h)c.dataset.h=c.offsetHeight;
+ if(c.classList.contains("flip")){c.style.height="auto";const base=+c.dataset.h;c.style.height=base+"px";
+  const need=b.scrollHeight+4;c.style.height=Math.max(base,need)+"px";}
+ else{c.style.height="";}}
+document.querySelectorAll(".card").forEach(c=>{
+ new MutationObserver(()=>fit(c)).observe(c,{attributes:true,attributeFilter:["class"]});});
+window.addEventListener("resize",()=>document.querySelectorAll(".card").forEach(c=>{c.dataset.h="";c.style.height="";if(c.classList.contains("flip"))fit(c);}));
+})();</script>
 </body></html>
