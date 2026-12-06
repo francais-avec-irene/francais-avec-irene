@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alice · Leçon du 6 décembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--sans:Outfit;--serif:Lora;--ink:#2b2740;--muted:#6c6880;--deep:#352a6e;
+--a1:#8e6cf0;--a1d:#6a48d1;--a1l:#efe9ff;--a2:#e8578f;--a2d:#c23a71;--a2l:#ffe5ef;--a3:#3d9be9;--a3d:#2373bb;--a3l:#e0f0ff;--a4:#21b8a4;--a4d:#138a7a;--a4l:#dcf6f1;
+--line:#e9e4f3;--paper:#fffdfd;--ok:#22a07c;--ko:#e5604a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans),system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;background:linear-gradient(160deg,#efe9ff 0%,#fff4f8 45%,#e3f2ff 100%) fixed}
+.brand{max-width:980px;margin:0 auto;padding:14px 22px 0;display:flex;justify-content:flex-start}
+.brand img{width:92px;height:92px;display:block}
+.paper{max-width:980px;margin:10px auto 40px;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(53,42,110,.16)}
+b.k{color:var(--a2d);font-weight:700}
+.hero{position:relative;height:330px;background-size:cover;background-position:center 40%;display:flex;align-items:flex-end;padding:26px}
+.htag{position:absolute;top:20px;left:22px;background:#fff;color:var(--deep);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.htitle{background:rgba(255,255,255,.94);border-radius:20px;padding:16px 22px;max-width:600px;box-shadow:0 8px 24px rgba(0,0,0,.15);border-left:6px solid var(--a2)}
+.hdate{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--a1d);font-weight:700}
+.hero h1{margin:2px 0 4px;font-size:36px;line-height:1.12;color:var(--deep);font-weight:700}
+.hsub{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.rainbow{height:6px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3),var(--a4),var(--a1))}
+.intro{padding:22px 34px 6px}
+.intro p{margin:0 0 12px}
+.intro .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14.5px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.toc a{text-decoration:none;font-size:13px;padding:6px 13px;border-radius:30px;background:#fff;border:1.5px solid var(--line);color:var(--deep);font-weight:600}
+.toc a.go{background:var(--a2);border-color:var(--a2);color:#fff}
+.sec{margin:26px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(53,42,110,.07)}
+.sechead{position:relative;height:190px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px}
+.lab{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.lab h2{margin:0;font-size:21px;line-height:1.2;color:var(--deep)}
+.lab p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:var(--a1)}
+.c2 .num{background:var(--a3)}
+.secbody{padding:22px 24px 26px}
+.lead{margin:0 0 16px;font-size:16.5px}
+.box{border-radius:18px;padding:16px 18px;margin:0 0 18px;background:#fff;border:2px solid var(--a1l);border-top:8px solid var(--a1)}
+.c1 .box:nth-of-type(2){border-top-color:var(--a2)}.c1 .box:nth-of-type(3){border-top-color:var(--a4)}
+.c2 .box{border-color:var(--a3l);border-top-color:var(--a3)}
+.c2 .box:nth-of-type(2){border-top-color:var(--a1)}.c2 .box:nth-of-type(3){border-top-color:var(--a2)}.c2 .box:nth-of-type(4){border-top-color:var(--a4)}.c2 .box:nth-of-type(5){border-top-color:var(--a2d)}
+.box h3{margin:0 0 10px;font-size:19px;color:var(--deep)}
+.box p{margin:0 0 8px}
+.two,.three,.four{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px}
+.three{grid-template-columns:repeat(3,1fr)}
+.two>div,.three>div{background:#fff;border-radius:14px;padding:12px 14px;border:1.5px solid var(--line)}
+.c1 .two>div:first-child,.c2 .two>div:first-child{background:var(--a1l);border-color:transparent}.c1 .two>div:last-child,.c2 .two>div:last-child{background:var(--a2l);border-color:transparent}
+.cons>div:nth-child(3n+1){background:var(--a1l);border-color:transparent}.cons>div:nth-child(3n+2){background:var(--a2l);border-color:transparent}.cons>div:nth-child(3n){background:var(--a3l);border-color:transparent}
+.two p,.three p{margin:2px 0}
+.two i,.three i{font-family:var(--serif);color:var(--muted);font-size:14px}
+.mini{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--a1d);margin:0 0 4px!important;text-transform:uppercase}
+.four{grid-template-columns:repeat(4,1fr)}
+.four>div{border-radius:14px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.four>div:nth-child(1){background:var(--a1l)}.four>div:nth-child(2){background:var(--a2l)}.four>div:nth-child(3){background:var(--a3l)}.four>div:nth-child(4){background:var(--a4l)}
+.four b{color:var(--deep)}.four i{font-family:var(--serif);color:var(--muted);font-size:14px}
+.tip{background:var(--a4l);border-radius:12px;padding:9px 13px;margin:10px 0 0!important;font-size:14.5px}
+.formula{background:#fff;border:1.5px dashed var(--a1);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+.formula span{display:inline-block;background:var(--a1);color:#fff;border-radius:20px;padding:0 10px;font-weight:700;margin:1px 0}
+.formula span.y{background:var(--a2)}
+.exs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ex{display:flex;gap:10px;align-items:flex-start;background:#fbfaff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.ex p{margin:0}.ex .fr{font-family:var(--serif);font-size:16.5px}.ex .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.ex .it b.k{color:inherit}
+.say{flex:none;border:0;background:var(--a1l);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;transition:transform .15s}
+.say:active,.say.on{transform:scale(1.15);background:var(--a2l)}
+/* exercices */
+.exzone{margin-top:34px;padding:10px 0 30px;background:linear-gradient(180deg,var(--a2l),rgba(255,255,255,0))}
+.exintro{text-align:center;padding:18px 20px 0}
+.exintro h2{margin:0;font-size:30px;color:var(--deep)}
+.exintro p{margin:4px 0 0;color:var(--muted)}
+.exintro .it{font-family:var(--serif);font-style:italic;font-size:14px}
+.exo{margin:24px 26px 0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 18px rgba(53,42,110,.08)}
+.exhead{display:flex;flex-direction:column;color:#fff}
+.exph{height:150px;background-size:cover;background-position:center 35%}
+.ext{display:flex;gap:14px;align-items:center;padding:14px 20px;background:linear-gradient(120deg,var(--a2d),var(--a2))}
+.x2 .ext{background:linear-gradient(120deg,var(--a3d),var(--a3))}.x5 .ext{background:linear-gradient(120deg,var(--deep),var(--a1))}.x6 .ext{background:linear-gradient(120deg,var(--a4d),var(--a4))}
+.exn{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:24px;font-weight:700}
+.ety{margin:0;font-size:11.5px;letter-spacing:.16em;opacity:.92;text-transform:uppercase}
+.exhead h3{margin:0;font-size:18px;line-height:1.3}
+.eit{margin:0;font-family:var(--serif);font-style:italic;opacity:.94;font-size:14px}
+.exbody{padding:18px 20px 22px}
+/* téléphone SMS */
+.phone{max-width:400px;margin:0 auto;background:#2b2148;border-radius:40px;padding:12px;box-shadow:0 18px 36px rgba(53,42,110,.35)}
+.phone:before{content:"";display:block;width:90px;height:20px;background:#1a1330;border-radius:0 0 14px 14px;margin:-12px auto 0}
+.scr{background:linear-gradient(#f3efff,#fff3f8 55%,#eef6ff);border-radius:30px;min-height:440px;max-height:580px;overflow-y:auto;padding:0 10px 12px;display:flex;flex-direction:column;scroll-behavior:smooth}
+.phead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:9px;padding:10px 4px;background:rgba(243,239,255,.96);border-bottom:1px solid #e2dcf5;margin-bottom:8px}
+.ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a2),var(--a1));color:#fff;display:grid;place-items:center;font-weight:800}
+.pname{font-weight:700;font-size:15px}.pstat{font-size:12px;color:var(--ok)}
+.msgs{display:flex;flex-direction:column}
+.msg{max-width:86%;margin:5px 0;padding:8px 12px;border-radius:18px;font-size:16px;line-height:1.4;animation:msgin .4s cubic-bezier(.3,1.4,.6,1)}
+@keyframes msgin{from{opacity:0;transform:translateY(12px) scale(.9)}}
+.msg.c{background:#fff;border-bottom-left-radius:5px;align-self:flex-start;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.msg.a{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.msg .slot{display:inline-block;min-width:44px;border-bottom:3px dotted currentColor;text-align:center;font-weight:800}
+.msg .slot.pending{animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.35}}
+.msg .slot.ok{border:0;color:var(--ok);background:#e3f7f0;border-radius:6px;padding:0 4px}
+.msg .slot.ko{border:0;color:#fff;background:var(--ko);border-radius:6px;padding:0 4px}
+.msg.a .slot.ok{color:#fff;background:rgba(255,255,255,.3)}
+.msg .mrow{display:flex;gap:5px;margin-top:5px;align-items:center}
+.msg .say{width:26px;height:26px;font-size:11.5px}
+.itb{border:0;border-radius:20px;height:26px;padding:0 9px;font:700 11px var(--sans);cursor:pointer;background:var(--a1l);color:var(--a1d)}
+.msg.a .say,.msg.a .itb{background:rgba(255,255,255,.3);color:#fff}
+.msg .it{display:none;font-family:var(--serif);font-style:italic;font-size:13.5px;margin-top:4px;opacity:.85}
+.msg .it.on{display:block}
+.msg .time{font-size:10.5px;opacity:.6;margin-left:auto}
+.typing{align-self:flex-start;background:#fff;border-radius:18px;padding:11px 14px;display:flex;gap:4px;margin:5px 0}
+.typing.me{align-self:flex-end;background:#e7defd}
+.typing i{width:7px;height:7px;border-radius:50%;background:#b7a5f2;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{30%{transform:translateY(-5px)}}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px;min-height:44px}
+.chip{border:2px solid var(--a2);background:#fff;color:var(--a2d);border-radius:999px;padding:6px 18px;font:700 16px var(--sans);cursor:pointer;animation:msgin .3s}
+.chip.ok{background:var(--ok);border-color:var(--ok);color:#fff}.chip.ko{background:var(--ko);border-color:var(--ko);color:#fff}
+.chathint{text-align:center;font-size:13.5px;color:var(--muted);min-height:20px}
+.chatend{text-align:center;font-weight:700;color:var(--a2d);margin-top:6px}
+/* texte à trous */
+.story{background:#fffdf8;border:1.5px solid var(--line);border-radius:18px;padding:6px 18px 10px}
+.story h4{margin:12px 0 2px;font-size:19px;color:var(--deep);text-align:center}
+.story .by{margin:0 0 6px;text-align:center;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px}
+.para{font-family:var(--serif);font-size:17px;line-height:2.15;padding:10px 0;border-bottom:1px dashed var(--line)}
+.para:last-child{border-bottom:0}
+.blank{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;line-height:1.2}
+.blank input{font:600 15.5px var(--sans);border:2px solid var(--a3l);border-radius:10px;padding:2px 7px;width:150px;background:#fff;color:var(--deep)}
+.blank input:focus{outline:none;border-color:var(--a3)}
+.blank button{border:0;background:var(--a3);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700}
+.blank.bad input{border-color:var(--ko);background:#fde8e3}
+.inf{font-family:var(--sans);font-size:13px;color:var(--a3d);font-weight:600;background:var(--a3l);border-radius:8px;padding:1px 7px;margin-left:3px;white-space:nowrap}
+.filled{font-family:var(--sans);color:#13704f;font-weight:700;background:#e3f7f0;border-radius:6px;padding:1px 6px}
+.filled.was{background:#fff0d9;color:#9a5b00}
+.pfb{display:block;font-family:var(--sans);font-size:13px;line-height:1.4;color:#b4442b;min-height:0}
+.pfb .sol{border:0;background:none;color:var(--a1d);font-size:13px;text-decoration:underline;cursor:pointer;padding:0}
+.pbar{display:flex;gap:6px;align-items:center;margin-top:4px;line-height:1.4}
+.pit{display:none;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:6px}
+.pit.on{display:block}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px;line-height:1}
+.acc button{border:1.5px solid var(--line);background:#fff;border-radius:8px;min-width:30px;height:30px;font:600 15px var(--sans);color:var(--deep);cursor:pointer}
+.acc button:active{background:var(--a1l)}
+/* production */
+.sujet{background:var(--a1l);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.sujet p{margin:0 0 6px}.sujet .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.ph4{margin:16px 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--a1d)}
+.wcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wcards>div{border:1.5px solid var(--line);border-top:4px solid var(--a2);border-radius:12px;padding:7px 10px;background:#fff;display:flex;flex-direction:column}
+.wcards>div:nth-child(3n+2){border-top-color:var(--a3)}.wcards>div:nth-child(3n){border-top-color:var(--a4)}
+.wcards b{font-size:15px}.wcards i{font-family:var(--serif);color:var(--muted);font-size:13.5px}
+.prompt{background:var(--a3l);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.prompt ul{margin:0;padding-left:20px}.prompt li{margin:5px 0;font-size:15px}.prompt i{font-family:var(--serif);color:var(--muted);display:block;font-size:14px}
+.plan{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.plan>div{display:flex;gap:10px;align-items:flex-start;background:#faf8ff;border-radius:14px;padding:10px 12px}
+.plan p{margin:0;font-size:15px}.plan i{font-family:var(--serif);color:var(--muted)}
+.pn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips span{background:var(--a2l);border-radius:20px;padding:4px 11px;font-size:13.5px;color:var(--deep)}
+.defi{border:2px dashed var(--a2);border-radius:14px;padding:9px 13px;background:#fff7fa;font-size:15px;margin:0 0 14px}
+textarea{width:100%;min-height:620px;border:2px solid var(--a1l);border-radius:16px;font:16px/30px var(--serif);color:var(--ink);padding:8px 14px;background:#fff repeating-linear-gradient(#fff 0 29px,var(--a1l) 29px 30px);background-attachment:local;resize:vertical}
+.prodbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+#wc{font-size:13px;color:var(--muted)}
+.btn{border:0;background:linear-gradient(120deg,var(--deep),var(--a1));color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:30px;cursor:pointer;box-shadow:0 6px 14px rgba(53,42,110,.25)}
+.btn.ghost{background:#fff;color:var(--muted);border:1.5px solid #ddd;box-shadow:none;font-weight:500;font-size:14px;margin-top:14px}
+.copyhelp{display:none;color:#13704f;font-size:14px;margin:8px 0 0}.copyhelp.on{display:block}
+.printbox{margin:28px 26px 0;padding:16px 18px;border-radius:18px;background:#fff;border:2px dashed var(--a1);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.printbox p{margin:0;font-size:14.5px;color:var(--muted);flex:1 1 220px}
+.send{margin-top:18px;padding:16px;border-radius:16px;background:var(--a1l);border:1.5px solid var(--line)}
+.send h4{margin:0 0 4px;color:var(--deep);font-size:17px}
+.send p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.send label{display:block;font-size:14px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.send input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+.send .btn{width:100%}
+.send .st{margin:10px 0 0;font-size:14px;font-weight:700;color:#13704f}
+#revlist a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--a4l);border:1.5px solid var(--a4);border-radius:14px;padding:9px 12px;margin-bottom:8px}
+#revlist a b{color:var(--a1d)}
+#revlist a span.ar{margin-left:auto;color:var(--a1d);font-weight:700}
+#revlist .ok{color:var(--muted);font-style:italic}
+.score{position:fixed;top:12px;right:12px;z-index:50;background:rgba(255,255,255,.97);border-radius:30px;padding:6px 14px;box-shadow:0 6px 18px rgba(53,42,110,.22);display:flex;align-items:center;gap:6px;font-weight:700;color:var(--deep)}
+.score b{font-size:19px}.score small{color:var(--muted)}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.star{position:fixed;pointer-events:none;z-index:60;font-size:18px;color:#f5b82e;animation:fly 1s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg)}}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.flash{animation:flash 1.6s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 5px var(--a2)}100%{box-shadow:none}}
+.credits{font-size:11.5px;color:var(--muted);padding:8px 26px}.credits summary{cursor:pointer}.credits ul{padding-left:18px;margin:6px 0}.credits a{color:var(--muted)}
+.fai-sign{text-align:center;padding:26px 16px 30px}.fai-sign img{width:100%;max-width:300px;height:auto;display:inline-block}
+@media (max-width:680px){
+ .paper{margin:6px 0 0;border-radius:0}
+ .brand{padding:10px 12px 0}.brand img{width:70px;height:70px}
+ .hero{height:260px;padding:16px}.hero h1{font-size:26px}.hsub{font-size:13px}.htitle{padding:12px 16px}
+ .intro{padding:18px 16px 4px}
+ .sec,.exo,.printbox{margin:18px 10px 0}
+ .secbody{padding:16px 13px 20px}.exbody{padding:14px 12px 18px}
+ .two,.three{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.wcards{grid-template-columns:1fr 1fr}
+ .lab h2{font-size:18px}
+ .story{padding:4px 12px 8px}.para{font-size:16px}
+ .blank input{width:128px}
+ .phone{border-radius:30px;padding:8px}.scr{border-radius:24px}
+}
+@media print{
+ @page{size:A4;margin:11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff!important}
+ .score,.toc,.exzone,.say,.credits,.intro .tip{display:none!important}
+ .brand img{width:70px;height:70px}
+ .paper{box-shadow:none!important;margin:0!important;max-width:none;border-radius:0;background:#fff}
+ .hero{height:180px;padding:14px}.hero h1{font-size:30px}
+ .sec{margin:14px 0 0!important;box-shadow:none;border:1.5px solid var(--line)}
+ .sechead{height:100px;padding:10px}
+ .box{break-inside:auto}.box h3{break-after:avoid}
+ .ex,.two>div,.three>div,.four>div,.formula,.tip{break-inside:avoid}
+ .fai-sign{padding:10px 0 0}.fai-sign img{max-width:220px}
+}
+</style></head>
+<body>
+<div class="score" id="score">⭐ <b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<div class="brand"><img src="../marque/logo-irene.png" alt="Logo"></div>
+<main class="paper">
+<header class="hero" style="background-image:url(img/hero.jpg)"><span class="htag">Verbes · Temps · Écriture</span><div class="htitle"><p class="hdate">6 décembre 2026</p><h1>Choisir le bon temps, construire le bon verbe</h1><p class="hsub">Scegliere il tempo giusto, costruire bene il verbo</p></div></header>
+<div class="rainbow"></div>
+<div class="intro">
+<p>Bonjour Alice ! Ton texte sur l'IA était intéressant et bien argumenté. Aujourd'hui, on travaille les <b>verbes</b> : où placer le pronom, comment les construire et surtout <b>quel temps choisir</b>. Ensuite, place aux exercices : une conversation par SMS, un texte à compléter, et un article à écrire.</p>
+<p class="it">Ciao Alice! Il tuo testo sull'IA era interessante e ben argomentato. Oggi lavoriamo sui verbi: dove mettere il pronome, come costruirli e soprattutto quale tempo scegliere. Poi gli esercizi: una conversazione via SMS, un testo da completare e un articolo da scrivere.</p>
+<nav class="toc"><a href="#s1">Les verbes de ton texte</a><a href="#s2">Quel temps choisir ?</a><a href="#e1" class="go">Exercices ✏️</a></nav>
+</div>
+
+<section class="sec c1" id="s1"><div class="sechead" style="background-image:url(img/s1.jpg)"><div class="lab"><span class="num">01</span><div><h2>Les verbes de ton texte</h2><p>i verbi del tuo testo: dove mettere il pronome, il soggetto, le costruzioni</p></div></div></div>
+<div class="secbody">
+<p class="lead">Ton texte sur l'IA était riche et bien organisé. Voici les trois points de construction à fixer pour écrire encore mieux.</p>
+
+<div class="box gbox" id="r-pron"><h3>Le pronom se place juste avant son verbe</h3>
+<p>En français, le pronom complément (<b>me, te, nous, vous, le, lui, leur, en, y</b>) se met <b>devant le verbe</b>. S'il y a un infinitif, il se met <b>devant l'infinitif</b>, jamais après le verbe conjugué.</p>
+<div class="formula"><span>pronom</span> + verbe conjugué &nbsp;·&nbsp; verbe conjugué + <span class="y">pronom</span> + infinitif</div>
+<div class="two"><div><p class="mini">Un seul verbe</p><p>Ils <b>nous disent</b> que…</p><i>Ci dicono che…</i></div><div><p class="mini">Verbe + infinitif</p><p>Ça <b>peut te convaincre</b>.</p><i>Può convincerti. / Ti può convincere.</i></div></div>
+<div class="exs"><div class="ex"><button class="say" data-say="Beaucoup de professeurs nous disent qu&#x27;on ne devrait pas utiliser l&#x27;IA." aria-label="Écouter">🔊</button><div><p class="fr">Beaucoup de professeurs <b class='k'>nous disent</b> qu'on ne devrait pas utiliser l'IA.</p><p class="it">Molti professori <b class='k'>ci dicono</b> che non dovremmo usare l'IA.</p></div></div><div class="ex"><button class="say" data-say="Une réponse trop gentille peut te convaincre que tu as raison." aria-label="Écouter">🔊</button><div><p class="fr">Une réponse trop gentille <b class='k'>peut te convaincre</b> que tu as raison.</p><p class="it">Una risposta troppo gentile <b class='k'>può convincerti</b> che hai ragione.</p></div></div><div class="ex"><button class="say" data-say="Je vais lui demander son avis." aria-label="Écouter">🔊</button><div><p class="fr">Je vais <b class='k'>lui demander</b> son avis.</p><p class="it"><b class='k'>Le chiederò</b> il suo parere.</p></div></div></div>
+<p class="tip">💡 L'italien a deux places possibles (<i>ti può convincere / può convincerti</i>) ; le français n'en a qu'une : <b>peut te convaincre</b>.</p>
+</div>
+
+<div class="box gbox" id="r-sujet"><h3>Un sujet, un verbe bien accordé</h3>
+<p>À l'écrit, on donne <b>un seul sujet</b> au verbe : <i>De nombreux ados <b>se sentent</b>…</i> Le verbe s'accorde avec ce sujet : avec <b>ils / elles</b>, la terminaison est <b>-ent</b> (elle ne se prononce pas).</p>
+<div class="three"><div><p class="mini">être</p><p>je <b>suis</b> · tu <b>es</b></p><p>il <b>est</b> · ils <b>sont</b></p></div><div><p class="mini">faire</p><p>je <b>fais</b> · tu <b>fais</b></p><p>il <b>fait</b> · ils <b>font</b></p></div><div><p class="mini">se sentir</p><p>je <b>me sens</b> · tu <b>te sens</b></p><p>il <b>se sent</b> · ils <b>se sentent</b></p></div></div>
+<p>Avec <b>être</b> (et <b>se sentir</b>), l'adjectif et le participe <b>s'accordent</b> : je suis <b>une</b> élève · ils se sentent <b>jugés</b> · l'IA est <b>obligée</b> · tu es <b>sûre</b>.</p>
+<div class="exs"><div class="ex"><button class="say" data-say="De nombreux ados se sentent moins jugés quand ils demandent un conseil." aria-label="Écouter">🔊</button><div><p class="fr">De nombreux ados <b class='k'>se sentent</b> moins <b class='k'>jugés</b> quand ils <b class='k'>demandent</b> un conseil.</p><p class="it">Molti ragazzi <b class='k'>si sentono</b> meno <b class='k'>giudicati</b> quando <b class='k'>chiedono</b> un consiglio.</p></div></div><div class="ex"><button class="say" data-say="Quand tu es triste, qu&#x27;est-ce que tu fais ?" aria-label="Écouter">🔊</button><div><p class="fr">Quand tu <b class='k'>es</b> triste, qu'est-ce que tu <b class='k'>fais</b> ?</p><p class="it">Quando <b class='k'>sei</b> triste, che cosa <b class='k'>fai</b>?</p></div></div><div class="ex"><button class="say" data-say="Je suis une élève de troisième." aria-label="Écouter">🔊</button><div><p class="fr">Je <b class='k'>suis une élève</b> de troisième.</p><p class="it"><b class='k'>Sono una studentessa</b> di terza media.</p></div></div></div>
+</div>
+
+<div class="box gbox" id="r-constr"><h3>Les bonnes constructions</h3>
+<p>Certains verbes et certaines expressions ont leur propre construction. Retiens-les comme un bloc.</p>
+<div class="three cons">
+<div><p class="mini">poser une question</p><p>Il te <b>pose</b> des questions.</p><i>fare una domanda</i></div>
+<div><p class="mini">il vaut mieux + infinitif</p><p><b>Il vaut mieux</b> demander à tes parents.</p><i>è meglio…</i></div>
+<div><p class="mini">c'est utile de + infinitif</p><p>C'est utile <b>d'avoir</b> un avis extérieur.</p><i>è utile avere…</i></div>
+<div><p class="mini">être obligé(e) de + infinitif</p><p>Elle est obligée <b>de</b> te répondre.</p><i>è costretta a…</i></div>
+<div><p class="mini">dont = de qui, de quoi</p><p>une amie <b>dont</b> je suis sûre</p><i>un'amica di cui sono sicura (être sûre <b>de</b>)</i></div>
+<div><p class="mini">comprendre / entendre</p><p><b>comprendre</b> la situation</p><i>capire · entendre = sentire</i></div>
+</div>
+<div class="exs"><div class="ex"><button class="say" data-say="Il vaut mieux demander à tes amis ou à tes parents." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Il vaut mieux</b> demander à tes amis ou à tes parents.</p><p class="it"><b class='k'>È meglio</b> chiedere ai tuoi amici o ai tuoi genitori.</p></div></div><div class="ex"><button class="say" data-say="C&#x27;est un ami dont tu es sûre : il ne se moquera pas de toi." aria-label="Écouter">🔊</button><div><p class="fr">C'est un ami <b class='k'>dont</b> tu es sûre : il ne se moquera pas de toi.</p><p class="it">È un amico <b class='k'>di cui</b> sei sicura: non ti prenderà in giro.</p></div></div><div class="ex"><button class="say" data-say="Pour comprendre vraiment la situation, il faut un regard extérieur." aria-label="Écouter">🔊</button><div><p class="fr">Pour <b class='k'>comprendre</b> vraiment la situation, il faut un regard extérieur.</p><p class="it">Per <b class='k'>capire</b> davvero la situazione, ci vuole uno sguardo esterno.</p></div></div></div>
+</div>
+</div></section>
+
+
+<section class="sec c2" id="s2"><div class="sechead" style="background-image:url(img/s2.jpg)"><div class="lab"><span class="num">02</span><div><h2>Quel temps choisir ?</h2><p>quale tempo scegliere: passato, futuro, condizionale, congiuntivo</p></div></div></div>
+<div class="secbody">
+<p class="lead">Dans un texte, on passe d'un temps à l'autre. Chaque temps a son rôle : voici les cinq que tu vas utiliser dans les exercices.</p>
+
+<div class="box gbox" id="r-pc"><h3>Le passé composé : une action terminée</h3>
+<div class="formula"><span>avoir</span> ou <span class="y">être</span> au présent + participe passé</div>
+<p>On utilise <b>être</b> avec les verbes de mouvement (<i>aller, venir, arriver, partir, rester, rentrer…</i>) et avec <b>tous les verbes pronominaux</b>. Avec être, le participe <b>s'accorde avec le sujet</b>.</p>
+<div class="two"><div><p class="mini">avec avoir</p><p>j'<b>ai raté</b> · nous <b>avons perdu</b></p><p>il <b>a dit</b> · j'<b>ai appris</b></p></div><div><p class="mini">avec être (accord)</p><p>nous <b>sommes arrivées</b> (des filles)</p><p>je <b>me suis calmée</b> (Alice)</p></div></div>
+<div class="exs"><div class="ex"><button class="say" data-say="Nous sommes arrivées au gymnase à huit heures." aria-label="Écouter">🔊</button><div><p class="fr">Nous <b class='k'>sommes arrivées</b> au gymnase à huit heures.</p><p class="it"><b class='k'>Siamo arrivate</b> in palestra alle otto.</p></div></div><div class="ex"><button class="say" data-say="J&#x27;ai raté trois services de suite." aria-label="Écouter">🔊</button><div><p class="fr">J'<b class='k'>ai raté</b> trois services de suite.</p><p class="it"><b class='k'>Ho sbagliato</b> tre battute di fila.</p></div></div></div>
+</div>
+
+<div class="box gbox" id="r-imp"><h3>L'imparfait : le décor, l'état, l'habitude</h3>
+<div class="formula">radical de <span>nous</span> au présent + <span class="y">-ais, -ais, -ait, -ions, -iez, -aient</span></div>
+<p>nous <b>fais</b>ons → il <b>faisait</b> · nous <b>pren</b>ons → je <b>prenais</b> · seule exception : <b>être</b> → j'<b>étais</b>.</p>
+<p class="tip">💡 L'imparfait décrit la scène (il faisait chaud, nous étions stressées) ; le passé composé raconte ce qui arrive (nous sommes arrivées).</p>
+<div class="exs"><div class="ex"><button class="say" data-say="Ce matin-là, il faisait très chaud et nous étions stressées." aria-label="Écouter">🔊</button><div><p class="fr">Ce matin-là, il <b class='k'>faisait</b> très chaud et nous <b class='k'>étions</b> stressées.</p><p class="it">Quella mattina <b class='k'>faceva</b> molto caldo ed <b class='k'>eravamo</b> agitate.</p></div></div><div class="ex"><button class="say" data-say="Quand j&#x27;étais petite, je jouais au volley avec mon père." aria-label="Écouter">🔊</button><div><p class="fr">Quand j'<b class='k'>étais</b> petite, je <b class='k'>jouais</b> au volley avec mon père.</p><p class="it">Quando <b class='k'>ero</b> piccola, <b class='k'>giocavo</b> a pallavolo con mio padre.</p></div></div></div>
+</div>
+
+<div class="box gbox" id="r-fut"><h3>Le futur simple, et si + présent → futur</h3>
+<div class="formula">infinitif + <span>-ai, -as, -a, -ons, -ez, -ont</span></div>
+<div class="four"><div><b>être</b><i>je serai</i></div><div><b>faire</b><i>tu feras</i></div><div><b>voir</b><i>ils verront</i></div><div><b>avoir</b><i>j'aurai</i></div></div>
+<p>Après <b>si</b>, on garde le <b>présent</b> ; le futur vient dans l'autre partie de la phrase.</p>
+<div class="formula"><span>si</span> + présent → <span class="y">futur</span> &nbsp;·&nbsp; Si vous <b>restez</b> concentrées, vous <b>gagnerez</b>.</div>
+<div class="exs"><div class="ex"><button class="say" data-say="Tu feras le bon choix, j&#x27;en suis sûre." aria-label="Écouter">🔊</button><div><p class="fr">Tu <b class='k'>feras</b> le bon choix, j'en suis sûre.</p><p class="it"><b class='k'>Farai</b> la scelta giusta, ne sono sicura.</p></div></div><div class="ex"><button class="say" data-say="Si tu leur dis la vérité, ils comprendront." aria-label="Écouter">🔊</button><div><p class="fr">Si tu leur <b class='k'>dis</b> la vérité, ils <b class='k'>comprendront</b>.</p><p class="it">Se dici loro la verità, <b class='k'>capiranno</b>.</p></div></div></div>
+</div>
+
+<div class="box gbox" id="r-cond"><h3>Le conditionnel, et si + imparfait → conditionnel</h3>
+<div class="formula">radical du futur + terminaisons de l'imparfait : <span>-ais, -ais, -ait, -ions, -iez, -aient</span></div>
+<p>je <b>ser</b>ais · tu <b>fer</b>ais · on <b>boir</b>ait · je m'<b>entraîner</b>ais</p>
+<div class="formula"><span>si</span> + imparfait → <span class="y">conditionnel</span></div>
+<p class="tip">💡 Attention : comme en italien on dit « se avessi », en français on dit <b>si j'avais</b>, jamais « si j'aurais ».</p>
+<div class="exs"><div class="ex"><button class="say" data-say="Si j&#x27;avais plus de temps, je m&#x27;entraînerais tous les jours." aria-label="Écouter">🔊</button><div><p class="fr">Si j'<b class='k'>avais</b> plus de temps, je <b class='k'>m'entraînerais</b> tous les jours.</p><p class="it">Se <b class='k'>avessi</b> più tempo, <b class='k'>mi allenerei</b> tutti i giorni.</p></div></div><div class="ex"><button class="say" data-say="Si on supprimait les notes, les élèves seraient moins stressés." aria-label="Écouter">🔊</button><div><p class="fr">Si on <b class='k'>supprimait</b> les notes, les élèves <b class='k'>seraient</b> moins stressés.</p><p class="it">Se si <b class='k'>abolissero</b> i voti, gli studenti <b class='k'>sarebbero</b> meno stressati.</p></div></div></div>
+</div>
+
+<div class="box gbox" id="r-subj"><h3>Le subjonctif après il faut que, avoir peur que</h3>
+<p>Après <b>il faut que</b>, <b>avoir peur que</b>, <b>vouloir que</b>, <b>je ne pense pas que</b>, on met le <b>subjonctif</b>.</p>
+<div class="two"><div><p class="mini">être</p><p>que je <b>sois</b> · que tu <b>sois</b> · qu'il <b>soit</b></p><p>que nous <b>soyons</b> · que vous <b>soyez</b> · qu'ils <b>soient</b></p></div><div><p class="mini">faire · avoir</p><p>que je <b>fasse</b> · que nous <b>fassions</b></p><p>que j'<b>aie</b> · que nous <b>ayons</b></p></div></div>
+<div class="exs"><div class="ex"><button class="say" data-say="Il faut que nous soyons plus solides en défense." aria-label="Écouter">🔊</button><div><p class="fr">Il faut que nous <b class='k'>soyons</b> plus solides en défense.</p><p class="it">Dobbiamo <b class='k'>essere</b> più solide in difesa.</p></div></div><div class="ex"><button class="say" data-say="J&#x27;ai peur qu&#x27;ils soient fâchés." aria-label="Écouter">🔊</button><div><p class="fr">J'ai peur qu'ils <b class='k'>soient</b> fâchés.</p><p class="it">Ho paura che <b class='k'>siano</b> arrabbiati.</p></div></div></div>
+</div>
+</div></section>
+
+<div class="exzone" id="e1"><div class="exintro"><h2>Exercices ✏️</h2><p>Deux exercices et une production écrite. Le score en haut à droite compte tes bonnes réponses du premier coup.</p><p class="it">Due esercizi e una produzione scritta. Il punteggio in alto a destra conta le risposte giuste al primo tentativo.</p></div>
+
+<section class="exo x1" id="ex1s"><div class="exhead"><div class="ext"><span class="exn">1</span><div><p class="ety">SMS · Constructions et temps</p><h3>Chloé a un souci : réponds-lui et complète les messages.</h3><p class="eit">Chloé ha un problema: completa i messaggi scegliendo la forma giusta.</p></div></div></div>
+<div class="exbody"><div class="phone"><div class="scr" id="scr"><div class="phead"><span class="ava">C</span><div><div class="pname">Chloé 🏐</div><div class="pstat" id="pstat">en ligne</div></div></div><div class="msgs" id="msgs"></div></div></div>
+<div class="chips2" id="chips"></div><p class="chathint" id="chathint"></p></div></section>
+
+<section class="exo x2" id="ex2s"><div class="exhead"><div class="exph" style="background-image:url(img/volley.jpg)"></div><div class="ext"><span class="exn">2</span><div><p class="ety">Texte à trous · les temps</p><h3>Conjugue les verbes au bon temps.</h3><p class="eit">Coniuga i verbi tra parentesi al tempo giusto: presente, passé composé, imperfetto, futuro, condizionale o congiuntivo. Poi tocca ✓.</p></div></div></div>
+<div class="exbody"><div class="story"><h4>Mon premier grand tournoi de volley</h4><p class="by">par Lucie, 14 ans · blog de l'équipe des Mouettes</p><div id="gap"></div></div></div></section>
+
+
+<section class="exo x5" id="ex3s"><div class="exhead"><div class="exph" style="background-image:url(img/prod.jpg)"></div><div class="ext"><span class="exn">✍️</span><div><p class="ety">Production écrite · B1-B2</p><h3>Faut-il supprimer les notes à l'école ?</h3><p class="eit">Bisogna abolire i voti a scuola? Non conta nel punteggio: Irène la corregge a parte.</p></div></div></div>
+<div class="exbody">
+<div class="sujet"><p>Dans un collège de Lyon, la direction propose de <b>remplacer les notes sur 20</b> par des appréciations : <i>« acquis », « en cours d'acquisition », « à travailler »</i>. Certains élèves sont ravis, d'autres trouvent l'idée injuste. Le journal du collège demande l'avis des élèves.</p>
+<p class="it">In una scuola media di Lione, la direzione propone di sostituire i voti in ventesimi con dei giudizi: « acquisito », « in via di acquisizione », « da lavorare ». Alcuni studenti sono contenti, altri trovano l'idea ingiusta. Il giornalino della scuola chiede il parere degli studenti.</p>
+<p><b>Écris un article pour le journal du collège (180 à 220 mots) : tu présentes la question, tu donnes les arguments des deux côtés, puis ton avis personnel.</b></p>
+<p class="it">Scrivi un articolo per il giornalino (180-220 parole): presenta la questione, dai gli argomenti delle due parti, poi la tua opinione personale.</p></div>
+
+<h4 class="ph4">Mots utiles</h4>
+<div class="wcards">
+<div><b>une note</b><i>un voto</i></div><div><b>la moyenne</b><i>la media</i></div><div><b>une appréciation</b><i>un giudizio</i></div>
+<div><b>la pression</b><i>la pressione</i></div><div><b>se comparer aux autres</b><i>confrontarsi con gli altri</i></div><div><b>progresser</b><i>fare progressi</i></div>
+<div><b>être motivé(e)</b><i>essere motivato/a</i></div><div><b>décourager</b><i>scoraggiare</i></div><div><b>mériter</b><i>meritare</i></div>
+<div><b>évaluer</b><i>valutare</i></div><div><b>un effort</b><i>uno sforzo</i></div><div><b>l'esprit de compétition</b><i>lo spirito competitivo</i></div>
+</div>
+
+<h4 class="ph4">Pour trouver tes idées</h4>
+<div class="prompt"><ul>
+<li><b>Une note, à quoi ça sert ?</b> <i>savoir où on en est, comparer, récompenser l'effort…</i></li>
+<li><b>Est-ce qu'une mauvaise note t'aide à progresser, ou est-ce qu'elle te décourage ?</b> <i>pense à une note qui t'a motivée ou découragée.</i></li>
+<li><b>Une appréciation, c'est plus clair ou plus flou ?</b> <i>« à travailler » : à travailler comment ? et les parents, ils comprendraient ?</i></li>
+<li><b>Sans notes, est-ce que les élèves travailleraient autant ?</b> <i>la motivation, le stress, la compétition entre élèves…</i></li>
+<li><b>Et si on gardait les notes, mais autrement ?</b> <i>moins de notes, des notes expliquées, le droit de refaire un contrôle…</i></li>
+</ul></div>
+
+<h4 class="ph4">Organise ton texte</h4>
+<div class="plan">
+<div><span class="pn">1</span><p><b>Introduction · 3 lignes</b><br><i>Depuis quelques semaines, une question divise notre collège : faut-il… ? · Pour certains…, pour d'autres…</i></p></div>
+<div><span class="pn">2</span><p><b>Les arguments pour supprimer les notes · 5 lignes</b><br><i>D'abord, … · De plus, … · Si on supprimait les notes, les élèves seraient…</i></p></div>
+<div><span class="pn">3</span><p><b>Les arguments pour garder les notes · 5 lignes</b><br><i>Cependant, … · En effet, une note permet de… · Sans notes, il vaut mieux…</i></p></div>
+<div><span class="pn">4</span><p><b>Ton avis · 4 lignes</b><br><i>Personnellement, je pense que… · Il faut que l'école soit… · À mon avis, l'idéal serait…</i></p></div>
+<div><span class="pn">5</span><p><b>Conclusion · 3 lignes</b><br><i>En conclusion, … · Une chose est sûre : …</i></p></div>
+</div>
+<div class="chips"><span>d'abord</span><span>de plus</span><span>en effet</span><span>cependant</span><span>pourtant</span><span>par contre</span><span>c'est pourquoi</span><span>finalement</span><span>en conclusion</span></div>
+<p class="defi">🎯 <b>Défi</b> · Utilise dans ton article : une phrase avec <b>si + imparfait → conditionnel</b>, une phrase avec <b>il faut que + subjonctif</b>, et <b>il vaut mieux</b> + infinitif.</p>
+<textarea id="prod" placeholder="Faut-il supprimer les notes à l'école ?&#10;&#10;Depuis quelques semaines, …"></textarea>
+<div class="prodbar"><span id="wc">0 mot</span><button id="copy" class="btn" type="button">📋 Copier mon texte</button></div>
+<p class="copyhelp" id="copyhelp">Le texte est copié : tu peux le coller dans un message pour Irène.</p>
+<p class="tip">Ton article est envoyé à Irène avec tes résultats (bouton en bas de la page). Il ne compte pas dans le score.</p>
+</div></section>
+
+
+<div class="printbox"><p>🖨️ Tu veux garder la leçon sur papier ? Imprime seulement la partie didactique, sans les exercices. Tu peux aussi choisir « Enregistrer en PDF ».</p><button class="btn" type="button" onclick="window.print()">Imprimer la leçon</button></div>
+
+<section class="exo x6" id="revoir"><div class="exhead"><div class="ext"><span class="exn">★</span><div><p class="ety">À revoir</p><h3>Les points à relire</h3><p class="eit">Tocca un punto per tornare alla regola.</p></div></div></div><div class="exbody"><div id="revlist"></div>
+<div class="send"><h4>📩 Envoyer mes résultats à Irène</h4><p>Le bouton ouvre ta messagerie avec un e-mail déjà écrit pour Irène : ton score, tes erreurs (ta réponse et la bonne réponse) et ton article. Tu n'as plus qu'à appuyer sur « Envoyer ».</p>
+<label for="sname">Ton prénom</label><input id="sname" type="text" value="Alice" autocomplete="given-name">
+<button class="btn" id="sendbtn" type="button">Envoyer à Irène</button><p class="st" id="sendst" role="status"></p></div>
+<button class="btn ghost" id="reset" type="button">Recommencer les exercices</button></div></section>
+</div>
+</main>
+<div class="paper" style="background:transparent;box-shadow:none;margin-top:0;margin-bottom:0"><details class="credits"><summary>Crédits photos</summary><ul><li>Person writing in a notebook while sitting at a desk · Shixart1985 · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Person_writing_in_a_notebook_while_sitting_at_a_desk.jpg">Wikimedia Commons</a></li><li>Hand holding smartphone with ChatGPT and OpenAI text (52917312010) · Jernej Furman from Slovenia · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Hand_holding_smartphone_with_ChatGPT_and_OpenAI_text_(52917312010).jpg">Wikimedia Commons</a></li><li>Promenade des Anglais (Nice), plage · Uhooep · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Promenade_des_Anglais_(Nice),_plage.jpg">Wikimedia Commons</a></li><li>Women&#x27;s European Volleyball Championship 2015 - Germany vs Serbia · MSchnitzler2000 · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Women%27s_European_Volleyball_Championship_2015_-_Germany_vs_Serbia.jpg">Wikimedia Commons</a></li><li>Students in a high school classroom in North Carolina 02 · Harrison Keely · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Students_in_a_high_school_classroom_in_North_Carolina_02.jpg">Wikimedia Commons</a></li></ul></details></div>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+<script>const DATA={"sms": [{"w": "c", "t": "Coucou Alice ! Tu es là ? J'ai un petit problème… 😕", "it": "Ciao Alice! Ci sei? Ho un piccolo problema…", "full": "Coucou Alice ! Tu es là ? J'ai un petit problème… 😕"}, {"w": "a", "t": "Oui, je suis là ! Dis-moi tout, je ne ___ pas de toi 😊", "o": ["me moquerai", "moquerai", "me moque à"], "ans": "me moquerai", "r": "r-fut", "it": "Sì, ci sono! Dimmi tutto, non ti prenderò in giro.", "full": "Oui, je suis là ! Dis-moi tout, je ne me moquerai pas de toi 😊"}, {"w": "c", "t": "J'ai eu 6 en maths. Mes parents ___ la note ce soir sur l'appli du collège 😱", "o": ["verront", "voyaient", "voient à"], "ans": "verront", "r": "r-fut", "it": "Ho preso 6 in matematica. I miei genitori vedranno il voto stasera sull'app della scuola.", "full": "J'ai eu 6 en maths. Mes parents verront la note ce soir sur l'appli du collège 😱"}, {"w": "a", "t": "Oh non… Et tu as peur qu'ils ___ fâchés ?", "o": ["sont", "soient", "seront"], "ans": "soient", "r": "r-subj", "it": "Oh no… E hai paura che si arrabbino?", "full": "Oh non… Et tu as peur qu'ils soient fâchés ?"}, {"w": "c", "t": "Oui… Pourtant, quand j'___ petite, ils ne regardaient jamais mes notes 😅", "o": ["étais", "ai été", "serai"], "ans": "étais", "r": "r-imp", "it": "Sì… Eppure, quando ero piccola, non guardavano mai i miei voti.", "full": "Oui… Pourtant, quand j'étais petite, ils ne regardaient jamais mes notes 😅"}, {"w": "a", "t": "À mon avis, il ___ leur en parler avant. Comme ça, ils ne seront pas surpris.", "o": ["est meilleur", "vaut mieux", "faut mieux"], "ans": "vaut mieux", "r": "r-constr", "it": "Secondo me, è meglio parlargliene prima. Così non saranno sorpresi.", "full": "À mon avis, il vaut mieux leur en parler avant. Comme ça, ils ne seront pas surpris."}, {"w": "c", "t": "Tu crois ? Et s'ils se fâchent quand même ?", "it": "Dici? E se si arrabbiano lo stesso?", "full": "Tu crois ? Et s'ils se fâchent quand même ?"}, {"w": "a", "t": "Si tu leur ___ la vérité, ils comprendront 😉", "o": ["dis", "diras", "disais"], "ans": "dis", "r": "r-fut", "it": "Se dici loro la verità, capiranno.", "full": "Si tu leur dis la vérité, ils comprendront 😉"}, {"w": "c", "t": "Tu as raison. Tu m'aides en maths samedi ? Mes parents ___ toujours : « Demande à Alice ! » 😂", "o": ["me disent", "disent me", "me dit"], "ans": "me disent", "r": "r-pron", "it": "Hai ragione. Mi aiuti in matematica sabato? I miei mi dicono sempre: « Chiedi ad Alice! »", "full": "Tu as raison. Tu m'aides en maths samedi ? Mes parents me disent toujours : « Demande à Alice ! » 😂"}, {"w": "a", "t": "Bien sûr ! Pose-moi toutes tes questions, je ___ t'expliquer les équations.", "o": ["te peux", "peux", "peut"], "ans": "peux", "r": "r-pron", "it": "Certo! Fammi tutte le domande che vuoi, posso spiegarti le equazioni.", "full": "Bien sûr ! Pose-moi toutes tes questions, je peux t'expliquer les équations."}, {"w": "c", "t": "Merci ! Tu es une amie ___ je suis vraiment sûre 💜", "o": ["que", "qui", "dont"], "ans": "dont", "r": "r-constr", "it": "Grazie! Sei un'amica di cui sono davvero sicura.", "full": "Merci ! Tu es une amie dont je suis vraiment sûre 💜"}, {"w": "a", "t": "Avec plaisir ! Et si on avait le temps, on ___ un chocolat chaud après 😋", "o": ["boira", "boirait", "boive"], "ans": "boirait", "r": "r-cond", "it": "Con piacere! E se avessimo tempo, berremmo una cioccolata calda dopo.", "full": "Avec plaisir ! Et si on avait le temps, on boirait un chocolat chaud après 😋"}, {"w": "c", "t": "Trop bien ! À samedi, alors ! 🏐", "it": "Che bello! A sabato, allora!", "full": "Trop bien ! À samedi, alors ! 🏐"}], "gap": [{"fr": "L'été dernier, notre équipe de volley [[a participé]]{participer}<r-pc> à son premier grand tournoi, à Nice. Ce matin-là, il [[faisait]]{faire}<r-imp> très chaud et nous [[étions]]{être}<r-imp> toutes un peu stressées. Quand nous [[sommes arrivées]]{arriver}<r-pc> au gymnase, notre entraîneuse nous [[a dit]]{dire}<r-pc> : « Si vous [[restez]]{rester}<r-fut> concentrées, vous [[gagnerez]]{gagner}<r-fut> ! »", "it": "L'estate scorsa la nostra squadra di pallavolo ha partecipato al suo primo grande torneo, a Nizza. Quella mattina faceva molto caldo ed eravamo tutte un po' agitate. Quando siamo arrivate in palestra, la nostra allenatrice ci ha detto: « Se restate concentrate, vincerete! »", "plain": "L'été dernier, notre équipe de volley a participé à son premier grand tournoi, à Nice. Ce matin-là, il faisait très chaud et nous étions toutes un peu stressées. Quand nous sommes arrivées au gymnase, notre entraîneuse nous a dit : « Si vous restez concentrées, vous gagnerez ! »"}, {"fr": "Pendant le premier set, j'[[ai raté]]{rater}<r-pc> trois services de suite. Heureusement, mes coéquipières [[sont venues]]{venir}<r-pc> me rassurer, et je [[me suis calmée]]{se calmer}<r-pc>.", "it": "Durante il primo set ho sbagliato tre battute di fila. Per fortuna le mie compagne di squadra sono venute a rassicurarmi, e mi sono calmata.", "plain": "Pendant le premier set, j'ai raté trois services de suite. Heureusement, mes coéquipières sont venues me rassurer, et je me suis calmée."}, {"fr": "Finalement, nous [[avons perdu]]{perdre}<r-pc> en demi-finale, mais j'[[ai appris]]{apprendre}<r-pc> beaucoup de choses. Aujourd'hui, je [[m'entraîne|m'entraine]]{s'entraîner}<r-sujet> deux fois par semaine.", "it": "Alla fine abbiamo perso in semifinale, ma ho imparato molte cose. Oggi mi alleno due volte alla settimana.", "plain": "Finalement, nous avons perdu en demi-finale, mais j'ai appris beaucoup de choses. Aujourd'hui, je m'entraîne deux fois par semaine."}, {"fr": "L'année prochaine, nous [[retournerons]]{retourner}<r-fut> à Nice. Mais d'abord, il faut que nous [[soyons]]{être}<r-subj> plus solides en défense ! Et si j'[[avais]]{avoir}<r-cond> plus de temps, je [[m'entraînerais|m'entrainerais]]{s'entraîner}<r-cond> tous les jours !", "it": "L'anno prossimo torneremo a Nizza. Ma prima dobbiamo essere più solide in difesa! E se avessi più tempo, mi allenerei tutti i giorni!", "plain": "L'année prochaine, nous retournerons à Nice. Mais d'abord, il faut que nous soyons plus solides en défense ! Et si j'avais plus de temps, je m'entraînerais tous les jours !"}]};const AUDIO={"Avec plaisir ! Et si on avait le temps, on boirait un chocolat chaud après": "50fe56b693.mp3", "Beaucoup de professeurs nous disent qu'on ne devrait pas utiliser l'IA.": "b138175ac2.mp3", "Bien sûr ! Pose-moi toutes tes questions, je peux t'expliquer les équations.": "736add6f7e.mp3", "C'est un ami dont tu es sûre : il ne se moquera pas de toi.": "ae7c081681.mp3", "Ce matin-là, il faisait très chaud et nous étions stressées.": "f2d9155f37.mp3", "Coucou Alice ! Tu es là ? J'ai un petit problème…": "b71fce2a2a.mp3", "De nombreux ados se sentent moins jugés quand ils demandent un conseil.": "d9ecd17b27.mp3", "Finalement, nous avons perdu en demi-finale, mais j'ai appris beaucoup de choses. Aujourd'hui, je m'entraîne deux fois par semaine.": "d5c0f72ed2.mp3", "Il faut que nous soyons plus solides en défense.": "0ec28ff914.mp3", "Il vaut mieux demander à tes amis ou à tes parents.": "d55e5f8bc1.mp3", "J'ai eu 6 en maths. Mes parents verront la note ce soir sur l'appli du collège": "ceabd8663a.mp3", "J'ai peur qu'ils soient fâchés.": "9e3790e6b8.mp3", "J'ai raté trois services de suite.": "f504c159a7.mp3", "Je suis une élève de troisième.": "174d47f294.mp3", "Je vais lui demander son avis.": "9da3b2230d.mp3", "L'année prochaine, nous retournerons à Nice. Mais d'abord, il faut que nous soyons plus solides en défense ! Et si j'avais plus de temps, je m'entraînerais tous les jours !": "8d63d84297.mp3", "L'été dernier, notre équipe de volley a participé à son premier grand tournoi, à Nice. Ce matin-là, il faisait très chaud et nous étions toutes un peu stressées. Quand nous sommes arrivées au gymnase, notre entraîneuse nous a dit : « Si vous restez concentrées, vous gagnerez ! »": "26503edb42.mp3", "Merci ! Tu es une amie dont je suis vraiment sûre": "4c39661e87.mp3", "Nous sommes arrivées au gymnase à huit heures.": "e1557a8ed8.mp3", "Oh non… Et tu as peur qu'ils soient fâchés ?": "d19572adb6.mp3", "Oui, je suis là ! Dis-moi tout, je ne me moquerai pas de toi": "510147c018.mp3", "Oui… Pourtant, quand j'étais petite, ils ne regardaient jamais mes notes": "72cd56c827.mp3", "Pendant le premier set, j'ai raté trois services de suite. Heureusement, mes coéquipières sont venues me rassurer, et je me suis calmée.": "195a429a3f.mp3", "Pour comprendre vraiment la situation, il faut un regard extérieur.": "36be4129f8.mp3", "Quand j'étais petite, je jouais au volley avec mon père.": "1468cd2070.mp3", "Quand tu es triste, qu'est-ce que tu fais ?": "940ee7fccd.mp3", "Si j'avais plus de temps, je m'entraînerais tous les jours.": "3a11fdd137.mp3", "Si on supprimait les notes, les élèves seraient moins stressés.": "bfa35c2f9f.mp3", "Si tu leur dis la vérité, ils comprendront": "45ef09aa58.mp3", "Si tu leur dis la vérité, ils comprendront.": "606a6da53a.mp3", "Trop bien ! À samedi, alors !": "08b0471b56.mp3", "Tu as raison. Tu m'aides en maths samedi ? Mes parents me disent toujours : « Demande à Alice ! »": "d94ff55205.mp3", "Tu crois ? Et s'ils se fâchent quand même ?": "1f978ea48d.mp3", "Tu feras le bon choix, j'en suis sûre.": "4ccda45a45.mp3", "Une réponse trop gentille peut te convaincre que tu as raison.": "a53a8fa2f6.mp3", "À mon avis, il vaut mieux leur en parler avant. Comme ça, ils ne seront pas surpris.": "eb16c051a4.mp3"};</script>
+<script>(function(){
+const KEY="alice-6-decembre-v1";
+let S={items:{},prod:""};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<7;i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*45;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+/* voix */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i,/julie/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name)&&/fr-FR/i.test(v.lang));if(v){VOICE=v;return;}}
+ VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+function akey(t){return t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").replace(/\s+/g," ").trim();}
+function speak(t,btn){const f=AUDIO[akey(t)];
+ if(CUR){CUR.pause();}if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t));u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.92;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}
+ speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const t=e.target.closest(".itb");if(t){const p=t.closest(".msg,.para");const x=p&&p.querySelector(".it,.pit");if(x)x.classList.toggle("on");}},true);
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+/* barre d'accents */
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ï","ô","œ","ë","É","À","Ç"];
+function accBar(getEl){const d=document.createElement("div");d.className="acc";
+ ACC.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("mousedown",e=>e.preventDefault());b.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});
+  const ins=()=>{const el=getEl();if(!el||el.disabled)return;const s=el.selectionStart??el.value.length,en=el.selectionEnd??el.value.length;
+   el.value=el.value.slice(0,s)+c+el.value.slice(en);el.focus();try{el.setSelectionRange(s+1,s+1);}catch(e){}el.dispatchEvent(new Event("input"));};
+  b.onclick=ins;b.addEventListener("touchend",e=>{e.preventDefault();ins();});d.appendChild(b);});
+ return d;}
+
+/* ===== Exercice 1 · SMS qui défile ===== */
+(function(){const D=DATA.sms,msgs=$("#msgs"),scr=$("#scr"),chips=$("#chips"),hint=$("#chathint"),pst=$("#pstat");
+ const hh=["17:40","17:41","17:41","17:42","17:43","17:44","17:44","17:45","17:46","17:47","17:48","17:48","17:49"];
+ let n=0;D.forEach((m,i)=>{if(m.ans){n++;m.id="sms"+i;m.num=n;reg(m.id,m.r,"SMS : « "+m.t+" »",m.ans,1,n);}});
+ function down(){setTimeout(()=>{scr.scrollTop=scr.scrollHeight;},30);}
+ function render(m,i){const d=document.createElement("div");d.className="msg "+m.w;const x=m.ans?S.items[m.id]:null;const done=!m.ans||(x&&x.ok);
+  let t=esc(m.t);if(m.ans){t=t.replace("___",done?`<span class="slot ${x.wrong?"ko":"ok"}">${esc(m.ans)}</span>`:'<span class="slot pending">?</span>');}
+  d.innerHTML=`<div class="txt">${t}</div><div class="it">${esc(m.it)}</div><div class="mrow">${done?sayBtn(m.full):""}<button class="itb" type="button">IT</button><span class="time">${hh[i]||""}${m.w==="a"?" ✓✓":""}</span></div>`;
+  msgs.appendChild(d);down();return d;}
+ function fill(d,m,ok){const s=$(".slot",d);s.className="slot "+(ok?"ok":"ko");s.textContent=m.ans;$(".mrow",d).insertAdjacentHTML("afterbegin",sayBtn(m.full));}
+ function typing(m,cb){const t=document.createElement("div");t.className="typing"+(m.w==="a"?" me":"");t.innerHTML="<i></i><i></i><i></i>";msgs.appendChild(t);down();
+  if(m.w==="c")pst.textContent="en train d'écrire…";setTimeout(()=>{t.remove();pst.textContent="en ligne";cb();},m.w==="a"?700:1300);}
+ function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+ function ask(i,d){const m=D[i];hint.textContent=m.w==="a"?"À toi ! Choisis la bonne forme pour ton message. · Tocca a te!":"Complète le message de Chloé. · Completa il messaggio di Chloé.";
+  chips.innerHTML="";let lock=false;
+  shuffle(m.o).forEach(o=>{const c=document.createElement("button");c.className="chip";c.type="button";c.textContent=o;
+   c.onclick=()=>{if(lock)return;lock=true;const ok=o===m.ans;c.classList.add(ok?"ok":"ko");
+    if(ok){good(m.id,c);}else{bad(m.id,c,o);$$(".chip",chips).forEach(z=>{if(z.textContent===m.ans)z.classList.add("ok");});it(m.id).ok=true;save();upd();}
+    fill(d,m,ok);speak(m.full);
+    setTimeout(()=>{chips.innerHTML="";hint.textContent="";next(i+1,true);},ok?1300:2600);};
+   chips.appendChild(c);});}
+ function next(i,anim){if(i>=D.length){hint.innerHTML='<div class="chatend">🎉 Conversation terminée ! Bravo Alice ! · Conversazione finita!</div>';return;}
+  const m=D[i];const show=()=>{const d=render(m,i);if(m.ans)ask(i,d);else setTimeout(()=>next(i+1,true),anim?600:0);};
+  if(anim)typing(m,show);else show();}
+ let k=0;while(k<D.length&&(!D[k].ans||(S.items[D[k].id]&&S.items[D[k].id].ok)))k++;
+ const any=D.some(m=>m.ans&&S.items[m.id]&&S.items[m.id].ok);
+ if(any){for(let i=0;i<k;i++)render(D[i],i);if(k<D.length){if(D[k].ans){const d=render(D[k],k);ask(k,d);}else next(k,false);}else next(D.length);}
+ else{hint.textContent="Chloé est en train d'écrire… · Chloé sta scrivendo…";let started=false;const go=()=>{if(started)return;started=true;hint.textContent="";next(0,true);};
+  if("IntersectionObserver" in window){const ob=new IntersectionObserver(e=>{if(e[0].isIntersecting){ob.disconnect();go();}},{threshold:.35});ob.observe($(".phone"));}else go();}
+})();
+
+/* ===== Exercice 2 · texte à trous ===== */
+(function(){const box=$("#gap");const RX=/\[\[(.+?)\]\]\{(.+?)\}<(.+?)>/g;let n=0;let FOCUS=null;
+ const bar=accBar(()=>FOCUS);
+ DATA.gap.forEach((p,pi)=>{const bl=[];let r;RX.lastIndex=0;while((r=RX.exec(p.fr))){bl.push({ans:r[1].split("|"),inf:r[2],rule:r[3]});}
+  bl.forEach((b,k)=>{n++;b.id="g"+pi+"_"+k;b.num=n;
+   const sent=p.fr.replace(RX,(m,a,inf,ru)=>a.split("|")[0]);
+   let j=0;const lab=p.fr.replace(RX,(m,a,inf)=>(j++===k?"___ ("+inf+")":a.split("|")[0]));
+   const cut=((lab.match(/[^.!?]*___[^.!?]*[.!?]?/)||[lab])[0]).trim();reg(b.id,b.rule,"« "+cut+" »",b.ans[0],2,n);});
+  const d=document.createElement("div");d.className="para";let j=0;
+  const body=esc(p.fr).replace(/\[\[(.+?)\]\]\{(.+?)\}&lt;(.+?)&gt;/g,()=>{const b=bl[j++];const x=S.items[b.id];
+   if(x&&x.ok)return `<span class="filled${x.wrong?" was":""}">${esc(b.ans[0])}</span>`;
+   return `<span class="blank" data-k="${j-1}"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(b.inf)}"><button type="button">✓</button></span><span class="inf">(${esc(b.inf)})</span>`;});
+  d.innerHTML=`<div class="ptxt">${body}</div><span class="pfb"></span><div class="pbar"><button class="itb" type="button">IT</button></div><div class="pit">${esc(p.it)}</div>`;
+  const fb=$(".pfb",d);
+  const finish=()=>{if(!$(".blank",d)&&!$(".say",$(".pbar",d))){$(".pbar",d).insertAdjacentHTML("afterbegin",sayBtn(p.plain));}};
+  $$(".blank",d).forEach(sp=>{const b=bl[+sp.dataset.k],inp=$("input",sp);
+   inp.addEventListener("focus",()=>{FOCUS=inp;sp.parentNode.insertBefore(bar,sp.nextSibling.nextSibling);});
+   const check=()=>{const v=norm(inp.value);if(!v)return;fb.textContent="";
+    if(b.ans.some(a=>norm(a)===v)){const x=it(b.id);const inf=sp.nextElementSibling;if(inf&&inf.classList.contains("inf"))inf.remove();
+     if(bar.parentNode&&FOCUS===inp){bar.remove();FOCUS=null;}
+     const f=document.createElement("span");f.className="filled"+(x.wrong?" was":"");f.textContent=b.ans[0];sp.replaceWith(f);good(b.id,f);finish();
+     const nx=$(".blank input",box);if(nx)nx.focus({preventScroll:true});return;}
+    if(b.ans.some(a=>noacc(norm(a))===noacc(v))){fb.textContent="Presque ! Vérifie les accents. · Quasi! Controlla gli accenti.";return;}
+    sp.classList.add("bad");bad(b.id,sp,inp.value);
+    fb.innerHTML=`Essaie encore… (${esc(b.inf)}) <button class="sol" type="button">voir la réponse</button>`;
+    $(".sol",fb).onclick=()=>{inp.value=b.ans[0];check();};};
+   $("button",sp).onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+   inp.addEventListener("input",()=>sp.classList.remove("bad"));});
+  finish();box.appendChild(d);});
+})();
+
+/* ===== Production ===== */
+(function(){const ta=$("#prod"),wc=$("#wc");ta.value=S.prod||"";
+ ta.parentNode.insertBefore(accBar(()=>ta),ta.nextSibling);
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿœŒ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot");return n;};count();
+ let t;ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(()=>{S.prod=ta.value;save();},200);});
+ const keep=()=>{S.prod=ta.value;save();};window.addEventListener("pagehide",keep);ta.addEventListener("blur",keep);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")keep();});
+ $("#copy").onclick=()=>{keep();const txt="Alice · 6 décembre\nFaut-il supprimer les notes à l'école ?\n\n"+ta.value.trim()+"\n\n("+count()+" mots)";
+  const ok=()=>{const h=$("#copyhelp");h.classList.add("on");setTimeout(()=>h.classList.remove("on"),5000);};
+  const fb=()=>{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();ok();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fb);else fb();};
+})();
+
+/* ===== À revoir, envoi, reset ===== */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);const h=t&&t.querySelector("h3");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b> · ${esc(ruleTitle(r.rule))}</span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.r);if(!t)return;
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+(function(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuie encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ S={items:{},prod:S.prod};save();location.reload();};})();
+(function(){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");
+ if(S.sentAt)st.textContent="Résultats déjà préparés le "+S.sentAt+". Tu peux les renvoyer si tu as refait des exercices.";
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Alice";
+  const lines=ordered().filter(id=>S.items[id]&&S.items[id].wrong).map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse)";
+   return "• Exercice "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+"\n   → Règle : "+ruleTitle(r.rule);});
+  const prod=(($("#prod")&&$("#prod").value)||S.prod||"").trim();const nw=prod?(prod.match(/[\wÀ-ÿœŒ'’-]+/g)||[]).length:0;
+  const body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : 6 décembre · Choisir le bon temps\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir 🎉")+"\n\n=== PRODUCTION ÉCRITE · Faut-il supprimer les notes à l'école ? ===\n"+(prod?("("+nw+" mots)\n\n"+prod):"(pas encore écrite)")+"\n\n"+name;
+  const subject="Résultats de "+name+" · Leçon du 6 décembre";
+  const copied=()=>{st.textContent="Ta messagerie s'ouvre avec le message déjà écrit : appuie sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, colle-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fb=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fb);else fb();}catch(e){fb();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};})();
+upd();
+})();</script>
+</body></html>
