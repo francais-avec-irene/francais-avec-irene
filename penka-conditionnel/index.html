@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le conditionnel (1) · politesse, conseils, désirs et « bien »</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>:root{--sans:Outfit;--disp:Outfit;--serif:Lora;--ink:#262b33;--muted:#68707a;--deep:#163a45;--a1:#1d7f86;--a1d:#145e63;--a1l:#dcf0f0;--a2:#d0644c;--a2d:#a84834;--a2l:#fbe5df;--a3:#5a54a8;--a3d:#413c86;--a3l:#e6e4f6;--a4:#c48a1c;--a4d:#93660f;--a4l:#f8edd2;--line:#dfe6e8;--paper:#fffefc;--bg:linear-gradient(160deg,#e3f1f1 0%,#f6ece6 50%,#e9e7f5 100%)}
+
+.printbox{margin:28px 26px 0;padding:16px 18px;border-radius:18px;background:#fff;border:2px dashed var(--a1);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.printbox p{margin:0;font-size:14.5px;color:var(--muted);flex:1 1 220px}
+@media print{
+ @page{size:A4;margin:10mm 11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html{scroll-behavior:auto}
+ body{background:#fff!important}
+ .brand,.paper,.fai-sign{zoom:.68}
+ .score,.toc,.exzone,.printbox,.say,.play,.turn,.tap,.credits,#carte,.tabs,.daynav,.dayex,.recinfo,.intro .tip,.intro .who3,.hero .credit,.sechead .credit,.dayhead .credit,.ccr,.pcap{display:none!important}
+ .brand{padding:0}.brand img{width:70px;height:70px}
+ .paper{box-shadow:none!important;margin:0!important;max-width:none;border-radius:0;background:#fff}
+ .hero{height:170px;padding:14px}.hero h1{font-size:32px}
+ .intro{padding:10px 8px 0}
+ .sec{margin:14px 0 0!important;box-shadow:none;border:1.5px solid var(--line);border-radius:16px}
+ .sechead,.dayhead{height:90px!important;padding:10px}
+ .dayhead{margin:16px 0 0!important;box-shadow:none!important}
+ .lab{padding:6px 12px 6px 6px}.num,.dnum{width:38px;height:38px}
+ .secbody{padding:12px 12px}
+ .lead{margin:0 0 10px}
+ .box{break-inside:auto;padding:12px 14px;margin:0 0 12px}
+ .box h3,.lab,.dayhead,h2,h3,h4{break-after:avoid}
+ .ex,.card,.step,.two>div,.three>div,.pair,.spell>div,.qq>div,.step,.irr div,.conjt div,.formula,.tip{break-inside:avoid}
+ .exs{gap:5px}.ex{padding:5px 10px;box-shadow:none}
+ .cards{grid-template-columns:1fr 1fr 1fr!important;gap:8px}
+ .card{height:auto!important;perspective:none}
+ .card .inner{transform:none!important;height:auto;display:flex;flex-direction:column}
+ .face{position:relative!important;inset:auto;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none!important}
+ .front{border-radius:12px 12px 0 0;border-bottom:0}.front .ph{height:95px!important;flex:none!important}.fw{display:none!important}
+ .back{transform:none!important;border-radius:0 0 12px 12px;padding:8px!important;gap:4px!important;background:#fff!important;color:var(--ink)!important;border:2px solid var(--a1l);border-top:0}
+ .back .cat{background:var(--a1l)}.back .note{background:var(--a2l)!important;color:var(--ink)}.back .bw{color:var(--deep)}.back .bex{border:1px solid var(--line)}
+ .day{display:block!important;animation:none!important;opacity:1!important}
+ .daybody{margin:0!important;padding:8px 0 0!important}
+ .mood{margin:0 0 4px}
+ .timeline{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;padding-left:0!important;margin-top:6px}
+ .timeline:before,.step:before{display:none}
+ .step{margin:0!important}
+ .when{margin-bottom:3px}
+ .pcard{height:auto!important;perspective:none}
+ .pcard .inner{transform:none!important;height:auto}
+ .pf{position:relative!important;height:105px!important;inset:auto;box-shadow:none!important;border-radius:12px 12px 0 0}
+ .pf .cap{padding:20px 12px 8px}.pf h3{font-size:18px}.pf p{display:none}
+ .pb{position:relative!important;inset:auto;transform:none!important;overflow:visible;border-radius:0 0 12px 12px;box-shadow:none!important;padding:10px 12px!important;gap:5px!important}
+ .pb h4{display:none}
+ .fai-sign{padding:10px 0 0;break-before:avoid}.fai-sign img{max-width:220px}
+ a{color:inherit;text-decoration:none}
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans),system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;background:var(--bg) fixed}
+.brand{max-width:980px;margin:0 auto;padding:14px 22px 0;display:flex;justify-content:flex-start}
+.brand img{width:92px;height:92px;display:block}
+.paper{max-width:980px;margin:10px auto 40px;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(20,60,70,.16)}
+b.k{color:var(--a1d);font-weight:700}
+.hero{position:relative;height:340px;background-size:cover;background-position:center 55%;display:flex;align-items:flex-end;padding:26px}
+.htag{position:absolute;top:20px;left:22px;background:#fff;color:var(--deep);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.htitle{background:rgba(255,255,255,.93);border-radius:20px;padding:16px 22px;max-width:600px;box-shadow:0 8px 24px rgba(0,0,0,.15);border-left:6px solid var(--a1)}
+.hdate{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--a2d);font-weight:700}
+.hero h1{margin:2px 0 4px;font-family:var(--disp);font-size:38px;line-height:1.12;color:var(--deep);font-weight:700}
+.hsub{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.credit{position:absolute;right:14px;bottom:10px;color:#fff;font-size:11px;text-shadow:0 1px 3px #000;opacity:.9}
+.rainbow{height:6px;background:linear-gradient(90deg,var(--a1),var(--a3),var(--a2),var(--a4),var(--a1))}
+.intro{padding:22px 34px 6px}
+.intro p{margin:0 0 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{text-decoration:none;font-size:13px;padding:6px 13px;border-radius:30px;background:#fff;border:1.5px solid var(--line);color:var(--deep);font-weight:600}
+.toc a.go{background:var(--a1);border-color:var(--a1);color:#fff}
+.sec{margin:26px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(20,60,70,.07)}
+.sechead{position:relative;height:200px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px}
+.sechead .credit{top:8px;bottom:auto}
+.lab{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.lab h2{margin:0;font-family:var(--disp);font-size:21px;line-height:1.2;color:var(--deep)}
+.lab p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:var(--a1)}
+.c2 .num{background:var(--a2)}.c3 .num{background:var(--a3)}.c4 .num{background:var(--a4)}
+.secbody{padding:22px 24px 26px}
+.lead{margin:0 0 16px;font-size:16.5px}
+.box{border-radius:18px;padding:16px 18px;margin:0 0 18px;border:2px solid var(--a1l);background:#fcfffe}
+.c2 .box{border-color:var(--a2l);background:#fffdf6}.c3 .box{border-color:var(--a3l);background:#fbfdff}.c4 .box{border-color:var(--a4l);background:#fffbfa}
+.box h3{margin:0 0 10px;font-size:17.5px;color:var(--deep);font-family:var(--disp)}
+.box ul{margin:0 0 10px;padding-left:20px}
+.box.nest{background:var(--a3l);border:0;border-left:6px solid var(--a3)}
+.box.gold{background:linear-gradient(135deg,var(--a2l),#fff);border:2px solid var(--a2)}
+.two,.three{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px}
+.three{grid-template-columns:repeat(3,1fr)}
+.two>div,.three>div{background:#fff;border-radius:14px;padding:12px 14px;border:1.5px solid var(--line)}
+.two p,.three p{margin:2px 0}
+.mini{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--a1d);margin:0 0 4px!important;text-transform:uppercase}
+.c2 .mini{color:var(--a2d)}.c3 .mini{color:var(--a3d)}.c4 .mini{color:var(--a4d)}
+i.t,.two i,.three i{font-family:var(--serif);color:var(--muted)}
+.tip{background:var(--a2l);border-radius:12px;padding:9px 13px;margin:10px 0 0;font-size:14.5px}
+.formula{background:#fff;border:1.5px dashed var(--a1);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+.formula span{display:inline-block;background:var(--a1);color:#fff;border-radius:20px;padding:0 10px;font-weight:700;margin:1px 0}
+.formula span.y{background:var(--a2)}.formula span.b{background:var(--a3)}.formula span.p{background:var(--a4)}
+.exs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ex{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.ex p{margin:0}.ex .fr{font-family:var(--serif);font-size:16.5px}.ex .it,.bex .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.ex .it b.k,.bex .it b.k{color:inherit}
+.say{flex:none;border:0;background:var(--a1l);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;transition:transform .15s}
+.say:active,.say.on{transform:scale(1.15);background:var(--a2l)}
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:6px}
+.card{perspective:1100px;height:320px;cursor:pointer;outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.25,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(20,60,70,.16)}
+.front{background:#fff;display:flex;flex-direction:column;border:3px solid var(--a1l)}
+.front .ph{flex:1;background-size:cover;background-position:center;position:relative}
+.fw{padding:11px 12px 13px;text-align:center}
+.fw .w{display:block;font-weight:700;font-size:18px;line-height:1.25;color:var(--deep)}
+.fw .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.turn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-weight:700;color:var(--deep);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.back{transform:rotateY(180deg);padding:15px 14px;display:flex;flex-direction:column;gap:6px;color:#fff;background:linear-gradient(150deg,var(--a1d),var(--a1))}
+.k2 .back{background:linear-gradient(150deg,var(--a2d),var(--a2))}.k3 .back{background:linear-gradient(150deg,var(--a3d),var(--a3))}.k4 .back{background:linear-gradient(150deg,var(--a4d),var(--a4))}
+.k2 .front{border-color:var(--a2l)}.k3 .front{border-color:var(--a3l)}.k4 .front{border-color:var(--a4l)}
+.bw{font-weight:700;font-size:18.5px;line-height:1.2}
+.cat{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.25);border-radius:20px;padding:1px 9px;font-size:11.5px;letter-spacing:.05em}
+.tr{font-family:var(--serif);font-style:italic;font-size:15px;opacity:.97}
+.bex{display:flex;gap:8px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:12px;padding:8px 9px;margin-top:2px}
+.bex p{margin:0}.bex .fr{font-family:var(--serif);font-size:14.5px}.bex .it{font-size:13px}
+.bex .say{width:30px;height:30px;font-size:13px}
+.note{margin:auto 0 0;font-size:12.5px;background:rgba(0,0,0,.15);border-radius:10px;padding:6px 9px;line-height:1.4}
+.pcap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 5px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:10.5px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+/* exercices */
+.exzone{margin-top:34px;padding:10px 0 30px;background:linear-gradient(180deg,var(--a1l),rgba(255,255,255,0))}
+.exintro{text-align:center;padding:18px 20px 0}
+.exintro h2{margin:0;font-size:30px;color:var(--deep);font-family:var(--disp)}
+.exintro p{margin:4px 0 0;color:var(--muted)}
+.exo{margin:24px 26px 0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 18px rgba(20,60,70,.08)}
+.exhead{display:flex;flex-direction:column;color:#fff}
+.exph{height:130px;background-size:cover;background-position:center}
+.ext{display:flex;gap:14px;align-items:center;padding:14px 20px;background:linear-gradient(120deg,var(--a1d),var(--a1))}
+.x2 .ext{background:linear-gradient(120deg,var(--a2d),var(--a2))}.x3 .ext{background:linear-gradient(120deg,var(--a3d),var(--a3))}.x4 .ext{background:linear-gradient(120deg,var(--a4d),var(--a4))}.x5 .ext{background:linear-gradient(120deg,var(--deep),var(--a3d))}
+.exn{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:24px;font-weight:700}
+.ety{margin:0;font-size:11.5px;letter-spacing:.16em;opacity:.92;text-transform:uppercase}
+.exhead h3{margin:0;font-size:18px;line-height:1.3}
+.eit{margin:0;font-family:var(--serif);font-style:italic;opacity:.94;font-size:14px}
+.exbody{padding:18px 20px 22px}
+.q{padding:12px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.qt{margin:0 0 8px;font-family:var(--serif);font-size:17px}
+.qt .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--a1l);text-align:center;color:var(--a1d);font-weight:700;font-family:var(--sans)}
+.qit{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin:-4px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid var(--line);background:#fff;border-radius:30px;padding:6px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--deep)}
+.opt.long{border-radius:14px;text-align:left;font-family:var(--serif);font-size:15.5px;width:100%}
+.opt.good{background:#dff5ee;border-color:#2fb98f;color:#13704f;font-weight:600}
+.opt.bad{background:#fde5df;border-color:#ec8a74;color:#b4442b;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a1l);color:var(--deep);font-size:12px;font-weight:700;margin-right:6px;font-family:var(--sans);vertical-align:2px}
+.match{display:grid;grid-template-columns:1fr 1.3fr;gap:10px 16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.mi.sel{border-color:var(--a3);background:var(--a3l)}
+.mi.done{border-color:#2fb98f;background:#e5f7f1;cursor:default}
+.mi .tag{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#2fb98f;color:#fff;font-size:12px;text-align:center;margin-right:6px}
+.blank{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.blank input,.tin{font:inherit;font-size:15px;border:2px solid var(--a1l);border-radius:10px;padding:2px 7px;width:130px;background:#fff;color:var(--deep)}
+.blank button,.tok{border:0;background:var(--a1);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700}
+.blank.bad input,.tin.bad{border-color:#ec8a74;background:#fde5df}
+.tin.good{border-color:#2fb98f;background:#e5f7f1;color:#13704f;font-weight:600}
+.hint{font-size:12.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.msgfb{font-size:12.5px;color:#b4442b;display:block}
+.sol{border:0;background:none;color:var(--a4d);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+.filled{color:#13704f;font-weight:700;background:#e5f7f1;border-radius:6px;padding:0 5px}
+.ord{padding:12px 0;border-bottom:1px dashed var(--line)}
+.line{min-height:46px;border:2px dashed var(--a1l);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;background:#fbfffe}
+.line.good{border:2px solid #2fb98f;background:#e5f7f1}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer;background:var(--a2l);color:var(--deep);font-weight:600;box-shadow:0 2px 0 var(--a2)}
+.line .tile{background:#fff;box-shadow:0 2px 0 var(--line)}
+.tile.used{visibility:hidden}
+.small{font-size:13px;border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline}
+.items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.item{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 13px;font:inherit;font-size:15px;cursor:pointer}
+.item.sel{border-color:var(--a3);background:var(--a3l);transform:translateY(-2px)}
+.item.done{display:none}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{border:0;border-radius:18px 18px 12px 12px;padding:14px 8px 12px;color:#fff;cursor:pointer;font:inherit;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bin b{font-size:17px;line-height:1.2}.bin small{font-size:12.5px;opacity:.95}
+.bin .lid{width:70%;height:8px;border-radius:6px;background:rgba(0,0,0,.18);margin-bottom:8px}
+.bin .in{font-size:13px;margin-top:6px;line-height:1.35}
+.tri-msg{min-height:26px;margin-top:12px;font-family:var(--serif);font-style:italic;color:var(--deep);text-align:center}
+.sujet{background:var(--a3l);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.sujet p{margin:0 0 6px}.sujet .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips span{background:var(--a1l);border-radius:20px;padding:4px 11px;font-size:13.5px;color:var(--deep)}
+.prompt{background:var(--a2l);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.prompt ul{margin:6px 0 0;padding-left:20px}.prompt li{margin:3px 0;font-size:14.5px}
+.plan{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.plan>div{display:flex;gap:10px;align-items:flex-start;background:#f7fbfb;border-radius:14px;padding:10px 12px}
+.plan p{margin:0;font-size:14.5px}.plan i{font-family:var(--serif);color:var(--muted)}
+.pn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.defi{border:2px dashed var(--a2);border-radius:14px;padding:8px 12px;background:var(--a2l);font-size:14.5px}
+textarea{width:100%;min-height:610px;border:2px solid var(--a1l);border-radius:16px;font:16px/30px var(--serif);color:var(--ink);padding:8px 14px;background:#fff repeating-linear-gradient(#fff 0 29px,var(--a1l) 29px 30px);background-attachment:local;resize:vertical}
+.prodbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+#wc{font-size:13px;color:var(--muted)}
+.btn{border:0;background:linear-gradient(120deg,var(--a1d),var(--a1));color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:30px;cursor:pointer;box-shadow:0 6px 14px rgba(142,63,31,.25)}
+.btn.ghost{background:#fff;color:var(--muted);border:1.5px solid #ddd;box-shadow:none;font-weight:500;font-size:14px;margin-top:14px}
+.copyhelp{display:none;color:#13704f;font-size:14px;margin:8px 0 0}.copyhelp.on{display:block}
+.send{margin-top:18px;padding:16px;border-radius:16px;background:var(--a1l);border:1.5px solid var(--line)}
+.send h4{margin:0 0 4px;color:var(--deep);font-size:17px}
+.send p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.send label{display:block;font-size:14px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.send input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+.send .btn{width:100%}
+.send .st{margin:10px 0 0;font-size:14px;font-weight:700}
+.send .st.ok{color:#13704f}.send .st.ko{color:#b3261e}
+#revlist a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--a2l);border:1.5px solid var(--a2);border-radius:14px;padding:9px 12px;margin-bottom:8px}
+#revlist a b{color:var(--a4d)}
+#revlist a span.ar{margin-left:auto;color:var(--a4d);font-weight:700}
+#revlist .ok{color:var(--muted);font-style:italic}
+.score{position:fixed;top:12px;right:12px;z-index:50;background:rgba(255,255,255,.97);border-radius:30px;padding:6px 14px;box-shadow:0 6px 18px rgba(20,60,70,.22);display:flex;align-items:center;gap:6px;font-weight:700;color:var(--deep)}
+.score b{font-size:19px}.score small{color:var(--muted)}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.star{position:fixed;pointer-events:none;z-index:60;font-size:18px;color:#f2b628;animation:fly 1s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg)}}
+.flash{animation:flash 1.4s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--a2)}100%{box-shadow:none}}
+.credits{font-size:11.5px;color:var(--muted);padding:8px 26px}.credits summary{cursor:pointer}.credits ul{padding-left:18px;margin:6px 0}.credits li{margin:2px 0}.credits a{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fai-sign{text-align:center;padding:26px 16px 30px}.fai-sign img{width:100%;max-width:300px;height:auto;display:inline-block}
+@media (max-width:680px){
+ .paper{margin:6px 0 0;border-radius:0}
+ .brand{padding:10px 12px 0}.brand img{width:70px;height:70px}
+ .hero{height:270px;padding:16px}.hero h1{font-size:26px}.hsub{font-size:13px}.htitle{padding:12px 16px}
+ .intro{padding:18px 16px 4px}
+ .sec,.exo{margin:18px 10px 0}
+ .secbody{padding:16px 13px 20px}.exbody{padding:14px 13px 18px}
+ .two,.three{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr;gap:10px}
+ .card{height:330px}
+ .fw .w{font-size:15.5px}.bw{font-size:15.5px}.back{padding:11px 10px}
+ .match{grid-template-columns:.9fr 1.1fr;gap:8px}.mi{font-size:13.5px;padding:8px 9px}
+ .lab h2{font-size:18px}
+}
+@media (max-width:480px){.cards{grid-template-columns:1fr}.card{height:300px}.fw .w{font-size:18px}.bw{font-size:18px}.back{padding:15px 14px}}
+
+/* cahier de liaison */
+.cahier{background:#fffef8 repeating-linear-gradient(#fffef8 0 31px,#cfe6f3 31px 32px);border-radius:12px;padding:18px 18px 18px 54px;position:relative;box-shadow:inset 0 0 0 1px #e6efe9,0 6px 16px rgba(0,0,0,.06);font-family:var(--serif);font-size:16.5px;line-height:32px}
+.cahier:before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:#f19a9a}
+.cahier .who{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--a3d);margin-top:6px;line-height:26px}
+.cahier .who.p{color:var(--a4d)}
+.cahier p{margin:0 0 4px}
+.cahier .sig{font-family:"Caveat",cursive;font-size:22px;color:#2b5a9c}
+.cahier .blank input{background:rgba(255,255,255,.9)}
+/* phonétique */
+.mouth{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 16px}
+.step{border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.step .big{font-size:34px;font-weight:800;color:var(--deep);line-height:1.1}
+.step b{color:var(--deep)}.step span{font-size:14px}.step i{font-family:var(--serif);color:var(--muted);font-size:13.5px}
+.s1{background:var(--a3l)}.s2{background:var(--a1l)}.s3{background:var(--a2l)}
+.arrowrow{text-align:center;font-family:var(--serif);font-size:18px;color:var(--deep);margin:4px 0 14px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 6px}
+.pair{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
+.pair .w{display:flex;align-items:center;gap:6px;font-size:16px}
+.pair .w b{font-weight:700}
+.pair .w.y b{color:var(--a1d)}.pair .w.u b{color:var(--a4d)}
+.pair .vs{font-size:12px;color:var(--muted)}
+.pair .say{width:30px;height:30px;font-size:13px}
+.pair small{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:12px;line-height:1.2}
+.spell{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.spell>div{border-radius:16px;padding:12px 14px}
+.spell .sy{background:var(--a1l)}.spell .su{background:var(--a4l)}
+.spell h4{margin:0 0 6px;font-size:16px;color:var(--deep)}
+.spell p{margin:3px 0;font-size:15px}
+/* écoute */
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.play{border:0;background:linear-gradient(135deg,var(--a3d),var(--a3));color:#fff;width:46px;height:46px;border-radius:50%;font-size:19px;cursor:pointer;box-shadow:0 4px 10px rgba(36,112,168,.3)}
+.play.on{transform:scale(1.1)}
+.uou{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.uou .opt{font-size:16px;font-weight:700;min-width:58px}
+.wgap{font-family:var(--serif);font-size:19px;letter-spacing:.02em}
+.wgap u{text-decoration:none;display:inline-block;min-width:30px;border-bottom:2px solid var(--a1);text-align:center;color:var(--a1d);font-weight:700}
+/* enregistrement */
+.rec{display:flex;flex-direction:column;gap:10px}
+.recrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#f7fbfb;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.recrow p{margin:0;flex:1 1 220px;font-family:var(--serif);font-size:16.5px}
+.recrow p i{display:block;font-size:13.5px;color:var(--muted)}
+.rbtn{border:0;border-radius:30px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--a4l);color:var(--a4d)}
+.rbtn.on{background:var(--a4);color:#fff;animation:pulse 1s infinite}
+.rbtn.pl{background:var(--a1l);color:var(--a1d)}
+.rbtn:disabled{opacity:.4;cursor:default}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(240,124,90,.25)}}
+.recinfo{font-size:13.5px;color:var(--muted);font-style:italic}
+.qq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.qq>div{border-radius:18px;padding:14px 16px}
+.qq .qa{background:var(--a1l)}.qq .qb{background:var(--a3l)}
+.qq h4{margin:0 0 4px;font-size:26px;font-family:var(--disp);color:var(--deep)}
+.qq p{margin:3px 0;font-size:15px}
+.qq .sch{font-family:var(--serif);background:#fff;border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.qq .sch b{color:var(--a4d)}
+@media (max-width:680px){.mouth,.spell,.qq{grid-template-columns:1fr}.cahier{padding:14px 10px 14px 40px;font-size:15.5px}.cahier:before{left:28px}}
+
+/* gérondif */
+.conj{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.conj>div{background:#fff;border:1.5px solid var(--a2l);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:15px}
+.conj i{font-family:var(--serif);color:var(--muted)}.conj i b{color:var(--a2d)}
+.conj span{color:var(--a2d);font-weight:700}
+.conj>div>b{color:var(--deep)}
+.uses{display:flex;flex-direction:column;gap:10px}
+.uses>div{background:#fff;border-radius:14px;padding:8px 10px 10px;border:1.5px solid var(--line)}
+.uses .ex{border:0;padding:4px 2px 0}
+.ut{display:inline-block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--a2);border-radius:20px;padding:2px 10px}
+.box.gold .ex{margin:8px 0 0}
+/* comparaison */
+.cmp{border-radius:18px;margin:0 0 14px;border:2px solid var(--a4l);background:#fff;overflow:hidden}
+.cmph{display:flex;gap:10px;align-items:center;padding:9px 14px;background:var(--a4l);color:var(--deep);font-size:16px}
+.cn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--a4);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.cmpb{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 4px}
+.cmpb>div{display:flex;gap:8px;align-items:center;border-radius:12px;padding:8px 10px;font-family:var(--serif);font-size:16px}
+.cmpb p{margin:0;flex:1}
+.ci{background:#eef6ea}.cf{background:var(--a3l)}
+.flag{flex:none;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:2px 6px;color:#fff;background:var(--a4)}
+.cf .flag{background:var(--a3)}
+.cf b{color:var(--a3d)}.ci i{color:var(--a4d);font-style:italic}
+.cnote{margin:6px 14px 12px;font-size:14.5px;color:var(--ink)}
+/* lettres accentuées */
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px;padding:5px 6px;background:var(--a3l);border-radius:12px}
+.acc .al{font-size:11.5px;color:var(--a3d);font-weight:700;align-self:center;margin-right:4px}
+.ak{border:0;background:#fff;color:var(--deep);min-width:27px;height:28px;border-radius:8px;font:600 16px var(--serif);cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.12);padding:0 6px}
+.ak:active{background:var(--a2l);transform:translateY(1px)}
+/* SMS */
+.phone{max-width:390px;margin:0 auto;background:#111;border-radius:42px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.25);position:relative}
+.notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#111;border-radius:0 0 14px 14px;z-index:2}
+.phead{background:#f7f2ec;border-radius:30px 30px 0 0;padding:30px 16px 10px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #ebe2d7}
+.phead small{display:block;color:#3aa77a;font-size:12px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;display:grid;place-items:center;font-weight:700}
+.chat{background:#efeaf3;border-radius:0 0 30px 30px;padding:14px 10px 18px;min-height:440px;max-height:620px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:88%;padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.45;position:relative;animation:pop .35s ease-out}
+.bub.c{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.r{background:#dcefe2;align-self:flex-end;border-bottom-right-radius:4px}
+.bub .say{width:24px;height:24px;font-size:11px;margin-left:4px;vertical-align:middle;background:rgba(0,0,0,.06)}
+.bub .tm{display:block;text-align:right;font-size:10.5px;color:#7b8b86}
+.bub .gap{display:inline-block;min-width:54px;border-bottom:2px solid var(--a1);text-align:center;color:var(--a1d);font-weight:700}
+.bub .gap.ok{border:0;color:#13704f}
+.smsopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.smsopts .opt{padding:5px 12px;font-size:14.5px;background:#fff}
+.typing{align-self:flex-start;background:#fff;border-radius:16px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bl{50%{opacity:.25}}
+.big2{font-size:22px;font-weight:700;color:var(--deep);margin:0 0 6px!important;font-family:var(--disp)}
+.prompt i{display:block;font-family:var(--serif);color:var(--muted);font-size:13.5px}
+#prod{min-height:400px}
+.q .qtr{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin-top:6px}
+@media (max-width:680px){.conj{grid-template-columns:1fr 1fr}.cmpb{grid-template-columns:1fr}}
+@media print{
+ .acc,.phone,#s1 .lead{display:none!important}
+ .hero{height:170px!important;padding:12px!important}.htitle{padding:8px 14px!important}.hero h1{font-size:24px!important}.hsub{font-size:12px}.sechead{height:72px!important}.front .ph{height:82px!important}
+ .ak{min-width:0}
+ .sec{break-before:auto}
+ .conj{grid-template-columns:repeat(3,1fr)!important}
+ .cmpb{grid-template-columns:1fr 1fr!important}
+ .cmp,.uses>div,.conj>div{break-inside:avoid}
+}
+</style><style>
+.hyprap{background:var(--a3l);border-radius:16px;padding:12px 14px;margin-bottom:16px}
+.hyprap .box.nest{margin:8px 0;padding:8px 12px}
+.hyprap .box.nest h3{font-size:15px;margin:0 0 4px}
+.hyprap .box.nest p{margin:0;font-size:14px}
+.hyptext{font-family:var(--serif);font-size:17px;line-height:2.1;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.hyptext .hs .msgfb{display:block;font-family:var(--sans);font-size:13px}
+.hypit{font-style:italic;color:var(--muted);font-size:14px;margin:10px 4px 0}
+@media print{.hyprap,.hyptext,.hypit{display:none}}
+</style><style>
+.card{transition:height .35s ease}
+.face.back{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.face.back>*{flex-shrink:0}
+@media print{.card{height:auto!important}}
+
+.scale{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
+.scale span{border-radius:20px;padding:5px 12px;font-weight:700;font-size:14.5px;background:#fff;border:2px solid var(--line)}
+.scale span i{display:block;font-weight:400;font-size:12px;font-family:var(--serif);color:var(--muted)}
+.scale .s0{border-color:#e7b0a4}.scale .s1{border-color:var(--a1)}.scale .s2{border-color:var(--a3)}.scale .s3{border-color:var(--a2)}
+.scale em{color:var(--muted);font-style:normal}
+.dlg .ex{border-left:4px solid var(--a1)}
+.recap{width:100%;border-collapse:separate;border-spacing:0 6px}
+.recap td{background:#fff;padding:8px 10px;vertical-align:top;font-size:15px;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.recap td:first-child{border-left:1.5px solid var(--line);border-radius:12px 0 0 12px;font-weight:700;color:var(--a1d)}
+.recap td:last-child{border-right:1.5px solid var(--line);border-radius:0 12px 12px 0;font-family:var(--serif)}
+.recap td i{color:var(--muted);font-family:var(--serif)}
+.recap th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 10px}
+.conjg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.conjg>div{background:#fff;border:1.5px solid var(--a1l);border-radius:12px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:16px}
+.conjg b{color:var(--a1d)}
+.conjg .say{width:28px;height:28px;font-size:12px}
+.irrg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.irrg>div{background:#fff;border:1.5px solid var(--a3l);border-radius:12px;padding:8px 10px;font-size:15px;display:flex;align-items:center;gap:6px;justify-content:space-between}
+.irrg small{display:block;color:var(--muted);font-size:12px}
+.irrg b{color:var(--a3d)}
+.irrg .say{width:28px;height:28px;font-size:12px}
+.oral{display:flex;flex-direction:column;gap:10px}
+.oc{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;border-left:6px solid var(--a3)}
+.oc:nth-child(2n){border-left-color:var(--a2)}
+.oc p{margin:0}
+.oc .sit{font-size:16px}.oc .sit b{color:var(--a3d)}
+.oc .en{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px}
+.oc .rv{margin-top:8px;border:0;background:var(--a3l);color:var(--a3d);font:inherit;font-size:13.5px;font-weight:700;border-radius:20px;padding:5px 12px;cursor:pointer}
+.oc .ans{display:none;margin-top:8px;background:var(--a1l);border-radius:12px;padding:8px 10px;align-items:center;gap:8px}
+.oc.open .ans{display:flex}.oc.open .rv{display:none}
+.oc .ans p{font-family:var(--serif);font-size:16px}
+.envie{font-family:var(--serif);color:var(--muted);font-size:14.5px;margin:0 0 4px}
+.envie b{color:var(--a2d)}
+.model{background:var(--a4l);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-family:var(--serif);font-size:15px}
+.model b{color:var(--a4d)}
+@media (max-width:680px){.conjg,.irrg{grid-template-columns:1fr 1fr}.recap td{font-size:14px;padding:7px 8px}}
+@media print{.exo,.oral,.prodsec,.oralsec,.toc,.exnote{display:none!important}.conjg,.irrg{grid-template-columns:repeat(3,1fr)!important}.recap td{break-inside:avoid}}
+</style></head><body>
+<div class="score" id="score"><span>⭐</span><b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+<main class="paper">
+<header class="hero" style="background-image:url(img/hero.jpg)"><div class="htag">Grammaire · Le conditionnel (1)</div><div class="htitle"><p class="hdate">Politesse · conseils · désirs</p><h1>Le conditionnel… et le petit mot « bien »</h1><p class="hsub">The conditional: being polite, giving advice, talking about wishes</p></div></header><div class="rainbow"></div>
+<div class="intro">
+<p class="mini">AU TÉLÉPHONE, DANS UN BUREAU À LUXEMBOURG</p>
+<div class="exs dlg"><div class="ex"><button class="say" data-say="– Bonjour, je voudrais parler à Madame Petrova, s&#x27;il vous plaît." aria-label="Écouter">🔊</button><div><p class="fr">– Bonjour, je <b class="k">voudrais</b> parler à Madame Petrova, s&#x27;il vous plaît.</p><p class="it">– Hello, I&#x27;d like to speak to Mrs Petrova, please.</p></div></div><div class="ex"><button class="say" data-say="– Elle est en réunion. Vous devriez rappeler vers quinze heures." aria-label="Écouter">🔊</button><div><p class="fr">– Elle est en réunion. Vous <b class="k">devriez</b> rappeler vers quinze heures.</p><p class="it">– She&#x27;s in a meeting. You should call back around three o&#x27;clock.</p></div></div><div class="ex"><button class="say" data-say="– Merci ! Vous pourriez lui dire que Marc Weber a appelé ?" aria-label="Écouter">🔊</button><div><p class="fr">– Merci ! Vous <b class="k">pourriez</b> lui dire que Marc Weber a appelé ?</p><p class="it">– Thank you! Could you tell her that Marc Weber called?</p></div></div></div>
+<p style="margin-top:14px">Les verbes en couleur sont au <b class="k">conditionnel</b>. On l'utilise pour <b>demander poliment</b>, pour <b>donner un conseil</b> et pour <b>exprimer un désir</b>. À la fin, un grand zoom sur <b>« bien »</b> : j'aime bien, je veux bien, je boirais bien…<br><i class="t">The highlighted verbs are in the conditional. We use it to ask politely, to give advice and to express a wish. At the end, a big focus on "bien".</i></p>
+<p class="exnote">Après chaque règle, il y a un exercice. Le score en haut à droite compte tes bonnes réponses du premier coup. <i class="t">After each rule there is an exercise. The score counts your right answers on the first try.</i></p>
+<nav class="toc"><a href="#s1">1 · Former</a><a href="#s2">2 · Politesse</a><a href="#s3">3 · Conseils</a><a href="#s4">4 · Désirs</a><a href="#s5" class="go">5 · Zoom sur « bien »</a><a href="#s6">6 · À l'oral</a><a href="#s7">7 · À l'écrit</a></nav>
+</div>
+<section class="sec c1" id="s1"><div class="sechead" style="background-image:url(img/s1.jpg)"><div class="lab"><span class="num">01</span><div><h2>Comment former le conditionnel ?</h2><p>How to form the conditional</p></div></div></div><div class="secbody">
+<div class="box" id="r-form"><h3>La formule : radical du futur + terminaisons de l'imparfait</h3>
+<div class="formula"><span>infinitif</span> + <span class="b">-ais, -ais, -ait, -ions, -iez, -aient</span></div>
+<p>Pour les verbes réguliers, on garde l'<b>infinitif</b> entier et on ajoute la terminaison. Pour les verbes en <b>-re</b>, on enlève le <b>e</b> : prendr<b class="k">e</b> → je prendr<b class="k">ais</b>.<br><i class="t">For regular verbs, keep the whole infinitive and add the ending. For -re verbs, drop the final e.</i></p>
+<div class="conjg"><div><span>j'aimer<b>ais</b></span><button class="say" data-say="j&#x27;aimerais" aria-label="Écouter">🔊</button></div><div><span>tu aimer<b>ais</b></span><button class="say" data-say="tu aimerais" aria-label="Écouter">🔊</button></div><div><span>il / elle / on aimer<b>ait</b></span><button class="say" data-say="il aimerait" aria-label="Écouter">🔊</button></div><div><span>nous aimer<b>ions</b></span><button class="say" data-say="nous aimerions" aria-label="Écouter">🔊</button></div><div><span>vous aimer<b>iez</b></span><button class="say" data-say="vous aimeriez" aria-label="Écouter">🔊</button></div><div><span>ils / elles aimer<b>aient</b></span><button class="say" data-say="ils aimeraient" aria-label="Écouter">🔊</button></div></div>
+<p class="tip">🔊 <b>Prononciation :</b> j'aimerais, tu aimerais, il aimerait, ils aimeraient… se prononcent <b>de la même façon</b>. <i class="t">These four forms sound exactly the same.</i></p>
+</div>
+<div class="box nest" id="r-irr"><h3>Les verbes irréguliers les plus utiles</h3><p>Le radical est le même qu'au futur : je voudr<b>ai</b> (futur) → je voudr<b class="k">ais</b> (conditionnel). <i class="t">Same stem as the future tense: only the ending changes.</i></p>
+<div class="irrg"><div><span><small>vouloir</small><b>je voudrais</b></span><button class="say" data-say="je voudrais" aria-label="Écouter">🔊</button></div><div><span><small>pouvoir</small><b>je pourrais</b></span><button class="say" data-say="je pourrais" aria-label="Écouter">🔊</button></div><div><span><small>devoir</small><b>je devrais</b></span><button class="say" data-say="je devrais" aria-label="Écouter">🔊</button></div><div><span><small>faire</small><b>je ferais</b></span><button class="say" data-say="je ferais" aria-label="Écouter">🔊</button></div><div><span><small>aller</small><b>j'irais</b></span><button class="say" data-say="j&#x27;irais" aria-label="Écouter">🔊</button></div><div><span><small>être</small><b>je serais</b></span><button class="say" data-say="je serais" aria-label="Écouter">🔊</button></div><div><span><small>avoir</small><b>j'aurais</b></span><button class="say" data-say="j&#x27;aurais" aria-label="Écouter">🔊</button></div><div><span><small>venir</small><b>je viendrais</b></span><button class="say" data-say="je viendrais" aria-label="Écouter">🔊</button></div><div><span><small>savoir</small><b>je saurais</b></span><button class="say" data-say="je saurais" aria-label="Écouter">🔊</button></div></div></div>
+</div></section>
+<section class="exo x1" id="ex1s"><div class="exhead"><div class="ext"><span class="exn">1</span><div><p class="ety">Former le conditionnel</p><h3>Écris le verbe au conditionnel.</h3><p class="eit">Write the verb in the conditional. The infinitive is in brackets. The accented letters are under each sentence.</p></div></div></div><div class="exbody">
+<div id="ex1"></div></div></section>
+<section class="sec c3" id="s2"><div class="sechead" style="background-image:url(img/s2.jpg)"><div class="lab"><span class="num">02</span><div><h2>Demander poliment</h2><p>Asking politely: vouloir, pouvoir, aimer</p></div></div></div><div class="secbody">
+<p class="lead">Au conditionnel, une demande devient plus <b>douce</b> et plus <b>polie</b>. On utilise surtout <b>vouloir</b>, <b>pouvoir</b> et <b>aimer</b>.<br><i class="t">In the conditional, a request sounds softer and more polite.</i></p>
+<div class="box" id="r-poli"><h3>Les phrases de la politesse</h3><div class="exs"><div class="ex"><button class="say" data-say="Je voudrais un rendez-vous avec le docteur Muller." aria-label="Écouter">🔊</button><div><p class="fr">Je <b class="k">voudrais</b> un rendez-vous avec le docteur Muller.</p><p class="it">I&#x27;d like an appointment with Dr Muller.</p></div></div><div class="ex"><button class="say" data-say="Est-ce que je pourrais payer par carte ?" aria-label="Écouter">🔊</button><div><p class="fr">Est-ce que je <b class="k">pourrais</b> payer par carte ?</p><p class="it">Could I pay by card?</p></div></div><div class="ex"><button class="say" data-say="Vous pourriez parler un peu plus lentement, s&#x27;il vous plaît ?" aria-label="Écouter">🔊</button><div><p class="fr">Vous <b class="k">pourriez</b> parler un peu plus lentement, s&#x27;il vous plaît ?</p><p class="it">Could you speak a little more slowly, please?</p></div></div><div class="ex"><button class="say" data-say="J&#x27;aimerais avoir des informations sur ce cours." aria-label="Écouter">🔊</button><div><p class="fr">J&#x27;<b class="k">aimerais</b> avoir des informations sur ce cours.</p><p class="it">I&#x27;d like some information about this course.</p></div></div></div></div>
+<div class="box nest"><h3>Présent ou conditionnel ?</h3><div class="two"><div><p class="mini">DIRECT</p><p>Je <b>veux</b> un café.</p><p><i>I want a coffee. (It sounds like an order.)</i></p><p style="margin-top:6px">Tu <b>peux</b> fermer la porte ?</p><p><i>Can you close the door? (OK with family and friends.)</i></p></div><div><p class="mini">POLI</p><p>Je <b class="k">voudrais</b> un café.</p><p><i>I'd like a coffee. (Polite.)</i></p><p style="margin-top:6px">Tu <b class="k">pourrais</b> fermer la porte ?</p><p><i>Could you close the door? (Softer, kinder.)</i></p></div></div>
+<p class="tip">Au café, au magasin, au téléphone, au bureau : on dit toujours <b>« je voudrais »</b>. <i class="t">In shops, cafés, on the phone and at work, always say "je voudrais".</i></p></div>
+</div></section>
+<section class="exo x3" id="ex2s"><div class="exhead"><div class="ext"><span class="exn">2</span><div><p class="ety">Politesse · QCM</p><h3>Choisis la phrase la plus polie.</h3><p class="eit">Choose the most polite sentence for each situation.</p></div></div></div><div class="exbody">
+<div id="ex2"></div></div></section>
+<section class="sec c2" id="s3"><div class="sechead" style="background-image:url(img/s3.jpg)"><div class="lab"><span class="num">03</span><div><h2>Donner un conseil</h2><p>Giving advice: devoir, pouvoir, à ta place</p></div></div></div><div class="secbody">
+<div class="box" id="r-conseil"><h3>Conseiller : devoir au conditionnel + infinitif</h3><div class="formula"><span>tu devrais</span> / <span>vous devriez</span> + <span class="y">infinitif</span></div><div class="exs"><div class="ex"><button class="say" data-say="Tu as l&#x27;air fatiguée : tu devrais te reposer un peu." aria-label="Écouter">🔊</button><div><p class="fr">Tu as l&#x27;air fatiguée : tu <b class="k">devrais</b> te reposer un peu.</p><p class="it">You look tired: you should rest a little.</p></div></div><div class="ex"><button class="say" data-say="Vous devriez prendre le train : c&#x27;est plus rapide que la voiture." aria-label="Écouter">🔊</button><div><p class="fr">Vous <b class="k">devriez</b> prendre le train : c&#x27;est plus rapide que la voiture.</p><p class="it">You should take the train: it&#x27;s faster than the car.</p></div></div><div class="ex"><button class="say" data-say="Tes cheveux sont très longs : tu devrais aller chez le coiffeur." aria-label="Écouter">🔊</button><div><p class="fr">Tes cheveux sont très longs : tu <b class="k">devrais</b> aller chez le coiffeur.</p><p class="it">Your hair is very long: you should go to the hairdresser&#x27;s.</p></div></div></div></div>
+<div class="box" id="r-sugg"><h3>Proposer une idée : pouvoir au conditionnel</h3><p>C'est plus doux qu'un conseil : on propose une possibilité. <i class="t">Softer than advice: you suggest a possibility.</i></p><div class="exs"><div class="ex"><button class="say" data-say="Tu pourrais demander à ton chef." aria-label="Écouter">🔊</button><div><p class="fr">Tu <b class="k">pourrais</b> demander à ton chef.</p><p class="it">You could ask your boss.</p></div></div><div class="ex"><button class="say" data-say="On pourrait déjeuner ensemble demain ?" aria-label="Écouter">🔊</button><div><p class="fr">On <b class="k">pourrait</b> déjeuner ensemble demain ?</p><p class="it">We could have lunch together tomorrow?</p></div></div></div></div>
+<div class="box nest" id="r-aplace"><h3>À ta place, je… (If I were you, I…)</h3><div class="formula"><span>À ta place</span> / <span>À votre place</span> + <span class="b">je + conditionnel</span></div><div class="exs"><div class="ex"><button class="say" data-say="À ta place, je prendrais quelques jours de vacances." aria-label="Écouter">🔊</button><div><p class="fr">À ta place, je <b class="k">prendrais</b> quelques jours de vacances.</p><p class="it">If I were you, I&#x27;d take a few days off.</p></div></div><div class="ex"><button class="say" data-say="À votre place, j&#x27;appellerais le médecin." aria-label="Écouter">🔊</button><div><p class="fr">À votre place, j&#x27;<b class="k">appellerais</b> le médecin.</p><p class="it">If I were you, I&#x27;d call the doctor.</p></div></div></div></div>
+</div></section>
+<section class="exo x2" id="ex3s"><div class="exhead"><div class="ext"><span class="exn">3</span><div><p class="ety">Conseils · associer</p><h3>Associe chaque problème au bon conseil.</h3><p class="eit">Match each problem with the right advice: tap a problem, then the advice.</p></div></div></div><div class="exbody">
+<div id="ex3"></div></div></section>
+<section class="sec c4" id="s4"><div class="sechead" style="background-image:url(img/s4.jpg)"><div class="lab"><span class="num">04</span><div><h2>Exprimer un désir, un rêve</h2><p>Talking about wishes and dreams: aimer, vouloir</p></div></div></div><div class="secbody">
+<div class="box" id="r-desir"><h3>J'aimerais… · Je voudrais…</h3><div class="formula"><span>aimer</span> / <span>vouloir</span> au conditionnel + <span class="y">infinitif</span> ou <span class="p">nom</span></div><div class="exs"><div class="ex"><button class="say" data-say="J&#x27;aimerais apprendre le piano." aria-label="Écouter">🔊</button><div><p class="fr">J&#x27;<b class="k">aimerais</b> apprendre le piano.</p><p class="it">I&#x27;d like to learn the piano.</p></div></div><div class="ex"><button class="say" data-say="Je voudrais vivre au bord d&#x27;un lac." aria-label="Écouter">🔊</button><div><p class="fr">Je <b class="k">voudrais</b> vivre au bord d&#x27;un lac.</p><p class="it">I&#x27;d like to live by a lake.</p></div></div><div class="ex"><button class="say" data-say="Mon mari aimerait visiter le Japon." aria-label="Écouter">🔊</button><div><p class="fr">Mon mari <b class="k">aimerait</b> visiter le Japon.</p><p class="it">My husband would like to visit Japan.</p></div></div><div class="ex"><button class="say" data-say="Nous voudrions une maison avec un jardin." aria-label="Écouter">🔊</button><div><p class="fr">Nous <b class="k">voudrions</b> une maison avec un jardin.</p><p class="it">We&#x27;d like a house with a garden.</p></div></div></div><p class="tip"><b>J'aimerais</b> et <b>je voudrais</b> ont presque le même sens. « J'aimerais » est un peu plus doux, plus proche du rêve. <i class="t">Almost the same meaning; "j'aimerais" is a little softer, more dreamy.</i></p></div>
+</div></section>
+<section class="exo x4" id="ex4s"><div class="exhead"><div class="ext"><span class="exn">4</span><div><p class="ety">Désirs · compléter</p><h3>Complète avec aimer ou vouloir au conditionnel.</h3><p class="eit">Complete with aimer or vouloir in the conditional (the verb is in brackets).</p></div></div></div><div class="exbody">
+<div id="ex4"></div></div></section>
+<section class="sec c1" id="s5"><div class="sechead" style="background-image:url(img/s5.jpg)"><div class="lab"><span class="num">05</span><div><h2>Zoom sur « bien »</h2><p>j'aime bien, je veux bien, je boirais bien… What does "bien" mean here?</p></div></div></div><div class="secbody">
+<p class="lead">Attention : après certains verbes, <b>« bien » ne veut pas dire <i>well</i></b>. Il change la <b>nuance</b> de la phrase : le plaisir, l'envie, l'accord. Voici les cas à connaître.<br><i class="t">After some verbs, "bien" doesn't mean "well". It changes the tone of the sentence: pleasure, wish, agreement.</i></p>
+<div class="box" id="r-bien-maniere"><h3>① D'abord : bien = well (la manière)</h3><p>Ici, <b>bien</b> répond à la question <b>comment ?</b> C'est le contraire de <b>mal</b>. <i class="t">Here "bien" answers the question "how?". It's the opposite of "mal" (badly).</i></p><div class="exs"><div class="ex"><button class="say" data-say="Tu parles bien français !" aria-label="Écouter">🔊</button><div><p class="fr">Tu parles <b class="k">bien</b> français !</p><p class="it">You speak French well!</p></div></div><div class="ex"><button class="say" data-say="Dans ce restaurant, on mange très bien." aria-label="Écouter">🔊</button><div><p class="fr">Dans ce restaurant, on mange très <b class="k">bien</b>.</p><p class="it">In this restaurant, the food is very good. (you eat very well)</p></div></div></div><div class="box nest" style="margin:12px 0 0"><h3>Mais…</h3><p>Dans <b>j'aime bien</b>, <b>je veux bien</b>, <b>je boirais bien</b>, « bien » ne dit pas <i>comment</i>. Il exprime le <b>plaisir</b>, l'<b>envie</b> ou l'<b>accord</b>. <i class="t">In these phrases, "bien" doesn't say how: it expresses pleasure, desire or agreement.</i></p></div></div>
+<div class="box" id="r-aimebien"><h3>② J'aime bien = I like</h3><p>Avec une <b>chose</b> ou une <b>activité</b>, « j'aime bien » est très courant à l'oral. C'est un « j'aime » léger, détendu. <i class="t">With things and activities, "j'aime bien" is very common in speech: a light, relaxed "I like".</i></p><div class="exs"><div class="ex"><button class="say" data-say="J&#x27;aime bien ce café : il est calme." aria-label="Écouter">🔊</button><div><p class="fr">J&#x27;<b class="k">aime bien</b> ce café : il est calme.</p><p class="it">I like this café: it&#x27;s quiet.</p></div></div><div class="ex"><button class="say" data-say="J&#x27;aime bien marcher le dimanche matin." aria-label="Écouter">🔊</button><div><p class="fr">J&#x27;<b class="k">aime bien</b> marcher le dimanche matin.</p><p class="it">I like walking on Sunday mornings.</p></div></div></div><div class="scale"><span class="s0">Je n'aime pas<i>I don't like</i></span><em>→</em><span class="s1">J'aime bien<i>I like</i></span><em>→</em><span class="s2">J'aime beaucoup<i>I really like</i></span><em>→</em><span class="s3">J'adore<i>I love</i></span></div><div class="box nest"><h3>⚠️ Avec une personne, c'est très différent !</h3><div class="two"><div><p class="mini">AMOUR · LOVE</p><p>J'<b class="k">aime</b> Marc.</p><p><i>I love Marc. (He is my love!)</i></p></div><div><p class="mini">SYMPATHIE · LIKE</p><p>J'<b class="k">aime bien</b> Marc.</p><p><i>I like Marc. (He is nice.)</i></p><p style="margin-top:6px">J'<b class="k">aime beaucoup</b> ma collègue.</p><p><i>I like my colleague a lot. (Friendship.)</i></p></div></div><div class="exs"><div class="ex"><button class="say" data-say="J&#x27;aime bien mon nouveau voisin : il est toujours souriant." aria-label="Écouter">🔊</button><div><p class="fr">J&#x27;<b class="k">aime bien</b> mon nouveau voisin : il est toujours souriant.</p><p class="it">I like my new neighbour: he&#x27;s always smiling.</p></div></div></div></div></div>
+<div class="box" id="r-veuxbien"><h3>③ Je veux bien = yes, please · gladly · OK</h3><p>On <b>accepte</b> gentiment une proposition ou une demande. <i class="t">You kindly accept an offer or a request.</i></p><div class="exs"><div class="ex"><button class="say" data-say="– Tu veux un thé ? – Oui, je veux bien, merci." aria-label="Écouter">🔊</button><div><p class="fr">– Tu veux un thé ? – Oui, je <b class="k">veux bien</b>, merci.</p><p class="it">– Would you like some tea? – Yes, please, thank you.</p></div></div><div class="ex"><button class="say" data-say="– Tu peux m&#x27;aider à porter ce carton ? – Je veux bien !" aria-label="Écouter">🔊</button><div><p class="fr">– Tu peux m&#x27;aider à porter ce carton ? – Je <b class="k">veux bien</b> !</p><p class="it">– Can you help me carry this box? – Sure, gladly!</p></div></div><div class="ex"><button class="say" data-say="Je veux bien t&#x27;aider, mais pas ce soir." aria-label="Écouter">🔊</button><div><p class="fr">Je <b class="k">veux bien</b> t&#x27;aider, mais pas ce soir.</p><p class="it">I&#x27;m happy to help you, but not tonight.</p></div></div></div><p class="tip">Pour accepter, on ne dit pas « Oui, je veux » tout seul : c'est brusque. On dit <b>« Oui, je veux bien »</b>. <i class="t">To accept, don't say "Oui, je veux" on its own: it sounds abrupt.</i></p></div>
+<div class="box" id="r-condbien"><h3>④ Verbe au conditionnel + bien = j'ai envie de…</h3><p>Avec le conditionnel, <b>bien = volontiers</b> (<i>gladly</i>). La phrase exprime une <b>envie du moment</b>, spontanée. On peut l'utiliser avec beaucoup de verbes : boire, manger, prendre, aller, dormir, faire… <i class="t">With the conditional, "bien" means "gladly": it expresses a spontaneous wish, right now.</i></p><div class="formula"><span>je boirais bien</span> un café = <span class="y">j'ai envie d'un café</span></div><div class="exs"><div class="ex"><button class="say" data-say="Je boirais bien un café." aria-label="Écouter">🔊</button><div><p class="fr">Je <b class="k">boirais bien</b> un café.</p><p class="it">I could do with a coffee. / I&#x27;d gladly have a coffee.</p></div></div><div class="ex"><button class="say" data-say="Je mangerais bien une crêpe." aria-label="Écouter">🔊</button><div><p class="fr">Je <b class="k">mangerais bien</b> une crêpe.</p><p class="it">I fancy a crêpe.</p></div></div><div class="ex"><button class="say" data-say="Je dormirais bien encore une heure." aria-label="Écouter">🔊</button><div><p class="fr">Je <b class="k">dormirais bien</b> encore une heure.</p><p class="it">I&#x27;d happily sleep for another hour.</p></div></div><div class="ex"><button class="say" data-say="On irait bien au cinéma ce soir, non ?" aria-label="Écouter">🔊</button><div><p class="fr">On <b class="k">irait bien</b> au cinéma ce soir, non ?</p><p class="it">Shall we go to the cinema tonight? (We fancy it.)</p></div></div></div></div>
+<div class="box" id="r-voudraisbien"><h3>⑤ J'aimerais bien · Je voudrais bien = I'd really like (to)</h3><p><b>Bien</b> renforce le désir. Avec <b>mais</b>, c'est un <b>regret poli</b> : on aimerait, mais ce n'est pas possible. <i class="t">"Bien" makes the wish stronger. With "mais", it's a polite regret.</i></p><div class="exs"><div class="ex"><button class="say" data-say="J&#x27;aimerais bien partir en vacances au soleil." aria-label="Écouter">🔊</button><div><p class="fr">J&#x27;<b class="k">aimerais bien</b> partir en vacances au soleil.</p><p class="it">I&#x27;d really like to go on holiday somewhere sunny.</p></div></div><div class="ex"><button class="say" data-say="Je voudrais bien venir à ta fête, mais je travaille samedi." aria-label="Écouter">🔊</button><div><p class="fr">Je <b class="k">voudrais bien</b> venir à ta fête, mais je travaille samedi.</p><p class="it">I&#x27;d love to come to your party, but I&#x27;m working on Saturday.</p></div></div></div><div class="box nest" style="margin:12px 0 0"><h3>Attention au café !</h3><div class="two"><div><p class="mini">COMMANDER · TO ORDER</p><p>« Je <b class="k">voudrais</b> un café, s'il vous plaît. »</p><p><i>To the waiter: a polite request.</i></p></div><div><p class="mini">UNE ENVIE · A WISH</p><p>« Je <b class="k">voudrais bien</b> un café… »</p><p><i>To a friend: "I'd really love a coffee…" It's a wish, not an order.</i></p></div></div></div></div>
+<div class="box" id="r-place"><h3>⑥ Où placer « bien » ?</h3><p class="mini">JUSTE APRÈS LE VERBE CONJUGUÉ · RIGHT AFTER THE CONJUGATED VERB</p><div class="exs"><div class="ex"><button class="say" data-say="Je boirais bien un thé." aria-label="Écouter">🔊</button><div><p class="fr">Je boirais <b class="k">bien</b> un thé.</p><p class="it">I&#x27;d gladly have a tea.</p></div></div></div><p class="mini" style="margin-top:12px">AVANT L'INFINITIF · BEFORE THE INFINITIVE</p><div class="exs"><div class="ex"><button class="say" data-say="J&#x27;aimerais bien comprendre ce film." aria-label="Écouter">🔊</button><div><p class="fr">J&#x27;aimerais <b class="k">bien</b> comprendre ce film.</p><p class="it">I&#x27;d really like to understand this film.</p></div></div></div><p class="mini" style="margin-top:12px">AVEC UN PRONOM · WITH A PRONOUN</p><div class="exs"><div class="ex"><button class="say" data-say="Ce gâteau ? J&#x27;en mangerais bien un morceau !" aria-label="Écouter">🔊</button><div><p class="fr">Ce gâteau ? J&#x27;en mangerais <b class="k">bien</b> un morceau !</p><p class="it">This cake? I&#x27;d gladly have a piece!</p></div></div></div><p class="tip">À la forme <b>négative</b>, on n'utilise pas ce « bien » : on dit <b>« Je n'aimerais pas partir »</b>. <i class="t">In the negative, we don't use this "bien".</i></p></div>
+<div class="box gold"><h3>À retenir</h3><table class="recap"><tr><th>Forme</th><th>English</th><th>Exemple</th></tr><tr><td>bien (manière)</td><td><i>well</i></td><td>Elle chante bien.</td></tr><tr><td>j&#x27;aime bien</td><td><i>I like</i></td><td>J&#x27;aime bien ce quartier.</td></tr><tr><td>je veux bien</td><td><i>yes, please / gladly / OK</i></td><td>– Un café ? – Je veux bien.</td></tr><tr><td>conditionnel + bien</td><td><i>I fancy / I&#x27;d gladly</i></td><td>Je mangerais bien une pizza.</td></tr><tr><td>j&#x27;aimerais bien / je voudrais bien</td><td><i>I&#x27;d really like (to)</i></td><td>J&#x27;aimerais bien voir la mer.</td></tr></table></div>
+</div></section>
+<section class="exo x1" id="ex5s"><div class="exhead"><div class="ext"><span class="exn">5</span><div><p class="ety">Bien · classer</p><h3>Quel « bien » ? Classe les phrases.</h3><p class="eit">Which "bien"? Tap a sentence, then the right box.</p></div></div></div><div class="exbody">
+<div id="ex5"></div></div></section>
+<section class="exo x3" id="ex6s"><div class="exhead"><div class="ext"><span class="exn">6</span><div><p class="ety">Bien · le sens</p><h3>Que veut dire la phrase ?</h3><p class="eit">What does the sentence mean? Choose the right translation.</p></div></div></div><div class="exbody">
+<div id="ex6"></div></div></section>
+<section class="exo x2" id="ex7s"><div class="exhead"><div class="ext"><span class="exn">7</span><div><p class="ety">Bien · SMS</p><h3>Tu échanges des messages avec Claire, une amie. Choisis la bonne forme : le message suivant arrive quand tu as trouvé.</h3><p class="eit">You are texting Claire, a friend. Choose the right form: the next message arrives when you find it.</p></div></div></div><div class="exbody">
+<div class="phone"><div class="notch"></div><div class="phead"><span class="av">C</span><div><b>Claire</b><small>en ligne</small></div></div><div class="chat" id="chat"></div></div></div></section>
+<section class="exo x4" id="ex8s"><div class="exhead"><div class="ext"><span class="exn">8</span><div><p class="ety">Bien · la place</p><h3>Remets les mots dans l'ordre.</h3><p class="eit">Put the words in the right order. Watch the place of "bien"!</p></div></div></div><div class="exbody">
+<div id="ex8"></div></div></section>
+<section class="exo x1" id="ex9s"><div class="exhead"><div class="ext"><span class="exn">9</span><div><p class="ety">Bien · écrire</p><h3>Transforme : exprime l'envie avec le conditionnel + bien.</h3><p class="eit">Rewrite the wish with the conditional + bien. Write the verb and "bien".</p></div></div></div><div class="exbody">
+<div class="model">Modèle : J'ai envie d'un café. → Je <b>boirais bien</b> un café.</div><div id="ex9"></div></div></section>
+<section class="sec c3 oralsec" id="s6"><div class="sechead" style="background-image:url(img/s6.jpg)"><div class="lab"><span class="num">06</span><div><h2>À toi de parler !</h2><p>Your turn to speak</p></div></div></div><div class="secbody">
+<p class="lead">Lis la situation et <b>réponds à voix haute</b> avec le conditionnel. Ensuite, touche « Voir une réponse possible » et écoute.<br><i class="t">Read the situation and answer out loud. Then tap the button and listen to a possible answer.</i></p><div class="oral">
+<div class="oc"><p class="sit">Tu appelles un cabinet médical : tu veux un <b>rendez-vous</b>.</p><p class="en">You call a doctor&#x27;s surgery: you want an appointment.</p><button class="rv" type="button">Voir une réponse possible</button><div class="ans"><button class="say" data-say="Bonjour, je voudrais un rendez-vous avec le docteur Muller, s&#x27;il vous plaît." aria-label="Écouter">🔊</button><p>Bonjour, je voudrais un rendez-vous avec le docteur Muller, s&#x27;il vous plaît.</p></div></div>
+<div class="oc"><p class="sit">Au bureau, une collègue a trop de travail. Donne-lui un <b>conseil</b>.</p><p class="en">At work, a colleague has too much work. Give her some advice.</p><button class="rv" type="button">Voir une réponse possible</button><div class="ans"><button class="say" data-say="Tu devrais demander de l&#x27;aide à ton chef." aria-label="Écouter">🔊</button><p>Tu devrais demander de l&#x27;aide à ton chef.</p></div></div>
+<div class="oc"><p class="sit">Une amie te propose un thé. Tu <b>acceptes</b>.</p><p class="en">A friend offers you some tea. You accept.</p><button class="rv" type="button">Voir une réponse possible</button><div class="ans"><button class="say" data-say="Oui, je veux bien, merci !" aria-label="Écouter">🔊</button><p>Oui, je veux bien, merci !</p></div></div>
+<div class="oc"><p class="sit">Il est 16 heures et tu as faim. Dis ton <b>envie</b>.</p><p class="en">It&#x27;s 4 pm and you&#x27;re hungry. Say what you fancy.</p><button class="rv" type="button">Voir une réponse possible</button><div class="ans"><button class="say" data-say="Je mangerais bien un petit gâteau." aria-label="Écouter">🔊</button><p>Je mangerais bien un petit gâteau.</p></div></div>
+<div class="oc"><p class="sit">Un ami t'invite au cinéma samedi, mais tu n'es pas libre. <b>Refuse poliment</b>.</p><p class="en">A friend invites you to the cinema on Saturday, but you&#x27;re not free. Politely say no.</p><button class="rv" type="button">Voir une réponse possible</button><div class="ans"><button class="say" data-say="Je voudrais bien venir, mais samedi je ne suis pas libre." aria-label="Écouter">🔊</button><p>Je voudrais bien venir, mais samedi je ne suis pas libre.</p></div></div>
+<div class="oc"><p class="sit">Parle d'un <b>rêve</b> pour l'avenir.</p><p class="en">Talk about a dream for the future.</p><button class="rv" type="button">Voir une réponse possible</button><div class="ans"><button class="say" data-say="J&#x27;aimerais bien vivre au bord de la mer." aria-label="Écouter">🔊</button><p>J&#x27;aimerais bien vivre au bord de la mer.</p></div></div>
+<div class="oc"><p class="sit">Ta voisine a un problème avec son ordinateur. Que ferais-tu <b>à sa place</b> ?</p><p class="en">Your neighbour has a problem with her computer. What would you do in her place?</p><button class="rv" type="button">Voir une réponse possible</button><div class="ans"><button class="say" data-say="À ta place, j&#x27;appellerais un technicien." aria-label="Écouter">🔊</button><p>À ta place, j&#x27;appellerais un technicien.</p></div></div>
+<div class="oc"><p class="sit">Parle d'une personne que tu <b>aimes bien</b> au travail.</p><p class="en">Talk about someone you like at work.</p><button class="rv" type="button">Voir une réponse possible</button><div class="ans"><button class="say" data-say="J&#x27;aime bien ma collègue Anna : elle est toujours de bonne humeur." aria-label="Écouter">🔊</button><p>J&#x27;aime bien ma collègue Anna : elle est toujours de bonne humeur.</p></div></div>
+</div></div></section>
+<section class="exo x5 prodsec" id="s7"><div class="exhead"><div class="exph" style="background-image:url(img/prod.jpg)"></div><div class="ext"><span class="exn">✎</span><div><p class="ety">À l'écrit</p><h3>Un message à une amie</h3><p class="eit">A message to a friend</p></div></div></div><div class="exbody">
+<div class="sujet"><p class="mini">SUJET</p><p>Écris un message à une amie (8 à 10 phrases). Dans ton message :</p><ul style="margin:4px 0 8px;padding-left:20px"><li>raconte <b>trois envies</b> pour les prochaines vacances ;</li><li><b>accepte</b> une de ses invitations ;</li><li><b>refuse poliment</b> une autre invitation ;</li><li>donne-lui <b>deux conseils</b>.</li></ul><p class="it">Write a message to a friend: three wishes for your next holidays, accept one invitation, politely refuse another one, and give her two pieces of advice.</p></div>
+<div class="chips"><span>j'aimerais bien…</span><span>je partirais bien…</span><span>je voudrais bien…, mais…</span><span>oui, je veux bien !</span><span>tu devrais…</span><span>tu pourrais…</span><span>à ta place, je…</span><span>j'aime bien…</span></div>
+<div class="plan"><div><span class="pn">1</span><p>Salut ! + une nouvelle de toi. <i>Hi! + some news about you.</i></p></div><div><span class="pn">2</span><p>Tes trois envies : <b>J'aimerais bien… Je partirais bien… Je…</b> <i>Your three wishes.</i></p></div><div><span class="pn">3</span><p>Tu réponds à ses invitations : <b>Je veux bien…</b> / <b>Je voudrais bien…, mais…</b> <i>Answer her invitations.</i></p></div><div><span class="pn">4</span><p>Deux conseils : <b>Tu devrais… À ta place, je…</b> <i>Two pieces of advice.</i></p></div><div><span class="pn">5</span><p>Pour finir : Bises ! À bientôt ! <i>To finish.</i></p></div></div>
+<textarea id="prod" spellcheck="false" placeholder="Salut Laura !"></textarea><div class="prodbar"><span id="wc">0 mot</span><button class="btn ghost" id="copy" type="button" style="margin-top:0">Copier mon texte</button></div><p class="copyhelp" id="copyhelp">Texte copié.</p>
+<p class="tip">Ton texte est envoyé à Irène avec tes résultats (bouton en bas de la page). Il ne compte pas dans le score : Irène le corrige à part.</p></div></section>
+<div class="printbox"><p>🖨️ Tu veux garder la leçon sur papier ? Imprime seulement la partie didactique, sans les exercices. Tu peux aussi choisir « Enregistrer en PDF ».</p><button class="btn" type="button" onclick="window.print()">Imprimer la leçon</button></div>
+<section class="exo x5" id="revoir"><div class="exhead"><div class="ext"><span class="exn">★</span><div><p class="ety">À revoir</p><h3>Les points à relire</h3><p class="eit">Tap a point to go back to the rule.</p></div></div></div><div class="exbody"><div id="revlist"></div>
+<div class="send" id="send"><h4>📩 Envoyer mes résultats à Irène</h4><p>Le bouton ouvre ta messagerie avec un e-mail déjà écrit pour Irène : ton score, tes erreurs (ta réponse et la bonne réponse) et ton texte. Tu n'as plus qu'à appuyer sur « Envoyer ».</p><label for="sname">Ton prénom</label><input id="sname" autocomplete="given-name" placeholder="Ton prénom"><button class="btn" id="sendbtn" type="button">Envoyer mes résultats à Irène</button><p class="st" id="sendst"></p></div>
+<button class="btn ghost" id="reset" type="button">Recommencer les exercices</button></div></section>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+</main>
+<script>const AUDIO={"Avec ce soleil, j'irais bien à la plage.": "c085cf395a.mp3", "Avec cette chaleur, je boirais bien une limonade bien fraîche.": "c1fcc098a6.mp3", "Bonjour, je voudrais un rendez-vous avec le docteur Muller, s'il vous plaît.": "6c37363ee2.mp3", "Ce gâteau ? J'en mangerais bien un morceau !": "56e13ee1f3.mp3", "Ce médecin explique bien.": "a483cdf273.mp3", "Dans ce restaurant, on mange très bien.": "35702c1f7b.mp3", "Elle serait contente de te voir.": "22f27dcfc7.mp3", "Est-ce que je pourrais parler à Monsieur Klein, s'il vous plaît ?": "4a3e0ed0a7.mp3", "Est-ce que je pourrais payer par carte ?": "ee135dca18.mp3", "J'ai mal à la tête depuis trois jours.": "9690a91018.mp3", "J'aime Paul.": "752cbd095e.mp3", "J'aime bien Sophie.": "199f8ac5dc.mp3", "J'aime bien ce café : il est calme.": "0dd727b628.mp3", "J'aime bien ma collègue Anna : elle est toujours de bonne humeur.": "2ac3d7a2d7.mp3", "J'aime bien marcher le dimanche matin.": "1c86cb04a7.mp3", "J'aime bien mon nouveau voisin : il est toujours souriant.": "77b9b298df.mp3", "J'aime bien ta nouvelle robe.": "ec3ae7a305.mp3", "J'aime bien travailler avec ma collègue.": "bb3e3c342d.mp3", "J'aimerais apprendre le piano.": "a48ac3570c.mp3", "J'aimerais avoir des informations sur ce cours.": "44a9507d27.mp3", "J'aimerais bien comprendre ce film.": "a8b9a72c8d.mp3", "J'aimerais bien partir au Portugal cet été.": "60315f6522.mp3", "J'aimerais bien partir en vacances au soleil.": "6afd4e0146.mp3", "J'aimerais bien vivre au bord de la mer.": "cd90705beb.mp3", "J'aimerais parler français sans avoir peur.": "ccac038088.mp3", "Je boirais bien un café.": "f89643c440.mp3", "Je boirais bien un chocolat chaud.": "8ab98e9240.mp3", "Je boirais bien un thé à la menthe.": "37df3ff785.mp3", "Je boirais bien un thé.": "0062d3a61d.mp3", "Je dormirais bien encore un peu.": "d1d08647c7.mp3", "Je dormirais bien encore une heure.": "90ef65ebb7.mp3", "Je mangerais bien un petit gâteau.": "c641aa6d53.mp3", "Je mangerais bien une crêpe.": "0fae24a7dd.mp3", "Je mangerais bien une glace.": "c8e0d56f4a.mp3", "Je ne comprends pas ce contrat.": "155853c295.mp3", "Je prendrais bien un dessert.": "1818963f0e.mp3", "Je prendrais bien un morceau de gâteau.": "49c525a892.mp3", "Je suis toujours en retard le matin.": "193778ba3e.mp3", "Je veux bien t'aider, mais pas ce soir.": "879aff69f5.mp3", "Je voudrais bien t'aider, mais je n'ai pas le temps.": "a1ca5feb82.mp3", "Je voudrais bien venir à ta fête, mais je travaille samedi.": "1364bcef95.mp3", "Je voudrais bien venir, mais je travaille jusqu'à 17 h.": "dba4204c62.mp3", "Je voudrais bien venir, mais samedi je ne suis pas libre.": "3b7e9bba1f.mp3", "Je voudrais deux croissants, s'il vous plaît.": "ac00a14749.mp3", "Je voudrais mieux parler français.": "a548ee356c.mp3", "Je voudrais un billet pour Metz, s'il vous plaît.": "b0ed0e965c.mp3", "Je voudrais un rendez-vous avec le docteur Muller.": "3f555d994b.mp3", "Je voudrais un thé au citron, s'il vous plaît.": "ee4a0954c6.mp3", "Je voudrais vivre au bord d'un lac.": "858b441e14.mp3", "Ma collègue parle bien allemand.": "a35ef340e5.mp3", "Ma fille aimerait devenir architecte.": "ef255682c2.mp3", "Mes collègues voudraient travailler deux jours à la maison.": "31421f8466.mp3", "Mes enfants voudraient un petit chien.": "d15a178494.mp3", "Moi aussi ! Mais tu devrais réserver une table : le samedi, il y a du monde.": "669636e396.mp3", "Mon fils dessine bien.": "3bcaa67c09.mp3", "Mon fils ne fait pas ses devoirs.": "cde0bdcb60.mp3", "Mon mari aimerait visiter le Japon.": "9c084cf91d.mp3", "Mon mari regarderait bien un film.": "baca21002b.mp3", "Nous aimerions visiter Vienne en mai.": "076a727c1e.mp3", "Nous irions bien au restaurant ce soir.": "43bc616d6b.mp3", "Nous irions bien à la piscine.": "78afd2265c.mp3", "Nous pourrions avoir l'addition, s'il vous plaît ?": "f163c93932.mp3", "Nous voudrions acheter une maison à la campagne.": "464417c07a.mp3", "Nous voudrions une maison avec un jardin.": "4bb5a066a0.mp3", "On irait bien au cinéma ce soir, non ?": "abc59e5e44.mp3", "On irait bien à la mer dimanche.": "956adcef26.mp3", "On mangerait bien une pizza ce soir, non ?": "c77b8f93b4.mp3", "On pourrait déjeuner ensemble demain ?": "918f32efc8.mp3", "Oui, je veux bien !": "87b9c0e2bb.mp3", "Oui, je veux bien un peu de soupe.": "fd43f20269.mp3", "Oui, je veux bien un verre d'eau.": "9fdad1910f.mp3", "Oui, je veux bien, merci !": "eb969be8b1.mp3", "Parfait ! Tu sais, j'aime bien le petit café près de la gare : il est calme.": "c0e02c2187.mp3", "Pas de problème ! Et après, tu aimerais prendre un verre en terrasse ?": "4eab2f1fe0.mp3", "Salut ! Il fait beau : on irait bien faire un tour au parc, non ? ️": "161a740d28.mp3", "Tes cheveux sont très longs : tu devrais aller chez le coiffeur.": "af3fc5c56f.mp3", "Tu aimerais venir avec nous au concert ?": "63cf3dce84.mp3", "Tu as bien dormi ?": "bb4a4d9b53.mp3", "Tu as l'air fatiguée : tu devrais te reposer un peu.": "744cf6a66c.mp3", "Tu devrais demander de l'aide à ton chef.": "001d621b85.mp3", "Tu parles bien français !": "e9d132fa33.mp3", "Tu pourrais demander à ton chef.": "33000698d1.mp3", "Tu pourrais m'envoyer le document ?": "c2361365c5.mp3", "Tu pourrais parler plus lentement, s'il te plaît ?": "bffd63c8ca.mp3", "Tu prendrais bien un thé ?": "4bef476142.mp3", "Vous aimeriez boire quelque chose ?": "cb6ebf4249.mp3", "Vous devriez essayer ce restaurant.": "ddd37e4653.mp3", "Vous devriez prendre le train : c'est plus rapide que la voiture.": "b9962de22b.mp3", "Vous pourriez parler un peu plus lentement, s'il vous plaît ?": "92f4198269.mp3", "il aimerait": "b6270267c2.mp3", "ils aimeraient": "05c7f215bf.mp3", "j'aimerais": "b44860cfad.mp3", "j'aurais": "7d03106e0b.mp3", "j'irais": "0ed43507d9.mp3", "je devrais": "8fe26c448c.mp3", "je ferais": "1be988443e.mp3", "je pourrais": "d83b015e88.mp3", "je saurais": "f2225300bb.mp3", "je serais": "164f125744.mp3", "je viendrais": "7a9ee077e3.mp3", "je voudrais": "c901fde6cd.mp3", "nous aimerions": "d84869ae95.mp3", "tu aimerais": "49c7de099c.mp3", "vous aimeriez": "0511a7fab2.mp3", "À ta place, j'appellerais un technicien.": "5b52649a56.mp3", "À ta place, je prendrais quelques jours de vacances.": "e90de2dab2.mp3", "À votre place, j'appellerais le médecin.": "2227fe632a.mp3", "– Bonjour, je voudrais parler à Madame Petrova, s'il vous plaît.": "76aa523a13.mp3", "– Elle est en réunion. Vous devriez rappeler vers quinze heures.": "a053765c63.mp3", "– Merci ! Vous pourriez lui dire que Marc Weber a appelé ?": "d8f54c53d8.mp3", "– Tu peux m'aider à porter ce carton ? – Je veux bien !": "aa950f682f.mp3", "– Tu veux un morceau de gâteau ? – Je veux bien !": "19c551787c.mp3", "– Tu veux un thé ? – Oui, je veux bien, merci.": "eea6d2b543.mp3"};</script>
+<script>const DATA={"ex1": [["Je [[voudrais]]{vouloir} un thé au citron, s'il vous plaît.", "r-irr", "I'd like a lemon tea, please."], ["Tu [[pourrais]]{pouvoir} m'envoyer le document ?", "r-irr", "Could you send me the document?"], ["Vous [[devriez]]{devoir} essayer ce restaurant.", "r-irr", "You should try this restaurant."], ["Nous [[aimerions]]{aimer} visiter Vienne en mai.", "r-form", "We would like to visit Vienna in May."], ["Mes enfants [[voudraient]]{vouloir} un petit chien.", "r-irr", "My children would like a little dog."], ["Avec ce soleil, j'[[irais]]{aller} bien à la plage.", "r-irr", "With this sunshine, I'd gladly go to the beach."], ["Elle [[serait]]{être} contente de te voir.", "r-irr", "She would be happy to see you."], ["Je [[prendrais]]{prendre} bien un morceau de gâteau.", "r-form", "I'd gladly have a piece of cake."]], "ex2": [["Au guichet de la gare de Luxembourg.", ["Je veux un billet pour Metz.", "Je voudrais un billet pour Metz, s'il vous plaît.", "Un billet pour Metz, vite !"], 1, "r-poli", "At the ticket office of Luxembourg station."], ["Au téléphone, tu veux parler au directeur.", ["Je peux parler à Klein ?", "Passez-moi Monsieur Klein.", "Est-ce que je pourrais parler à Monsieur Klein, s'il vous plaît ?"], 2, "r-poli", "On the phone, you want to speak to the manager."], ["Au restaurant, tu demandes l'addition.", ["Nous pourrions avoir l'addition, s'il vous plaît ?", "L'addition !", "Je veux l'addition."], 0, "r-poli", "At the restaurant, you ask for the bill."], ["Ta collègue parle trop vite.", ["Parle lentement !", "Tu pourrais parler plus lentement, s'il te plaît ?", "Tu dois parler lentement."], 1, "r-poli", "Your colleague is speaking too fast."], ["À la boulangerie.", ["Donnez-moi deux croissants.", "Je veux deux croissants.", "Je voudrais deux croissants, s'il vous plaît."], 2, "r-poli", "At the bakery."]], "ex4": [["Ma fille [[aimerait]]{aimer} devenir architecte.", "r-desir", "My daughter would like to become an architect."], ["Nous [[voudrions]]{vouloir} acheter une maison à la campagne.", "r-desir", "We'd like to buy a house in the countryside."], ["Tu [[aimerais]]{aimer} venir avec nous au concert ?", "r-desir", "Would you like to come to the concert with us?"], ["Mes collègues [[voudraient]]{vouloir} travailler deux jours à la maison.", "r-desir", "My colleagues would like to work from home two days a week."], ["Vous [[aimeriez]]{aimer} boire quelque chose ?", "r-desir", "Would you like something to drink?"], ["J'[[aimerais]]{aimer} parler français sans avoir peur.", "r-desir", "I'd like to speak French without being afraid."]], "ex3": [["J'ai mal à la tête depuis trois jours.", "Tu devrais aller chez le médecin.", "r-conseil"], ["Je ne comprends pas ce contrat.", "Tu pourrais demander à un avocat de ton bureau.", "r-sugg"], ["Mon fils ne fait pas ses devoirs.", "À ta place, je lui parlerais calmement.", "r-aplace"], ["Je suis toujours en retard le matin.", "Tu devrais te coucher plus tôt.", "r-conseil"], ["Je voudrais mieux parler français.", "Tu pourrais regarder des films en français.", "r-sugg"]], "ex3o": [2, 4, 0, 3, 1], "bins": [["m", "bien = well", "comment ? · how?", "linear-gradient(150deg,#413c86,#5a54a8)"], ["e", "bien = plaisir, envie, accord", "pleasure, wish, agreement", "linear-gradient(150deg,#a84834,#d0644c)"]], "ex5": [["Mon fils dessine bien.", "m", "r-bien-maniere"], ["Je prendrais bien un dessert.", "e", "r-condbien"], ["Ce médecin explique bien.", "m", "r-bien-maniere"], ["J'aime bien ta nouvelle robe.", "e", "r-aimebien"], ["Tu as bien dormi ?", "m", "r-bien-maniere"], ["Oui, je veux bien un verre d'eau.", "e", "r-veuxbien"], ["On irait bien à la mer dimanche.", "e", "r-condbien"], ["Ma collègue parle bien allemand.", "m", "r-bien-maniere"]], "ex6": [["Je boirais bien un chocolat chaud.", ["I drink hot chocolate well.", "I'd gladly have a hot chocolate.", "I must drink a hot chocolate."], 1, "r-condbien", null, "Je boirais bien un chocolat chaud."], ["J'aime bien Sophie.", ["I like Sophie: she's nice.", "I'm in love with Sophie.", "I don't like Sophie."], 0, "r-aimebien", null, "J'aime bien Sophie."], ["– Tu veux un morceau de gâteau ? – Je veux bien !", ["No, thank you.", "Yes, please!", "I want the whole cake!"], 1, "r-veuxbien", null, "– Tu veux un morceau de gâteau ? – Je veux bien !"], ["Je voudrais bien t'aider, mais je n'ai pas le temps.", ["I'd love to help you, but I can't.", "I'm helping you right now.", "I don't want to help you."], 0, "r-voudraisbien", null, "Je voudrais bien t'aider, mais je n'ai pas le temps."], ["J'aime Paul.", ["I like Paul a little.", "I love Paul.", "I know Paul."], 1, "r-aimebien", null, "J'aime Paul."], ["On mangerait bien une pizza ce soir, non ?", ["We ate a good pizza tonight.", "We fancy a pizza tonight, don't we?", "We must eat a pizza tonight."], 1, "r-condbien", null, "On mangerait bien une pizza ce soir, non ?"]], "sms": [["c", "Salut ! Il fait beau : on {{irait bien|allait bien|va bien}} faire un tour au parc, non ? ☀️", "r-condbien"], ["r", "Je {{voudrais bien|aime bien|dois bien}} venir, mais je travaille jusqu'à 17 h.", "r-voudraisbien"], ["c", "Pas de problème ! Et après, tu {{aimerais|aimes|aimais}} prendre un verre en terrasse ?", "r-desir"], ["r", "Oui, je {{veux bien|veux|sais bien}} ! 😊", "r-veuxbien"], ["r", "Avec cette chaleur, je {{boirais bien|bois bien|boirai bien}} une limonade bien fraîche.", "r-condbien"], ["c", "Parfait ! Tu sais, j'{{aime bien|aimerais bien|veux bien}} le petit café près de la gare : il est calme.", "r-aimebien"], ["r", "Moi aussi ! Mais tu {{devrais|voudrais|aimerais}} réserver une table : le samedi, il y a du monde.", "r-conseil"]], "ex8": [["Je boirais bien un thé à la menthe.", "r-place", "I'd gladly have a mint tea."], ["J'aimerais bien partir au Portugal cet été.", "r-place", "I'd really like to go to Portugal this summer."], ["Oui, je veux bien un peu de soupe.", "r-veuxbien", "Yes, I'd like a little soup, please."], ["Nous irions bien au restaurant ce soir.", "r-place", "We'd gladly go to a restaurant tonight."], ["J'aime bien travailler avec ma collègue.", "r-aimebien", "I like working with my colleague."]], "ex9": [["J'ai envie d'une glace.", "Je [[mangerais bien]]{manger} une glace.", "r-condbien", "I fancy an ice cream."], ["J'ai envie de dormir encore un peu.", "Je [[dormirais bien]]{dormir} encore un peu.", "r-condbien", "I'd gladly sleep a little longer."], ["Nous avons envie d'aller à la piscine.", "Nous [[irions bien]]{aller} à la piscine.", "r-condbien", "We'd gladly go to the swimming pool."], ["Tu as envie d'un thé ?", "Tu [[prendrais bien|boirais bien]]{prendre} un thé ?", "r-condbien", "Would you like a tea?"], ["Mon mari a envie de regarder un film.", "Mon mari [[regarderait bien]]{regarder} un film.", "r-condbien", "My husband would gladly watch a film."]]};</script>
+<script>(function(){
+const KEY="penka-conditionnel-v1";
+
+let S={items:{},prod:"",tri:{},match:{},ord:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<7;i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*45;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+/* voix */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i,/julie/i,/female|femme/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name)&&/fr-FR/i.test(v.lang))||vs.find(v=>p.test(v.name));if(v){VOICE=v;return;}}
+ VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+function akey(t){return t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();}
+function speak(t,btn){const f=(typeof AUDIO!=="undefined")&&AUDIO[akey(t)];
+ if(CUR){CUR.pause();}if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t).replace(/___/g,""));
+ u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.9;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}
+ speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/-/g," ");
+
+/* QCM : list = [texte avec ___, options, index bonne, règle, (traduction)] */
+function qcm(box,list,prefix,exn,long){
+ list.forEach((q,i)=>{const [txt,opts,ans,r,itl]=q;const id=prefix+i;
+  const full=q[5]||(txt.includes("___")?txt.replace("___",opts[ans]):opts[ans]);
+  reg(id,r,txt,opts[ans],exn,i+1);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(txt).replace("___",'<span class="gap">&nbsp;</span>')}</p>${itl?`<span class="qit">${esc(itl)}</span>`:""}<div class="opts"></div>`;
+  const o=$(".opts",d);const x=it(id);x.t=x.t||[];
+  const finish=()=>{const g=$(".gap",d);if(g)g.textContent=opts[ans];o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt"+(long?" long":"");b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);}};
+   o.appendChild(b);});
+  if(x.ok)finish();
+  box.appendChild(d);});
+}
+/* associations : L=[[fr,it,regle]], order = permutation */
+function matchEx(box,L,order,prefix,exn){
+ L.forEach((p,i)=>reg(prefix+i,p[2],p[0]+" → …",p[1],exn,i+1));
+ box.innerHTML='<div class="match"><div class="mcol ml"></div><div class="mcol mr"></div></div>';
+ const ml=$(".ml",box),mr=$(".mr",box);let sel=null;S.match[prefix]=S.match[prefix]||[];
+ L.forEach((p,i)=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.innerHTML=`<b>${esc(p[0])}</b>`;
+  b.onclick=()=>{if(b.classList.contains("done"))return;$$(".mi",ml).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i;speak(p[0]);};ml.appendChild(b);});
+ order.forEach(i=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.textContent=L[i][1];
+  b.onclick=()=>{if(sel===null||b.classList.contains("done"))return;const l=$(`.mi[data-i="${sel}"]`,ml);
+   if(sel===i){done(i);good(prefix+i,b);}else{bad(prefix+sel,l,L[i][1]);b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");}};
+  mr.appendChild(b);});
+ function done(i){if(S.match[prefix].indexOf(i)<0){S.match[prefix].push(i);save();}
+  [$(`.mi[data-i="${i}"]`,ml),$(`.mi[data-i="${i}"]`,mr)].forEach(b=>{b.classList.remove("sel");b.classList.add("done");if(!b.querySelector(".tag"))b.insertAdjacentHTML("afterbegin",`<span class="tag">✓</span>`);});sel=null;}
+ S.match[prefix].forEach(i=>done(i));
+}
+/* texte à trous : lignes avec [[rep|alt]]{indice} ; line=[html avant, texte, regle] */
+function blanksIn(container,txt,prefix,rule,exn,counter,labelPrefix){
+ const RX=/\[\[(.+?)\]\](?:\{(.+?)\})?/g;const bl=[];let r;while((r=RX.exec(txt))){bl.push({ans:r[1].split("|"),hint:r[2]||""});}
+ let j=0;const plain=txt.replace(RX,(m,a)=>a.split("|")[0]);
+ bl.forEach((b,k)=>{let jj=0;const lab=(labelPrefix||"")+"« "+txt.replace(RX,(m,a)=>(jj++===k?"___":a.split("|")[0]))+" »";counter.n++;reg(prefix+"_"+k,rule,lab,b.ans[0],exn,counter.n);});
+ container.innerHTML=esc(txt).replace(/\[\[(.+?)\]\](?:\{(.+?)\})?/g,()=>{const id=prefix+"_"+j,b=bl[j];j++;
+   if(it(id).ok)return `<span class="filled">${esc(b.ans[0])}</span>`;
+   return `<span class="blank" data-id="${id}" data-k="${j-1}"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="réponse"><button>✓</button></span>${b.hint?` <span class="hint">(${esc(b.hint)})</span>`:""}`;})
+  +`<span class="msgfb"></span>`;
+ const after=()=>{if(!$(".blank",container)){$$(".hint",container).forEach(h=>h.remove());if(!$(".say",container))container.insertAdjacentHTML("beforeend"," "+sayBtn(plain));}};
+ $$(".blank",container).forEach(sp=>{const id=sp.dataset.id,b=bl[+sp.dataset.k],inp=$("input",sp);
+  const check=()=>{const v=norm(inp.value);if(!v)return;const fb=$(".msgfb",container);fb.textContent="";
+   if(b.ans.some(a=>norm(a)===v)){const h=sp.nextElementSibling;if(h&&h.classList.contains("hint"))h.remove();sp.outerHTML=`<span class="filled">${esc(b.ans[0])}</span>`;good(id,container);after();return;}
+   if(b.ans.some(a=>noacc(norm(a))===noacc(v))){fb.textContent="Presque ! Vérifie les accents.";return;}
+   if(b.ans.some(a=>/ bien$/.test(norm(a))&&norm(a).replace(/ bien$/,"")===v)){fb.textContent="Presque ! N'oublie pas « bien ».";return;}
+   sp.classList.add("bad");bad(id,sp,inp.value);fb.innerHTML=`Essaie encore… <button class="sol">voir la réponse</button>`;
+   $(".sol",fb).onclick=()=>{inp.value=b.ans[0];check();};};
+  $("button",sp).onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+  inp.addEventListener("input",()=>sp.classList.remove("bad"));});
+ after();
+}
+/* phrases en désordre : list=[[phrase,regle,(traduction)]] */
+function orderEx(box,list,prefix,exn){
+ list.forEach((q,i)=>{const id=prefix+i;reg(id,q[1],"Phrase en désordre n° "+(i+1),q[0],exn,i+1);const x=it(id);
+  const words=q[0].split(" ");const sh=words.map((w,k)=>({w,k}));
+  for(let a=sh.length-1;a>0;a--){const b=(a*7+i*3+1)%(a+1);[sh[a],sh[b]]=[sh[b],sh[a]];}
+  if(sh.every((o,k)=>o.k===k))sh.reverse();
+  const d=document.createElement("div");d.className="ord";
+  d.innerHTML=`<p class="qt" style="margin:0 0 6px"><span class="qn">${i+1}</span>${q[2]?`<span class="hint">${esc(q[2])}</span>`:""}</p><div class="line"></div><div class="tiles"></div><button class="small">effacer</button>`;
+  const line=$(".line",d),tiles=$(".tiles",d),clr=$(".small",d);
+  if(x.ok){line.classList.add("good");line.innerHTML=words.map(w=>`<span class="tile">${esc(w)}</span>`).join("")+sayBtn(q[0]);tiles.remove();clr.remove();box.appendChild(d);return;}
+  sh.forEach(o=>{const t=document.createElement("button");t.className="tile";t.textContent=o.w;
+   t.onclick=()=>{if(t.classList.contains("used"))return;t.classList.add("used");const c=document.createElement("button");c.className="tile";c.textContent=o.w;
+    c.onclick=()=>{c.remove();t.classList.remove("used");};line.appendChild(c);
+    if($$(".tile",line).length===words.length){const s=$$(".tile",line).map(e=>e.textContent).join(" ");
+     if(s===q[0]){line.classList.add("good");$$(".tile",line).forEach(e=>e.onclick=null);tiles.remove();clr.remove();line.insertAdjacentHTML("beforeend",sayBtn(q[0]));good(id,line);speak(q[0]);}
+     else{bad(id,line,s);setTimeout(reset,900);}}};
+   tiles.appendChild(t);});
+  function reset(){line.innerHTML="";$$(".tile",tiles).forEach(t=>t.classList.remove("used"));}
+  clr.onclick=reset;box.appendChild(d);});
+}
+/* tri : bins=[[cle,titre,sous-titre,couleur]], items=[[texte,cle,regle]] */
+function triEx(box,bins,items,prefix,exn,speakItems){
+ box.innerHTML=`<div class="items"></div><div class="bins"></div><p class="tri-msg"></p>`;
+ const iz=$(".items",box),bz=$(".bins",box),msg=$(".tri-msg",box);let sel=null;S.tri[prefix]=S.tri[prefix]||{};
+ bins.forEach(b=>{const e=document.createElement("button");e.className="bin";e.style.background=b[3];e.dataset.b=b[0];
+  e.innerHTML=`<span class="lid"></span><b>${b[1]}</b><small>${b[2]}</small><span class="in"></span>`;
+  e.onclick=()=>{if(sel===null)return;const o=items[sel],id=prefix+sel;
+   if(o[1]===b[0]){S.tri[prefix][sel]=1;save();place(sel);msg.textContent=`Oui : « ${o[0]} » → ${b[1]}`;good(id,e);}
+   else{bad(id,e,b[1]);msg.textContent="Non, pas dans cette boîte… Écoute encore !";}};
+  bz.appendChild(e);});
+ items.forEach((o,i)=>{reg(prefix+i,o[2],`Classe « ${o[0]} »`,bins.find(b=>b[0]===o[1])[1],exn,i+1);
+  const e=document.createElement("button");e.className="item";e.dataset.i=i;e.textContent=o[0];
+  e.onclick=()=>{$$(".item",iz).forEach(x=>x.classList.remove("sel"));e.classList.add("sel");sel=i;if(speakItems)speak(o[0]);};iz.appendChild(e);});
+ function place(i){const el=$(`.item[data-i="${i}"]`,iz);if(el)el.classList.add("done");const inn=$(`.bin[data-b="${items[i][1]}"] .in`,bz);inn.textContent+=(inn.textContent?" · ":"")+items[i][0];sel=null;
+  if(Object.keys(S.tri[prefix]).length===items.length)msg.textContent="Bravo, tout est classé !";}
+ Object.keys(S.tri[prefix]).forEach(i=>place(+i));
+}
+/* production */
+function production(title,head){const ta=$("#prod"),wc=$("#wc");ta.value=S.prod||"";
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot");return n;};count();
+ let t;ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(()=>{S.prod=ta.value;save();},150);});
+ window.addEventListener("pagehide",()=>{S.prod=ta.value;save();});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){S.prod=ta.value;save();}});
+ ta.addEventListener("blur",()=>{S.prod=ta.value;save();});
+ $("#copy").onclick=()=>{S.prod=ta.value;save();
+  const txt=`${head}\n${title}\n\n${ta.value.trim()}\n\n(${count()} mots)`;
+  const ok=()=>{const h=$("#copyhelp");h.classList.add("on");setTimeout(()=>h.classList.remove("on"),5000);};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();ok();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fallback);else fallback();};}
+/* à revoir */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);if(!t)return r;const h=t.querySelector("h3")||t.querySelector(".bw")||t.querySelector("h2");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();let t=document.getElementById(a.dataset.r);if(!t)return;
+  const card=t.closest(".card");if(card&&!card.classList.contains("flip"))card.classList.add("flip");
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+function resetBtn(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuie encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ const p=S.prod;S={items:{},prod:p,tri:{},match:{},ord:{}};save();location.reload();};}
+function rapport(name){const ids=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ return ids.map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse écrite)";
+  return "• Exercice "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});}
+function sender(lesson,subjectDate,prodTitle,extra){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");if(!b)return;
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Tu peux les renvoyer si tu as refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Élève";const lines=rapport(name);
+  const prod=(($("#prod")&&$("#prod").value)||S.prod||"").trim();const nw=prod?(prod.match(/[\wÀ-ÿ'’-]+/g)||[]).length:0;
+  let body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : "+lesson+"\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir 🎉");
+  if(extra){const x=extra();if(x)body+="\n\n"+x;}
+  body+="\n\n=== PRODUCTION ÉCRITE · "+prodTitle+" ===\n"+(prod?("("+nw+" mots)\n\n"+prod):"(pas encore écrite)")+"\n\n"+name;
+  const subject="Résultats de "+name+" · "+subjectDate;
+  const copied=()=>{st.className="st ok";st.textContent="Ta messagerie s'ouvre avec le message déjà écrit : appuie sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, colle-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};}
+
+/* lettres accentuées */
+const ACC=["à","â","ç","é","è","ê","ë","î","ï","ô","ù","û","œ","É","À","Ç"];
+let LAST=null;
+document.addEventListener("focusin",e=>{const t=e.target;if(t&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&t.closest(".exbody"))))LAST=t;});
+function accBar(){const d=document.createElement("div");d.className="acc";d.innerHTML='<span class="al">Accents :</span>'+ACC.map(c=>`<button type="button" class="ak" tabindex="-1">${c}</button>`).join("");
+ d.addEventListener("mousedown",e=>{if(e.target.closest(".ak"))e.preventDefault();});
+ d.addEventListener("click",e=>{const b=e.target.closest(".ak");if(!b)return;const zone=d.parentElement;
+  let f=(LAST&&zone.contains(LAST)&&document.body.contains(LAST))?LAST:zone.querySelector("input,textarea");if(!f)return;
+  const a=f.selectionStart??f.value.length,z=f.selectionEnd??f.value.length;f.value=f.value.slice(0,a)+b.textContent+f.value.slice(z);
+  f.focus();const p=a+b.textContent.length;try{f.setSelectionRange(p,p);}catch(_){}
+  f.dispatchEvent(new Event("input",{bubbles:true}));});
+ return d;}
+
+
+
+/* ex 1 et 4 : texte à trous */
+function trous(sel,list,pre,exn){const box=$(sel);const c={n:0};
+ list.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
+  const p=document.createElement("p");p.className="qt";d.appendChild(p);box.appendChild(d);
+  blanksIn(p,q[0],pre+i,q[1],exn,c,"");
+  p.insertAdjacentHTML("afterbegin",`<span class="qn">${i+1}</span>`);
+  d.insertAdjacentHTML("beforeend",`<span class="qtr">${esc(q[2])}</span>`);
+  if($(".blank",d))d.appendChild(accBar());
+  const obs=new MutationObserver(()=>{if(!$(".blank",d)){const a=$(".acc",d);if(a)a.remove();obs.disconnect();}});obs.observe(d,{childList:true,subtree:true});});}
+trous("#ex1",DATA.ex1,"a",1);
+qcm($("#ex2"),DATA.ex2,"b",2,true);
+$$("#ex2 .q").forEach((d,i)=>{const t=DATA.ex2[i][4];if(t&&!d.querySelector(".qit"))d.querySelector(".qt").insertAdjacentHTML("afterend",`<span class="qit">${esc(t)}</span>`);});
+matchEx($("#ex3"),DATA.ex3,DATA.ex3o,"c",3);
+trous("#ex4",DATA.ex4,"d",4);
+triEx($("#ex5"),DATA.bins,DATA.ex5,"e",5,true);
+qcm($("#ex6"),DATA.ex6,"f",6,true);
+$$("#ex6 .qt").forEach((p,i)=>p.insertAdjacentHTML("beforeend"," "+sayBtn(DATA.ex6[i][5])));
+/* ex 7 SMS */
+(function(){const chat=$("#chat");const M=DATA.sms;const RX=/\{\{(.+?)\}\}/;
+ const P=M.map(m=>{const r=RX.exec(m[1]);const o=r[1].split("|");return {ans:o[0],opts:o,full:m[1].replace(RX,o[0])};});
+ P.forEach((p,i)=>{const o=p.opts.slice();const s=(i*2+1)%3;p.show=o.slice(s).concat(o.slice(0,s));});
+ M.forEach((m,i)=>reg("g"+i,m[2],"SMS · "+akey(m[1].replace(RX,"___")).slice(0,90),P[i].ans,7,i+1));
+ const time=i=>`17:${String(10+i*3).padStart(2,"0")}`;
+ function bubble(i){const m=M[i],p=P[i],id="g"+i,x=it(id);x.t=x.t||[];
+  const d=document.createElement("div");d.className="bub "+m[0];
+  const parts=m[1].split(RX);
+  d.innerHTML=esc(parts[0])+`<span class="gap${x.ok?" ok":""}">${x.ok?esc(p.ans):"&nbsp;"}</span>`+esc(parts[2])+`<span class="tm">${time(i)}${x.ok?" "+sayBtn(p.full):""}</span>`;
+  if(!x.ok){const o=document.createElement("div");o.className="smsopts";
+   p.show.forEach(op=>{const b=document.createElement("button");b.className="opt";b.textContent=op;
+    if(x.t.includes(op)){b.classList.add("bad");b.disabled=true;}
+    b.onclick=()=>{if(op===p.ans){const g=$(".gap",d);g.textContent=p.ans;g.classList.add("ok");o.remove();
+      $(".tm",d).insertAdjacentHTML("beforeend"," "+sayBtn(p.full));good(id,d);speak(p.full);next(i+1,true);}
+     else{b.classList.add("bad");b.disabled=true;x.t.push(op);bad(id,b,op);}};
+    o.appendChild(b);});
+   d.appendChild(o);}
+  return d;}
+ function next(i,anim){if(i>=M.length)return;const add=()=>{const d=bubble(i);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+   if(it("g"+i).ok)next(i+1,anim);};
+  if(anim){const t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";chat.appendChild(t);chat.scrollTop=chat.scrollHeight;
+   setTimeout(()=>{t.remove();add();},900);}else add();}
+ next(0,false);
+})();
+orderEx($("#ex8"),DATA.ex8,"h",8);
+/* ex 9 */
+(function(){const box=$("#ex9");const c={n:0};
+ DATA.ex9.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="envie"><span class="qn">${i+1}</span>${esc(q[0])}</p>`;
+  const p=document.createElement("p");p.className="qt";d.appendChild(p);box.appendChild(d);
+  blanksIn(p,q[1],"k"+i,q[2],9,c,q[0]+" → ");
+  d.insertAdjacentHTML("beforeend",`<span class="qtr">${esc(q[3])}</span>`);
+  if($(".blank",d))d.appendChild(accBar());
+  const obs=new MutationObserver(()=>{if(!$(".blank",d)){const a=$(".acc",d);if(a)a.remove();obs.disconnect();}});obs.observe(d,{childList:true,subtree:true});});})();
+/* oral */
+$$(".oc .rv").forEach(b=>b.onclick=()=>{const c=b.closest(".oc");c.classList.add("open");const s=c.querySelector(".say");if(s)speak(s.dataset.say,s);});
+production("Un message à une amie","Le conditionnel (1) · production écrite");
+$("#prod").insertAdjacentElement("afterend",accBar());
+resetBtn();
+sender("Le conditionnel (1) · politesse, conseils, désirs et « bien »","Le conditionnel (1)","Un message à une amie");
+upd();
+
+})();
+</script>
+</body></html>
