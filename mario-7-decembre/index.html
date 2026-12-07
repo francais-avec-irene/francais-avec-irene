@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mario · Leçon du 7 décembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>:root{--sans:Outfit;--disp:Outfit;--serif:Lora;--ink:#26323a;--muted:#66717a;--deep:#1f3340;--a1:#1d6f72;--a1d:#134f52;--a1l:#dcefef;--a2:#c4622d;--a2d:#9a4519;--a2l:#f8e5d9;--a3:#5b4b8a;--a3d:#41346a;--a3l:#e7e2f3;--a4:#b48a1f;--a4d:#87660f;--a4l:#f6ecd0;--line:#dfe6e6;--paper:#fffefb;--bg:linear-gradient(160deg,#e3f0ef 0%,#f6ebe2 50%,#ebe7f4 100%)}
+
+.printbox{margin:28px 26px 0;padding:16px 18px;border-radius:18px;background:#fff;border:2px dashed var(--a1);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.printbox p{margin:0;font-size:14.5px;color:var(--muted);flex:1 1 220px}
+@media print{
+ @page{size:A4;margin:10mm 11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html{scroll-behavior:auto}
+ body{background:#fff!important}
+ .brand,.paper,.fai-sign{zoom:.68}
+ .score,.toc,.exzone,.printbox,.say,.play,.turn,.tap,.credits,#carte,.tabs,.daynav,.dayex,.recinfo,.intro .tip,.intro .who3,.hero .credit,.sechead .credit,.dayhead .credit,.ccr,.pcap{display:none!important}
+ .brand{padding:0}.brand img{width:70px;height:70px}
+ .paper{box-shadow:none!important;margin:0!important;max-width:none;border-radius:0;background:#fff}
+ .hero{height:170px;padding:14px}.hero h1{font-size:32px}
+ .intro{padding:10px 8px 0}
+ .sec{margin:14px 0 0!important;box-shadow:none;border:1.5px solid var(--line);border-radius:16px}
+ .sechead,.dayhead{height:90px!important;padding:10px}
+ .dayhead{margin:16px 0 0!important;box-shadow:none!important}
+ .lab{padding:6px 12px 6px 6px}.num,.dnum{width:38px;height:38px}
+ .secbody{padding:12px 12px}
+ .lead{margin:0 0 10px}
+ .box{break-inside:auto;padding:12px 14px;margin:0 0 12px}
+ .box h3,.lab,.dayhead,h2,h3,h4{break-after:avoid}
+ .ex,.card,.step,.two>div,.three>div,.pair,.spell>div,.qq>div,.step,.irr div,.conjt div,.formula,.tip{break-inside:avoid}
+ .exs{gap:5px}.ex{padding:5px 10px;box-shadow:none}
+ .cards{grid-template-columns:1fr 1fr 1fr!important;gap:8px}
+ .card{height:auto!important;perspective:none}
+ .card .inner{transform:none!important;height:auto;display:flex;flex-direction:column}
+ .face{position:relative!important;inset:auto;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none!important}
+ .front{border-radius:12px 12px 0 0;border-bottom:0}.front .ph{height:95px!important;flex:none!important}.fw{display:none!important}
+ .back{transform:none!important;border-radius:0 0 12px 12px;padding:8px!important;gap:4px!important;background:#fff!important;color:var(--ink)!important;border:2px solid var(--a1l);border-top:0}
+ .back .cat{background:var(--a1l)}.back .note{background:var(--a2l)!important;color:var(--ink)}.back .bw{color:var(--deep)}.back .bex{border:1px solid var(--line)}
+ .day{display:block!important;animation:none!important;opacity:1!important}
+ .daybody{margin:0!important;padding:8px 0 0!important}
+ .mood{margin:0 0 4px}
+ .timeline{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;padding-left:0!important;margin-top:6px}
+ .timeline:before,.step:before{display:none}
+ .step{margin:0!important}
+ .when{margin-bottom:3px}
+ .pcard{height:auto!important;perspective:none}
+ .pcard .inner{transform:none!important;height:auto}
+ .pf{position:relative!important;height:105px!important;inset:auto;box-shadow:none!important;border-radius:12px 12px 0 0}
+ .pf .cap{padding:20px 12px 8px}.pf h3{font-size:18px}.pf p{display:none}
+ .pb{position:relative!important;inset:auto;transform:none!important;overflow:visible;border-radius:0 0 12px 12px;box-shadow:none!important;padding:10px 12px!important;gap:5px!important}
+ .pb h4{display:none}
+ .fai-sign{padding:10px 0 0;break-before:avoid}.fai-sign img{max-width:220px}
+ a{color:inherit;text-decoration:none}
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans),system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;background:var(--bg) fixed}
+.brand{max-width:980px;margin:0 auto;padding:14px 22px 0;display:flex;justify-content:flex-start}
+.brand img{width:92px;height:92px;display:block}
+.paper{max-width:980px;margin:10px auto 40px;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(20,60,70,.16)}
+b.k{color:var(--a1d);font-weight:700}
+.hero{position:relative;height:340px;background-size:cover;background-position:center 55%;display:flex;align-items:flex-end;padding:26px}
+.htag{position:absolute;top:20px;left:22px;background:#fff;color:var(--deep);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.htitle{background:rgba(255,255,255,.93);border-radius:20px;padding:16px 22px;max-width:600px;box-shadow:0 8px 24px rgba(0,0,0,.15);border-left:6px solid var(--a1)}
+.hdate{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--a2d);font-weight:700}
+.hero h1{margin:2px 0 4px;font-family:var(--disp);font-size:38px;line-height:1.12;color:var(--deep);font-weight:700}
+.hsub{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.credit{position:absolute;right:14px;bottom:10px;color:#fff;font-size:11px;text-shadow:0 1px 3px #000;opacity:.9}
+.rainbow{height:6px;background:linear-gradient(90deg,var(--a1),var(--a3),var(--a2),var(--a4),var(--a1))}
+.intro{padding:22px 34px 6px}
+.intro p{margin:0 0 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{text-decoration:none;font-size:13px;padding:6px 13px;border-radius:30px;background:#fff;border:1.5px solid var(--line);color:var(--deep);font-weight:600}
+.toc a.go{background:var(--a1);border-color:var(--a1);color:#fff}
+.sec{margin:26px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(20,60,70,.07)}
+.sechead{position:relative;height:200px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px}
+.sechead .credit{top:8px;bottom:auto}
+.lab{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.lab h2{margin:0;font-family:var(--disp);font-size:21px;line-height:1.2;color:var(--deep)}
+.lab p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:var(--a1)}
+.c2 .num{background:var(--a2)}.c3 .num{background:var(--a3)}.c4 .num{background:var(--a4)}
+.secbody{padding:22px 24px 26px}
+.lead{margin:0 0 16px;font-size:16.5px}
+.box{border-radius:18px;padding:16px 18px;margin:0 0 18px;border:2px solid var(--a1l);background:#fcfffe}
+.c2 .box{border-color:var(--a2l);background:#fffdf6}.c3 .box{border-color:var(--a3l);background:#fbfdff}.c4 .box{border-color:var(--a4l);background:#fffbfa}
+.box h3{margin:0 0 10px;font-size:17.5px;color:var(--deep);font-family:var(--disp)}
+.box ul{margin:0 0 10px;padding-left:20px}
+.box.nest{background:var(--a3l);border:0;border-left:6px solid var(--a3)}
+.box.gold{background:linear-gradient(135deg,var(--a2l),#fff);border:2px solid var(--a2)}
+.two,.three{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px}
+.three{grid-template-columns:repeat(3,1fr)}
+.two>div,.three>div{background:#fff;border-radius:14px;padding:12px 14px;border:1.5px solid var(--line)}
+.two p,.three p{margin:2px 0}
+.mini{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--a1d);margin:0 0 4px!important;text-transform:uppercase}
+.c2 .mini{color:var(--a2d)}.c3 .mini{color:var(--a3d)}.c4 .mini{color:var(--a4d)}
+i.t,.two i,.three i{font-family:var(--serif);color:var(--muted)}
+.tip{background:var(--a2l);border-radius:12px;padding:9px 13px;margin:10px 0 0;font-size:14.5px}
+.formula{background:#fff;border:1.5px dashed var(--a1);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+.formula span{display:inline-block;background:var(--a1);color:#fff;border-radius:20px;padding:0 10px;font-weight:700;margin:1px 0}
+.formula span.y{background:var(--a2)}.formula span.b{background:var(--a3)}.formula span.p{background:var(--a4)}
+.exs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ex{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.ex p{margin:0}.ex .fr{font-family:var(--serif);font-size:16.5px}.ex .it,.bex .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.ex .it b.k,.bex .it b.k{color:inherit}
+.say{flex:none;border:0;background:var(--a1l);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;transition:transform .15s}
+.say:active,.say.on{transform:scale(1.15);background:var(--a2l)}
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:6px}
+.card{perspective:1100px;height:320px;cursor:pointer;outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.25,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(20,60,70,.16)}
+.front{background:#fff;display:flex;flex-direction:column;border:3px solid var(--a1l)}
+.front .ph{flex:1;background-size:cover;background-position:center;position:relative}
+.fw{padding:11px 12px 13px;text-align:center}
+.fw .w{display:block;font-weight:700;font-size:18px;line-height:1.25;color:var(--deep)}
+.fw .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.turn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-weight:700;color:var(--deep);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.back{transform:rotateY(180deg);padding:15px 14px;display:flex;flex-direction:column;gap:6px;color:#fff;background:linear-gradient(150deg,var(--a1d),var(--a1))}
+.k2 .back{background:linear-gradient(150deg,var(--a2d),var(--a2))}.k3 .back{background:linear-gradient(150deg,var(--a3d),var(--a3))}.k4 .back{background:linear-gradient(150deg,var(--a4d),var(--a4))}
+.k2 .front{border-color:var(--a2l)}.k3 .front{border-color:var(--a3l)}.k4 .front{border-color:var(--a4l)}
+.bw{font-weight:700;font-size:18.5px;line-height:1.2}
+.cat{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.25);border-radius:20px;padding:1px 9px;font-size:11.5px;letter-spacing:.05em}
+.tr{font-family:var(--serif);font-style:italic;font-size:15px;opacity:.97}
+.bex{display:flex;gap:8px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:12px;padding:8px 9px;margin-top:2px}
+.bex p{margin:0}.bex .fr{font-family:var(--serif);font-size:14.5px}.bex .it{font-size:13px}
+.bex .say{width:30px;height:30px;font-size:13px}
+.note{margin:auto 0 0;font-size:12.5px;background:rgba(0,0,0,.15);border-radius:10px;padding:6px 9px;line-height:1.4}
+.pcap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 5px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:10.5px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+/* exercices */
+.exzone{margin-top:34px;padding:10px 0 30px;background:linear-gradient(180deg,var(--a1l),rgba(255,255,255,0))}
+.exintro{text-align:center;padding:18px 20px 0}
+.exintro h2{margin:0;font-size:30px;color:var(--deep);font-family:var(--disp)}
+.exintro p{margin:4px 0 0;color:var(--muted)}
+.exo{margin:24px 26px 0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 18px rgba(20,60,70,.08)}
+.exhead{display:flex;flex-direction:column;color:#fff}
+.exph{height:130px;background-size:cover;background-position:center}
+.ext{display:flex;gap:14px;align-items:center;padding:14px 20px;background:linear-gradient(120deg,var(--a1d),var(--a1))}
+.x2 .ext{background:linear-gradient(120deg,var(--a2d),var(--a2))}.x3 .ext{background:linear-gradient(120deg,var(--a3d),var(--a3))}.x4 .ext{background:linear-gradient(120deg,var(--a4d),var(--a4))}.x5 .ext{background:linear-gradient(120deg,var(--deep),var(--a3d))}
+.exn{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:24px;font-weight:700}
+.ety{margin:0;font-size:11.5px;letter-spacing:.16em;opacity:.92;text-transform:uppercase}
+.exhead h3{margin:0;font-size:18px;line-height:1.3}
+.eit{margin:0;font-family:var(--serif);font-style:italic;opacity:.94;font-size:14px}
+.exbody{padding:18px 20px 22px}
+.q{padding:12px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.qt{margin:0 0 8px;font-family:var(--serif);font-size:17px}
+.qt .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--a1l);text-align:center;color:var(--a1d);font-weight:700;font-family:var(--sans)}
+.qit{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin:-4px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid var(--line);background:#fff;border-radius:30px;padding:6px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--deep)}
+.opt.long{border-radius:14px;text-align:left;font-family:var(--serif);font-size:15.5px;width:100%}
+.opt.good{background:#dff5ee;border-color:#2fb98f;color:#13704f;font-weight:600}
+.opt.bad{background:#fde5df;border-color:#ec8a74;color:#b4442b;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a1l);color:var(--deep);font-size:12px;font-weight:700;margin-right:6px;font-family:var(--sans);vertical-align:2px}
+.match{display:grid;grid-template-columns:1fr 1.3fr;gap:10px 16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.mi.sel{border-color:var(--a3);background:var(--a3l)}
+.mi.done{border-color:#2fb98f;background:#e5f7f1;cursor:default}
+.mi .tag{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#2fb98f;color:#fff;font-size:12px;text-align:center;margin-right:6px}
+.blank{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.blank input,.tin{font:inherit;font-size:15px;border:2px solid var(--a1l);border-radius:10px;padding:2px 7px;width:130px;background:#fff;color:var(--deep)}
+.blank button,.tok{border:0;background:var(--a1);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700}
+.blank.bad input,.tin.bad{border-color:#ec8a74;background:#fde5df}
+.tin.good{border-color:#2fb98f;background:#e5f7f1;color:#13704f;font-weight:600}
+.hint{font-size:12.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.msgfb{font-size:12.5px;color:#b4442b;display:block}
+.sol{border:0;background:none;color:var(--a4d);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+.filled{color:#13704f;font-weight:700;background:#e5f7f1;border-radius:6px;padding:0 5px}
+.ord{padding:12px 0;border-bottom:1px dashed var(--line)}
+.line{min-height:46px;border:2px dashed var(--a1l);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;background:#fbfffe}
+.line.good{border:2px solid #2fb98f;background:#e5f7f1}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer;background:var(--a2l);color:var(--deep);font-weight:600;box-shadow:0 2px 0 var(--a2)}
+.line .tile{background:#fff;box-shadow:0 2px 0 var(--line)}
+.tile.used{visibility:hidden}
+.small{font-size:13px;border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline}
+.items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.item{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 13px;font:inherit;font-size:15px;cursor:pointer}
+.item.sel{border-color:var(--a3);background:var(--a3l);transform:translateY(-2px)}
+.item.done{display:none}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{border:0;border-radius:18px 18px 12px 12px;padding:14px 8px 12px;color:#fff;cursor:pointer;font:inherit;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bin b{font-size:17px;line-height:1.2}.bin small{font-size:12.5px;opacity:.95}
+.bin .lid{width:70%;height:8px;border-radius:6px;background:rgba(0,0,0,.18);margin-bottom:8px}
+.bin .in{font-size:13px;margin-top:6px;line-height:1.35}
+.tri-msg{min-height:26px;margin-top:12px;font-family:var(--serif);font-style:italic;color:var(--deep);text-align:center}
+.sujet{background:var(--a3l);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.sujet p{margin:0 0 6px}.sujet .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips span{background:var(--a1l);border-radius:20px;padding:4px 11px;font-size:13.5px;color:var(--deep)}
+.prompt{background:var(--a2l);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.prompt ul{margin:6px 0 0;padding-left:20px}.prompt li{margin:3px 0;font-size:14.5px}
+.plan{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.plan>div{display:flex;gap:10px;align-items:flex-start;background:#f7fbfb;border-radius:14px;padding:10px 12px}
+.plan p{margin:0;font-size:14.5px}.plan i{font-family:var(--serif);color:var(--muted)}
+.pn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.defi{border:2px dashed var(--a2);border-radius:14px;padding:8px 12px;background:var(--a2l);font-size:14.5px}
+textarea{width:100%;min-height:610px;border:2px solid var(--a1l);border-radius:16px;font:16px/30px var(--serif);color:var(--ink);padding:8px 14px;background:#fff repeating-linear-gradient(#fff 0 29px,var(--a1l) 29px 30px);background-attachment:local;resize:vertical}
+.prodbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+#wc{font-size:13px;color:var(--muted)}
+.btn{border:0;background:linear-gradient(120deg,var(--a1d),var(--a1));color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:30px;cursor:pointer;box-shadow:0 6px 14px rgba(19,79,82,.25)}
+.btn.ghost{background:#fff;color:var(--muted);border:1.5px solid #ddd;box-shadow:none;font-weight:500;font-size:14px;margin-top:14px}
+.copyhelp{display:none;color:#13704f;font-size:14px;margin:8px 0 0}.copyhelp.on{display:block}
+.send{margin-top:18px;padding:16px;border-radius:16px;background:var(--a1l);border:1.5px solid var(--line)}
+.send h4{margin:0 0 4px;color:var(--deep);font-size:17px}
+.send p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.send label{display:block;font-size:14px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.send input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+.send .btn{width:100%}
+.send .st{margin:10px 0 0;font-size:14px;font-weight:700}
+.send .st.ok{color:#13704f}.send .st.ko{color:#b3261e}
+#revlist a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--a2l);border:1.5px solid var(--a2);border-radius:14px;padding:9px 12px;margin-bottom:8px}
+#revlist a b{color:var(--a4d)}
+#revlist a span.ar{margin-left:auto;color:var(--a4d);font-weight:700}
+#revlist .ok{color:var(--muted);font-style:italic}
+.score{position:fixed;top:12px;right:12px;z-index:50;background:rgba(255,255,255,.97);border-radius:30px;padding:6px 14px;box-shadow:0 6px 18px rgba(20,60,70,.22);display:flex;align-items:center;gap:6px;font-weight:700;color:var(--deep)}
+.score b{font-size:19px}.score small{color:var(--muted)}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.star{position:fixed;pointer-events:none;z-index:60;font-size:18px;color:#f2b628;animation:fly 1s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg)}}
+.flash{animation:flash 1.4s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--a2)}100%{box-shadow:none}}
+.credits{font-size:11.5px;color:var(--muted);padding:8px 26px}.credits summary{cursor:pointer}.credits ul{padding-left:18px;margin:6px 0}.credits li{margin:2px 0}.credits a{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fai-sign{text-align:center;padding:26px 16px 30px}.fai-sign img{width:100%;max-width:300px;height:auto;display:inline-block}
+@media (max-width:680px){
+ .paper{margin:6px 0 0;border-radius:0}
+ .brand{padding:10px 12px 0}.brand img{width:70px;height:70px}
+ .hero{height:270px;padding:16px}.hero h1{font-size:26px}.hsub{font-size:13px}.htitle{padding:12px 16px}
+ .intro{padding:18px 16px 4px}
+ .sec,.exo{margin:18px 10px 0}
+ .secbody{padding:16px 13px 20px}.exbody{padding:14px 13px 18px}
+ .two,.three{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr;gap:10px}
+ .card{height:330px}
+ .fw .w{font-size:15.5px}.bw{font-size:15.5px}.back{padding:11px 10px}
+ .match{grid-template-columns:.9fr 1.1fr;gap:8px}.mi{font-size:13.5px;padding:8px 9px}
+ .lab h2{font-size:18px}
+}
+@media (max-width:480px){.cards{grid-template-columns:1fr}.card{height:300px}.fw .w{font-size:18px}.bw{font-size:18px}.back{padding:15px 14px}}
+
+/* cahier de liaison */
+.cahier{background:#fffef8 repeating-linear-gradient(#fffef8 0 31px,#cfe6f3 31px 32px);border-radius:12px;padding:18px 18px 18px 54px;position:relative;box-shadow:inset 0 0 0 1px #e6efe9,0 6px 16px rgba(0,0,0,.06);font-family:var(--serif);font-size:16.5px;line-height:32px}
+.cahier:before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:#f19a9a}
+.cahier .who{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--a3d);margin-top:6px;line-height:26px}
+.cahier .who.p{color:var(--a4d)}
+.cahier p{margin:0 0 4px}
+.cahier .sig{font-family:"Caveat",cursive;font-size:22px;color:#2b5a9c}
+.cahier .blank input{background:rgba(255,255,255,.9)}
+/* phonétique */
+.mouth{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 16px}
+.step{border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.step .big{font-size:34px;font-weight:800;color:var(--deep);line-height:1.1}
+.step b{color:var(--deep)}.step span{font-size:14px}.step i{font-family:var(--serif);color:var(--muted);font-size:13.5px}
+.s1{background:var(--a3l)}.s2{background:var(--a1l)}.s3{background:var(--a2l)}
+.arrowrow{text-align:center;font-family:var(--serif);font-size:18px;color:var(--deep);margin:4px 0 14px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 6px}
+.pair{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
+.pair .w{display:flex;align-items:center;gap:6px;font-size:16px}
+.pair .w b{font-weight:700}
+.pair .w.y b{color:var(--a1d)}.pair .w.u b{color:var(--a4d)}
+.pair .vs{font-size:12px;color:var(--muted)}
+.pair .say{width:30px;height:30px;font-size:13px}
+.pair small{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:12px;line-height:1.2}
+.spell{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.spell>div{border-radius:16px;padding:12px 14px}
+.spell .sy{background:var(--a1l)}.spell .su{background:var(--a4l)}
+.spell h4{margin:0 0 6px;font-size:16px;color:var(--deep)}
+.spell p{margin:3px 0;font-size:15px}
+/* écoute */
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.play{border:0;background:linear-gradient(135deg,var(--a3d),var(--a3));color:#fff;width:46px;height:46px;border-radius:50%;font-size:19px;cursor:pointer;box-shadow:0 4px 10px rgba(36,112,168,.3)}
+.play.on{transform:scale(1.1)}
+.uou{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.uou .opt{font-size:16px;font-weight:700;min-width:58px}
+.wgap{font-family:var(--serif);font-size:19px;letter-spacing:.02em}
+.wgap u{text-decoration:none;display:inline-block;min-width:30px;border-bottom:2px solid var(--a1);text-align:center;color:var(--a1d);font-weight:700}
+/* enregistrement */
+.rec{display:flex;flex-direction:column;gap:10px}
+.recrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#f7fbfb;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.recrow p{margin:0;flex:1 1 220px;font-family:var(--serif);font-size:16.5px}
+.recrow p i{display:block;font-size:13.5px;color:var(--muted)}
+.rbtn{border:0;border-radius:30px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--a4l);color:var(--a4d)}
+.rbtn.on{background:var(--a4);color:#fff;animation:pulse 1s infinite}
+.rbtn.pl{background:var(--a1l);color:var(--a1d)}
+.rbtn:disabled{opacity:.4;cursor:default}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(240,124,90,.25)}}
+.recinfo{font-size:13.5px;color:var(--muted);font-style:italic}
+.qq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.qq>div{border-radius:18px;padding:14px 16px}
+.qq .qa{background:var(--a1l)}.qq .qb{background:var(--a3l)}
+.qq h4{margin:0 0 4px;font-size:26px;font-family:var(--disp);color:var(--deep)}
+.qq p{margin:3px 0;font-size:15px}
+.qq .sch{font-family:var(--serif);background:#fff;border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.qq .sch b{color:var(--a4d)}
+@media (max-width:680px){.mouth,.spell,.qq{grid-template-columns:1fr}.cahier{padding:14px 10px 14px 40px;font-size:15.5px}.cahier:before{left:28px}}
+
+/* gérondif */
+.conj{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.conj>div{background:#fff;border:1.5px solid var(--a2l);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:15px}
+.conj i{font-family:var(--serif);color:var(--muted)}.conj i b{color:var(--a2d)}
+.conj span{color:var(--a2d);font-weight:700}
+.conj>div>b{color:var(--deep)}
+.uses{display:flex;flex-direction:column;gap:10px}
+.uses>div{background:#fff;border-radius:14px;padding:8px 10px 10px;border:1.5px solid var(--line)}
+.uses .ex{border:0;padding:4px 2px 0}
+.ut{display:inline-block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--a2);border-radius:20px;padding:2px 10px}
+.box.gold .ex{margin:8px 0 0}
+/* comparaison */
+.cmp{border-radius:18px;margin:0 0 14px;border:2px solid var(--a4l);background:#fff;overflow:hidden}
+.cmph{display:flex;gap:10px;align-items:center;padding:9px 14px;background:var(--a4l);color:var(--deep);font-size:16px}
+.cn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--a4);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.cmpb{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 4px}
+.cmpb>div{display:flex;gap:8px;align-items:center;border-radius:12px;padding:8px 10px;font-family:var(--serif);font-size:16px}
+.cmpb p{margin:0;flex:1}
+.ci{background:#eef6ea}.cf{background:var(--a3l)}
+.flag{flex:none;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:2px 6px;color:#fff;background:var(--a4)}
+.cf .flag{background:var(--a3)}
+.cf b{color:var(--a3d)}.ci i{color:var(--a4d);font-style:italic}
+.cnote{margin:6px 14px 12px;font-size:14.5px;color:var(--ink)}
+/* lettres accentuées */
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px;padding:5px 6px;background:var(--a3l);border-radius:12px}
+.acc .al{font-size:11.5px;color:var(--a3d);font-weight:700;align-self:center;margin-right:4px}
+.ak{border:0;background:#fff;color:var(--deep);min-width:27px;height:28px;border-radius:8px;font:600 16px var(--serif);cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.12);padding:0 6px}
+.ak:active{background:var(--a2l);transform:translateY(1px)}
+/* SMS */
+.phone{max-width:390px;margin:0 auto;background:#111;border-radius:42px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.25);position:relative}
+.notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#111;border-radius:0 0 14px 14px;z-index:2}
+.phead{background:#f7f2ec;border-radius:30px 30px 0 0;padding:30px 16px 10px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #ebe2d7}
+.phead small{display:block;color:#3aa77a;font-size:12px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;display:grid;place-items:center;font-weight:700}
+.chat{background:#efeaf3;border-radius:0 0 30px 30px;padding:14px 10px 18px;min-height:440px;max-height:620px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:88%;padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.45;position:relative;animation:pop .35s ease-out}
+.bub.c{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.r{background:#dcefe2;align-self:flex-end;border-bottom-right-radius:4px}
+.bub .say{width:24px;height:24px;font-size:11px;margin-left:4px;vertical-align:middle;background:rgba(0,0,0,.06)}
+.bub .tm{display:block;text-align:right;font-size:10.5px;color:#7b8b86}
+.bub .gap{display:inline-block;min-width:54px;border-bottom:2px solid var(--a1);text-align:center;color:var(--a1d);font-weight:700}
+.bub .gap.ok{border:0;color:#13704f}
+.smsopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.smsopts .opt{padding:5px 12px;font-size:14.5px;background:#fff}
+.typing{align-self:flex-start;background:#fff;border-radius:16px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bl{50%{opacity:.25}}
+.big2{font-size:22px;font-weight:700;color:var(--deep);margin:0 0 6px!important;font-family:var(--disp)}
+.prompt i{display:block;font-family:var(--serif);color:var(--muted);font-size:13.5px}
+#prod{min-height:400px}
+.q .qtr{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin-top:6px}
+@media (max-width:680px){.conj{grid-template-columns:1fr 1fr}.cmpb{grid-template-columns:1fr}}
+@media print{
+ .acc,.phone,#s1 .lead{display:none!important}
+ .hero{height:170px!important;padding:12px!important}.htitle{padding:8px 14px!important}.hero h1{font-size:24px!important}.hsub{font-size:12px}.sechead{height:72px!important}.front .ph{height:82px!important}
+ .ak{min-width:0}
+ .sec{break-before:auto}
+ .conj{grid-template-columns:repeat(3,1fr)!important}
+ .cmpb{grid-template-columns:1fr 1fr!important}
+ .cmp,.uses>div,.conj>div{break-inside:avoid}
+}
+</style><style>
+.hyprap{background:var(--a3l);border-radius:16px;padding:12px 14px;margin-bottom:16px}
+.hyprap .box.nest{margin:8px 0;padding:8px 12px}
+.hyprap .box.nest h3{font-size:15px;margin:0 0 4px}
+.hyprap .box.nest p{margin:0;font-size:14px}
+.hyptext{font-family:var(--serif);font-size:17px;line-height:2.1;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.hyptext .hs .msgfb{display:block;font-family:var(--sans);font-size:13px}
+.hypit{font-style:italic;color:var(--muted);font-size:14px;margin:10px 4px 0}
+@media print{.hyprap,.hyptext,.hypit{display:none}}
+</style><style>
+.card{transition:height .35s ease}
+.face.back{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.face.back>*{flex-shrink:0}
+@media print{.card{height:auto!important}}</style><style>
+.vlist{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.vlist>div{background:#fff;border:1.5px solid var(--line);border-top:4px solid var(--a3);border-radius:12px;padding:8px 10px}
+.vlist b{display:block;color:var(--deep)}.vlist i{font-family:var(--serif);color:var(--muted);font-size:14px}
+.pasg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.pasg>div{background:#fff;border:1.5px solid var(--a2l);border-left:5px solid var(--a2);border-radius:12px;padding:7px 10px;display:flex;gap:8px;align-items:center}
+.pasg p{margin:0}.pasg b{color:var(--a2d)}.pasg i{display:block;font-family:var(--serif);color:var(--muted);font-size:13.5px}
+.pasg .say{width:30px;height:30px;font-size:13px}
+.teaser{background:linear-gradient(135deg,var(--a3l),#fff);border:2px dashed var(--a3);border-radius:16px;padding:10px 14px;margin:0 0 16px;font-size:15.5px}
+@media (max-width:680px){.vlist{grid-template-columns:1fr 1fr}.pasg{grid-template-columns:1fr}}
+@media print{.vlist{grid-template-columns:repeat(4,1fr)!important}.pasg{grid-template-columns:repeat(3,1fr)!important}.vlist>div,.pasg>div{break-inside:avoid}}
+</style></head><body>
+<div class="score" id="score"><span>⭐</span><b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+<main class="paper">
+<header class="hero" style="background-image:url(img/hero.jpg)"><div class="htag">Vocabulaire · expressions · grammaire</div>
+<div class="htitle"><p class="hdate">Mario · 7 décembre</p><h1>Se promener, se dépêcher… et le courrier</h1><p class="hsub">Passeggiare, sbrigarsi… e la posta</p></div><span class="credit">Rue de Paris, temps de pluie, Gustave Caillebotte, 1877 · Art Institute of Chicago</span></header><div class="rainbow"></div>
+<div class="intro"><p>Bonjour Mario ! Aujourd'hui : huit mots (des verbes pronominaux et le vocabulaire du courrier), une règle sur les verbes pronominaux qui n'existent pas en italien, le petit mot <b>pas</b> tout seul et une avant-première du conditionnel passé, que nous verrons vendredi.</p>
+<nav class="toc"><a href="#s1">01 · Les mots</a><a href="#s2">02 · Les verbes pronominaux</a><a href="#s3">03 · « Pas » tout seul</a><a href="#s4">04 · Le conditionnel passé</a><a class="go" href="#e1">Exercices ✏️</a></nav></div>
+<section class="sec c1" id="s1"><div class="sechead" style="background-image:url(img/c_facteur.jpg)"><span class="credit">Le Facteur Joseph Roulin, Vincent van Gogh, 1888</span><div class="lab"><span class="num">01</span><div><h2>Les mots</h2><p>sbrigarsi, ricordare, vestirsi, innervosirsi, passeggiare, la posta, il postino, la cassetta delle lettere</p></div></div></div><div class="secbody"><p class="lead">Touchez une carte pour la retourner, puis touchez 🔊 pour écouter la phrase.</p><div class="cards"><div class="card k1" tabindex="0" id="r-depecher"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_depecher.jpg)"><span class="pcap">La Gare Saint-Lazare, Claude Monet, 1877 · Musée d'Orsay</span></div><div class="fw"><span class="w">sbrigarsi, affrettarsi</span><span class="sub">Comment dit-on… ?</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">se dépêcher</span><span class="cat">verbe pronominal</span><span class="tr">sbrigarsi, affrettarsi</span><div class="bex"><button class="say" data-say="À la gare Saint-Lazare, les voyageurs se dépêchent pour ne pas rater leur train." aria-label="Écouter">🔊</button><div><p class="fr">À la gare Saint-Lazare, les voyageurs <b class='k'>se dépêchent</b> pour ne pas rater leur train.</p><p class="it">Alla stazione Saint-Lazare i viaggiatori <b class='k'>si affrettano</b> per non perdere il treno.</p></div></div><p class="note"><b>se dépêcher de</b> + infinitif : <i>Il se dépêche de finir son rapport.</i> (Si sbriga a finire la relazione.) · À l'impératif : <b>Dépêche-toi !</b> · <b>Dépêchez-vous !</b></p></div></div></div><div class="card k1" tabindex="0" id="r-souvenir"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_souvenir.jpg)"><span class="pcap">Les madeleines, la mémoire de Proust</span></div><div class="fw"><span class="w">ricordare, ricordarsi di</span><span class="sub">Comment dit-on… ?</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">se souvenir de</span><span class="cat">verbe pronominal · comme venir</span><span class="tr">ricordare, ricordarsi di</span><div class="bex"><button class="say" data-say="En goûtant une madeleine, le narrateur de Proust se souvient de son enfance à Combray." aria-label="Écouter">🔊</button><div><p class="fr">En goûtant une madeleine, le narrateur de Proust <b class='k'>se souvient de</b> son enfance à Combray.</p><p class="it">Assaggiando una madeleine, il narratore di Proust <b class='k'>ricorda</b> la sua infanzia a Combray.</p></div></div><p class="note">Toujours avec <b>de</b> : <i>Je me souviens de Florence.</i> · <b>Je m'en souviens</b> = me ne ricordo. Conjugaison comme <b>venir</b> : je me souviens, nous nous souvenons.</p></div></div></div><div class="card k2" tabindex="0" id="r-habiller"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_habiller.jpg)"><span class="pcap">La Loge, Pierre-Auguste Renoir, 1874 · Courtauld, Londres</span></div><div class="fw"><span class="w">vestirsi</span><span class="sub">Comment dit-on… ?</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">s'habiller</span><span class="cat">verbe pronominal</span><span class="tr">vestirsi</span><div class="bex"><button class="say" data-say="Pour aller à l&#x27;Opéra, la jeune femme de Renoir s&#x27;est habillée avec élégance." aria-label="Écouter">🔊</button><div><p class="fr">Pour aller à l'Opéra, la jeune femme de Renoir <b class='k'>s'est habillée</b> avec élégance.</p><p class="it">Per andare all'Opera, la giovane donna di Renoir <b class='k'>si è vestita</b> con eleganza.</p></div></div><p class="note"><b>s'habiller en</b> : <i>s'habiller en noir</i> (vestirsi di nero) · <b>habiller quelqu'un</b> = vestire qualcuno · <b>porter</b> un vêtement = indossare.</p></div></div></div><div class="card k2" tabindex="0" id="r-enerver"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_enerver.jpg)"><span class="pcap">Le Désespéré, Gustave Courbet, vers 1844-1845</span></div><div class="fw"><span class="w">innervosirsi, arrabbiarsi</span><span class="sub">Comment dit-on… ?</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">s'énerver</span><span class="cat">verbe pronominal</span><span class="tr">innervosirsi, arrabbiarsi</span><div class="bex"><button class="say" data-say="Refusé plusieurs fois par le Salon, le jeune Courbet s&#x27;énervait facilement." aria-label="Écouter">🔊</button><div><p class="fr">Refusé plusieurs fois par le Salon, le jeune Courbet <b class='k'>s'énervait</b> facilement.</p><p class="it">Rifiutato più volte dal Salon, il giovane Courbet <b class='k'>si innervosiva</b> facilmente.</p></div></div><p class="note"><b>Ne t'énerve pas !</b> = Non arrabbiarti! · <b>être énervé</b> = essere nervoso, irritato · <b>énervant</b> = irritante, snervante.</p></div></div></div><div class="card k3" tabindex="0" id="r-promener"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_promener.jpg)"><span class="pcap">La Promenade, Claude Monet, 1875 · National Gallery of Art, Washington</span></div><div class="fw"><span class="w">passeggiare</span><span class="sub">Comment dit-on… ?</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">se promener</span><span class="cat">verbe pronominal</span><span class="tr">passeggiare</span><div class="bex"><button class="say" data-say="Le dimanche, nous nous promenons le long de l&#x27;Arno, jusqu&#x27;au Ponte Vecchio." aria-label="Écouter">🔊</button><div><p class="fr">Le dimanche, nous <b class='k'>nous promenons</b> le long de l'Arno, jusqu'au Ponte Vecchio.</p><p class="it">La domenica <b class='k'>passeggiamo</b> lungo l'Arno, fino a Ponte Vecchio.</p></div></div><p class="note">Pronominal en français, <b>pas en italien</b> ! <b>une promenade</b> = una passeggiata · <b>promener son chien</b> = portare a spasso il cane.</p></div></div></div><div class="card k3" tabindex="0" id="r-courrier"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_courrier.jpg)"><span class="pcap">La Lettre, Mary Cassatt, 1890-1891 · National Gallery of Art, Washington</span></div><div class="fw"><span class="w">la posta (le lettere)</span><span class="sub">Comment dit-on… ?</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">le courrier</span><span class="cat">nom masculin</span><span class="tr">la posta (le lettere ricevute o spedite)</span><div class="bex"><button class="say" data-say="Chaque matin, j&#x27;ouvre le courrier avant de recevoir mes clients." aria-label="Écouter">🔊</button><div><p class="fr">Chaque matin, j'ouvre <b class='k'>le courrier</b> avant de recevoir mes clients.</p><p class="it">Ogni mattina apro <b class='k'>la posta</b> prima di ricevere i miei clienti.</p></div></div><p class="note"><b>la poste</b> = l'ufficio postale, il servizio postale · <b>un courriel</b> = un'e-mail (terme officiel ; on dit aussi <b>un mail</b>).</p></div></div></div><div class="card k4" tabindex="0" id="r-facteur"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_facteur.jpg)"><span class="pcap">Le Facteur Joseph Roulin, Vincent van Gogh, 1888 · Museum of Fine Arts, Boston</span></div><div class="fw"><span class="w">il postino</span><span class="sub">Comment dit-on… ?</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">le facteur · la factrice</span><span class="cat">nom</span><span class="tr">il postino · la postina</span><div class="bex"><button class="say" data-say="À Arles, Van Gogh a peint six fois son ami Joseph Roulin, le facteur." aria-label="Écouter">🔊</button><div><p class="fr">À Arles, Van Gogh a peint six fois son ami Joseph Roulin, <b class='k'>le facteur</b>.</p><p class="it">Ad Arles Van Gogh ritrasse sei volte il suo amico Joseph Roulin, <b class='k'>il postino</b>.</p></div></div><p class="note"><b>Le facteur est passé ?</b> = È passato il postino? · <b>la tournée du facteur</b> = il giro del postino.</p></div></div></div><div class="card k4" tabindex="0" id="r-boite"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_boite.jpg)"><span class="pcap">Une factrice relève une boîte aux lettres à Paris, 1914-1918</span></div><div class="fw"><span class="w">la cassetta delle lettere</span><span class="sub">Comment dit-on… ?</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">la boîte aux lettres</span><span class="cat">nom féminin</span><span class="tr">la cassetta delle lettere, la buca delle lettere</span><div class="bex"><button class="say" data-say="En France, les boîtes aux lettres de La Poste sont jaunes." aria-label="Écouter">🔊</button><div><p class="fr">En France, <b class='k'>les boîtes aux lettres</b> de La Poste sont jaunes.</p><p class="it">In Francia <b class='k'>le cassette delle lettere</b> della Posta sono gialle.</p></div></div><p class="note"><b>mettre une lettre à la boîte</b> = imbucare una lettera · chez soi aussi : <i>la boîte aux lettres</i> = la cassetta della posta · <b>une boîte mail</b> = una casella di posta elettronica.</p></div></div></div></div></div></section>
+<section class="sec c3" id="s2"><div class="sechead" style="background-image:url(img/s_pron.jpg)"><span class="credit">Le Pont de l'Europe, Gustave Caillebotte, 1876 · Petit Palais, Genève</span><div class="lab"><span class="num">02</span><div><h2>Les verbes pronominaux</h2><p>i verbi pronominali: in francese e in italiano</p></div></div></div><div class="secbody"><p class="lead">Un verbe pronominal se conjugue avec un pronom : <b>me, te, se, nous, vous, se</b>. Souvent, c'est comme en italien (<i>s'habiller</i> = vestirsi). Mais pas toujours !</p><div class="box" id="r-pron-conj"><h3>1 · La conjugaison</h3><div class="conj"><div><b>je me</b><span>dépêche</span></div><div><b>tu te</b><span>dépêches</span></div><div><b>il, elle se</b><span>dépêche</span></div><div><b>nous nous</b><span>dépêchons</span></div><div><b>vous vous</b><span>dépêchez</span></div><div><b>ils, elles se</b><span>dépêchent</span></div></div><div class="box nest"><h3>Devant une voyelle ou un h muet</h3><p>me → <b>m'</b> · te → <b>t'</b> · se → <b>s'</b> : je <b>m'</b>habille, tu <b>t'</b>énerves, il <b>s'</b>habille.</p></div><div class="ex"><button class="say" data-say="Nous nous promenons dans le jardin de Boboli." aria-label="Écouter">🔊</button><div><p class="fr">Nous <b class='k'>nous promenons</b> dans le jardin de Boboli.</p><p class="it"><b class='k'>Passeggiamo</b> nel giardino di Boboli.</p></div></div></div><div class="box" id="r-pron-it"><h3>2 · Pronominal en français, pas en italien</h3><p>Ces verbes ont un « se » en français, mais <b>pas de « si »</b> en italien :</p><div class="vlist"><div><b>se promener</b><i>passeggiare</i></div><div><b>se taire</b><i>tacere</i></div><div><b>se tromper</b><i>sbagliare</i></div><div><b>se coucher</b><i>andare a letto</i></div><div><b>se passer</b><i>succedere</i></div><div><b>se moquer de</b><i>prendere in giro</i></div><div><b>se méfier de</b><i>diffidare di</i></div><div><b>s'évanouir</b><i>svenire</i></div></div><div class="ex"><button class="say" data-say="Qu&#x27;est-ce qui s&#x27;est passé ? — Je me suis trompé de train !" aria-label="Écouter">🔊</button><div><p class="fr">Qu'est-ce qui <b class='k'>s'est passé</b> ? — <b class='k'>Je me suis trompé</b> de train !</p><p class="it">Che cosa <b class='k'>è successo</b>? — <b class='k'>Ho sbagliato</b> treno!</p></div></div><div class="ex"><button class="say" data-say="Taisez-vous, s&#x27;il vous plaît : le concert commence." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Taisez-vous</b>, s'il vous plaît : le concert commence.</p><p class="it"><b class='k'>Fate silenzio</b>, per favore: il concerto comincia.</p></div></div><p class="tip">💡 Apprenez toujours le verbe avec son pronom : <b>se promener</b>, et pas seulement <i>promener</i>.</p></div><div class="box nest" id="r-pron-inv"><h3>Et l'inverse : « si » en italien, pas de « se » en français</h3><p><i>dimenticarsi</i> → <b>oublier</b> · <i>innamorarsi</i> → <b>tomber amoureux</b> · <i>ammalarsi</i> → <b>tomber malade</b> · <i>vergognarsi</i> → <b>avoir honte</b></p><div class="ex"><button class="say" data-say="J&#x27;ai oublié mon parapluie au musée." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>J'ai oublié</b> mon parapluie au musée.</p><p class="it"><b class='k'>Mi sono dimenticato</b> l'ombrello al museo.</p></div></div></div><div class="box" id="r-pron-inf"><h3>3 · Deux réflexes, comme en italien</h3><div class="two"><div><p class="mini">Avec un infinitif</p><p>Le pronom change avec le sujet :<br>Je dois <b>me</b> dépêcher. · Nous allons <b>nous</b> promener.</p></div><div><p class="mini">Au passé composé</p><p>Toujours avec <b>être</b> :<br>Il <b>s'est</b> habillé. · Elle <b>s'est</b> habillée.</p></div></div><div class="ex"><button class="say" data-say="Il est tard : je dois me dépêcher." aria-label="Écouter">🔊</button><div><p class="fr">Il est tard : <b class='k'>je dois me dépêcher</b>.</p><p class="it">È tardi: <b class='k'>devo sbrigarmi</b>.</p></div></div></div></div></section>
+<section class="sec c2" id="s3"><div class="sechead" style="background-image:url(img/s_pas.jpg)"><span class="credit">Un dimanche après-midi à l'île de la Grande Jatte, Georges Seurat, 1884-1886 · Art Institute of Chicago</span><div class="lab"><span class="num">03</span><div><h2>« Pas » tout seul</h2><p>«pas» da solo, nella lingua di tutti i giorni</p></div></div></div><div class="secbody"><p class="lead">La négation complète est <b>ne … pas</b>. Mais à l'oral, <b>pas</b> s'emploie très souvent tout seul, sans verbe. C'est court, rapide et très naturel.</p><div class="box" id="r-pas"><h3>1 · « Pas » + un mot</h3><div class="pasg"><div><button class="say" data-say="Pas encore." aria-label="Écouter">🔊</button><p><b>Pas encore.</b><i>Non ancora.</i></p></div><div><button class="say" data-say="Pas maintenant." aria-label="Écouter">🔊</button><p><b>Pas maintenant.</b><i>Non adesso.</i></p></div><div><button class="say" data-say="Pas moi !" aria-label="Écouter">🔊</button><p><b>Pas moi !</b><i>Io no!</i></p></div><div><button class="say" data-say="Pas ça !" aria-label="Écouter">🔊</button><p><b>Pas ça !</b><i>Questo no!</i></p></div><div><button class="say" data-say="Pas d&#x27;accord !" aria-label="Écouter">🔊</button><p><b>Pas d'accord !</b><i>Non sono d'accordo!</i></p></div><div><button class="say" data-say="Pas besoin." aria-label="Écouter">🔊</button><p><b>Pas besoin.</b><i>Non c'è bisogno.</i></p></div><div><button class="say" data-say="Pas de problème." aria-label="Écouter">🔊</button><p><b>Pas de problème.</b><i>Nessun problema.</i></p></div><div><button class="say" data-say="Pas du tout." aria-label="Écouter">🔊</button><p><b>Pas du tout.</b><i>Per niente.</i></p></div><div><button class="say" data-say="Pas mal !" aria-label="Écouter">🔊</button><p><b>Pas mal !</b><i>Niente male!</i></p></div><div><button class="say" data-say="Pourquoi pas ?" aria-label="Écouter">🔊</button><p><b>Pourquoi pas ?</b><i>Perché no?</i></p></div><div><button class="say" data-say="Pas question !" aria-label="Écouter">🔊</button><p><b>Pas question !</b><i>Non se ne parla!</i></p></div><div><button class="say" data-say="C&#x27;est beau, pas vrai ?" aria-label="Écouter">🔊</button><p><b>C'est beau, pas vrai ?</b><i>È bello, vero?</i></p></div></div><div class="ex"><button class="say" data-say="Tu as reçu ma lettre ? — Pas encore." aria-label="Écouter">🔊</button><div><p class="fr">Tu as reçu ma lettre ? — <b class='k'>Pas encore</b>.</p><p class="it">Hai ricevuto la mia lettera? — <b class='k'>Non ancora</b>.</p></div></div><div class="ex"><button class="say" data-say="On va au musée d&#x27;Orsay dimanche ? — Pourquoi pas !" aria-label="Écouter">🔊</button><div><p class="fr">On va au musée d'Orsay dimanche ? — <b class='k'>Pourquoi pas</b> !</p><p class="it">Andiamo al museo d'Orsay domenica? — <b class='k'>Perché no</b>!</p></div></div><div class="ex"><button class="say" data-say="Qui veut encore du café ? — Pas moi, merci." aria-label="Écouter">🔊</button><div><p class="fr">Qui veut encore du café ? — <b class='k'>Pas moi</b>, merci.</p><p class="it">Chi vuole ancora del caffè? — <b class='k'>Io no</b>, grazie.</p></div></div></div><div class="box" id="r-pas-oral"><h3>2 · À l'oral, le « ne » disparaît souvent</h3><p>Dans la conversation, les Français suppriment souvent <b>ne</b> :</p><div class="ex"><button class="say" data-say="Je sais pas. · C&#x27;est pas grave. · J&#x27;ai pas le temps." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Je sais pas</b>. · <b class='k'>C'est pas grave</b>. · <b class='k'>J'ai pas</b> le temps.</p><p class="it">Non lo so. · Non è grave. · Non ho tempo.</p></div></div><p class="tip">⭐ À l'écrit et dans une situation formelle (une lettre, un client, un examen), gardez toujours <b>ne … pas</b> : <i>Je <b>ne</b> sais <b>pas</b>.</i></p></div></div></section>
+<section class="sec c4" id="s4"><div class="sechead" style="background-image:url(img/s_cond.jpg)"><span class="credit">Un bar aux Folies-Bergère, Édouard Manet, 1882 · Courtauld, Londres</span><div class="lab"><span class="num">04</span><div><h2>Avant-première : le conditionnel passé</h2><p>anteprima: il condizionale passato</p></div></div></div><div class="secbody"><p class="teaser">🎬 <b>Vendredi</b>, nous verrons le conditionnel passé en détail. Voici une petite avant-première : la forme et les principaux emplois. Bonne nouvelle : il fonctionne presque comme le <i>condizionale passato</i> italien.</p><div class="box" id="r-cp-form"><h3>1 · La forme</h3><div class="formula"><span>avoir</span> ou <span class="y">être</span> au conditionnel présent + <span class="b">participe passé</span></div><div class="conj"><div><b>j'aurais</b><span>aimé</span></div><div><b>tu aurais</b><span>aimé</span></div><div><b>il, elle aurait</b><span>aimé</span></div><div><b>nous aurions</b><span>aimé</span></div><div><b>vous auriez</b><span>aimé</span></div><div><b>ils, elles auraient</b><span>aimé</span></div></div><div class="box nest"><h3>Avec être : les mêmes verbes qu'au passé composé</h3><p>Verbes de mouvement et verbes pronominaux : je <b>serais venu(e)</b> · nous <b>serions arrivés</b> · je <b>me serais dépêché(e)</b>.</p></div></div><div class="box" id="r-cp-uses"><h3>2 · Quand l'utiliser ?</h3><div class="uses"><div><span class="ut">un regret</span><div class="ex"><button class="say" data-say="J&#x27;aurais aimé visiter les Offices plus longtemps." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>J'aurais aimé</b> visiter les Offices plus longtemps.</p><p class="it"><b class='k'>Mi sarebbe piaciuto</b> visitare gli Uffizi più a lungo.</p></div></div></div><div><span class="ut">un reproche</span><div class="ex"><button class="say" data-say="Tu aurais dû te dépêcher !" aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Tu aurais dû</b> te dépêcher !</p><p class="it"><b class='k'>Avresti dovuto</b> sbrigarti!</p></div></div></div><div><span class="ut">une hypothèse au passé</span><div class="ex"><button class="say" data-say="Si je m&#x27;étais dépêché, je n&#x27;aurais pas raté le train." aria-label="Écouter">🔊</button><div><p class="fr">Si je m'étais dépêché, je <b class='k'>n'aurais pas raté</b> le train.</p><p class="it">Se mi fossi sbrigato, <b class='k'>non avrei perso</b> il treno.</p></div></div></div><div><span class="ut">une information non confirmée</span><div class="ex"><button class="say" data-say="Selon la police, le voleur serait entré par le toit du musée." aria-label="Écouter">🔊</button><div><p class="fr">Selon la police, le voleur <b class='k'>serait entré</b> par le toit du musée.</p><p class="it">Secondo la polizia, il ladro <b class='k'>sarebbe entrato</b> dal tetto del museo.</p></div></div></div></div></div><div class="box gold" id="r-cp-piege"><h3>⭐ Pour vendredi : le piège des italophones</h3><p>Pour un futur vu du passé, l'italien utilise le condizionale <b>passato</b>, le français le conditionnel <b>présent</b> :</p><div class="ex"><button class="say" data-say="Il a dit qu&#x27;il viendrait." aria-label="Écouter">🔊</button><div><p class="fr">Il a dit qu'il <b class='k'>viendrait</b>.</p><p class="it">Ha detto che <b class='k'>sarebbe venuto</b>.</p></div></div></div></div></section>
+<div class="exzone"><div class="exintro" id="e1"><h2>Exercices ✏️</h2><p>Le score en haut à droite compte vos bonnes réponses du premier coup.</p></div>
+<section class="exo x1" id="ex1s"><div class="exhead"><div class="ext"><span class="exn">1</span><div><p class="ety">Vocabulaire · QCM</p><h3>Choisissez le bon mot.</h3><p class="eit">Scelga la parola giusta.</p></div></div></div><div class="exbody"><div id="ex1"></div></div></section>
+<section class="exo x3" id="ex2s"><div class="exhead"><div class="ext"><span class="exn">2</span><div><p class="ety">Grammaire · les verbes pronominaux</p><h3>Écrivez le verbe au présent, avec son pronom.</h3><p class="eit">Scriva il verbo al presente, con il suo pronome (es.: je me promène). Sotto ogni frase trova le lettere accentate.</p></div></div></div><div class="exbody"><div id="ex2"></div></div></section>
+<section class="exo x2" id="ex3s"><div class="exhead"><div class="ext"><span class="exn">3</span><div><p class="ety">SMS</p><h3>Mario, vous échangez des messages avec Claire, une amie parisienne. Choisissez le bon mot : le message suivant arrive quand vous avez trouvé.</h3><p class="eit">Scelga la parola giusta fra le tre proposte: il messaggio successivo arriva quando ha trovato la risposta.</p></div></div></div><div class="exbody"><div class="phone"><div class="notch"></div><div class="phead"><span class="av">C</span><div><b>Claire</b><small>en ligne</small></div></div><div class="chat" id="chat"></div></div></div></section>
+<section class="exo x4" id="ex4s"><div class="exhead"><div class="ext"><span class="exn">4</span><div><p class="ety">Avant-première · le conditionnel passé</p><h3>Choisissez la bonne forme.</h3><p class="eit">Scelga la forma giusta: avoir o être?</p></div></div></div><div class="exbody"><div id="ex4"></div></div></section>
+<section class="exo x5" id="ex5s"><div class="exhead"><div class="exph" style="background-image:url(img/c_courrier.jpg)"></div><div class="ext"><span class="exn">5</span><div><p class="ety">Réflexion · production écrite</p><h3>Écrire à la main : une habitude à garder ?</h3><p class="eit">Scrivere a mano: un'abitudine da conservare?</p></div></div></div><div class="exbody"><div class="sujet"><p class="mini">SUJET</p><p class="big2">Écrire à la main : une habitude à garder ?</p>
+<p>Aujourd'hui, nous recevons beaucoup de courriels et très peu de lettres. Pourtant, Van Gogh a écrit plus de six cents lettres à son frère Théo, et on les lit encore aujourd'hui.<br>Et vous ? Écrivez-vous encore des lettres ou des cartes postales ? Racontez un souvenir lié à une lettre, puis dites si cette habitude vous manque.</p>
+<p class="it">Oggi riceviamo molte e-mail e pochissime lettere. Eppure Van Gogh scrisse più di seicento lettere al fratello Theo, e le leggiamo ancora oggi. E lei? Scrive ancora lettere o cartoline? Racconti un ricordo legato a una lettera, poi dica se questa abitudine le manca.</p>
+<p>Écrivez huit à dix lignes (environ 80 mots).</p><p class="it">Scriva da otto a dieci righe (circa 80 parole).</p></div>
+<p class="mini">MOTS UTILES</p>
+<div class="chips"><span>une carte postale · <i>una cartolina</i></span><span>un timbre · <i>un francobollo</i></span><span>écrire à la main · <i>scrivere a mano</i></span><span>un souvenir · <i>un ricordo</i></span><span>ça me manque · <i>mi manca</i></span><span>garder · <i>conservare</i></span><span>autrefois · <i>un tempo</i></span><span>de nos jours · <i>oggigiorno</i></span></div>
+<p class="mini">POUR TROUVER VOS IDÉES</p>
+<div class="prompt"><ul><li>Quelle est la dernière lettre ou carte postale que vous avez écrite ? À qui ? <i>Qual è l'ultima lettera o cartolina che ha scritto? A chi?</i></li>
+<li>Vous souvenez-vous d'une lettre importante que vous avez reçue ? <i>Si ricorda di una lettera importante che ha ricevuto?</i></li>
+<li>Préférez-vous un courriel rapide ou une lettre écrite à la main ? Pourquoi ? <i>Preferisce un'e-mail veloce o una lettera scritta a mano? Perché?</i></li></ul></div>
+<p class="mini">ORGANISEZ VOTRE TEXTE</p>
+<div class="plan">
+<div><span class="pn">1</span><p><b>Introduction</b> (2 lignes) : <i>De nos jours, on écrit surtout des courriels, mais…</i></p></div>
+<div><span class="pn">2</span><p><b>Votre souvenir</b> (5 lignes) : <i>Je me souviens d'une lettre que… C'était… J'ai ressenti…</i></p></div>
+<div><span class="pn">3</span><p><b>Conclusion</b> (2 lignes) : <i>Aujourd'hui, cette habitude (ne) me manque (pas), parce que…</i></p></div>
+</div>
+<p class="defi">✨ <b>Défi</b> : utilisez <b>un verbe pronominal</b> (je me souviens de…), <b>une expression avec « pas »</b> et, si vous voulez, <b>un conditionnel passé</b> (j'aurais aimé…).</p>
+<textarea id="prod" placeholder="Écrivez ici…"></textarea>
+<div class="prodbar"><span id="wc">0 mot</span><button id="copy" class="btn">📋 Copier pour Irène</button></div>
+<p class="copyhelp" id="copyhelp">Le texte est copié : collez-le dans un message pour Irène.</p>
+<p class="tip">Votre texte est envoyé à Irène avec vos résultats (bouton en bas de la page). Il ne compte pas dans le score : Irène le corrige à part.</p></div></section><div class="printbox"><p>🖨️ Vous voulez garder la leçon sur papier ? Imprimez seulement la partie didactique, sans les exercices. Vous pouvez aussi choisir « Enregistrer en PDF ».</p><button class="btn" type="button" onclick="window.print()">Imprimer la leçon</button></div><section class="exo x5" id="revoir"><div class="exhead"><div class="ext"><span class="exn">★</span><div><p class="ety">À revoir</p><h3>Les points à relire</h3><p class="eit">Tocchi un punto per tornare alla regola.</p></div></div></div><div class="exbody"><div id="revlist"></div>
+<div class="send" id="send"><h4>📩 Envoyer mes résultats à Irène</h4><p>Le bouton ouvre votre messagerie avec un e-mail déjà écrit pour Irène : votre score, vos erreurs (votre réponse et la bonne réponse) et votre texte. Vous n'avez plus qu'à appuyer sur « Envoyer ».</p>
+<label for="sname">Votre prénom</label><input id="sname" type="text" value="Mario" autocomplete="given-name">
+<button class="btn" id="sendbtn" type="button">Envoyer à Irène</button><p class="st" id="sendst" role="status"></p></div>
+<button class="btn ghost" id="reset">Recommencer les exercices</button></div></section></div>
+</main>
+<div class="paper" style="background:transparent;box-shadow:none;margin-top:0;margin-bottom:0"><details class="credits"><summary>Crédits photos</summary><ul><li>Rue de Paris, temps de pluie · Gustave Caillebotte · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg">Wikimedia Commons</a></li><li>La Gare Saint-Lazare · Claude Monet · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Saint-Lazare_Station_-_Google_Art_Project.jpg">Wikimedia Commons</a></li><li>Madeleines (photo) · <a href="https://commons.wikimedia.org/wiki/File:Homemade_French_madeleines.jpg">Wikimedia Commons</a></li><li>La Loge · Pierre-Auguste Renoir · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir,_La_Loge,_Courtauld_Gallery.jpg">Wikimedia Commons</a></li><li>Le Désespéré · Gustave Courbet · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_Le_Désespéré_(1843).jpg">Wikimedia Commons</a></li><li>La Promenade · Claude Monet · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son_-_Google_Art_Project.jpg">Wikimedia Commons</a></li><li>La Lettre · Mary Cassatt · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Mary_Cassatt,_The_Letter,_1890-1891,_NGA_168826.jpg">Wikimedia Commons</a></li><li>Le Facteur Joseph Roulin · Vincent van Gogh · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Portret_van_de_postbode_Joseph_Roulin.jpg">Wikimedia Commons</a></li><li>Factrice à Paris, 1914-1918 (photo) · <a href="https://commons.wikimedia.org/wiki/File:Female_mail_carrier_during_WWI.jpg">Wikimedia Commons</a></li><li>Le Pont de l&#x27;Europe · Gustave Caillebotte · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Caillebotte-PontdeL&#x27;Europe-Geneva.jpg">Wikimedia Commons</a></li><li>Un dimanche après-midi à l&#x27;île de la Grande Jatte · Georges Seurat · domaine public · <a href="https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg">Wikimedia Commons</a></li><li>Un bar aux Folies-Bergère · Édouard Manet · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Edouard_Manet,_A_Bar_at_the_Folies-Bergère.jpg">Wikimedia Commons</a></li></ul></details></div>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+<script>const AUDIO={"À la gare Saint-Lazare, les voyageurs se dépêchent pour ne pas rater leur train.": "04212fdfc6.mp3", "En goûtant une madeleine, le narrateur de Proust se souvient de son enfance à Combray.": "2cb95646a0.mp3", "Pour aller à l'Opéra, la jeune femme de Renoir s'est habillée avec élégance.": "89a8dc7e3b.mp3", "Refusé plusieurs fois par le Salon, le jeune Courbet s'énervait facilement.": "1b6d99099c.mp3", "Le dimanche, nous nous promenons le long de l'Arno, jusqu'au Ponte Vecchio.": "f7b48e6c72.mp3", "Chaque matin, j'ouvre le courrier avant de recevoir mes clients.": "e0dfc70ef8.mp3", "À Arles, Van Gogh a peint six fois son ami Joseph Roulin, le facteur.": "40e5d4fdfb.mp3", "En France, les boîtes aux lettres de La Poste sont jaunes.": "8e3e19a95d.mp3", "Nous nous promenons dans le jardin de Boboli.": "0ed60beb4d.mp3", "Qu'est-ce qui s'est passé ? — Je me suis trompé de train !": "d08f008b06.mp3", "Taisez-vous, s'il vous plaît : le concert commence.": "4b1b51051d.mp3", "J'ai oublié mon parapluie au musée.": "84c0ed83a7.mp3", "Il est tard : je dois me dépêcher.": "fa13d3cb38.mp3", "Pas encore.": "86e809b24e.mp3", "Pas maintenant.": "774037e0c2.mp3", "Pas moi !": "16dba73451.mp3", "Pas ça !": "8e6f949111.mp3", "Pas d'accord !": "64f1c12d6a.mp3", "Pas besoin.": "8ee6744dac.mp3", "Pas de problème.": "94fef0a7e1.mp3", "Pas du tout.": "edad831f30.mp3", "Pas mal !": "c1e4d35ebc.mp3", "Pourquoi pas ?": "368de88869.mp3", "Pas question !": "7c61fad72d.mp3", "C'est beau, pas vrai ?": "50d5464bcb.mp3", "Tu as reçu ma lettre ? — Pas encore.": "1fe050b4db.mp3", "On va au musée d'Orsay dimanche ? — Pourquoi pas !": "9bb447429c.mp3", "Qui veut encore du café ? — Pas moi, merci.": "fd29f62fb7.mp3", "Je sais pas. · C'est pas grave. · J'ai pas le temps.": "f1a72a155c.mp3", "J'aurais aimé visiter les Offices plus longtemps.": "3072073379.mp3", "Tu aurais dû te dépêcher !": "79e1e8dc2a.mp3", "Si je m'étais dépêché, je n'aurais pas raté le train.": "f9ebb31160.mp3", "Selon la police, le voleur serait entré par le toit du musée.": "71d929db95.mp3", "Il a dit qu'il viendrait.": "b38d8f621d.mp3", "Le facteur passe vers dix heures et dépose les lettres.": "e8c4d6394e.mp3", "J'ai mis la carte postale dans la boîte aux lettres jaune.": "4015c794cc.mp3", "Ce matin, il n'y avait pas de courrier : seulement de la publicité.": "64b9ed9078.mp3", "Tu te souviens de notre voyage à Madrid ?": "2372904e41.mp3", "Il est tard : dépêche-toi, le musée ferme dans dix minutes !": "0ececb951b.mp3", "Calme-toi, ne t'énerve pas pour si peu !": "1ca5de7bb2.mp3", "Pour le dîner avec ses clients, il s'habille en costume.": "4aa13d0975.mp3", "Après le déjeuner, nous nous promenons sur les quais de la Seine.": "09a1eeeb01.mp3", "J'aurais aimé rester plus longtemps aux Offices.": "66772b054a.mp3", "Tu aurais dû te dépêcher : le train est parti !": "28113b1d75.mp3", "Sans les embouteillages, nous serions arrivés à l'heure.": "1a1b77e83b.mp3", "Si j'avais su, je me serais habillé plus chaudement.": "bc2cde8657.mp3", "Selon la presse, le voleur serait entré par le toit du musée.": "b4addcf381.mp3", "Le dimanche, je me promène au bord de l'Arno.": "27061ad0b2.mp3", "Nous nous dépêchons : le train part dans dix minutes !": "dbfb8607f7.mp3", "Tu te souviens de ce tableau de Monet ?": "df6afd9fbe.mp3", "Le matin, je m'habille en cinq minutes.": "5b7d04bc96.mp3", "Vous vous énervez quand le facteur est en retard ?": "de7919a40e.mp3", "Les touristes se promènent dans le jardin de Boboli.": "d681c9e963.mp3", "Bonjour Mario ! Le facteur t'a apporté ma carte postale de Paris ?": "bdcdd82a29.mp3", "Pas encore ! Je regarde dans la boîte aux lettres tous les matins": "2eeb368879.mp3", "Ah, la poste… Tu te souviens de notre visite au musée d'Orsay ?": "3c10be1e26.mp3", "Bien sûr ! Et toi, tu t'énervais parce qu'il y avait trop de monde": "80145a8174.mp3", "C'est vrai ! Tu reviens à Paris en janvier ? On pourrait se promener dans le Marais.": "76ca8ef2a2.mp3", "Pourquoi pas ! Je réserve l'hôtel ce soir.": "6cd4c247cc.mp3", "Pas besoin : tu peux dormir chez nous": "53258d6061.mp3", "Merci, c'est très gentil ! Mais je ne veux pas me dépêcher : je veux prendre le temps de tout voir.": "4aa772579b.mp3", "D'accord ! Et après, un café parisien : le meilleur du monde, pas vrai ?": "1b4a4db649.mp3", "Pas d'accord ! Le meilleur café, c'est en Italie": "a2aada378f.mp3"};</script>
+<script>const DATA={"ex1": [["Le ___ passe vers dix heures et dépose les lettres.", ["facteur", "courrier", "boîte"], 0, "r-facteur", "Il postino passa verso le dieci e lascia le lettere."], ["J'ai mis la carte postale dans la ___ aux lettres jaune.", ["boîte", "promenade", "courrier"], 0, "r-boite", "Ho imbucato la cartolina nella cassetta gialla."], ["Ce matin, il n'y avait pas de ___ : seulement de la publicité.", ["courrier", "facteur", "boîte"], 0, "r-courrier", "Stamattina non c'era posta: solo pubblicità."], ["Tu te ___ de notre voyage à Madrid ?", ["promènes", "souviens", "dépêches"], 1, "r-souvenir", "Ti ricordi del nostro viaggio a Madrid?"], ["Il est tard : ___, le musée ferme dans dix minutes !", ["énerve-toi", "promène-toi", "dépêche-toi"], 2, "r-depecher", "È tardi: sbrigati, il museo chiude tra dieci minuti!"], ["Calme-toi, ne t'___ pas pour si peu !", ["énerve", "habille", "souviens"], 0, "r-enerver", "Calmati, non arrabbiarti per così poco!"], ["Pour le dîner avec ses clients, il s'___ en costume.", ["énerve", "habille", "promène"], 1, "r-habiller", "Per la cena con i clienti si veste in giacca e cravatta."], ["Après le déjeuner, nous nous ___ sur les quais de la Seine.", ["dépêchons", "souvenons", "promenons"], 2, "r-promener", "Dopo pranzo passeggiamo sulle rive della Senna."]], "ex2": [["Le dimanche, je [[me promène]]{se promener} au bord de l'Arno.", "r-pron-conj", "La domenica passeggio lungo l'Arno."], ["Nous [[nous dépêchons]]{se dépêcher} : le train part dans dix minutes !", "r-pron-conj", "Ci sbrighiamo: il treno parte tra dieci minuti!"], ["Tu [[te souviens]]{se souvenir} de ce tableau de Monet ?", "r-pron-conj", "Ti ricordi di questo quadro di Monet?"], ["Le matin, je [[m'habille]]{s'habiller} en cinq minutes.", "r-pron-conj", "La mattina mi vesto in cinque minuti."], ["Vous [[vous énervez]]{s'énerver} quand le facteur est en retard ?", "r-pron-conj", "Si innervosisce quando il postino è in ritardo?"], ["Les touristes [[se promènent]]{se promener} dans le jardin de Boboli.", "r-pron-it", "I turisti passeggiano nel giardino di Boboli."]], "sms": [["c", "Bonjour Mario ! Le {{facteur|courrier|boîte}} t'a apporté ma carte postale de Paris ?", "r-facteur"], ["r", "{{Pas encore|Pas mal|Pas question}} ! Je regarde dans la boîte aux lettres tous les matins 📬", "r-pas"], ["c", "Ah, la poste… Tu te {{souviens|dépêches|promènes}} de notre visite au musée d'Orsay ?", "r-souvenir"], ["r", "Bien sûr ! Et toi, tu {{t'énervais|t'habillais|te promenais}} parce qu'il y avait trop de monde 😄", "r-enerver"], ["c", "C'est vrai ! Tu reviens à Paris en janvier ? On pourrait se {{promener|dépêcher|tromper}} dans le Marais.", "r-promener"], ["r", "{{Pourquoi pas|Pas moi|Pas besoin}} ! Je réserve l'hôtel ce soir.", "r-pas"], ["c", "{{Pas besoin|Pas encore|Pas vrai}} : tu peux dormir chez nous 😊", "r-pas"], ["r", "Merci, c'est très gentil ! Mais je ne veux pas me {{dépêcher|souvenir|habiller}} : je veux prendre le temps de tout voir.", "r-depecher"], ["c", "D'accord ! Et après, un café parisien : le meilleur du monde, {{pas vrai|pas encore|pas besoin}} ?", "r-pas"], ["r", "{{Pas d'accord|Pas besoin|Pas encore}} ! Le meilleur café, c'est en Italie ☕", "r-pas"]], "ex4": [["J'___ aimé rester plus longtemps aux Offices.", ["aurais", "serais", "avais"], 0, "r-cp-uses", "Mi sarebbe piaciuto restare più a lungo agli Uffizi."], ["Tu ___ dû te dépêcher : le train est parti !", ["serais", "aurais", "as"], 1, "r-cp-uses", "Avresti dovuto sbrigarti: il treno è partito!"], ["Sans les embouteillages, nous ___ arrivés à l'heure.", ["aurions", "sommes", "serions"], 2, "r-cp-form", "Senza il traffico saremmo arrivati in orario."], ["Si j'avais su, je me ___ habillé plus chaudement.", ["serais", "aurais", "suis"], 0, "r-cp-form", "Se l'avessi saputo, mi sarei vestito più pesante."], ["Selon la presse, le voleur ___ entré par le toit du musée.", ["aurait", "serait", "est"], 1, "r-cp-uses", "Secondo la stampa, il ladro sarebbe entrato dal tetto del museo."]]};</script>
+<script>(function(){
+const KEY="mario-7-decembre-v1";
+
+let S={items:{},prod:"",tri:{},match:{},ord:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<7;i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*45;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+/* voix */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i,/julie/i,/female|femme/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name)&&/fr-FR/i.test(v.lang))||vs.find(v=>p.test(v.name));if(v){VOICE=v;return;}}
+ VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+function akey(t){return t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();}
+function speak(t,btn){const f=(typeof AUDIO!=="undefined")&&AUDIO[akey(t)];
+ if(CUR){CUR.pause();}if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t).replace(/___/g,""));
+ u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.9;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}
+ speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/-/g," ");
+
+/* QCM : list = [texte avec ___, options, index bonne, règle, (traduction)] */
+function qcm(box,list,prefix,exn,long){
+ list.forEach((q,i)=>{const [txt,opts,ans,r,itl]=q;const id=prefix+i;
+  const full=txt.includes("___")?txt.replace("___",opts[ans]):opts[ans];
+  reg(id,r,txt,opts[ans],exn,i+1);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(txt).replace("___",'<span class="gap">&nbsp;</span>')}</p>${itl?`<span class="qit">${esc(itl)}</span>`:""}<div class="opts"></div>`;
+  const o=$(".opts",d);const x=it(id);x.t=x.t||[];
+  const finish=()=>{const g=$(".gap",d);if(g)g.textContent=opts[ans];o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt"+(long?" long":"");b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);}};
+   o.appendChild(b);});
+  if(x.ok)finish();
+  box.appendChild(d);});
+}
+/* associations : L=[[fr,it,regle]], order = permutation */
+function matchEx(box,L,order,prefix,exn){
+ L.forEach((p,i)=>reg(prefix+i,p[2],p[0]+" → …",p[1],exn,i+1));
+ box.innerHTML='<div class="match"><div class="mcol ml"></div><div class="mcol mr"></div></div>';
+ const ml=$(".ml",box),mr=$(".mr",box);let sel=null;S.match[prefix]=S.match[prefix]||[];
+ L.forEach((p,i)=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.innerHTML=`<b>${esc(p[0])}</b>`;
+  b.onclick=()=>{if(b.classList.contains("done"))return;$$(".mi",ml).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i;speak(p[0]);};ml.appendChild(b);});
+ order.forEach(i=>{const b=document.createElement("button");b.className="mi";b.dataset.i=i;b.textContent=L[i][1];
+  b.onclick=()=>{if(sel===null||b.classList.contains("done"))return;const l=$(`.mi[data-i="${sel}"]`,ml);
+   if(sel===i){done(i);good(prefix+i,b);}else{bad(prefix+sel,l,L[i][1]);b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");}};
+  mr.appendChild(b);});
+ function done(i){if(S.match[prefix].indexOf(i)<0){S.match[prefix].push(i);save();}
+  [$(`.mi[data-i="${i}"]`,ml),$(`.mi[data-i="${i}"]`,mr)].forEach(b=>{b.classList.remove("sel");b.classList.add("done");if(!b.querySelector(".tag"))b.insertAdjacentHTML("afterbegin",`<span class="tag">✓</span>`);});sel=null;}
+ S.match[prefix].forEach(i=>done(i));
+}
+/* texte à trous : lignes avec [[rep|alt]]{indice} ; line=[html avant, texte, regle] */
+function blanksIn(container,txt,prefix,rule,exn,counter,labelPrefix){
+ const RX=/\[\[(.+?)\]\](?:\{(.+?)\})?/g;const bl=[];let r;while((r=RX.exec(txt))){bl.push({ans:r[1].split("|"),hint:r[2]||""});}
+ let j=0;const plain=txt.replace(RX,(m,a)=>a.split("|")[0]);
+ bl.forEach((b,k)=>{let jj=0;const lab=(labelPrefix||"")+"« "+txt.replace(RX,(m,a)=>(jj++===k?"___":a.split("|")[0]))+" »";counter.n++;reg(prefix+"_"+k,rule,lab,b.ans[0],exn,counter.n);});
+ container.innerHTML=esc(txt).replace(/\[\[(.+?)\]\](?:\{(.+?)\})?/g,()=>{const id=prefix+"_"+j,b=bl[j];j++;
+   if(it(id).ok)return `<span class="filled">${esc(b.ans[0])}</span>`;
+   return `<span class="blank" data-id="${id}" data-k="${j-1}"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="réponse"><button>✓</button></span>${b.hint?` <span class="hint">(${esc(b.hint)})</span>`:""}`;})
+  +`<span class="msgfb"></span>`;
+ const after=()=>{if(!$(".blank",container)){$$(".hint",container).forEach(h=>h.remove());if(!$(".say",container))container.insertAdjacentHTML("beforeend"," "+sayBtn(plain));}};
+ $$(".blank",container).forEach(sp=>{const id=sp.dataset.id,b=bl[+sp.dataset.k],inp=$("input",sp);
+  const check=()=>{const v=norm(inp.value);if(!v)return;const fb=$(".msgfb",container);fb.textContent="";
+   if(b.ans.some(a=>norm(a)===v)){const h=sp.nextElementSibling;if(h&&h.classList.contains("hint"))h.remove();sp.outerHTML=`<span class="filled">${esc(b.ans[0])}</span>`;good(id,container);after();return;}
+   if(b.ans.some(a=>noacc(norm(a))===noacc(v))){fb.textContent="Presque ! Vérifiez les accents.";return;}
+   if(b.ans.some(a=>/^en /.test(norm(a))&&norm(a).replace(/^en /,"")===v.replace(/^en /,"")&&!/^en /.test(v))){fb.textContent="Presque ! N'oubliez pas « en ».";return;}
+   sp.classList.add("bad");bad(id,sp,inp.value);fb.innerHTML=`Essayez encore… <button class="sol">voir la réponse</button>`;
+   $(".sol",fb).onclick=()=>{inp.value=b.ans[0];check();};};
+  $("button",sp).onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+  inp.addEventListener("input",()=>sp.classList.remove("bad"));});
+ after();
+}
+/* phrases en désordre : list=[[phrase,regle,(traduction)]] */
+function orderEx(box,list,prefix,exn){
+ list.forEach((q,i)=>{const id=prefix+i;reg(id,q[1],"Phrase en désordre n° "+(i+1),q[0],exn,i+1);const x=it(id);
+  const words=q[0].split(" ");const sh=words.map((w,k)=>({w,k}));
+  for(let a=sh.length-1;a>0;a--){const b=(a*7+i*3+1)%(a+1);[sh[a],sh[b]]=[sh[b],sh[a]];}
+  if(sh.every((o,k)=>o.k===k))sh.reverse();
+  const d=document.createElement("div");d.className="ord";
+  d.innerHTML=`<p class="qt" style="margin:0 0 6px"><span class="qn">${i+1}</span>${q[2]?`<span class="hint">${esc(q[2])}</span>`:""}</p><div class="line"></div><div class="tiles"></div><button class="small">effacer</button>`;
+  const line=$(".line",d),tiles=$(".tiles",d),clr=$(".small",d);
+  if(x.ok){line.classList.add("good");line.innerHTML=words.map(w=>`<span class="tile">${esc(w)}</span>`).join("")+sayBtn(q[0]);tiles.remove();clr.remove();box.appendChild(d);return;}
+  sh.forEach(o=>{const t=document.createElement("button");t.className="tile";t.textContent=o.w;
+   t.onclick=()=>{if(t.classList.contains("used"))return;t.classList.add("used");const c=document.createElement("button");c.className="tile";c.textContent=o.w;
+    c.onclick=()=>{c.remove();t.classList.remove("used");};line.appendChild(c);
+    if($$(".tile",line).length===words.length){const s=$$(".tile",line).map(e=>e.textContent).join(" ");
+     if(s===q[0]){line.classList.add("good");$$(".tile",line).forEach(e=>e.onclick=null);tiles.remove();clr.remove();line.insertAdjacentHTML("beforeend",sayBtn(q[0]));good(id,line);speak(q[0]);}
+     else{bad(id,line,s);setTimeout(reset,900);}}};
+   tiles.appendChild(t);});
+  function reset(){line.innerHTML="";$$(".tile",tiles).forEach(t=>t.classList.remove("used"));}
+  clr.onclick=reset;box.appendChild(d);});
+}
+/* tri : bins=[[cle,titre,sous-titre,couleur]], items=[[texte,cle,regle]] */
+function triEx(box,bins,items,prefix,exn,speakItems){
+ box.innerHTML=`<div class="items"></div><div class="bins"></div><p class="tri-msg"></p>`;
+ const iz=$(".items",box),bz=$(".bins",box),msg=$(".tri-msg",box);let sel=null;S.tri[prefix]=S.tri[prefix]||{};
+ bins.forEach(b=>{const e=document.createElement("button");e.className="bin";e.style.background=b[3];e.dataset.b=b[0];
+  e.innerHTML=`<span class="lid"></span><b>${b[1]}</b><small>${b[2]}</small><span class="in"></span>`;
+  e.onclick=()=>{if(sel===null)return;const o=items[sel],id=prefix+sel;
+   if(o[1]===b[0]){S.tri[prefix][sel]=1;save();place(sel);msg.textContent=`Oui : « ${o[0]} » → ${b[1]}`;good(id,e);}
+   else{bad(id,e,b[1]);msg.textContent="Non, pas dans cette boîte… Écoute encore !";}};
+  bz.appendChild(e);});
+ items.forEach((o,i)=>{reg(prefix+i,o[2],`Classe « ${o[0]} »`,bins.find(b=>b[0]===o[1])[1],exn,i+1);
+  const e=document.createElement("button");e.className="item";e.dataset.i=i;e.textContent=o[0];
+  e.onclick=()=>{$$(".item",iz).forEach(x=>x.classList.remove("sel"));e.classList.add("sel");sel=i;if(speakItems)speak(o[0]);};iz.appendChild(e);});
+ function place(i){const el=$(`.item[data-i="${i}"]`,iz);if(el)el.classList.add("done");const inn=$(`.bin[data-b="${items[i][1]}"] .in`,bz);inn.textContent+=(inn.textContent?" · ":"")+items[i][0];sel=null;
+  if(Object.keys(S.tri[prefix]).length===items.length)msg.textContent="Bravo, tout est classé !";}
+ Object.keys(S.tri[prefix]).forEach(i=>place(+i));
+}
+/* production */
+function production(title,head){const ta=$("#prod"),wc=$("#wc");ta.value=S.prod||"";
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot");return n;};count();
+ let t;ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(()=>{S.prod=ta.value;save();},150);});
+ window.addEventListener("pagehide",()=>{S.prod=ta.value;save();});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){S.prod=ta.value;save();}});
+ ta.addEventListener("blur",()=>{S.prod=ta.value;save();});
+ $("#copy").onclick=()=>{S.prod=ta.value;save();
+  const txt=`${head}\n${title}\n\n${ta.value.trim()}\n\n(${count()} mots)`;
+  const ok=()=>{const h=$("#copyhelp");h.classList.add("on");setTimeout(()=>h.classList.remove("on"),5000);};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();ok();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fallback);else fallback();};}
+/* à revoir */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);if(!t)return r;const h=t.querySelector("h3")||t.querySelector(".bw")||t.querySelector("h2");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();let t=document.getElementById(a.dataset.r);if(!t)return;
+  const card=t.closest(".card");if(card&&!card.classList.contains("flip"))card.classList.add("flip");
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+function resetBtn(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuyez encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ const p=S.prod;S={items:{},prod:p,tri:{},match:{},ord:{}};save();location.reload();};}
+function rapport(name){const ids=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ return ids.map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse écrite)";
+  return "• Exercice "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});}
+function sender(lesson,subjectDate,prodTitle,extra){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");if(!b)return;
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Vous pouvez les renvoyer si vous avez refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Mario";const lines=rapport(name);
+  const prod=(($("#prod")&&$("#prod").value)||S.prod||"").trim();const nw=prod?(prod.match(/[\wÀ-ÿ'’-]+/g)||[]).length:0;
+  let body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : "+lesson+"\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir 🎉");
+  if(extra){const x=extra();if(x)body+="\n\n"+x;}
+  body+="\n\n=== PRODUCTION ÉCRITE · "+prodTitle+" ===\n"+(prod?("("+nw+" mots)\n\n"+prod):"(pas encore écrite)")+"\n\n"+name;
+  const subject="Résultats de "+name+" · "+subjectDate;
+  const copied=()=>{st.className="st ok";st.textContent="Votre messagerie s'ouvre avec le message déjà écrit : appuyez sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, collez-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};}
+
+/* lettres accentuées */
+const ACC=["à","â","ç","é","è","ê","ë","î","ï","ô","ù","û","œ","É","À","Ç"];
+let LAST=null;
+document.addEventListener("focusin",e=>{const t=e.target;if(t&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&t.closest(".exbody"))))LAST=t;});
+function accBar(){const d=document.createElement("div");d.className="acc";d.innerHTML='<span class="al">Accents :</span>'+ACC.map(c=>`<button type="button" class="ak" tabindex="-1">${c}</button>`).join("");
+ d.addEventListener("mousedown",e=>{if(e.target.closest(".ak"))e.preventDefault();});
+ d.addEventListener("click",e=>{const b=e.target.closest(".ak");if(!b)return;const zone=d.parentElement;
+  let f=(LAST&&zone.contains(LAST)&&document.body.contains(LAST))?LAST:zone.querySelector("input,textarea");if(!f)return;
+  const a=f.selectionStart??f.value.length,z=f.selectionEnd??f.value.length;f.value=f.value.slice(0,a)+b.textContent+f.value.slice(z);
+  f.focus();const p=a+b.textContent.length;try{f.setSelectionRange(p,p);}catch(_){}
+  f.dispatchEvent(new Event("input",{bubbles:true}));});
+ return d;}
+
+
+/* ex 1 QCM */
+qcm($("#ex1"),DATA.ex1,"a",1);
+$$("#ex1 .q").forEach((d,i)=>{const t=DATA.ex1[i][4];if(t&&!d.querySelector(".qit"))d.querySelector(".qt").insertAdjacentHTML("afterend",`<span class="qit">${esc(t)}</span>`);});
+/* ex 2 pronominaux */
+(function(){const box=$("#ex2");const c={n:0};
+ DATA.ex2.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
+  const p=document.createElement("p");p.className="qt";d.appendChild(p);box.appendChild(d);
+  blanksIn(p,q[0],"g"+i,q[1],2,c,"");
+  p.insertAdjacentHTML("afterbegin",`<span class="qn">${i+1}</span>`);
+  d.insertAdjacentHTML("beforeend",`<span class="qtr">${esc(q[2])}</span>`);
+  if($(".blank",d))d.appendChild(accBar());
+  const obs=new MutationObserver(()=>{if(!$(".blank",d)){const a=$(".acc",d);if(a)a.remove();obs.disconnect();}});obs.observe(d,{childList:true,subtree:true});
+ });
+})();
+/* ex 3 SMS */
+(function(){const chat=$("#chat");const M=DATA.sms;const RX=/\{\{(.+?)\}\}/;
+ const P=M.map(m=>{const r=RX.exec(m[1]);const o=r[1].split("|");return {ans:o[0],opts:o,full:m[1].replace(RX,o[0])};});
+ P.forEach((p,i)=>{const o=p.opts.slice();const s=(i*2+1)%3;p.show=o.slice(s).concat(o.slice(0,s));});
+ M.forEach((m,i)=>reg("s"+i,m[2],"SMS · "+akey(m[1].replace(RX,"___")).slice(0,90),P[i].ans,3,i+1));
+ const time=i=>`18:${String(30+i*2).padStart(2,"0")}`;
+ function bubble(i){const m=M[i],p=P[i],id="s"+i,x=it(id);x.t=x.t||[];
+  const d=document.createElement("div");d.className="bub "+m[0];
+  const parts=m[1].split(RX);
+  d.innerHTML=esc(parts[0])+`<span class="gap${x.ok?" ok":""}">${x.ok?esc(p.ans):"&nbsp;"}</span>`+esc(parts[2])+`<span class="tm">${time(i)}${x.ok?" "+sayBtn(p.full):""}</span>`;
+  if(!x.ok){const o=document.createElement("div");o.className="smsopts";
+   p.show.forEach(op=>{const b=document.createElement("button");b.className="opt";b.textContent=op;
+    if(x.t.includes(op)){b.classList.add("bad");b.disabled=true;}
+    b.onclick=()=>{if(op===p.ans){const g=$(".gap",d);g.textContent=p.ans;g.classList.add("ok");o.remove();
+      $(".tm",d).insertAdjacentHTML("beforeend"," "+sayBtn(p.full));good(id,d);speak(p.full);next(i+1,true);}
+     else{b.classList.add("bad");b.disabled=true;x.t.push(op);bad(id,b,op);}};
+    o.appendChild(b);});
+   d.appendChild(o);}
+  return d;}
+ function next(i,anim){if(i>=M.length)return;const add=()=>{const d=bubble(i);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+   if(it("s"+i).ok)next(i+1,anim);};
+  if(anim){const t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";chat.appendChild(t);chat.scrollTop=chat.scrollHeight;
+   setTimeout(()=>{t.remove();add();},900);}else add();}
+ next(0,false);
+})();
+/* ex 4 conditionnel passé */
+qcm($("#ex4"),DATA.ex4,"c",4);
+$$("#ex4 .q").forEach((d,i)=>{const t=DATA.ex4[i][4];if(t&&!d.querySelector(".qit"))d.querySelector(".qt").insertAdjacentHTML("afterend",`<span class="qit">${esc(t)}</span>`);});
+/* ex 5 production */
+production("Écrire à la main : une habitude à garder ?","Mario · Réflexion · 7 décembre");
+$("#prod").insertAdjacentElement("afterend",accBar());
+resetBtn();
+sender("Mario · 7 décembre · Se promener, se dépêcher… et le courrier","Leçon du 7 décembre","Écrire à la main : une habitude à garder ?");
+upd();
+})();
+</script>
+<script>(function(){
+function fit(c){const b=c.querySelector(".face.back");if(!b)return;
+ if(!c.dataset.h)c.dataset.h=c.offsetHeight;
+ if(c.classList.contains("flip")){c.style.height="auto";const base=+c.dataset.h;c.style.height=base+"px";
+  const need=b.scrollHeight+4;c.style.height=Math.max(base,need)+"px";}
+ else{c.style.height="";}}
+document.querySelectorAll(".card").forEach(c=>{
+ new MutationObserver(()=>fit(c)).observe(c,{attributes:true,attributeFilter:["class"]});});
+window.addEventListener("resize",()=>document.querySelectorAll(".card").forEach(c=>{c.dataset.h="";c.style.height="";if(c.classList.contains("flip"))fit(c);}));
+})();</script>
+</body></html>
