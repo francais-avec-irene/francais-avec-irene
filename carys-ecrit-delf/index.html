@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DELF B2 · Réussir la production écrite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>:root{--ink:#24202b;--mut:#6d6577;--plum:#6b1f4f;--gold:#d99a1e;--teal:#16707a;--bg:#fbf8f4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:0 14px 40px}
+.top{padding:14px 4px 8px}
+.logo{height:74px;display:block}
+.hero{position:relative;border-radius:22px;overflow:hidden;height:300px}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.htxt{position:absolute;left:18px;bottom:18px;right:18px}
+.htxt h1{display:inline-block;margin:8px 0 4px;font-size:34px;line-height:1.15;color:#fff;background:rgba(36,20,40,.72);padding:6px 14px;border-radius:12px}
+.htxt p{display:inline-block;margin:0;color:#fff;font-style:italic;background:rgba(36,20,40,.6);padding:2px 12px;border-radius:10px}
+.pill{display:inline-block;background:var(--gold);color:#2b1a05;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:30px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.toc a{font-size:13px;text-decoration:none;color:var(--plum);background:#fff;border:1.5px solid #ecd9e4;border-radius:30px;padding:4px 11px}
+.hello{background:#fff;border-left:5px solid var(--gold);border-radius:14px;padding:12px 16px;margin:6px 0 22px}
+p.fr{margin:.35em 0 .1em}
+p.en,.en{color:#5f6b7a;font-style:italic;font-family:Lora,Georgia,serif;margin:.1em 0 .5em}
+i{font-family:Lora,Georgia,serif;color:#5f6b7a}
+.sec{--c:#6b1f4f;--l:#f8eef4;margin:34px 0}
+.c0{--c:#6b1f4f;--l:#f8eef4}.c1{--c:#16707a;--l:#e9f5f5}.c2{--c:#b4521c;--l:#fcf0e7}.c3{--c:#3f4fa8;--l:#eef0fb}.c4{--c:#8a3e9e;--l:#f5ecf8}
+.c5{--c:#1f7a4a;--l:#eaf6ef}.c6{--c:#b23a5b;--l:#fbedf1}.c7{--c:#2b6aa3;--l:#ebf3fb}.c8{--c:#a3780f;--l:#fbf5e4}.c9{--c:#6b1f4f;--l:#f8eef4}.cR{--c:#40384d;--l:#f1eff4}
+.photo{position:relative;border-radius:20px;overflow:hidden;height:190px;margin-bottom:14px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo h2{position:absolute;left:14px;bottom:14px;margin:0;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.94);border-radius:14px;padding:8px 16px 8px 8px}
+.photo .n{background:var(--c);color:#fff;font-size:18px;font-weight:700;border-radius:10px;padding:6px 10px}
+.photo .t{font-size:22px;color:var(--c);line-height:1.15}
+.photo small{display:block;font:italic 14px Lora,serif;color:#5f6b7a}
+.rule{background:#fff;border:2px solid var(--l);border-top:6px solid var(--c);border-radius:18px;padding:16px 18px;margin:14px 0}
+.rule h3{margin:0 0 10px;color:var(--c);font-size:21px}
+.rule h3 span,.rule h4 span,h5 span{display:block;font:italic 15px Lora,serif;color:#5f6b7a;font-weight:400}
+.rule h4{color:var(--c);margin:18px 0 8px;font-size:17px}
+h5{margin:8px 0;color:var(--c);font-size:15px;text-transform:uppercase;letter-spacing:.05em}
+h5 span{text-transform:none;letter-spacing:0}
+.tb{width:100%;border-collapse:separate;border-spacing:0 6px}
+.tb th{text-align:left;width:28%;background:var(--l);color:var(--c);padding:8px 10px;border-radius:10px 0 0 10px;font-size:14px;vertical-align:top}
+.tb td{background:#fdfbfc;padding:8px 10px;border:1px solid var(--l);font-size:15px;vertical-align:top}
+.tb td:last-child{border-radius:0 10px 10px 0}
+.tb i,.crit i,.steps i,.pts i,.plan i,.time i,.ist i,.khead i,.ideas i,.check i{display:block;font-size:13.5px}
+.cmp th:first-child{width:22%}.cmp tr:first-child th{background:var(--c);color:#fff;text-align:center;border-radius:10px}
+.crit{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.crit div{background:var(--l);border-radius:14px;padding:10px 12px;border-left:5px solid var(--c)}
+.crit b{display:block;color:var(--c)}.crit span{font-size:14.5px}
+.steps{padding-left:22px}.steps li{margin:6px 0}
+.tip{background:#fff8e6;border:2px dashed var(--gold);border-radius:14px;padding:10px 14px;margin:14px 0 4px}
+.tip>b{display:inline-block;background:var(--gold);color:#2b1a05;border-radius:20px;font-size:12px;padding:2px 10px;text-transform:uppercase;letter-spacing:.06em}
+.consignes{display:grid;gap:10px;margin-top:14px}
+.cg{position:relative;background:var(--l);border-radius:14px;padding:10px 14px 10px 54px}
+.cg span{position:absolute;left:12px;top:12px;background:var(--c);color:#fff;font-weight:700;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.cg p{margin:0}
+.exl{background:var(--l);border-radius:12px;padding:6px 12px;margin:8px 0}
+.exl p.fr{margin:.2em 0}.exl b{color:var(--c)}
+.say{border:0;background:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15);font-size:15px;vertical-align:middle}
+.say.on{background:var(--gold)}
+.paper{background:#fff;border:1px solid #ddd;box-shadow:0 6px 18px rgba(0,0,0,.08);border-radius:6px;padding:16px;font-family:Lora,serif;display:flex;flex-direction:column;gap:8px}
+.z{padding:6px 10px;border-radius:8px;background:#fbf6f1;font-size:15px}
+.z em{display:block;font:600 11px Poppins,sans-serif;color:var(--c);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.z.r{align-self:flex-end;text-align:right}.z.l{align-self:flex-start}.z.body{background:var(--l);text-align:center;padding:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+@media(max-width:640px){.two{grid-template-columns:1fr}.hero{height:240px}.htxt h1{font-size:26px}.photo .t{font-size:18px}}
+.post{border:2px solid var(--l);border-radius:14px;padding:12px 14px;background:#fff}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #eee;padding-bottom:8px}
+.av{background:var(--c);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.ph small{width:100%;color:var(--mut)}
+.post p{margin:6px 0}.dots{color:var(--mut);font-style:italic}.sig{text-align:right;font-weight:600;color:var(--c)}
+.pts{padding-left:20px}.pts li{margin:6px 0}
+.artmock{display:flex;gap:12px;border:2px solid var(--l);border-radius:14px;padding:12px;background:#fff}
+.artmock img{width:130px;height:110px;object-fit:cover;border-radius:10px}
+.atit{font-size:18px;color:var(--c)}.chap{font-weight:600;font-size:14px;margin:6px 0}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.pb{border-radius:14px;padding:10px 12px;background:var(--l);border-top:5px solid var(--c)}
+.pb b{display:block;color:var(--c)}.pb span{font-size:12px;background:#fff;border-radius:20px;padding:1px 8px}.pb p{margin:6px 0 2px;font-size:14.5px}
+.p2{border-top-color:#6b7fd6}.p3{border-top-color:#9a6bd6}.p4{border-top-color:#d66b9a}
+.ist{display:flex;gap:12px;margin:12px 0}
+.ist>span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700}
+.ist>div{flex:1}
+.krow{border-left:5px solid var(--c);background:#fcfdfc;border-radius:12px;padding:8px 12px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.khead b{color:var(--c)}.kw{font-weight:600;margin:4px 0;background:var(--l);display:inline-block;padding:3px 10px;border-radius:20px;font-size:14.5px}
+.modes .mi,.modes .ms{border-radius:14px;padding:10px 14px}
+.mi{background:#eaf3fb;border:2px solid #9cc3e6}.ms{background:#fbeef2;border:2px solid #e6a3b6}
+.mi p,.ms p{margin:4px 0;font-size:15px}
+.formula{background:var(--l);border:2px solid var(--c);border-radius:30px;padding:8px 16px;margin:8px 0;font-weight:500}
+.formula span{color:#fff;background:var(--c);border-radius:20px;padding:1px 10px}
+.lxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin:12px 0}
+.lx{display:flex;align-items:center;gap:8px;background:var(--l);border-radius:12px;padding:8px 12px}
+.lx s{color:#a14a4a}.lx b{color:var(--c)}
+.time{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.time div{background:var(--l);border-radius:14px;padding:10px 12px}
+.time b{display:block;color:var(--c)}.time span{font-size:14.5px}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:640px){.tips{grid-template-columns:1fr}}
+.tips>div{border:2px solid var(--l);border-radius:14px;padding:10px 12px}.tips>div>b{color:var(--c)}
+/* exercices */
+.exo{background:#fff;border-radius:18px;margin:16px 0;border:2px solid var(--l);overflow:hidden}
+.exohead{display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#d99a1e));color:#fff;padding:12px 16px}
+.exohead .exn{font-size:30px;font-weight:700;opacity:.9}
+.exohead .tag{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+.exohead b{display:block}.exohead i{color:#fff;opacity:.92;display:block}
+.exo.write .exohead{background:linear-gradient(90deg,#2b2a4a,var(--c))}
+.exbody{padding:12px 16px}
+.q{border-bottom:1px dashed #e6e0ea;padding:10px 0}
+.q:last-child{border-bottom:0}
+.qt{margin:0;font-weight:500}.qt b{color:var(--c);text-decoration:underline}
+.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--l);color:var(--c);font-size:13px;font-weight:700;margin-right:8px}
+.qit{display:block;font:italic 14px Lora,serif;color:#5f6b7a;margin:2px 0 6px 32px}
+.gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--c);color:var(--c);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-left:32px;align-items:center}
+.opt{font:inherit;font-size:15px;border:2px solid #ddd3e3;background:#fff;border-radius:12px;padding:7px 13px;cursor:pointer;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt.good{background:#e3f6ea;border-color:#2e9b5a;color:#17663a;font-weight:600}
+.opt.bad{background:#fdecec;border-color:#e09a9a;color:#9b3030;text-decoration:line-through}
+.why{margin:8px 0 0 32px;background:#fff6e8;border-left:4px solid #e3a33a;border-radius:8px;padding:6px 10px;font-size:14.5px}
+.why p{margin:2px 0}
+.tin{font:inherit;font-size:16px;border:2px solid #d8cfe0;border-radius:10px;padding:5px 9px;width:150px}
+.tin.good{border-color:#2e9b5a;background:#e3f6ea;color:#17663a;font-weight:600}.tin.bad{border-color:#e09a9a;background:#fdecec}
+.tok{border:0;background:var(--c);color:#fff;border-radius:10px;padding:6px 11px;cursor:pointer;font-size:15px}
+.vb{background:var(--l);color:var(--c);font-weight:600;border-radius:20px;padding:1px 10px;font-size:14px;margin-left:32px}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0 32px}
+.acc button{border:1px solid #ddd3e3;background:#faf7fb;border-radius:7px;min-width:30px;height:30px;cursor:pointer;font-size:15px}
+.wbox .acc,.fpart .acc{margin-left:0}
+.sol{border:0;background:none;color:var(--c);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+.msgfb{display:block;margin-left:32px;color:#a5620b;font-size:14.5px}
+/* ordre lettre */
+.ordbank{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.ordbank button{font:inherit;font-size:15px;border:2px solid var(--c);color:var(--c);background:#fff;border-radius:30px;padding:6px 14px;cursor:pointer}
+.ordbank button.used{opacity:.25;pointer-events:none}
+.ordbank button.no{animation:shake .4s}
+.ordpaper{background:#fff;border:1px dashed #ccc;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:60px}
+.ordpaper div{background:var(--l);border-radius:8px;padding:6px 10px;font-family:Lora,serif;font-size:15px}
+.ordpaper div b{font:600 11px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--c);display:block}
+/* écriture */
+.wbox{background:var(--l);border-radius:14px;padding:12px;margin:10px 0}
+.wbox label{font-weight:600;color:var(--c);display:block}
+.wbox label i{font-weight:400;display:block;font-size:14px}
+textarea{width:100%;font:16px/1.5 Lora,Georgia,serif;border:2px solid #d8cfe0;border-radius:12px;padding:10px;margin-top:6px;resize:vertical;background:#fff}
+textarea:focus,.tin:focus{outline:none;border-color:var(--c)}
+.starters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.starters button,.chip{font:inherit;font-size:13.5px;border:1px solid var(--c);color:var(--c);background:#fff;border-radius:20px;padding:3px 10px;cursor:pointer}
+.wc{font-size:13px;color:var(--mut);text-align:right}
+.model{display:none;background:#fff;border:2px dashed var(--c);border-radius:12px;padding:8px 12px;margin-top:8px}
+.model.show{display:block}
+.mbtn{font:inherit;font-size:14px;border:0;background:var(--c);color:#fff;border-radius:20px;padding:5px 14px;cursor:pointer;margin-top:6px}
+/* final */
+.final{background:#fff;border:2px solid var(--l);border-top:6px solid var(--c);border-radius:18px;padding:16px 18px}
+.sujet{background:linear-gradient(135deg,#fdf3f8,#fff8ea);border:2px solid #e9cbdc;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.sujet p{font-weight:500;margin:10px 0 4px}
+.ideas ul{margin:0;padding-left:18px}.ideas li{margin:4px 0}
+.ideas>div{background:var(--l);border-radius:14px;padding:10px 12px}
+.mu{margin-top:16px}.chips{display:flex;flex-wrap:wrap;gap:6px}
+.hint{font-size:13.5px;color:var(--mut)}
+.fpart{border-left:5px solid var(--c);background:#fdfafc;border-radius:12px;padding:10px 12px;margin:12px 0}
+.fpart b{color:var(--c)}.fpart .gd{font-size:14px;margin:2px 0}
+.counter{position:sticky;bottom:8px;background:#fff;border:2px solid var(--c);border-radius:30px;padding:6px 16px;display:flex;gap:12px;align-items:center;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.bar{flex:1;height:10px;background:#eee;border-radius:10px;overflow:hidden}#wbar{height:100%;width:0;background:linear-gradient(90deg,#d99a1e,#2e9b5a);transition:width .3s}
+.check label{display:block;margin:6px 0;cursor:pointer}.check i{display:inline;font-size:13.5px}
+/* fin */
+.printzone{text-align:center;margin:30px 0 10px}
+#printbtn,#sendbtn{font:inherit;font-weight:600;border:0;border-radius:30px;padding:11px 22px;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--plum),#b23a5b)}
+#sname{font:inherit;border:2px solid #d8cfe0;border-radius:30px;padding:9px 14px;margin:8px 8px 8px 0;width:160px}
+.ghost{display:block;margin-top:14px;font:inherit;font-size:13px;background:none;border:1px solid #ccc;border-radius:20px;padding:4px 12px;color:var(--mut);cursor:pointer}
+.st{font-size:14.5px}.st.ok{color:#17663a}
+#revlist a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;color:var(--ink);background:var(--l);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:14.5px}
+#revlist a small{color:var(--mut)}#revlist .ar{font-size:20px;color:var(--c)}
+#revlist .ok{color:#17663a}
+footer{text-align:center;padding:30px 0 10px}footer img{height:86px}
+/* score & étoiles */
+#score{position:fixed;top:10px;right:12px;z-index:50;background:#fff;border:2px solid var(--gold);color:var(--plum);font-weight:700;border-radius:30px;padding:6px 14px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+#score.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.15)}}
+.star{position:fixed;z-index:60;color:#e7b23a;font-size:16px;pointer-events:none;animation:st 1s ease-out forwards}
+@keyframes st{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.flash{animation:flash 1.6s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--gold)}100%{box-shadow:none}}
+@media print{
+ body{background:#fff;font-size:12.5px}.noprint,.exo,#score,.toc,#revoir,#send,#s9,.say,footer~*{display:none!important}
+ .hero{height:170px}.photo{height:110px}.sec{margin:14px 0;break-inside:auto}.rule{break-inside:auto}.krow,.exl,.crit div,.pb,.tips>div,.time div{break-inside:avoid}
+ .photo h2{padding:4px 10px 4px 4px}
+}
+</style></head><body>
+<div id="score" class="noprint" aria-live="polite">★ <span id="sc">0</span> / <span id="tot">0</span></div>
+<main><header class="top"><img class="logo" src="img/logo.png" alt="Logo"></header>
+<div class="hero"><img src="img/hero.jpg" alt=""><div class="htxt"><span class="pill">DELF B2 · Production écrite</span><h1>Réussir la production écrite</h1><p>Passing the DELF B2 written exam</p></div></div>
+<nav class="toc noprint"><a href="#s0">L'épreuve</a><a href="#s1">La consigne</a><a href="#s2">Les formats</a><a href="#s3">Le plan</a><a href="#s4">L'introduction</a><a href="#s5">Connecteurs</a><a href="#s6">Opinion</a><a href="#s7">Lexique</a><a href="#s8">Petits trucs</a><a href="#s9">Production</a></nav>
+<div class="hello"><p class="fr ">Carys, aujourd'hui, tu vas apprendre la méthode complète pour réussir la production écrite du DELF B2. Après chaque règle, tu écris tout de suite : de petits exercices, puis tes propres phrases.</p><p class="en ">Carys, today you are going to learn the complete method for the DELF B2 written exam. After each rule, you write straight away: short exercises, then your own sentences.</p></div>
+<section class="sec c0" id="s0"><div class="photo"><img src="img/s-epreuve.jpg" alt=""><h2><span class="n">01</span><span class="t">L'épreuve en un coup d'œil<small>The exam at a glance</small></span></h2></div>
+<div class="rule" id="r-epreuve"><h3>Ce que le DELF B2 te demande <span>What the DELF B2 asks of you</span></h3>
+<table class="tb"><tr><th>Durée<i>Time</i></th><td><b>1 heure</b><i>1 hour</i></td></tr>
+<tr><th>Longueur<i>Length</i></th><td><b>250 mots minimum</b>, pas de maximum<i>250 words minimum, no maximum</i></td></tr>
+<tr><th>Note<i>Mark</i></th><td><b>/25</b> · il faut au moins 5/25 à chaque épreuve et 50/100 au total<i>at least 5/25 in each paper and 50/100 overall</i></td></tr>
+<tr><th>Tâche<i>Task</i></th><td><b>Prendre position et argumenter</b> sur un sujet de société<i>Take a stance and argue on a social issue</i></td></tr>
+<tr><th>Types de textes<i>Text types</i></th><td><b>Contribution à un débat (forum)</b> ou <b>lettre formelle</b> · à connaître aussi : l'<b>article</b><i>Forum contribution or formal letter · also worth knowing: the article</i></td></tr></table>
+<h4>Du B1 au B2 : qu'est-ce qui change ? <span>From B1 to B2: what changes?</span></h4>
+<table class="tb cmp"><tr><th></th><th>DELF B1 ✓</th><th>DELF B2</th></tr>
+<tr><th>Mots<i>Words</i></th><td>160</td><td><b>250</b></td></tr>
+<tr><th>Temps<i>Time</i></th><td>45 min</td><td><b>1 h</b></td></tr>
+<tr><th>Objectif<i>Aim</i></th><td>Exprimer son opinion, raconter<i>Give your opinion, tell</i></td><td><b>Défendre une position, nuancer, réfuter</b><i>Defend a position, qualify, refute</i></td></tr>
+<tr><th>Connecteurs<i>Linking words</i></th><td>mais, donc, parce que</td><td><b>néanmoins, par conséquent, bien que…</b></td></tr>
+<tr><th>Grammaire<i>Grammar</i></th><td>Temps courants<i>Everyday tenses</i></td><td><b>Subjonctif, conditionnel, gérondif…</b><i>Subjunctive, conditional, gerund…</i></td></tr></table>
+<h4>Ce que le correcteur évalue <span>What the examiner marks</span></h4>
+<div class="crit">
+<div><b>Respect de la consigne</b><span>Bon type de texte, bon thème, 250 mots</span><i>Right text type, right topic, 250 words</i></div>
+<div><b>Registre adapté</b><span>Formules d'appel et de politesse, vouvoiement</span><i>Greetings, closing formulas, 'vous'</i></div>
+<div><b>Argumentation</b><span>Une position claire, des arguments, des exemples</span><i>A clear position, arguments, examples</i></div>
+<div><b>Cohérence</b><span>Paragraphes, connecteurs, mise en page</span><i>Paragraphs, linking words, layout</i></div>
+<div><b>Lexique</b><span>Mots précis, variés, bien orthographiés</span><i>Precise, varied, correctly spelt words</i></div>
+<div><b>Grammaire</b><span>Phrases complexes et correctes</span><i>Complex, accurate sentences</i></div>
+</div></div></section>
+<section class="sec c1" id="s1"><div class="photo"><img src="img/s-forum.jpg" alt=""><h2><span class="n">02</span><span class="t">Lire la consigne<small>Reading the prompt</small></span></h2></div>
+<div class="rule" id="r-consigne"><h3>Quatre questions avant d'écrire <span>Four questions before writing</span></h3>
+<ol class="steps"><li><b>Quel type de texte ?</b> Lettre, forum, article.<i>What type of text? Letter, forum, article.</i></li>
+<li><b>À qui j'écris ?</b> Le destinataire décide du registre.<i>Who am I writing to? The recipient decides the register.</i></li>
+<li><b>Quel est mon objectif ?</b> Protester, convaincre, proposer, réagir.<i>What is my aim? Protest, persuade, propose, react.</i></li>
+<li><b>Quel est le thème exact ?</b> Ni plus large, ni plus étroit.<i>What is the exact topic? Neither broader nor narrower.</i></li></ol>
+<div class="tip"><b>Astuce</b><p class="fr ">Souligne les verbes de la consigne : « donnez votre opinion », « proposez des solutions ». Chaque verbe = une partie obligatoire de ton texte.</p><p class="en ">Underline the verbs in the prompt: 'give your opinion', 'suggest solutions'. Each verb = a compulsory part of your text.</p></div>
+<div class="consignes">
+<div class="cg"><span>A</span><p>La mairie de votre quartier veut fermer la bibliothèque municipale. Vous écrivez au maire pour exprimer votre désaccord et proposer des solutions.</p><i>The town hall wants to close the local library. You write to the mayor to express your disagreement and suggest solutions.</i></div>
+<div class="cg"><span>B</span><p>Sur le forum du site « Vivre à Paris », un internaute demande s'il faut interdire les voitures dans le centre-ville. Vous répondez en donnant votre opinion argumentée.</p><i>On the 'Vivre à Paris' forum, someone asks whether cars should be banned from the city centre. You reply with a reasoned opinion.</i></div>
+<div class="cg"><span>C</span><p>Le journal de votre école de langues publie un dossier sur le tourisme de masse. Vous écrivez un article pour donner votre point de vue.</p><i>Your language school's newspaper is running a feature on mass tourism. You write an article giving your point of view.</i></div>
+</div></div>
+<div class="exo " id="exo1"><div class="exohead"><span class="exn">1</span><div><span class="tag">Exercice 1 · La consigne</span><b>Lis les consignes A, B et C, puis réponds.</b><i>Read prompts A, B and C, then answer.</i></div></div><div id="ex1" class="exbody"></div></div></section>
+<section class="sec c2" id="s2"><div class="photo"><img src="img/s-lettre.jpg" alt=""><h2><span class="n">03</span><span class="t">Les trois formats<small>The three formats</small></span></h2></div>
+<div class="rule" id="r-lettre"><h3>La lettre formelle <span>The formal letter</span></h3>
+<div class="paper">
+<div class="z l">Carys Morgan<br>12, rue des Lilas<br>75011 Paris<em>Expéditeur · sender</em></div>
+<div class="z r">Monsieur le Maire<br>Mairie du 11e arrondissement<em>Destinataire · recipient</em></div>
+<div class="z r">Paris, le 9 décembre 2026<em>Lieu et date · place and date</em></div>
+<div class="z l"><b>Objet :</b> fermeture de la bibliothèque du quartier<em>Objet · subject line</em></div>
+<div class="z l">Monsieur le Maire,<em>Formule d'appel · salutation</em></div>
+<div class="z body">Introduction<br>Développement (2 ou 3 paragraphes)<br>Conclusion<em>Corps de la lettre · body</em></div>
+<div class="z l">Je vous prie d'agréer, Monsieur le Maire, l'expression de mes salutations distinguées.<em>Formule de politesse · closing formula</em></div>
+<div class="z r">C. Morgan<em>Signature (nom de la consigne ou inventé)</em></div></div>
+<div class="two"><div><h5>Formules d'appel <span>Salutations</span></h5><div class="exl"><p class="fr">Madame, Monsieur, <button class="say" data-say="Madame, Monsieur," aria-label="Écouter">🔊</button></p><p class="en">Dear Sir or Madam,</p></div><div class="exl"><p class="fr">Monsieur le Directeur, <button class="say" data-say="Monsieur le Directeur," aria-label="Écouter">🔊</button></p><p class="en">Dear Director,</p></div><div class="exl"><p class="fr">Madame la Présidente, <button class="say" data-say="Madame la Présidente," aria-label="Écouter">🔊</button></p><p class="en">Dear Madam President,</p></div></div>
+<div><h5>Pour commencer <span>To begin</span></h5><div class="exl"><p class="fr"><b>Je me permets de vous écrire</b> au sujet de… <button class="say" data-say="Je me permets de vous écrire au sujet de…" aria-label="Écouter">🔊</button></p><p class="en">I am writing to you regarding…</p></div><div class="exl"><p class="fr">Je souhaiterais <b>attirer votre attention</b> sur… <button class="say" data-say="Je souhaiterais attirer votre attention sur…" aria-label="Écouter">🔊</button></p><p class="en">I would like to draw your attention to…</p></div></div></div>
+<div class="tip"><b>Astuce</b><p class="fr ">Registre soutenu du début à la fin : vouvoiement, conditionnel de politesse (je souhaiterais, pourriez-vous), aucun mot familier.</p><p class="en ">Formal register from start to finish: 'vous', polite conditional (je souhaiterais, pourriez-vous), no informal words.</p></div></div>
+<div class="rule" id="r-forum"><h3>La contribution à un forum <span>The forum contribution</span></h3>
+<div class="post"><div class="ph"><span class="av">C</span><b>Claire_Paris75</b><small>Réponse au sujet : « Faut-il interdire les voitures dans le centre ? »</small></div>
+<p><b>Bonjour à tous,</b></p><p>Je réagis au message de Marc75, car je ne partage pas du tout son avis…</p><p class="dots">… (introduction, arguments, exemples, conclusion) …</p><p><b>Et vous, qu'en pensez-vous ?</b></p><p class="sig">Claire_Paris75</p></div>
+<ul class="pts"><li><b>Un titre</b> (conseillé) et un <b>pseudo</b> pour signer.<i>A title (recommended) and a username to sign.</i></li>
+<li><b>« Bonjour à tous, »</b> : on s'adresse aux autres participants.<i>'Bonjour à tous,': you address the other participants.</i></li>
+<li>Registre <b>courant mais soigné</b> : on peut citer les autres (« Comme le dit Marc75… »).<i>Standard but careful register: you can quote others.</i></li>
+<li>Fin : <b>une question</b> pour relancer le débat, puis le pseudo.<i>End: a question to relaunch the debate, then your username.</i></li></ul>
+<div class="exl"><p class="fr"><b>Je réagis au message de</b> Marc75, car je ne partage pas du tout son avis. <button class="say" data-say="Je réagis au message de Marc75, car je ne partage pas du tout son avis." aria-label="Écouter">🔊</button></p><p class="en">I&#x27;m responding to Marc75&#x27;s message, because I don&#x27;t share his view at all.</p></div></div>
+<div class="rule" id="r-article"><h3>L'article <span>The article</span></h3>
+<div class="artmock"><img src="img/s-article.jpg" alt=""><div><b class="atit">Tourisme de masse : Paris étouffe-t-il ?</b><p class="chap">Chaque été, des millions de visiteurs envahissent les mêmes quartiers. Faut-il limiter leur nombre ?</p><p class="dots">… paragraphes …</p><p class="sig">Carla Moreau</p></div></div>
+<ul class="pts"><li><b>Un titre</b> accrocheur, puis un <b>chapeau</b> (deux lignes qui résument).<i>A catchy title, then a lead paragraph (two lines that sum up).</i></li>
+<li>Des paragraphes clairs, éventuellement des intertitres.<i>Clear paragraphs, possibly subheadings.</i></li>
+<li>Une <b>signature</b> à la fin (nom inventé). Pas de formule d'appel ni de politesse.<i>A signature at the end (made-up name). No salutation or closing formula.</i></li></ul></div>
+<div class="exo " id="exo2"><div class="exohead"><span class="exn">2</span><div><span class="tag">Exercice 2 · La lettre</span><b>Touche les éléments de la lettre formelle dans le bon ordre, de haut en bas.</b><i>Tap the parts of the formal letter in the right order, from top to bottom.</i></div></div><div id="ex2" class="exbody"></div></div>
+<div class="exo " id="exo3"><div class="exohead"><span class="exn">3</span><div><span class="tag">Exercice 3 · Les formules</span><b>Choisis la bonne formule.</b><i>Choose the right formula.</i></div></div><div id="ex3" class="exbody"></div></div></section>
+<section class="sec c3" id="s3"><div class="photo"><img src="img/s-plan.jpg" alt=""><h2><span class="n">04</span><span class="t">Le plan<small>The structure</small></span></h2></div>
+<div class="rule" id="r-plan"><h3>Un texte en quatre blocs <span>A text in four blocks</span></h3>
+<div class="plan">
+<div class="pb p1"><b>Introduction</b><span>≈ 45 mots</span><p>Accroche · problématique · annonce du plan</p><i>Hook · key question · outline</i></div>
+<div class="pb p2"><b>Développement 1</b><span>≈ 70 mots</span><p>Argument + explication + exemple</p><i>Argument + explanation + example</i></div>
+<div class="pb p3"><b>Développement 2</b><span>≈ 70 mots</span><p>Concession (Certes…) + réfutation + exemple</p><i>Concession + rebuttal + example</i></div>
+<div class="pb p4"><b>Conclusion</b><span>≈ 45 mots</span><p>Bilan · opinion nette · ouverture (question)</p><i>Summary · clear opinion · opening question</i></div></div>
+<div class="tip"><b>Astuce</b><p class="fr ">Un paragraphe = une idée. Saute une ligne entre les paragraphes : le correcteur doit voir ton plan au premier coup d'œil.</p><p class="en ">One paragraph = one idea. Leave a line between paragraphs: the examiner must see your structure at first glance.</p></div></div>
+<div class="exo " id="exo4"><div class="exohead"><span class="exn">4</span><div><span class="tag">Exercice 4 · Le plan</span><b>Sujet : « Faut-il rendre les musées gratuits ? » À quelle partie appartient chaque phrase ?</b><i>Topic: 'Should museums be free?' Which part does each sentence belong to?</i></div></div><div id="ex4" class="exbody"></div></div></section>
+<section class="sec c4" id="s4"><div class="photo"><img src="img/s-intro.jpg" alt=""><h2><span class="n">05</span><span class="t">L'introduction<small>The introduction</small></span></h2></div>
+<div class="rule" id="r-intro"><h3>Trois étapes, trois phrases <span>Three steps, three sentences</span></h3>
+<div class="ist"><span>1</span><div><b>L'accroche</b> : un fait, une situation du quotidien, un chiffre.<i>The hook: a fact, an everyday situation, a figure.</i><div class="exl"><p class="fr">Dans le métro, sur les façades, aux arrêts de bus : à Paris, la publicité est partout. <button class="say" data-say="Dans le métro, sur les façades, aux arrêts de bus : à Paris, la publicité est partout." aria-label="Écouter">🔊</button></p><p class="en">In the metro, on buildings, at bus stops: in Paris, advertising is everywhere.</p></div></div></div>
+<div class="ist"><span>2</span><div><b>La problématique</b> : la question du débat, reformulée avec tes mots.<i>The key question of the debate, rephrased in your own words.</i><div class="exl"><p class="fr"><b>Faut-il pour autant</b> l&#x27;interdire dans l&#x27;espace public ? <button class="say" data-say="Faut-il pour autant l&#x27;interdire dans l&#x27;espace public ?" aria-label="Écouter">🔊</button></p><p class="en">Should it therefore be banned from public spaces?</p></div><div class="exl"><p class="fr"><b>On peut donc se demander si</b> cette évolution est souhaitable. <button class="say" data-say="On peut donc se demander si cette évolution est souhaitable." aria-label="Écouter">🔊</button></p><p class="en">We may therefore wonder whether this development is desirable.</p></div></div></div>
+<div class="ist"><span>3</span><div><b>L'annonce du plan</b> : ce que tu vas montrer.<i>The outline: what you are going to show.</i><div class="exl"><p class="fr"><b>Dans un premier temps</b>, j&#x27;évoquerai les nuisances qu&#x27;elle provoque, <b>puis</b> je montrerai qu&#x27;une interdiction totale n&#x27;est pas la solution. <button class="say" data-say="Dans un premier temps, j&#x27;évoquerai les nuisances qu&#x27;elle provoque, puis je montrerai qu&#x27;une interdiction totale n&#x27;est pas la solution." aria-label="Écouter">🔊</button></p><p class="en">First, I will discuss the nuisances it causes, then I will show that a total ban is not the solution.</p></div></div></div></div>
+<div class="exo write" id="exo5"><div class="exohead"><span class="exn">5</span><div><span class="tag">À toi d'écrire 5 · Your turn to write · L'introduction</span><b>Écris l'introduction du sujet : « Faut-il interdire la publicité dans les rues ? »</b><i>Write the introduction for the topic: 'Should advertising be banned from the streets?'</i></div></div><div id="ex5" class="exbody"></div></div></section>
+<section class="sec c5" id="s5"><div class="photo"><img src="img/s-connect.jpg" alt=""><h2><span class="n">06</span><span class="t">Les connecteurs logiques<small>Linking words</small></span></h2></div>
+<div class="rule" id="r-connect"><h3>Relier ses idées comme au B2 <span>Linking your ideas at B2 level</span></h3><div class="krow" id="k-add"><div class="khead"><b>Ajouter une idée</b><i>Adding an idea</i></div><div class="kw">de plus · en outre · par ailleurs</div><div class="exl"><p class="fr">Ces écrans consomment de l&#x27;énergie. <b>En outre</b>, ils gênent les riverains. <button class="say" data-say="Ces écrans consomment de l&#x27;énergie. En outre, ils gênent les riverains." aria-label="Écouter">🔊</button></p><p class="en">These screens use energy. Furthermore, they disturb local residents.</p></div></div><div class="krow" id="k-cause"><div class="khead"><b>Expliquer la cause</b><i>Giving the cause</i></div><div class="kw">car · en effet · puisque · étant donné que</div><div class="exl"><p class="fr">Les jeunes lisent moins la presse, <b>car</b> ils s&#x27;informent sur leur téléphone. <button class="say" data-say="Les jeunes lisent moins la presse, car ils s&#x27;informent sur leur téléphone." aria-label="Écouter">🔊</button></p><p class="en">Young people read the press less, because they get their news on their phones.</p></div></div><div class="krow" id="k-csq"><div class="khead"><b>Donner la conséquence</b><i>Giving the consequence</i></div><div class="kw">donc · par conséquent · c'est pourquoi · ainsi</div><div class="exl"><p class="fr">Les loyers augmentent ; <b>c&#x27;est pourquoi</b> beaucoup de familles quittent Paris. <button class="say" data-say="Les loyers augmentent ; c&#x27;est pourquoi beaucoup de familles quittent Paris." aria-label="Écouter">🔊</button></p><p class="en">Rents are rising; that&#x27;s why many families are leaving Paris.</p></div></div><div class="krow" id="k-opp"><div class="khead"><b>Opposer deux idées</b><i>Contrasting two ideas</i></div><div class="kw">mais · pourtant · en revanche · alors que</div><div class="exl"><p class="fr">Le vélo est écologique ; <b>en revanche</b>, il reste dangereux dans certaines rues. <button class="say" data-say="Le vélo est écologique ; en revanche, il reste dangereux dans certaines rues." aria-label="Écouter">🔊</button></p><p class="en">Cycling is eco-friendly; on the other hand, it remains dangerous in some streets.</p></div></div><div class="krow" id="k-conc"><div class="khead"><b>Concéder</b><i>Conceding</i></div><div class="kw">bien que + subjonctif · même si + indicatif · malgré + nom</div><div class="exl"><p class="fr"><b>Bien que</b> le projet <b>soit</b> coûteux, il est nécessaire. <button class="say" data-say="Bien que le projet soit coûteux, il est nécessaire." aria-label="Écouter">🔊</button></p><p class="en">Although the project is expensive, it is necessary.</p></div></div><div class="krow" id="k-but"><div class="khead"><b>Exprimer le but</b><i>Expressing purpose</i></div><div class="kw">pour que + subjonctif · afin de + infinitif</div><div class="exl"><p class="fr">La ville installe des bancs <b>afin de</b> rendre le quartier plus agréable. <button class="say" data-say="La ville installe des bancs afin de rendre le quartier plus agréable." aria-label="Écouter">🔊</button></p><p class="en">The city is installing benches in order to make the area more pleasant.</p></div></div><div class="krow" id="k-concl"><div class="khead"><b>Conclure</b><i>Concluding</i></div><div class="kw">en conclusion · pour conclure · en définitive</div><div class="exl"><p class="fr"><b>En définitive</b>, il faut trouver un équilibre entre liberté et protection. <button class="say" data-say="En définitive, il faut trouver un équilibre entre liberté et protection." aria-label="Écouter">🔊</button></p><p class="en">All things considered, we must find a balance between freedom and protection.</p></div></div>
+<div class="tip"><b>Astuce</b><p class="fr ">Commence chaque paragraphe par un connecteur et n'utilise jamais deux fois le même. Attention aux trois « pièges » de la concession : bien que + subjonctif, même si + indicatif, malgré + nom.</p><p class="en ">Start each paragraph with a linking word and never use the same one twice. Watch the three concession 'traps': bien que + subjunctive, même si + indicative, malgré + noun.</p></div></div>
+<div class="exo " id="exo6"><div class="exohead"><span class="exn">6</span><div><span class="tag">Exercice 6 · Connecteurs</span><b>Choisis le connecteur juste.</b><i>Choose the right linking word.</i></div></div><div id="ex6" class="exbody"></div></div></section>
+<section class="sec c6" id="s6"><div class="photo"><img src="img/s-opinion.jpg" alt=""><h2><span class="n">07</span><span class="t">Donner son opinion et nuancer<small>Giving your opinion and qualifying it</small></span></h2></div>
+<div class="rule" id="r-opinion"><h3>Indicatif ou subjonctif ? <span>Indicative or subjunctive?</span></h3>
+<p class="fr ">Au B2, tu dois varier les expressions d'opinion. Le mode du verbe dépend du sens : <b>certitude → indicatif</b>, <b>doute, nécessité, possibilité → subjonctif</b>.</p><p class="en ">At B2 you must vary the way you express opinions. The mood depends on the meaning: certainty → indicative; doubt, necessity, possibility → subjunctive.</p>
+<div class="two modes"><div class="mi"><h5>+ indicatif</h5><p>À mon avis, selon moi, pour ma part</p><p>Je pense que · Je suis convaincue que</p><p>Il me semble que</p><p>Il est évident / certain / probable que</p><div class="exl"><p class="fr">Je suis convaincue que cette mesure <b>est</b> utile. <button class="say" data-say="Je suis convaincue que cette mesure est utile." aria-label="Écouter">🔊</button></p><p class="en">I am convinced that this measure is useful.</p></div></div>
+<div class="ms"><h5>+ subjonctif</h5><p>Je ne pense pas que · Je doute que</p><p>Il faut que · Il est indispensable que</p><p>Il est possible que · Il semble que</p><p>Bien que · pour que</p><div class="exl"><p class="fr">Je ne pense pas que cette mesure <b>soit</b> suffisante. <button class="say" data-say="Je ne pense pas que cette mesure soit suffisante." aria-label="Écouter">🔊</button></p><p class="en">I don&#x27;t think this measure is sufficient.</p></div></div></div></div>
+<div class="rule" id="r-concession"><h3>Concéder, puis réfuter <span>Concede, then refute</span></h3>
+<p class="fr ">C'est la marque d'une argumentation B2 : tu reconnais l'argument de l'autre camp, puis tu montres pourquoi ton opinion reste la plus solide.</p><p class="en ">This is the hallmark of B2 argument: you acknowledge the other side's point, then show why your opinion is still stronger.</p>
+<div class="formula"><span>Certes</span> + argument adverse, <span>mais</span> + ton argument</div>
+<div class="formula"><span>Il est vrai que</span> + argument adverse ; <span>néanmoins</span>, + ton argument</div>
+<div class="exl"><p class="fr"><b>Certes</b>, la voiture est pratique, <b>mais</b> elle pollue énormément le centre-ville. <button class="say" data-say="Certes, la voiture est pratique, mais elle pollue énormément le centre-ville." aria-label="Écouter">🔊</button></p><p class="en">Admittedly, the car is practical, but it causes a huge amount of pollution in the city centre.</p></div></div>
+<div class="exo " id="exo7"><div class="exohead"><span class="exn">7</span><div><span class="tag">Exercice 7 · Indicatif ou subjonctif</span><b>Conjugue le verbe au mode qui convient.</b><i>Conjugate the verb in the right mood.</i></div></div><div id="ex7" class="exbody"></div></div>
+<div class="exo write" id="exo8"><div class="exohead"><span class="exn">8</span><div><span class="tag">À toi d'écrire 8 · Your turn to write · Concession</span><b>Écris une concession complète à partir de l'argument adverse.</b><i>Write a complete concession based on the opposing argument.</i></div></div><div id="ex8" class="exbody"></div></div></section>
+<section class="sec c7" id="s7"><div class="photo"><img src="img/s-lexique.jpg" alt=""><h2><span class="n">08</span><span class="t">Un lexique précis<small>Precise vocabulary</small></span></h2></div>
+<div class="rule" id="r-lexique"><h3>Chasser les mots passe-partout <span>Getting rid of catch-all words</span></h3>
+<p class="fr ">Le correcteur évalue l'étendue et la précision de ton vocabulaire. Remplace les mots trop simples par des mots précis, et évite de répéter le mot du sujet : utilise des synonymes.</p><p class="en ">The examiner marks the range and precision of your vocabulary. Replace overly simple words with precise ones, and avoid repeating the topic word: use synonyms.</p>
+<div class="lxg"><div class="lx"><s>avoir des conséquences</s><span>→</span><b>entraîner des conséquences</b></div><div class="lx"><s>il y a un problème</s><span>→</span><b>un problème se pose</b></div><div class="lx"><s>dire</s><span>→</span><b>affirmer, souligner, estimer</b></div><div class="lx"><s>faire</s><span>→</span><b>réaliser, aménager, mettre en place</b></div><div class="lx"><s>une chose</s><span>→</span><b>un enjeu, un aspect, un phénomène</b></div><div class="lx"><s>bien / mal</s><span>→</span><b>bénéfique / néfaste</b></div><div class="lx"><s>les gens</s><span>→</span><b>les citoyens, les habitants, les usagers</b></div><div class="lx"><s>donner une image</s><span>→</span><b>véhiculer une image</b></div></div>
+<div class="exl"><p class="fr">La publicité <b>véhicule</b> parfois des stéréotypes ; ces messages <b>entraînent</b> alors des conséquences <b>néfastes</b>. <button class="say" data-say="La publicité véhicule parfois des stéréotypes ; ces messages entraînent alors des conséquences néfastes." aria-label="Écouter">🔊</button></p><p class="en">Advertising sometimes conveys stereotypes; these messages then have harmful consequences.</p></div></div>
+<div class="exo " id="exo9"><div class="exohead"><span class="exn">9</span><div><span class="tag">Exercice 9 · Lexique</span><b>Remplace le mot en gras par le mot le plus précis.</b><i>Replace the word in bold with the most precise word.</i></div></div><div id="ex9" class="exbody"></div></div></section>
+<section class="sec c8" id="s8"><div class="photo"><img src="img/s-trucs.jpg" alt=""><h2><span class="n">09</span><span class="t">Les petits trucs<small>Handy tips</small></span></h2></div>
+<div class="rule" id="r-trucs"><h3>Gérer l'heure de l'épreuve <span>Managing the hour</span></h3>
+<div class="time"><div><b>0 → 10 min</b><span>Lire la consigne, chercher les idées, faire le plan, rédiger l'introduction au brouillon</span><i>Read, find ideas, plan, draft the introduction</i></div>
+<div><b>10 → 45 min</b><span>Rédiger directement au propre</span><i>Write directly on the final copy</i></div>
+<div><b>45 → 55 min</b><span>Relire : accords, verbes, accents</span><i>Proofread: agreements, verbs, accents</i></div>
+<div><b>55 → 60 min</b><span>Compter les mots et les indiquer à la fin</span><i>Count the words and write the total at the end</i></div></div>
+<div class="tips">
+<div><b>Compter vite</b><p class="fr ">Un mot = tout ce qui est entre deux espaces : « c'est-à-dire » = 1 mot. Compte une ligne moyenne et multiplie par le nombre de lignes.</p><p class="en ">A word = anything between two spaces: 'c'est-à-dire' = 1 word. Count an average line and multiply by the number of lines.</p></div>
+<div><b>Rester anonyme</b><p class="fr ">Ne signe jamais avec ton vrai nom : prends le nom de la consigne ou un nom inventé.</p><p class="en ">Never sign with your real name: use the name in the prompt or a made-up one.</p></div>
+<div><b>Ne pas recopier</b><p class="fr ">Ne recopie pas la consigne : reformule-la. Les mots recopiés ne comptent pas pour le correcteur.</p><p class="en ">Don't copy the prompt: rephrase it. Copied words don't count for the examiner.</p></div>
+<div><b>Relire avec une liste</b><p class="fr ">Accords des adjectifs et des participes, subjonctif après « bien que » et « il faut que », accents, majuscules, ponctuation.</p><p class="en ">Adjective and participle agreement, subjunctive after 'bien que' and 'il faut que', accents, capitals, punctuation.</p></div>
+</div></div>
+<div class="exo " id="exo10"><div class="exohead"><span class="exn">10</span><div><span class="tag">Exercice 10 · Vrai ou faux</span><b>Vrai ou faux ?</b><i>True or false?</i></div></div><div id="ex10" class="exbody"></div></div></section>
+<section class="sec c9" id="s9"><div class="photo"><img src="img/s-final.jpg" alt=""><h2><span class="n">10</span><span class="t">Production finale<small>Final writing task</small></span></h2></div>
+<div class="final" id="final">
+<div class="sujet"><span class="pill">Sujet · DELF B2</span><p>Sur le forum du magazine en ligne « Vivre à Paris », un débat est ouvert : « Écrans publicitaires numériques dans le métro et dans les rues : faut-il les interdire ? » Vous publiez une contribution argumentée dans laquelle vous donnez votre point de vue, en vous appuyant sur des exemples précis. (250 mots minimum)</p><i>On the forum of the online magazine &#x27;Vivre à Paris&#x27;, a debate has been launched: &#x27;Digital advertising screens in the metro and in the streets: should they be banned?&#x27; You post a reasoned contribution giving your point of view, supported by precise examples. (250 words minimum)</i></div>
+<p class="fr">Carys, commence ton texte pendant le cours et termine-le à la maison. Tout est enregistré automatiquement.</p><p class="en">Carys, start your text during the lesson and finish it at home. Everything is saved automatically.</p>
+<div class="two ideas"><div><h5>Pistes « pour » l'interdiction <span>Ideas for a ban</span></h5><ul><li>consommation d'énergie<i>energy consumption</i></li><li>pollution lumineuse, la nuit<i>light pollution at night</i></li><li>sollicitation permanente, distraction<i>constant solicitation, distraction</i></li><li>incitation à la surconsommation<i>encouraging overconsumption</i></li></ul></div>
+<div><h5>Pistes « contre » <span>Ideas against a ban</span></h5><ul><li>financement des transports et des villes<i>funding for transport and cities</i></li><li>informations utiles en temps réel<i>useful real-time information</i></li><li>emplois dans le secteur de la publicité<i>jobs in advertising</i></li><li>image moderne de la ville<i>modern image of the city</i></li></ul></div></div>
+<h5 class="mu">Mots utiles <span>Useful words</span></h5>
+<div class="chips"><button class="chip" data-ins="l&#x27;espace public">l&#x27;espace public</button><button class="chip" data-ins="les annonceurs">les annonceurs</button><button class="chip" data-ins="la pollution lumineuse">la pollution lumineuse</button><button class="chip" data-ins="envahissant">envahissant</button><button class="chip" data-ins="encadrer">encadrer</button><button class="chip" data-ins="réglementer">réglementer</button><button class="chip" data-ins="sensibiliser">sensibiliser</button><button class="chip" data-ins="les usagers du métro">les usagers du métro</button><button class="chip" data-ins="les riverains">les riverains</button><button class="chip" data-ins="un enjeu">un enjeu</button><button class="chip" data-ins="néfaste">néfaste</button><button class="chip" data-ins="bénéfique">bénéfique</button></div>
+<p class="hint">Touche un mot pour l'insérer dans la case où tu écris. <i>Tap a word to insert it where you are writing.</i></p>
+<div id="fbox"></div>
+<div class="counter"><span>Total : <b id="wc">0</b> / 250 mots</span><div class="bar"><div id="wbar"></div></div></div>
+<div class="check"><h5>Avant d'envoyer, vérifie <span>Before sending, check</span></h5>
+<label><input type="checkbox" data-ck="0"> Titre, « Bonjour à tous, », question finale et pseudo <i>Title, greeting, final question and username</i></label><label><input type="checkbox" data-ck="1"> Ma position est claire dès l'introduction <i>My position is clear from the introduction</i></label><label><input type="checkbox" data-ck="2"> Au moins une concession (Certes… mais…) <i>At least one concession</i></label><label><input type="checkbox" data-ck="3"> Des connecteurs variés en début de paragraphe <i>Varied linking words at the start of paragraphs</i></label><label><input type="checkbox" data-ck="4"> Au moins deux subjonctifs corrects <i>At least two correct subjunctives</i></label><label><input type="checkbox" data-ck="5"> 250 mots ou plus <i>250 words or more</i></label></div>
+</div></section>
+<div class="printzone noprint"><button id="printbtn">🖨️ Imprimer la leçon (sans les exercices)</button><p class="en">Print the lesson (without the exercises)</p></div>
+<section class="sec cR" id="revoir"><div class="rule"><h3>À revoir <span>To review</span></h3><p class="en">Les points où tu t'es trompée apparaissent ici. Touche un point pour remonter à la règle. · The points you got wrong appear here. Tap one to go back to the rule.</p><div id="revlist"></div></div></section>
+<section class="sec cR noprint" id="send"><div class="rule"><h3>Envoyer à Irène <span>Send to Irène</span></h3>
+<p class="fr">Quand tu as fini les exercices et ta production, envoie-moi tout avec ce bouton.</p><p class="en">When you have finished the exercises and your text, send me everything with this button.</p>
+<input id="sname" value="Carys" aria-label="Prénom"><button id="sendbtn">Envoyer mes résultats à Irène</button><p id="sendst" class="st"></p>
+<button id="reset" class="ghost">Recommencer les exercices</button></div></section>
+<footer><img src="img/signature.png" alt="Signature"></footer></main>
+<script>const AUDIO={"Madame, Monsieur,": "ffe8ff6aa0.mp3", "Monsieur le Directeur,": "4335e343f0.mp3", "Madame la Présidente,": "fd79c970d8.mp3", "Je me permets de vous écrire au sujet de…": "9253b501da.mp3", "Je souhaiterais attirer votre attention sur…": "56391bbdb7.mp3", "Je réagis au message de Marc75, car je ne partage pas du tout son avis.": "9f580bbbca.mp3", "Dans le métro, sur les façades, aux arrêts de bus : à Paris, la publicité est partout.": "fc5548c2cc.mp3", "Faut-il pour autant l'interdire dans l'espace public ?": "538d7cab7d.mp3", "On peut donc se demander si cette évolution est souhaitable.": "d8be0a4719.mp3", "Dans un premier temps, j'évoquerai les nuisances qu'elle provoque, puis je montrerai qu'une interdiction totale n'est pas la solution.": "04aee92c6b.mp3", "Ces écrans consomment de l'énergie. En outre, ils gênent les riverains.": "f1796e741c.mp3", "Les jeunes lisent moins la presse, car ils s'informent sur leur téléphone.": "5b8aaa086b.mp3", "Les loyers augmentent ; c'est pourquoi beaucoup de familles quittent Paris.": "a29c82a877.mp3", "Le vélo est écologique ; en revanche, il reste dangereux dans certaines rues.": "19d25e7eea.mp3", "Bien que le projet soit coûteux, il est nécessaire.": "a7319fe9b9.mp3", "La ville installe des bancs afin de rendre le quartier plus agréable.": "cf5ea323e9.mp3", "En définitive, il faut trouver un équilibre entre liberté et protection.": "bd9a53d652.mp3", "Je suis convaincue que cette mesure est utile.": "64cfdee479.mp3", "Je ne pense pas que cette mesure soit suffisante.": "61c77e2101.mp3", "Certes, la voiture est pratique, mais elle pollue énormément le centre-ville.": "d33dd88158.mp3", "La publicité véhicule parfois des stéréotypes ; ces messages entraînent alors des conséquences néfastes.": "a3fd227063.mp3", "Monsieur le Maire,": "e1318ce918.mp3", "Bonjour à tous,": "77ab13eecf.mp3", "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.": "045c1a400e.mp3", "Objet : fermeture de la bibliothèque du quartier": "d01e0850ce.mp3", "Paris, le 9 décembre 2026": "8beaaf58e4.mp3", "Et vous, qu'en pensez-vous ?": "92fecd7498.mp3", "Je souhaiterais attirer votre attention sur ce projet.": "503a24161b.mp3", "Aujourd'hui, visiter un grand musée parisien coûte souvent plus de vingt euros. Faut-il pour autant rendre tous les musées gratuits ?": "2ff918f76e.mp3", "Dans un premier temps, je montrerai les avantages de la gratuité, puis j'en examinerai les limites.": "5583488911.mp3", "Tout d'abord, la gratuité permettrait aux familles modestes d'accéder à la culture.": "6c35669278.mp3", "En effet, de nombreux jeunes renoncent à visiter une exposition à cause du prix.": "68734f7385.mp3", "Par exemple, au Royaume-Uni, la plupart des grands musées nationaux sont gratuits.": "f9bb4fdf52.mp3", "Certes, les musées ont besoin d'argent pour entretenir leurs collections.": "3d7798065b.mp3", "Pour conclure, une gratuité réservée aux moins de vingt-six ans me semble être une solution équilibrée.": "35d2b7a6e8.mp3", "Les musées devraient être gratuits le dimanche, car la culture doit être accessible à tous.": "cf4b7b0314.mp3", "Les billets coûtent de plus en plus cher ; par conséquent, beaucoup de familles renoncent aux expositions.": "d0addd71c0.mp3", "Bien que la publicité soit parfois envahissante, elle finance de nombreux médias gratuits.": "3064925774.mp3", "Même si la publicité est parfois envahissante, elle finance de nombreux médias gratuits.": "ea2b105e3d.mp3", "Malgré la pluie, des milliers de touristes visitent le marché de Noël.": "e04128d329.mp3", "Les écrans publicitaires consomment beaucoup d'énergie. De plus, ils éblouissent les habitants la nuit.": "d6549a5fb4.mp3", "On parle beaucoup d'écologie. Pourtant, peu de personnes changent réellement leurs habitudes.": "a682be63a4.mp3", "Certains pensent que le télétravail isole les salariés. En revanche, il permet de mieux concilier vie privée et vie professionnelle.": "50dcc55361.mp3", "La mairie organise des ateliers gratuits pour que les jeunes découvrent l'art contemporain.": "0c02d0e1eb.mp3", "En définitive, il me semble indispensable de trouver un équilibre entre culture et économie.": "8c2ae424ea.mp3", "Je pense que la gratuité des musées est une bonne idée.": "6d7ac5f430.mp3", "Je ne pense pas que cette mesure suffise à régler le problème.": "22e941604b.mp3", "Il me semble que les jeunes lisent de moins en moins la presse papier.": "edd75407ba.mp3", "Il est indispensable que la ville prenne des mesures rapidement.": "35f6f0ed91.mp3", "Il est évident que la publicité influence nos choix.": "93f1ebf8c4.mp3", "Je doute que les entreprises veuillent renoncer à ces écrans.": "6ebf59f9a4.mp3", "Il est probable que le prix des billets augmentera l'an prochain.": "fe4a50e456.mp3", "Il est possible que certains musées doivent fermer le lundi.": "651b778831.mp3", "Cette mesure entraîne des conséquences graves.": "ce2c0d38c3.mp3", "La ville veut aménager un nouveau parc au bord du canal.": "dee90085bc.mp3", "Ce problème se pose dans toutes les grandes villes.": "da0e145b5b.mp3", "Beaucoup de gens affirment que la publicité est utile.": "e7af767e59.mp3", "L'accès à la culture est un enjeu important pour l'avenir.": "8f4c0dbc3b.mp3", "Certaines publicités véhiculent une image fausse des femmes.": "1c03444591.mp3", "Le gouvernement doit lutter contre la pollution.": "9139ef55da.mp3", "Faire du sport, c'est bénéfique pour les enfants.": "70a4d86bad.mp3", "Si mon texte est excellent, 220 mots suffisent.": "76660c1a52.mp3", "« c'est-à-dire » compte pour un seul mot.": "868353b13d.mp3", "Je signe ma lettre avec mon vrai nom et ma vraie adresse.": "4714f961da.mp3", "Je recopie la consigne dans mon introduction : ça fait des mots en plus !": "7173815d45.mp3", "Je garde dix minutes à la fin pour relire mes accords et mes verbes.": "93070fb3ce.mp3", "Je rédige tout mon texte au brouillon, puis je recopie tout au propre.": "89ad127293.mp3", "Certes, la publicité fait vivre de nombreux médias, mais elle ne doit pas envahir tous les espaces de la ville.": "b8794c42c2.mp3", "Il est vrai que les écrans numériques donnent une image moderne de la ville ; néanmoins, ils consomment énormément d'énergie.": "64a0df56eb.mp3", "Dans le métro, sur les façades, aux arrêts de bus : à Paris, la publicité est partout. Faut-il pour autant l'interdire dans l'espace public ? Dans un premier temps, j'évoquerai les nuisances qu'elle provoque, puis je montrerai qu'une interdiction totale ne serait pas forcément la meilleure solution.": "9470ce9315.mp3"};const DATA={"ex1": [["Consigne A → Quel type de texte dois-tu écrire ?", ["Une lettre formelle", "Une contribution à un forum", "Un article"], 0, null, "Prompt A → What type of text must you write?", "r-consigne", "Tu écris au maire, une personne officielle, pour protester et proposer : c'est une lettre formelle.", "You are writing to the mayor, an official, to protest and make proposals: this is a formal letter."], ["Consigne A → Comment commences-tu ta lettre ?", ["Cher Maire,", "Monsieur le Maire,", "Salut,"], 1, "Monsieur le Maire,", "Prompt A → How do you begin your letter?", "r-lettre", "On s'adresse à une autorité avec son titre : « Monsieur le Maire, » / « Madame la Maire, ». « Cher » est trop familier ici.", "You address an official using their title: 'Monsieur le Maire,'. 'Cher' is too familiar here."], ["Consigne B → Quel type de texte dois-tu écrire ?", ["Une lettre formelle", "Un article", "Une contribution à un forum"], 2, null, "Prompt B → What type of text must you write?", "r-consigne", "Tu réponds à un internaute sur le forum d'un site : c'est une contribution à un débat en ligne.", "You are replying to someone on a website forum: this is a contribution to an online debate."], ["Consigne B → Comment commences-tu ton message ?", ["Bonjour à tous,", "Madame, Monsieur,", "Je vous prie d'agréer…"], 0, "Bonjour à tous,", "Prompt B → How do you begin your message?", "r-forum", "Sur un forum, on salue les autres participants : « Bonjour à tous, ». « Madame, Monsieur, » est réservé à la lettre formelle.", "On a forum you greet the other participants: 'Bonjour à tous,'. 'Madame, Monsieur,' is for formal letters only."], ["Consigne C → Quel type de texte dois-tu écrire ?", ["Une lettre formelle", "Un article", "Une contribution à un forum"], 1, null, "Prompt C → What type of text must you write?", "r-consigne", "Le journal publie un dossier et tu écris pour ce journal : c'est un article.", "The newspaper is publishing a feature and you write for it: this is an article."], ["Consigne C → Qu'est-ce qui est indispensable dans un article ?", ["Une formule de politesse", "L'adresse du destinataire", "Un titre et une signature"], 2, null, "Prompt C → What is essential in an article?", "r-article", "Un article a toujours un titre (et souvent un chapeau) et se termine par une signature. Pas de formule de politesse !", "An article always has a title (often a short lead paragraph too) and ends with a signature. No closing formula!"], ["Combien de mots faut-il écrire au DELF B2 ?", ["Entre 160 et 180 mots", "250 mots minimum", "Exactement 250 mots"], 1, null, "How many words must you write in the DELF B2?", "r-epreuve", "250 mots minimum. Tu peux écrire plus, mais jamais moins. 160 mots, c'était le B1.", "250 words minimum. You can write more, but never less. 160 words was for the B1."], ["Quel est le but principal de ton texte au B2 ?", ["Raconter une expérience personnelle", "Défendre une position avec des arguments", "Décrire un lieu"], 1, null, "What is the main aim of your text in the B2?", "r-epreuve", "Au B2, on attend une prise de position argumentée : tu défends une opinion avec des arguments et des exemples.", "In the B2 you must take a reasoned stance: you defend an opinion with arguments and examples."]], "ex3": [["Quelle formule de politesse est correcte dans une lettre formelle ?", ["Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.", "Je vous prie d'agréer, Madame, Monsieur, mes grosses bises.", "Bien à toi, à bientôt !"], 0, "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.", "Which closing formula is correct in a formal letter?", "r-lettre", "C'est la formule classique, à apprendre par cœur. Les deux autres sont familières.", "This is the classic formula, learn it by heart. The other two are informal."], ["Tu écris au directeur d'un musée. Tu commences par :", ["Cher Monsieur le Directeur Dupont,", "Monsieur le Directeur,", "Bonjour Monsieur,"], 1, "Monsieur le Directeur,", "You are writing to a museum director. You begin with:", "r-lettre", "On utilise le titre, sans le nom de famille et sans « Cher ». « Bonjour » est trop oral pour une lettre formelle.", "Use the title, without the surname and without 'Cher'. 'Bonjour' is too spoken for a formal letter."], ["Quel objet est bien rédigé ?", ["Objet : lettre", "Objet : Salut, je vous écris pour la bibliothèque", "Objet : fermeture de la bibliothèque du quartier"], 2, "Objet : fermeture de la bibliothèque du quartier", "Which subject line is well written?", "r-lettre", "L'objet résume le sujet en quelques mots, sans verbe conjugué et sans salutation.", "The subject line sums up the topic in a few words, with no conjugated verb and no greeting."], ["Comment écris-tu le lieu et la date ?", ["Paris, le 9 décembre 2026", "Le 9/12/26 à Paris", "Paris, 9 Décembre 2026"], 0, "Paris, le 9 décembre 2026", "How do you write the place and date?", "r-lettre", "Ville + virgule + « le » + date. En français, le mois s'écrit en minuscule : décembre.", "Town + comma + 'le' + date. In French, months take no capital letter: décembre."], ["Comment termines-tu une contribution à un forum ?", ["Veuillez agréer mes salutations distinguées.", "Et vous, qu'en pensez-vous ? Claire75", "Bisous à tous !"], 1, "Et vous, qu'en pensez-vous ?", "How do you end a forum contribution?", "r-forum", "On relance le débat avec une question, puis on signe avec un pseudo. Pas de formule de lettre, pas de « bisous ».", "You relaunch the debate with a question, then sign with a username. No letter formula, no 'bisous'."], ["Quelle phrase a le bon registre pour une lettre formelle ?", ["Franchement, votre projet, c'est nul.", "Je voudrais te dire que je ne suis pas d'accord.", "Je souhaiterais attirer votre attention sur ce projet."], 2, "Je souhaiterais attirer votre attention sur ce projet.", "Which sentence has the right register for a formal letter?", "r-lettre", "Registre soutenu : vouvoiement, conditionnel de politesse (je souhaiterais), vocabulaire précis. « Franchement » et « nul » sont familiers.", "Formal register: 'vous', polite conditional (je souhaiterais), precise words. 'Franchement' and 'nul' are informal."]], "ex4": [["Aujourd'hui, visiter un grand musée parisien coûte souvent plus de vingt euros. Faut-il pour autant rendre tous les musées gratuits ?", 0, "Today, visiting a major Parisian museum often costs more than twenty euros. Should all museums therefore be free?", "C'est l'accroche (un fait) suivie de la problématique (une question) : c'est l'introduction.", "This is the hook (a fact) followed by the key question: it's the introduction."], ["Dans un premier temps, je montrerai les avantages de la gratuité, puis j'en examinerai les limites.", 0, "First, I will show the advantages of free entry, then I will examine its limits.", "« Dans un premier temps… puis… » annonce le plan : c'est la fin de l'introduction.", "'Dans un premier temps… puis…' announces the plan: it's the end of the introduction."], ["Tout d'abord, la gratuité permettrait aux familles modestes d'accéder à la culture.", 1, "First of all, free entry would allow low-income families to access culture.", "Une idée générale qui soutient la position, introduite par « Tout d'abord » : c'est un argument.", "A general idea supporting the position, introduced by 'Tout d'abord': it's an argument."], ["En effet, de nombreux jeunes renoncent à visiter une exposition à cause du prix.", 1, "Indeed, many young people give up on visiting an exhibition because of the price.", "« En effet » explique et développe l'argument : on reste dans l'argument.", "'En effet' explains and develops the argument: we are still in the argument."], ["Par exemple, au Royaume-Uni, la plupart des grands musées nationaux sont gratuits.", 2, "For example, in the United Kingdom, most of the major national museums are free.", "Un cas concret et vérifiable, annoncé par « Par exemple » : c'est un exemple.", "A concrete, verifiable case, introduced by 'Par exemple': it's an example."], ["Certes, les musées ont besoin d'argent pour entretenir leurs collections.", 3, "Admittedly, museums need money to maintain their collections.", "« Certes » reconnaît l'argument de l'autre camp : c'est une concession.", "'Certes' acknowledges the other side's argument: it's a concession."], ["Pour conclure, une gratuité réservée aux moins de vingt-six ans me semble être une solution équilibrée.", 4, "To conclude, free entry for under-twenty-sixes seems to me a balanced solution.", "« Pour conclure » + l'opinion finale nuancée : c'est la conclusion.", "'Pour conclure' + the final, nuanced opinion: it's the conclusion."]], "ex4opts": ["Introduction", "Argument", "Exemple", "Concession", "Conclusion"], "ex6": [["Les musées devraient être gratuits le dimanche, ___ la culture doit être accessible à tous.", ["car", "donc", "pourtant"], 0, "Museums should be free on Sundays, because culture must be accessible to everyone.", "k-cause", "La deuxième partie explique la raison : cause → car.", "The second part gives the reason: cause → car.", "Les musées devraient être gratuits le dimanche, car la culture doit être accessible à tous."], ["Les billets coûtent de plus en plus cher ; ___, beaucoup de familles renoncent aux expositions.", ["en revanche", "par conséquent", "bien que"], 1, "Tickets are more and more expensive; consequently, many families give up on exhibitions.", "k-csq", "Le renoncement est le résultat du prix : conséquence → par conséquent.", "Giving up is the result of the price: consequence → par conséquent.", "Les billets coûtent de plus en plus cher ; par conséquent, beaucoup de familles renoncent aux expositions."], ["___ la publicité soit parfois envahissante, elle finance de nombreux médias gratuits.", ["Même si", "Puisque", "Bien que"], 2, "Although advertising is sometimes intrusive, it funds many free media.", "k-conc", "« soit » est au subjonctif : seul « bien que » est suivi du subjonctif. « Même si » demande l'indicatif.", "'soit' is subjunctive: only 'bien que' takes the subjunctive. 'Même si' takes the indicative.", "Bien que la publicité soit parfois envahissante, elle finance de nombreux médias gratuits."], ["___ la publicité est parfois envahissante, elle finance de nombreux médias gratuits.", ["Même si", "Bien que", "Malgré"], 0, "Even if advertising is sometimes intrusive, it funds many free media.", "k-conc", "« est » est à l'indicatif → « même si ». « Bien que » demanderait « soit », et « malgré » se construit avec un nom.", "'est' is indicative → 'même si'. 'Bien que' would need 'soit', and 'malgré' is followed by a noun.", "Même si la publicité est parfois envahissante, elle finance de nombreux médias gratuits."], ["___ la pluie, des milliers de touristes visitent le marché de Noël.", ["Bien que", "Malgré", "Grâce à"], 1, "Despite the rain, thousands of tourists visit the Christmas market.", "k-conc", "Devant un nom (la pluie), on utilise « malgré ». « Grâce à » introduit une cause positive.", "Before a noun (la pluie), use 'malgré'. 'Grâce à' introduces a positive cause.", "Malgré la pluie, des milliers de touristes visitent le marché de Noël."], ["Les écrans publicitaires consomment beaucoup d'énergie. ___, ils éblouissent les habitants la nuit.", ["De plus", "Pourtant", "Ainsi"], 0, "Advertising screens use a lot of energy. Moreover, they dazzle residents at night.", "k-add", "On ajoute un deuxième inconvénient dans le même sens : addition → de plus.", "You add a second drawback in the same direction: addition → de plus.", "Les écrans publicitaires consomment beaucoup d'énergie. De plus, ils éblouissent les habitants la nuit."], ["On parle beaucoup d'écologie. ___, peu de personnes changent réellement leurs habitudes.", ["Ainsi", "Pourtant", "Car"], 1, "People talk a lot about ecology. Yet few people really change their habits.", "k-opp", "La deuxième idée contredit ce qu'on attend : opposition → pourtant.", "The second idea contradicts what you would expect: contrast → pourtant.", "On parle beaucoup d'écologie. Pourtant, peu de personnes changent réellement leurs habitudes."], ["Certains pensent que le télétravail isole les salariés. ___, il permet de mieux concilier vie privée et vie professionnelle.", ["En effet", "En revanche", "C'est pourquoi"], 1, "Some think remote working isolates employees. On the other hand, it makes it easier to balance private and professional life.", "k-opp", "On présente l'autre face de la question : opposition → en revanche.", "You present the other side of the issue: contrast → en revanche.", "Certains pensent que le télétravail isole les salariés. En revanche, il permet de mieux concilier vie privée et vie professionnelle."], ["La mairie organise des ateliers gratuits ___ les jeunes découvrent l'art contemporain.", ["parce que", "pour que", "afin de"], 1, "The town hall organises free workshops so that young people discover contemporary art.", "k-but", "C'est un but, avec un sujet différent (les jeunes) et un subjonctif (découvrent) → pour que. « Afin de » est suivi d'un infinitif.", "It's a purpose, with a different subject (les jeunes) and a subjunctive → pour que. 'Afin de' is followed by an infinitive.", "La mairie organise des ateliers gratuits pour que les jeunes découvrent l'art contemporain."], ["___, il me semble indispensable de trouver un équilibre entre culture et économie.", ["Par exemple", "D'une part", "En définitive"], 2, "All things considered, it seems essential to me to find a balance between culture and economics.", "k-concl", "On termine le raisonnement : conclusion → en définitive.", "You are wrapping up the reasoning: conclusion → en définitive.", "En définitive, il me semble indispensable de trouver un équilibre entre culture et économie."]], "ex7": [["Je pense que la gratuité des musées ", " une bonne idée.", "être", ["est"], "I think free museum entry is a good idea.", "r-opinion", "« Je pense que » à la forme affirmative → indicatif.", "'Je pense que' in the affirmative → indicative."], ["Je ne pense pas que cette mesure ", " à régler le problème.", "suffire", ["suffise"], "I don't think this measure is enough to solve the problem.", "r-opinion", "« Je ne pense pas que » (négatif) exprime un doute → subjonctif : qu'elle suffise.", "'Je ne pense pas que' (negative) expresses doubt → subjunctive: qu'elle suffise."], ["Il me semble que les jeunes ", " de moins en moins la presse papier.", "lire", ["lisent"], "It seems to me that young people read the print press less and less.", "r-opinion", "« Il me semble que » → indicatif (attention : « il semble que », sans « me », est souvent suivi du subjonctif).", "'Il me semble que' → indicative (careful: 'il semble que', without 'me', usually takes the subjunctive)."], ["Il est indispensable que la ville ", " des mesures rapidement.", "prendre", ["prenne"], "It is essential that the city takes measures quickly.", "r-opinion", "Nécessité (« il est indispensable que ») → subjonctif : qu'elle prenne.", "Necessity ('il est indispensable que') → subjunctive: qu'elle prenne."], ["Il est évident que la publicité ", " nos choix.", "influencer", ["influence"], "It is obvious that advertising influences our choices.", "r-opinion", "Certitude (« il est évident que ») → indicatif.", "Certainty ('il est évident que') → indicative."], ["Je doute que les entreprises ", " renoncer à ces écrans.", "vouloir", ["veuillent"], "I doubt that companies want to give up these screens.", "r-opinion", "Doute → subjonctif. « vouloir » est irrégulier : qu'ils veuillent.", "Doubt → subjunctive. 'vouloir' is irregular: qu'ils veuillent."], ["Il est probable que le prix des billets ", " l'an prochain.", "augmenter", ["augmentera", "augmente"], "It is likely that ticket prices will go up next year.", "r-opinion", "« Il est probable que » → indicatif (souvent au futur). Mais « il est possible que » → subjonctif !", "'Il est probable que' → indicative (often future). But 'il est possible que' → subjunctive!"], ["Il est possible que certains musées ", " fermer le lundi.", "devoir", ["doivent"], "It is possible that some museums will have to close on Mondays.", "r-opinion", "Possibilité → subjonctif : qu'ils doivent.", "Possibility → subjunctive: qu'ils doivent."]], "ex9": [["Cette mesure **a** des conséquences graves.", ["fait", "entraîne", "donne"], 1, "Cette mesure entraîne des conséquences graves.", "This measure has serious consequences.", "r-lexique", "« entraîner des conséquences » est l'expression précise. « avoir » est un mot passe-partout.", "'entraîner des conséquences' is the precise expression. 'avoir' is a catch-all word."], ["La ville veut **faire** un nouveau parc au bord du canal.", ["aménager", "produire", "fabriquer"], 0, "La ville veut aménager un nouveau parc au bord du canal.", "The city wants to make a new park by the canal.", "r-lexique", "On « aménage » un espace public (parc, place, piste cyclable). On « fabrique » un objet.", "You 'aménager' a public space (park, square, cycle lane). You 'fabriquer' an object."], ["Ce problème **est** dans toutes les grandes villes.", ["se pose", "se met", "se fait"], 0, "Ce problème se pose dans toutes les grandes villes.", "This problem exists in all big cities.", "r-lexique", "Un problème, une question « se pose ».", "A problem or a question 'se pose' (arises)."], ["Beaucoup de gens **disent** que la publicité est utile.", ["racontent", "parlent", "affirment"], 2, "Beaucoup de gens affirment que la publicité est utile.", "Many people say that advertising is useful.", "r-lexique", "« affirmer que » = dire avec conviction. « parler » ne se construit pas avec « que ».", "'affirmer que' = to state firmly. 'parler' is not followed by 'que'."], ["L'accès à la culture est une **chose** importante pour l'avenir.", ["un truc", "un enjeu", "une affaire"], 1, "L'accès à la culture est un enjeu important pour l'avenir.", "Access to culture is an important issue for the future.", "r-lexique", "« un enjeu » = ce qui est en jeu, une question importante. « truc » est familier.", "'un enjeu' = what is at stake, a key issue. 'truc' is informal."], ["Certaines publicités **donnent** une image fausse des femmes.", ["véhiculent", "mettent", "font"], 0, "Certaines publicités véhiculent une image fausse des femmes.", "Some adverts give a false image of women.", "r-lexique", "On « véhicule » une image, une idée, un stéréotype (= on les transmet).", "You 'véhiculer' an image, an idea, a stereotype (= convey it)."], ["Le gouvernement doit **faire quelque chose contre** la pollution.", ["aller contre", "lutter contre", "faire contre"], 1, "Le gouvernement doit lutter contre la pollution.", "The government must do something about pollution.", "r-lexique", "« lutter contre » = combattre. Un seul verbe précis au lieu de quatre mots vagues.", "'lutter contre' = to fight. One precise verb instead of four vague words."], ["Faire du sport, c'est **bien** pour les enfants.", ["bénéfique", "joli", "sympa"], 0, "Faire du sport, c'est bénéfique pour les enfants.", "Doing sport is good for children.", "r-lexique", "« bénéfique » = qui fait du bien. « sympa » est familier, « joli » parle de la beauté.", "'bénéfique' = beneficial. 'sympa' is informal, 'joli' is about looks."]], "ex10": [["Si mon texte est excellent, 220 mots suffisent.", 1, "If my text is excellent, 220 words are enough.", "Faux : 250 mots est un minimum. Un texte trop court est pénalisé, même s'il est très bon.", "False: 250 words is a minimum. A text that is too short is penalised, even if it is very good."], ["« c'est-à-dire » compte pour un seul mot.", 0, "'c'est-à-dire' counts as one single word.", "Vrai : un mot, c'est tout ce qui se trouve entre deux espaces.", "True: a word is anything between two spaces."], ["Je signe ma lettre avec mon vrai nom et ma vraie adresse.", 1, "I sign my letter with my real name and real address.", "Faux : la copie est anonyme. Utilise le nom donné dans la consigne ou un nom inventé.", "False: the paper is anonymous. Use the name given in the prompt or a made-up one."], ["Je recopie la consigne dans mon introduction : ça fait des mots en plus !", 1, "I copy the prompt into my introduction: it adds words!", "Faux : le correcteur le voit tout de suite. Reformule le sujet avec tes propres mots.", "False: the examiner notices immediately. Rephrase the topic in your own words."], ["Je garde dix minutes à la fin pour relire mes accords et mes verbes.", 0, "I keep ten minutes at the end to check my agreements and verbs.", "Vrai : une relecture ciblée fait gagner des points en grammaire et en orthographe.", "True: targeted proofreading wins points in grammar and spelling."], ["Je rédige tout mon texte au brouillon, puis je recopie tout au propre.", 1, "I write my whole text in draft, then copy it all out neatly.", "Faux : tu n'aurais pas le temps. Au brouillon : les idées, le plan et l'introduction seulement.", "False: you wouldn't have time. In draft: ideas, plan and introduction only."]], "letter": [["Expéditeur", "Sender", "Carys Morgan · 12, rue des Lilas · 75011 Paris"], ["Destinataire", "Recipient", "Monsieur le Maire · Mairie du 11e arrondissement"], ["Lieu et date", "Place and date", "Paris, le 9 décembre 2026"], ["Objet", "Subject line", "Objet : fermeture de la bibliothèque du quartier"], ["Formule d'appel", "Salutation", "Monsieur le Maire,"], ["Corps de la lettre", "Body of the letter", "Introduction · développement · conclusion"], ["Formule de politesse", "Closing formula", "Je vous prie d'agréer, Monsieur le Maire, l'expression de mes salutations distinguées."], ["Signature", "Signature", "C. Morgan"]], "ex8": [["La publicité fait vivre de nombreux médias.", "Certes", "mais", "Advertising keeps many media outlets alive.", "Certes, la publicité fait vivre de nombreux médias, mais elle ne doit pas envahir tous les espaces de la ville.", "Admittedly, advertising keeps many media alive, but it must not take over every space in the city."], ["Les écrans numériques donnent une image moderne de la ville.", "Il est vrai que", "néanmoins", "Digital screens give the city a modern image.", "Il est vrai que les écrans numériques donnent une image moderne de la ville ; néanmoins, ils consomment énormément d'énergie.", "It is true that digital screens give the city a modern image; nevertheless, they use a huge amount of energy."]], "intro": ["Dans le métro, sur les façades, aux arrêts de bus : à Paris, la publicité est partout. Faut-il pour autant l'interdire dans l'espace public ? Dans un premier temps, j'évoquerai les nuisances qu'elle provoque, puis je montrerai qu'une interdiction totale ne serait pas forcément la meilleure solution.", "In the metro, on buildings, at bus stops: in Paris, advertising is everywhere. Should it therefore be banned from public spaces? First, I will discuss the nuisances it causes, then I will show that a total ban would not necessarily be the best solution."]};</script>
+<script>(function(){
+const KEY="carys-ecrit-delf-v1";
+let S={items:{},w:{},ord:[],ck:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const plain=s=>String(s).replace(/\*\*/g,"");
+const REG={};
+function reg(id,o){REG[id]=o;}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<5;i++){const s=document.createElement("span");s.className="star";s.textContent="★";
+  const a=Math.random()*Math.PI*2,d=26+Math.random()*26;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1200);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+
+/* audio */
+let VOICE=null,CUR=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name));if(v){VOICE=v;return;}}VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+const akey=t=>String(t).replace(/\s+/g," ").trim();
+function stop(){if(CUR){CUR.onended=null;CUR.pause();CUR=null;}if("speechSynthesis" in window)speechSynthesis.cancel();$$(".say.on").forEach(b=>b.classList.remove("on"));}
+function speak(t,btn){const f=AUDIO[akey(t)];stop();const end=()=>{if(btn)btn.classList.remove("on");};if(btn)btn.classList.add("on");
+ if(f){CUR=new Audio("audio/"+f);CUR.onended=end;CUR.onerror=end;CUR.play().catch(end);return;}
+ if(!("speechSynthesis" in window)){end();return;}
+ const u=new SpeechSynthesisUtterance(akey(t));u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.95;u.onend=end;speechSynthesis.speak(u);}
+const sayBtn=t=>`<button class="say" data-say="${esc(akey(t))}" aria-label="Écouter">🔊</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);}},true);
+
+/* accents */
+const ACC=["é","è","ê","ë","à","â","ç","ù","û","î","ï","ô","œ","É","À","Ç","«","»"];
+function insertAt(el,txt){const s=el.selectionStart??el.value.length,en=el.selectionEnd??el.value.length;
+ el.value=el.value.slice(0,s)+txt+el.value.slice(en);el.focus();el.setSelectionRange(s+txt.length,s+txt.length);el.dispatchEvent(new Event("input"));}
+function accBar(target){const d=document.createElement("div");d.className="acc";
+ ACC.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("mousedown",e=>e.preventDefault());b.onclick=()=>{if(!target.disabled)insertAt(target,c);};d.appendChild(b);});return d;}
+function whyBox(fr,en){return `<div class="why"><p>${esc(fr)}</p><p class="en" style="margin:0">${esc(en)}</p></div>`;}
+
+/* QCM générique : o = {txt,en,opts,ans,full,rule,wfr,wen} */
+function qcm(box,list,prefix,exn){
+ list.forEach((o,i)=>{const id=prefix+i;
+  reg(id,{rule:o.rule,label:plain(o.txt),answer:o.opts[o.ans],ex:exn,num:i+1});
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${bold(o.txt).replace("___",'<span class="gap">&nbsp;</span>')}</p><span class="qit">${esc(o.en)}</span><div class="opts"></div><div class="wh"></div>`;
+  const op=$(".opts",d),wh=$(".wh",d);const x=it(id);x.t=x.t||[];
+  const showWhy=()=>{if(!wh.innerHTML)wh.innerHTML=whyBox(o.wfr,o.wen);};
+  const finish=()=>{const g=$(".gap",d);if(g)g.textContent=o.opts[o.ans];if(o.full&&!$(".say",op))op.insertAdjacentHTML("beforeend",sayBtn(o.full));$$(".opt",op).forEach(b=>b.disabled=true);};
+  o.opts.forEach((t,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===o.ans)b.classList.add("good");
+   b.onclick=()=>{if(k===o.ans){b.classList.add("good");finish();good(id,b);if(o.full)speak(o.full);}
+    else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,t);showWhy();}};
+   op.appendChild(b);});
+  if(x.wrong)showWhy();if(x.ok)finish();box.appendChild(d);});
+}
+const m8=q=>({txt:q[0],opts:q[1],ans:q[2],full:q[3],en:q[4],rule:q[5],wfr:q[6],wen:q[7]});
+qcm($("#ex1"),DATA.ex1.map(m8),"a",1);
+qcm($("#ex3"),DATA.ex3.map(m8),"c",3);
+qcm($("#ex4"),DATA.ex4.map(q=>({txt:q[0],opts:DATA.ex4opts,ans:q[1],full:null,en:q[2],rule:"r-plan",wfr:q[3],wen:q[4]})),"d",4);
+qcm($("#ex6"),DATA.ex6.map(q=>({txt:q[0],opts:q[1],ans:q[2],full:q[7],en:q[3],rule:q[4],wfr:q[5],wen:q[6]})),"f",6);
+qcm($("#ex9"),DATA.ex9.map(m8),"i",9);
+qcm($("#ex10"),DATA.ex10.map(q=>({txt:q[0],opts:["Vrai","Faux"],ans:q[1],full:null,en:q[2],rule:"r-trucs",wfr:q[3],wen:q[4]})),"j",10);
+
+/* Ex 2 : ordre de la lettre */
+(function(){const box=$("#ex2"),L=DATA.letter;const order=[5,2,7,0,4,1,6,3];
+ L.forEach((e,i)=>reg("b"+i,{rule:"r-lettre",label:"Position "+(i+1)+" dans la lettre",answer:e[0],ex:2,num:i+1}));
+ box.innerHTML=`<div class="ordbank"></div><p class="msgfb" style="margin:0 0 8px"></p><div class="ordpaper"></div>`;
+ const bank=$(".ordbank",box),paper=$(".ordpaper",box),msg=$(".msgfb",box);
+ const place=i=>{const e=L[i];const dv=document.createElement("div");dv.innerHTML=`<b>${esc(e[0])} · ${esc(e[1])}</b>${esc(e[2])}`;paper.appendChild(dv);$$("button",bank).find(b=>+b.dataset.i===i).classList.add("used");};
+ order.forEach(i=>{const b=document.createElement("button");b.textContent=L[i][0];b.dataset.i=i;
+  b.onclick=()=>{const step=S.ord.length;if(step>=L.length)return;
+   if(i===step){S.ord.push(i);save();place(i);good("b"+step,b);msg.textContent=S.ord.length===L.length?"Parfait ! Ta lettre est bien présentée. · Perfect! Your letter is well laid out.":"";}
+   else{bad("b"+step,b,L[i][0]);msg.textContent="Pas encore : quel élément vient juste après ? · Not yet: which part comes next?";b.classList.remove("no");void b.offsetWidth;b.classList.add("no");}};
+  bank.appendChild(b);});
+ S.ord.forEach(place);})();
+
+/* zones d'écriture */
+const wcount=s=>(s.trim().match(/\S+/g)||[]).length;
+function wbox(parent,id,label,en,starters,rows){const w=document.createElement("div");w.className="wbox";
+ w.innerHTML=`<label>${label}<i>${esc(en)}</i></label>${starters&&starters.length?'<div class="starters">'+starters.map(s=>`<button type="button">${esc(s)}</button>`).join("")+"</div>":""}<textarea rows="${rows||3}"></textarea><div class="wc"><span>0</span> mots</div>`;
+ const ta=$("textarea",w),wc=$(".wc span",w);ta.value=S.w[id]||"";wc.textContent=wcount(ta.value);
+ ta.addEventListener("input",()=>{S.w[id]=ta.value;save();wc.textContent=wcount(ta.value);if(window.__fin)window.__fin();});
+ $$(".starters button",w).forEach(b=>{b.addEventListener("mousedown",e=>e.preventDefault());b.onclick=()=>insertAt(ta,(ta.value&&!/\s$/.test(ta.value)?" ":"")+b.textContent+" ");});
+ ta.after(accBar(ta));parent.appendChild(w);return ta;}
+function modelBtn(parent,html){const b=document.createElement("button");b.className="mbtn";b.textContent="Voir une proposition · See a model answer";
+ const m=document.createElement("div");m.className="model";m.innerHTML=html;b.onclick=()=>{m.classList.toggle("show");};parent.appendChild(b);parent.appendChild(m);}
+(function(){const box=$("#ex5");
+ wbox(box,"i1","1 · L'accroche","The hook: a fact, an everyday situation",["Dans le métro,","Aujourd'hui,","Chaque jour,"]);
+ wbox(box,"i2","2 · La problématique","The key question, in your own words",["Faut-il pour autant","On peut donc se demander si"]);
+ wbox(box,"i3","3 · L'annonce du plan","The outline",["Dans un premier temps,","puis","avant de"]);
+ modelBtn(box,`<p>${esc(DATA.intro[0])} ${sayBtn(DATA.intro[0])}</p><p class="en">${esc(DATA.intro[1])}</p>`);})();
+(function(){const box=$("#ex8");DATA.ex8.forEach((q,i)=>{const w=document.createElement("div");
+ w.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>Argument adverse : « ${esc(q[0])} »</p><span class="qit">${esc(q[3])}</span>`;box.appendChild(w);
+ const ta=wbox(w,"c"+i,`Commence par « ${esc(q[1])} » et utilise « ${esc(q[2])} »`,"Use the two linking words given",[q[1],q[2]],2);
+ if(!ta.value){ta.placeholder=q[1]+"…";}
+ modelBtn(w,`<p>${esc(q[4])} ${sayBtn(q[4])}</p><p class="en">${esc(q[5])}</p>`);});})();
+
+/* Ex 7 : indicatif / subjonctif */
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+(function(){const box=$("#ex7");DATA.ex7.forEach((q,i)=>{const [pre,post,inf,ans,en,rule,wfr,wen]=q;const id="g"+i;const full=pre+ans[0]+post;
+ reg(id,{rule,label:pre+"___"+post+" ("+inf+")",answer:ans[0],ex:7,num:i+1});const x=it(id);
+ const d=document.createElement("div");d.className="q";
+ d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(pre)}<input class="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(inf)}"> <button class="tok" aria-label="Vérifier">✓</button>${esc(post)} <span class="after"></span></p><span class="vb">${esc(inf)}</span><span class="qit">${esc(en)}</span><span class="msgfb"></span><div class="wh"></div>`;
+ const inp=$("input",d),ok=$(".tok",d),fb=$(".msgfb",d),wh=$(".wh",d);const bar=accBar(inp);d.insertBefore(bar,fb);
+ const showWhy=()=>{if(!wh.innerHTML)wh.innerHTML=whyBox(wfr,wen);};
+ const fin=()=>{inp.value=ans[0];inp.classList.remove("bad");inp.classList.add("good");inp.disabled=true;ok.remove();bar.remove();$(".after",d).innerHTML=sayBtn(full);fb.textContent="";};
+ const check=()=>{const v=norm(inp.value);if(!v)return;
+  if(ans.some(a=>norm(a)===v)){fin();good(id,inp);speak(full);return;}
+  if(ans.some(a=>noacc(norm(a))===noacc(v))){fb.textContent="Presque ! Vérifie les accents. · Almost! Check the accents.";return;}
+  inp.classList.add("bad");bad(id,inp,inp.value);showWhy();
+  fb.innerHTML='Essaie encore… · Try again… <button class="sol">voir la réponse</button>';$(".sol",fb).onclick=()=>{inp.value=ans[0];check();};};
+ ok.onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});inp.addEventListener("input",()=>inp.classList.remove("bad"));
+ if(x.wrong)showWhy();if(x.ok)fin();box.appendChild(d);});})();
+
+/* Production finale */
+const PARTS=[["f0","Titre","Title: short and catchy",["Écrans publicitaires :"],1,""],
+ ["f1","Introduction · ≈ 45 mots","Greeting, hook, key question, your position",["Bonjour à tous,","Depuis quelques années,","Faut-il pour autant","À mon avis,"],4,"Salue, accroche, pose la question, donne ta position."],
+ ["f2","Développement 1 · ≈ 70 mots","Your main arguments + an example",["Tout d'abord,","D'une part,","D'autre part,","Par exemple,","De plus,"],5,"Tes arguments principaux, avec un exemple précis."],
+ ["f3","Développement 2 · ≈ 60 mots","Concession + rebuttal",["Certes,","Il est vrai que","Néanmoins,","mais"],4,"Reconnais l'argument adverse, puis réfute-le."],
+ ["f4","Propositions · ≈ 40 mots","Concrete proposals (subjunctive, conditional)",["C'est pourquoi je propose","il faudrait que","pourraient"],3,"Propose des solutions concrètes."],
+ ["f5","Conclusion · ≈ 40 mots","Summary, clear opinion, question to the forum",["En conclusion,","Je ne pense pas qu'il faille","Et vous, qu'en pensez-vous ?"],3,"Bilan, opinion nette, question au forum."],
+ ["f6","Pseudo","Username",[],1,""]];
+(function(){const box=$("#fbox");PARTS.forEach(p=>{const d=document.createElement("div");d.className="fpart";box.appendChild(d);
+ const ta=wbox(d,p[0],p[1],p[2],p[3],p[4]);if(p[5])ta.placeholder=p[5];if(p[0]==="f6")ta.placeholder="ex. Carys_75";if(p[0]==="f0")ta.placeholder="ex. Écrans publicitaires : …";});
+ let last=null;$$("#fbox textarea, #ex5 textarea, #ex8 textarea").forEach(t=>t.addEventListener("focus",()=>last=t));
+ $$(".chip").forEach(c=>{c.addEventListener("mousedown",e=>e.preventDefault());c.onclick=()=>{const t=last||$("#fbox textarea");insertAt(t,(t.value&&!/\s$/.test(t.value)?" ":"")+c.dataset.ins);};});
+ window.__fin=()=>{const n=PARTS.reduce((a,p)=>a+wcount(S.w[p[0]]||""),0);$("#wc").textContent=n;$("#wbar").style.width=Math.min(100,n/250*100)+"%";};window.__fin();
+ $$(".check input").forEach(c=>{c.checked=!!S.ck[c.dataset.ck];c.onchange=()=>{S.ck[c.dataset.ck]=c.checked;save();};});})();
+
+/* À revoir */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);if(!t)return r;
+ if(t.classList.contains("krow"))return "Connecteurs : "+t.querySelector(".khead b").textContent;
+ const h=t.querySelector("h3");return h?h.childNodes[0].textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. · Nothing to review for now.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b><br><small>→ ${esc(ruleTitle(r.rule))}</small></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.r);if(!t)return;
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+
+/* Note pour Irène */
+const NOTE={"r-epreuve":"le format de l'épreuve (250 mots minimum, prise de position argumentée)","r-consigne":"l'analyse de la consigne (type de texte, destinataire, objectif)",
+ "r-lettre":"la mise en page et les formules de la lettre formelle (formule d'appel, objet, date, formule de politesse)","r-forum":"les codes du forum (« Bonjour à tous », question finale, pseudo)",
+ "r-article":"la présentation de l'article (titre, chapeau, signature)","r-plan":"les parties du texte argumentatif (introduction, argument, exemple, concession, conclusion)",
+ "k-add":"les connecteurs d'addition (de plus, en outre, par ailleurs)","k-cause":"les connecteurs de cause (car, en effet, puisque)","k-csq":"les connecteurs de conséquence (par conséquent, c'est pourquoi)",
+ "k-opp":"les connecteurs d'opposition (pourtant, en revanche, alors que)","k-conc":"la concession : bien que + subjonctif, même si + indicatif, malgré + nom",
+ "k-but":"le but : pour que + subjonctif, afin de + infinitif","k-concl":"les connecteurs de conclusion (en définitive, pour conclure)",
+ "r-opinion":"indicatif ou subjonctif après les expressions d'opinion (je pense que / je ne pense pas que, il est probable que / il est possible que)",
+ "r-lexique":"le remplacement des mots passe-partout (avoir, faire, dire, chose, bien) par des mots précis","r-trucs":"les règles pratiques (compter les mots, copie anonyme, gestion du temps, relecture)"};
+function noteIrene(name){const rules=[];const cnt={};ordered().forEach(id=>{const x=S.items[id];if(x&&x.wrong){const r=REG[id].rule;cnt[r]=(cnt[r]||0)+1;if(!rules.includes(r))rules.push(r);}});
+ const lines=rules.sort((a,b)=>cnt[b]-cnt[a]).map(r=>"• "+(NOTE[r]||r)+" ("+cnt[r]+" erreur"+(cnt[r]>1?"s":"")+")");
+ const n=PARTS.reduce((a,p)=>a+wcount(S.w[p[0]]||""),0);const empty=PARTS.slice(1,6).filter(p=>!wcount(S.w[p[0]]||"")).map(p=>p[1].split(" ·")[0]);
+ const intro=["i1","i2","i3"].filter(k=>wcount(S.w[k]||"")).length,conc=["c0","c1"].filter(k=>wcount(S.w[k]||"")).length;
+ let t="📝 NOTE POUR IRÈNE : points à faire revoir à "+name+"\n"+(lines.length?lines.join("\n"):"• Aucune erreur dans les exercices : on peut passer directement à la correction de la production.");
+ t+="\n• Introduction guidée (ex. 5) : "+intro+"/3 parties écrites ; concessions (ex. 8) : "+conc+"/2.";
+ t+="\n• Production finale : "+n+" mots"+(n<250?" (il manque "+(250-n)+" mots pour atteindre 250)":" (minimum atteint)")+(empty.length?" ; parties vides : "+empty.join(", "):"")+".";
+ const ck=Object.values(S.ck).filter(Boolean).length;t+="\n• Liste de vérification cochée : "+ck+"/6.";return t;}
+function rapport(name){return ordered().filter(id=>S.items[id]&&S.items[id].wrong).map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse)";
+ return "• Exercice "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → À revoir : "+ruleTitle(r.rule);});}
+function writings(){const g=k=>(S.w[k]||"").trim();const out=[];
+ const intro=["i1","i2","i3"].map(g).filter(Boolean).join(" ");if(intro)out.push("--- Exercice 5 · Introduction ---\n"+intro);
+ const c=["c0","c1"].map(g).filter(Boolean);if(c.length)out.push("--- Exercice 8 · Concessions ---\n"+c.map((t,i)=>(i+1)+". "+t).join("\n"));
+ const f=PARTS.map(p=>g(p[0])).filter(Boolean);if(f.length)out.push("--- PRODUCTION FINALE ("+PARTS.reduce((a,p)=>a+wcount(S.w[p[0]]||""),0)+" mots) ---\n"+f.join("\n\n"));
+ return out.join("\n\n");}
+(function(){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Tu peux les renvoyer si tu as continué.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Carys";const lines=rapport(name);const wr=writings();
+  const body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : DELF B2 · Réussir la production écrite\nScore (exercices) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir")+"\n\n=== MES TEXTES ===\n"+(wr||"(pas encore écrits)")+"\n\nÀ bientôt,\n"+name+"\n\n"+noteIrene(name);
+  const subject="Résultats de "+name+" · Production écrite DELF B2";
+  const copied=()=>{st.className="st ok";st.textContent="Ta messagerie s'ouvre avec le message déjà écrit : appuie sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, colle-le dans un e-mail à irene.francais.facile@gmail.com. · Your mail app opens with the message ready: press Send.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};})();
+(function(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuie encore pour confirmer (tes textes restent enregistrés)";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ S.items={};S.ord=[];delete S.sentAt;save();location.reload();};})();
+$("#printbtn").onclick=()=>window.print();
+upd();
+})();
+</script>
+</body></html>
