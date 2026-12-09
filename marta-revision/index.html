@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marta · Le Club des Méchants · Grande révision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--sans:Outfit;--serif:Lora;--ink:#2a2238;--muted:#6d6680;--deep:#2b1a4f;
+--a1:#7b4ce0;--a1d:#5530b5;--a1l:#efe8ff;--a2:#cf2f62;--a2d:#9c1d47;--a2l:#ffe6ee;--a3:#12957a;--a3l:#e1f6ef;--a4:#e8a10c;--a4l:#fff4d8;
+--line:#ebe5f3;--paper:#fffdfd;--ok:#1f9e78;--ko:#e5604a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans),system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;background:linear-gradient(160deg,#efe8ff 0%,#ffeef3 50%,#e3f6ef 100%) fixed}
+.brand{max-width:980px;margin:0 auto;padding:14px 22px 0;display:flex;justify-content:flex-start}
+.brand img{width:92px;height:92px;display:block}
+.paper{max-width:980px;margin:10px auto 40px;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(43,26,79,.16)}
+b.k{color:var(--c,var(--a2d));font-weight:700}
+.hero{position:relative;height:360px;background-size:cover;background-position:center 45%;display:flex;align-items:flex-end;padding:26px}
+.htag{position:absolute;top:20px;left:22px;background:#fff;color:var(--deep);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.htitle{background:rgba(255,255,255,.95);border-radius:20px;padding:16px 22px;max-width:620px;box-shadow:0 8px 24px rgba(0,0,0,.18);border-left:6px solid var(--a2)}
+.hdate{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--a1d);font-weight:700}
+.hero h1{margin:2px 0 4px;font-size:38px;line-height:1.1;color:var(--deep);font-weight:800}
+.hero h1 span{color:var(--a2)}
+.hsub{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.rainbow{height:6px;background:linear-gradient(90deg,#7b4ce0,#e2702a,#3d4fc4,#12957a,#cf2f62)}
+.intro{padding:22px 34px 6px}
+.intro p{margin:0 0 12px}
+.intro .it,.leadit{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14.5px}
+.cast{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0 10px}
+.cast a{text-decoration:none;color:var(--ink);background:var(--cl);border-radius:18px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:2px;border:2px solid transparent;transition:transform .2s}
+.cast a:hover{transform:translateY(-3px);border-color:var(--c)}
+.cast span{font-size:34px;line-height:1.1;display:inline-block;animation:bob 3s ease-in-out infinite}
+.cast a:nth-child(2) span{animation-delay:.4s}.cast a:nth-child(3) span{animation-delay:.8s}.cast a:nth-child(4) span{animation-delay:1.2s}.cast a:nth-child(5) span{animation-delay:1.6s}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
+.cast b{font-size:14.5px;color:var(--c)}.cast i{font-size:12.5px;color:var(--muted);font-style:normal;line-height:1.25}
+.go{display:inline-block;margin-top:4px;text-decoration:none;font-size:14px;padding:7px 16px;border-radius:30px;background:var(--a2);color:#fff;font-weight:700}
+.sec{margin:26px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(43,26,79,.07)}
+.sechead{position:relative;height:200px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px}
+.lab{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.16);border-left:5px solid var(--c)}
+.lab h2{margin:0;font-size:21px;line-height:1.2;color:var(--deep)}
+.lab p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.lab .who{font-family:var(--sans);font-style:normal;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--c)}
+.num{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:27px;background:var(--cl);border:2px solid var(--c)}
+.secbody{padding:20px 24px 24px}
+.lead{margin:0 0 2px;font-size:16.5px}.leadit{margin:0 0 6px}
+.ph4{margin:16px 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--a1d))}
+.ph4 i{text-transform:none;letter-spacing:0;font-family:var(--serif);color:var(--muted);font-weight:400}
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.fc{perspective:1000px;height:196px;cursor:pointer;outline:none}
+.fci{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.fc.on .fci{transform:rotateY(180deg)}
+.fc:hover .fci{box-shadow:none}
+.fcf,.fcb{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:18px;padding:14px}
+.fcf{background:linear-gradient(140deg,var(--cd),var(--c));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;box-shadow:0 8px 18px rgba(43,26,79,.18)}
+.fcf .fav{font-size:30px}.fcf b{font-size:22px;line-height:1.15}.fcf small{opacity:.8;font-size:12px;margin-top:6px}
+.fcb{background:#fff;border:2px solid var(--c);transform:rotateY(180deg);overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.fcb .rl{margin:0;font-weight:700;color:var(--cd);font-size:15px;line-height:1.35}
+.fex{display:flex;gap:8px;align-items:flex-start;background:var(--cl);border-radius:12px;padding:7px 9px}
+.fex p{margin:0}.fex .fr{font-family:var(--serif);font-size:15px}.fex .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13px}
+.fex .say{width:30px;height:30px;font-size:13px}
+.box{border-radius:18px;padding:16px 18px;margin:0 0 18px;background:#fff;border:2px solid var(--cl);border-top:8px solid var(--c)}
+.box h3{margin:0 0 10px;font-size:19px;color:var(--deep)}
+.box p{margin:0 0 8px}
+.two,.three,.four{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px}
+.three{grid-template-columns:repeat(3,1fr)}
+.two>div,.three>div{background:var(--cl);border-radius:14px;padding:12px 14px}
+.two>div:last-child{background:#fff;border:1.5px dashed var(--c)}
+.two p,.three p{margin:2px 0}
+.two i,.three i{font-family:var(--serif);color:var(--muted);font-size:14px}
+.hyp>div:nth-child(1){background:#e7f6ff}.hyp>div:nth-child(2){background:#fff4d8}.hyp>div:nth-child(3){background:#ffe6ee}
+.mini{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--cd);margin:0 0 4px!important;text-transform:uppercase}
+.four{grid-template-columns:repeat(4,1fr)}
+.four>div{border-radius:14px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:2px;background:#fff;border:2px solid var(--cl)}
+.four>div:nth-child(odd){background:var(--cl)}
+.four b{color:var(--cd);font-size:16.5px}.four span{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}.four i{font-family:var(--serif);color:var(--muted);font-size:14px}
+.tip{background:var(--a4l);border-radius:12px;padding:9px 13px;margin:10px 0 0!important;font-size:14.5px}
+.formula{background:#fff;border:1.5px dashed var(--c);border-radius:14px;padding:10px 14px;margin:6px 0 12px;font-size:15.5px}
+.formula span{display:inline-block;background:var(--c);color:#fff;border-radius:20px;padding:0 10px;font-weight:700;margin:2px 0}
+.formula span.y{background:var(--cd)}
+.exs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ex{display:flex;gap:10px;align-items:flex-start;background:#fbfaff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.ex p{margin:0}.ex .fr{font-family:var(--serif);font-size:16.5px}.ex .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.ex .it b.k{color:inherit}
+.say{flex:none;border:0;background:var(--cl,var(--a1l));width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;transition:transform .15s}
+.say:active,.say.on{transform:scale(1.15);background:var(--a2l)}
+/* exercices */
+.exzone{margin-top:34px;padding:10px 0 30px;background:linear-gradient(180deg,var(--a1l),rgba(255,255,255,0))}
+.exintro{text-align:center;padding:18px 20px 0}
+.exintro h2{margin:0;font-size:30px;color:var(--deep)}
+.exintro p{margin:4px 0 0;color:var(--muted)}
+.exintro .it{font-family:var(--serif);font-style:italic;font-size:14px}
+.exo{margin:24px 26px 0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 18px rgba(43,26,79,.08)}
+.exph{height:150px;background-size:cover;background-position:center 40%}
+.ext{display:flex;gap:14px;align-items:center;padding:14px 20px;color:#fff;background:linear-gradient(120deg,var(--cd),var(--c))}
+.exn{flex:none;width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:26px;font-weight:700}
+.ety{margin:0;font-size:11.5px;letter-spacing:.16em;opacity:.92;text-transform:uppercase}
+.ext h3{margin:0;font-size:18px;line-height:1.3}
+.eit{margin:0;font-family:var(--serif);font-style:italic;opacity:.94;font-size:14px}
+.exbody{padding:18px 20px 22px}
+/* QCM */
+.qlist{display:flex;flex-direction:column;gap:12px}
+.q{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;border-left:5px solid var(--c)}
+.q .qt{margin:0 0 8px;font-family:var(--serif);font-size:17px}
+.q .qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cl);color:var(--cd);font:700 13px var(--sans);margin-right:6px;vertical-align:2px}
+.slot{display:inline-block;min-width:46px;border-bottom:3px dotted var(--c);text-align:center;font-family:var(--sans);font-weight:800;color:var(--cd)}
+.slot.ok{border:0;color:#13704f;background:#e3f7f0;border-radius:6px;padding:0 5px}
+.slot.ko{border:0;color:#9a5b00;background:#fff0d9;border-radius:6px;padding:0 5px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--c);background:#fff;color:var(--cd);border-radius:999px;padding:6px 18px;font:700 15.5px var(--sans);cursor:pointer;transition:transform .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip.ok{background:var(--ok);border-color:var(--ok);color:#fff}.chip.ko{background:var(--ko);border-color:var(--ko);color:#fff;text-decoration:line-through}
+.chip:disabled{cursor:default;transform:none}
+.qfoot{display:flex;gap:6px;align-items:center;margin-top:8px}
+.qfoot .say{width:30px;height:30px;font-size:13px}
+.itb{border:0;border-radius:20px;height:28px;padding:0 10px;font:700 11.5px var(--sans);cursor:pointer;background:var(--cl,var(--a1l));color:var(--cd,var(--a1d))}
+.itx{display:none;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px;margin:6px 0 0}
+.itx.on{display:block}
+.why{margin:8px 0 0;background:#fff5ec;border-left:4px solid var(--ko);border-radius:10px;padding:8px 11px;font-size:14.5px;line-height:1.45;animation:msgin .35s}
+.why b{color:#b4442b}
+/* étiquettes */
+.tq{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px;border-left:5px solid var(--c)}
+.tq .qq{margin:0;font-family:var(--serif);font-size:17px}.tq .qq b{color:var(--cd)}
+.tq .qit{margin:0 0 8px;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.line{min-height:46px;border:2px dashed var(--c);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--cl)}
+.line:empty:before{content:"Tocca le etichette nell'ordine giusto…";color:var(--muted);font-size:13.5px;font-style:italic;padding-left:4px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tile{border:0;background:linear-gradient(135deg,var(--c),var(--cd));color:#fff;border-radius:10px;padding:6px 12px;font:700 15.5px var(--sans);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18);animation:pop .25s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.line .tile{background:#fff;color:var(--cd);border:2px solid var(--c);box-shadow:none}
+.tbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sbtn{border:0;border-radius:20px;padding:7px 16px;font:700 14px var(--sans);cursor:pointer;background:var(--c);color:#fff}
+.sbtn.light{background:#fff;color:var(--muted);border:1.5px solid #ddd}
+.done{font-family:var(--serif);font-size:17px;background:#e3f7f0;border-radius:12px;padding:8px 12px;color:#13704f;font-weight:600;display:flex;gap:8px;align-items:center}
+.done.was{background:#fff0d9;color:#8a5200}
+/* SMS de groupe */
+.phone{max-width:420px;margin:0 auto;background:#1f1633;border-radius:40px;padding:12px;box-shadow:0 18px 36px rgba(43,26,79,.35)}
+.phone:before{content:"";display:block;width:90px;height:20px;background:#120c20;border-radius:0 0 14px 14px;margin:-12px auto 0}
+.scr{background:linear-gradient(#f1ecff,#fff1f5 55%,#eaf7f2);border-radius:30px;min-height:460px;max-height:600px;overflow-y:auto;padding:0 10px 12px;display:flex;flex-direction:column;scroll-behavior:smooth}
+.phead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:9px;padding:10px 4px;background:#f1ecff;border-bottom:1px solid #e0d8f3;margin-bottom:8px}
+.gava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2b1a4f,#7b4ce0);display:grid;place-items:center;font-size:21px}
+.pname{font-weight:700;font-size:15px}.pstat{font-size:12px;color:var(--ok)}
+.msgs{display:flex;flex-direction:column}
+.mw{display:flex;gap:6px;align-items:flex-end;margin:5px 0;animation:msgin .4s cubic-bezier(.3,1.4,.6,1)}
+.mw.me{justify-content:flex-end}
+.mav{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 2px 5px rgba(0,0,0,.08)}
+.msg{max-width:80%;padding:7px 12px 7px;border-radius:18px;font-size:15.5px;line-height:1.4;background:#fff;border-bottom-left-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.msg .nm{font-size:12px;font-weight:800;margin-bottom:1px}
+.mw.me .msg{background:linear-gradient(135deg,#7b4ce0,#cf2f62);color:#fff;border-bottom-left-radius:18px;border-bottom-right-radius:5px}
+@keyframes msgin{from{opacity:0;transform:translateY(12px) scale(.9)}}
+.msg .slot{border-bottom-color:currentColor;color:inherit}
+.msg .slot.pending{animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.35}}
+.mw.me .msg .slot.ok{color:#fff;background:rgba(255,255,255,.3)}
+.mw.me .msg .slot.ko{color:#fff;background:rgba(255,190,120,.45)}
+.msg .mrow{display:flex;gap:5px;margin-top:4px;align-items:center}
+.msg .say{width:26px;height:26px;font-size:11.5px;background:#f1ecff}
+.msg .itb{height:24px;font-size:10.5px;background:#f1ecff;color:#5530b5}
+.mw.me .msg .say,.mw.me .msg .itb{background:rgba(255,255,255,.3);color:#fff}
+.msg .it{display:none;font-family:var(--serif);font-style:italic;font-size:13.5px;margin-top:4px;opacity:.85}
+.msg .it.on{display:block}
+.msg .time{font-size:10.5px;opacity:.6;margin-left:auto}
+.typing{align-self:flex-start;background:#fff;border-radius:18px;padding:11px 14px;display:flex;gap:4px;margin:5px 0 5px 36px}
+.typing.me{align-self:flex-end;background:#eadffd;margin-left:0}
+.typing i{width:7px;height:7px;border-radius:50%;background:#b7a5f2;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{30%{transform:translateY(-5px)}}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px;min-height:44px}
+.x6 .chip{--c:#7b4ce0;--cd:#5530b5}
+.chathint{text-align:center;font-size:13.5px;color:var(--muted);min-height:20px;max-width:520px;margin:0 auto}
+.chathint .why{text-align:left}
+.chatend{text-align:center;font-weight:700;color:var(--a2d);margin-top:6px}
+/* textes à trous */
+.story{background:#fffdf8;border:1.5px solid var(--line);border-radius:18px;padding:6px 18px 10px}
+.story h4{margin:12px 0 2px;font-size:19px;color:var(--deep);text-align:center}
+.story .by{margin:0 0 6px;text-align:center;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px}
+.para{font-family:var(--serif);font-size:17px;line-height:2.15;padding:10px 0;border-bottom:1px dashed var(--line)}
+.para:last-child{border-bottom:0}
+.sent .para{line-height:2;padding:10px 12px;margin-bottom:10px;border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:14px;background:#fff}
+.blank{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;line-height:1.2}
+.blank input{font:600 15.5px var(--sans);border:2px solid var(--cl);border-radius:10px;padding:2px 7px;width:160px;background:#fff;color:var(--deep)}
+.blank input:focus{outline:none;border-color:var(--c)}
+.blank button{border:0;background:var(--c);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700}
+.blank.bad input{border-color:var(--ko);background:#fde8e3}
+.inf{font-family:var(--sans);font-size:13px;color:var(--cd);font-weight:600;background:var(--cl);border-radius:8px;padding:1px 7px;margin-left:3px;white-space:nowrap}
+.filled{font-family:var(--sans);color:#13704f;font-weight:700;background:#e3f7f0;border-radius:6px;padding:1px 6px}
+.filled.was{background:#fff0d9;color:#9a5b00}
+.pfb{display:block;font-family:var(--sans);font-size:14px;line-height:1.45}
+.pfb .sol{border:0;background:none;color:var(--cd);font-size:13.5px;text-decoration:underline;cursor:pointer;padding:0}
+.pbar{display:flex;gap:6px;align-items:center;margin-top:4px;line-height:1.4}
+.pit{display:none;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:6px}
+.pit.on{display:block}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px;line-height:1}
+.acc button{border:1.5px solid var(--line);background:#fff;border-radius:8px;min-width:30px;height:30px;font:600 15px var(--sans);color:var(--deep);cursor:pointer}
+.acc button:active{background:var(--a1l)}
+/* production */
+.quote{margin:0 0 14px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#2b1a4f,#5530b5);color:#fff}
+.quote p{margin:0;font-family:var(--serif);font-size:17px;line-height:1.5}
+.quote .src{font-family:var(--sans);font-size:12.5px;letter-spacing:.08em;opacity:.85;margin-top:6px}
+.quote .it{font-size:14px;opacity:.85;margin-top:6px}
+.sujet{background:var(--a1l);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.sujet p{margin:0 0 6px}.sujet .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.wcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wcards>div{border:1.5px solid var(--line);border-top:4px solid var(--a2);border-radius:12px;padding:7px 10px;background:#fff;display:flex;flex-direction:column}
+.wcards>div:nth-child(3n+2){border-top-color:var(--a1)}.wcards>div:nth-child(3n){border-top-color:var(--a3)}
+.wcards b{font-size:15px}.wcards i{font-family:var(--serif);color:var(--muted);font-size:13.5px}
+.prompt{background:#e7f6ff;border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.prompt ul{margin:0;padding-left:20px}.prompt li{margin:6px 0;font-size:15px}.prompt i{font-family:var(--serif);color:var(--muted);display:block;font-size:14px}
+.plan{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.plan>div{display:flex;gap:10px;align-items:flex-start;background:#faf8ff;border-radius:14px;padding:10px 12px}
+.plan p{margin:0;font-size:15px}.plan i{font-family:var(--serif);color:var(--muted)}
+.pn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips span{background:var(--a2l);border-radius:20px;padding:4px 11px;font-size:13.5px;color:var(--deep)}
+.defi{border:2px dashed var(--a2);border-radius:14px;padding:9px 13px;background:#fff7fa;font-size:15px;margin:0 0 14px}
+textarea{width:100%;min-height:360px;border:2px solid var(--a1l);border-radius:16px;font:16px/30px var(--serif);color:var(--ink);padding:8px 14px;background:#fff repeating-linear-gradient(#fff 0 29px,var(--a1l) 29px 30px);background-attachment:local;resize:vertical}
+.prodbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+#wc{font-size:13px;color:var(--muted)}
+.btn{border:0;background:linear-gradient(120deg,var(--deep),var(--a1));color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:30px;cursor:pointer;box-shadow:0 6px 14px rgba(43,26,79,.25)}
+.btn.ghost{background:#fff;color:var(--muted);border:1.5px solid #ddd;box-shadow:none;font-weight:500;font-size:14px;margin-top:14px}
+.copyhelp{display:none;color:#13704f;font-size:14px;margin:8px 0 0}.copyhelp.on{display:block}
+.printbox{margin:28px 26px 0;padding:16px 18px;border-radius:18px;background:#fff;border:2px dashed var(--a1);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.printbox p{margin:0;font-size:14.5px;color:var(--muted);flex:1 1 220px}
+.send{margin-top:18px;padding:16px;border-radius:16px;background:var(--a1l);border:1.5px solid var(--line)}
+.send h4{margin:0 0 4px;color:var(--deep);font-size:17px}
+.send p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.send label{display:block;font-size:14px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.send input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+.send .btn{width:100%}
+.send .st{margin:10px 0 0;font-size:14px;font-weight:700;color:#13704f}
+#revlist a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--a3l);border:1.5px solid var(--a3);border-radius:14px;padding:9px 12px;margin-bottom:8px}
+#revlist a b{color:var(--a1d)}
+#revlist a span.ar{margin-left:auto;color:var(--a1d);font-weight:700}
+#revlist .ok{color:var(--muted);font-style:italic}
+.score{position:fixed;top:12px;right:12px;z-index:50;background:rgba(255,255,255,.97);border-radius:30px;padding:6px 14px;box-shadow:0 6px 18px rgba(43,26,79,.22);display:flex;align-items:center;gap:6px;font-weight:700;color:var(--deep)}
+.score b{font-size:19px}.score small{color:var(--muted)}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.star{position:fixed;pointer-events:none;z-index:60;font-size:18px;color:#f5b82e;animation:fly 1s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg)}}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.flash{animation:flash 1.6s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 5px var(--a2)}100%{box-shadow:none}}
+.credits{font-size:11.5px;color:var(--muted);padding:8px 26px}.credits summary{cursor:pointer}
+.fai-sign{text-align:center;padding:26px 16px 30px}.fai-sign img{width:100%;max-width:300px;height:auto;display:inline-block}
+@media (max-width:680px){
+ .paper{margin:6px 0 0;border-radius:0}
+ .brand{padding:10px 12px 0}.brand img{width:70px;height:70px}
+ .hero{height:280px;padding:16px}.hero h1{font-size:28px}.hsub{font-size:13px}.htitle{padding:12px 16px}
+ .intro{padding:18px 16px 4px}
+ .cast{grid-template-columns:repeat(3,1fr)}
+ .sec,.exo,.printbox{margin:18px 10px 0}
+ .secbody{padding:16px 13px 20px}.exbody{padding:14px 12px 18px}
+ .cards{grid-template-columns:1fr 1fr;gap:9px}.fc{height:210px}.fcb{padding:10px}.fcb .rl{font-size:13.5px}.fex .fr{font-size:14px}.fex{flex-direction:column;gap:4px}
+ .two,.three{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.wcards{grid-template-columns:1fr 1fr}
+ .lab h2{font-size:18px}.sechead{height:180px}
+ .story{padding:4px 12px 8px}.para{font-size:16px}
+ .blank input{width:132px}
+ .phone{border-radius:30px;padding:8px}.scr{border-radius:24px}
+}
+@media print{
+ @page{size:A4;margin:11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff!important}
+ .score,.exzone,.say,.credits,.go,.cast{display:none!important}
+ .brand img{width:70px;height:70px}
+ .paper{box-shadow:none!important;margin:0!important;max-width:none;border-radius:0;background:#fff}
+ .hero{height:190px;padding:14px}.hero h1{font-size:30px}
+ .sec{margin:14px 0 0!important;box-shadow:none;border:1.5px solid var(--line)}
+ .sechead{height:110px;padding:10px}
+ .cards{grid-template-columns:1fr 1fr}
+ .fc{height:auto;break-inside:avoid}.fci{transform:none!important}.fcf,.fcb{position:static;transform:none;backface-visibility:visible}
+ .fcf{flex-direction:row;padding:6px 12px;border-radius:12px 12px 0 0;box-shadow:none}.fcf small{display:none}.fcf .fav{font-size:18px}.fcf b{font-size:16px}
+ .fcb{border-radius:0 0 12px 12px;padding:8px 10px}
+ .box{break-inside:auto}.box h3{break-after:avoid}
+ .ex,.two>div,.three>div,.four>div,.formula,.tip{break-inside:avoid}
+ .fai-sign{padding:10px 0 0}.fai-sign img{max-width:220px}
+}
+</style></head>
+<body>
+<div class="score" id="score">⭐ <b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<div class="brand"><img src="../marque/logo-irene.png" alt="Logo"></div>
+<main class="paper">
+<header class="hero" style="background-image:url(img/hero.jpg)"><span class="htag">Grande révision · Grammaire</span><div class="htitle"><p class="hdate">Décembre 2026 · environ 40 minutes</p><h1>Le Club des <span>Méchants</span></h1><p class="hsub">Il club dei cattivi: grande ripasso di grammatica prima dell'esame</p></div></header>
+<div class="rainbow"></div>
+<div class="intro">
+<p>Bonjour Marta ! Cinq méchants (un peu) terribles ont envahi le château et ils ont besoin de toi. Chacun garde un point de grammaire : <b>les pronoms relatifs</b>, <b>les pronoms compléments</b>, <b>le plus-que-parfait</b>, <b>le conditionnel</b> et <b>le subjonctif</b>. Retourne leurs cartes, écoute les exemples, puis relève leurs défis. Pour finir, une petite production écrite.</p>
+<p class="it">Ciao Marta! Cinque cattivi (un po') terribili hanno invaso il castello e hanno bisogno di te. Ognuno custodisce un punto di grammatica: i pronomi relativi, i pronomi complemento, il trapassato prossimo, il condizionale e il congiuntivo. Gira le loro carte, ascolta gli esempi, poi affronta le loro sfide. Per finire, una piccola produzione scritta.</p>
+<nav class="cast"><a href="#s1" style="--c:#7b4ce0;--cl:#efe8ff"><span>😼</span><b>Minuit</b><i>Les pronoms relatifs</i></a><a href="#s2" style="--c:#e2702a;--cl:#fff0e4"><span>🦊</span><b>Filou</b><i>Les pronoms compléments</i></a><a href="#s3" style="--c:#3d4fc4;--cl:#e9ecff"><span>🦇</span><b>Le comte Ombrelune</b><i>Le plus-que-parfait et les temps du récit</i></a><a href="#s4" style="--c:#12957a;--cl:#e1f6ef"><span>🗿</span><b>La Gargouille de Notre-Dame</b><i>Le conditionnel et les phrases avec si</i></a><a href="#s5" style="--c:#cf2f62;--cl:#ffe6ee"><span>🧙‍♀️</span><b>Malvina</b><i>Le subjonctif</i></a></nav>
+<a class="go" href="#e1">Aller directement aux défis ✏️</a>
+</div>
+
+<section class="sec" id="s1" style="--c:#7b4ce0;--cl:#efe8ff;--cd:#5530b5"><div class="sechead" style="background-image:url(img/s1.jpg);background-position:center"><div class="lab"><span class="num">😼</span><div><p class="who">Minuit, le chat sournois</p><h2>Les pronoms relatifs</h2><p>i pronomi relativi: qui, que, dont, où, lequel…</p></div></div></div>
+<div class="secbody"><p class="lead">Minuit vit au château. Il observe tout, il se souvient de tout… et il relie les phrases mieux que personne.</p><p class="leadit">Minuit vive al castello. Osserva tutto, si ricorda di tutto… e collega le frasi meglio di chiunque.</p><h4 class="ph4">🃏 Les cartes de révision <i>· gira le carte</i></h4><div class="cards"><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">😼</span><b>qui</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">Sujet du verbe qui suit.</p><div class="fex"><button class="say" data-say="Le chat qui miaule a faim." aria-label="Écouter">🔊</button><div><p class="fr">Le chat qui miaule a faim.</p><p class="it">Il gatto che miagola ha fame.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">😼</span><b>que</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">COD : le verbe qui suit a déjà son sujet.</p><div class="fex"><button class="say" data-say="Le vase que Minuit a cassé valait une fortune." aria-label="Écouter">🔊</button><div><p class="fr">Le vase que Minuit a cassé valait une fortune.</p><p class="it">Il vaso che Minuit ha rotto valeva una fortuna.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">😼</span><b>dont</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">Remplace de + nom : avoir besoin de, parler de…</p><div class="fex"><button class="say" data-say="Voilà la clé dont j&#x27;ai besoin." aria-label="Écouter">🔊</button><div><p class="fr">Voilà la clé dont j&#x27;ai besoin.</p><p class="it">Ecco la chiave di cui ho bisogno.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">😼</span><b>où</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">Un lieu ou un moment.</p><div class="fex"><button class="say" data-say="Je me souviens du jour où il a volé le gâteau." aria-label="Écouter">🔊</button><div><p class="fr">Je me souviens du jour où il a volé le gâteau.</p><p class="it">Mi ricordo del giorno in cui ha rubato la torta.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">😼</span><b>auquel</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">à + lequel : penser à, s&#x27;intéresser à…</p><div class="fex"><button class="say" data-say="Le trésor auquel il s&#x27;intéresse est dans la tour." aria-label="Écouter">🔊</button><div><p class="fr">Le trésor auquel il s&#x27;intéresse est dans la tour.</p><p class="it">Il tesoro a cui si interessa è nella torre.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">😼</span><b>ce dont</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">ce + dont = ciò di cui.</p><div class="fex"><button class="say" data-say="Dis-moi ce dont tu as besoin." aria-label="Écouter">🔊</button><div><p class="fr">Dis-moi ce dont tu as besoin.</p><p class="it">Dimmi di cosa hai bisogno.</p></div></div></div></div></div></div><div class="box" id="r-rel1"><h3>qui, que, où, dont : c&#x27;est la fonction qui décide</h3><div class="four"><div><b>qui</b><span>sujet</span><i>le chat <b>qui</b> dort · il gatto che dorme</i></div><div><b>que / qu'</b><span>COD</span><i>la souris <b>que</b> je vois · il topo che vedo</i></div><div><b>où</b><span>lieu, moment</span><i>le jour <b>où</b>… · il giorno in cui…</i></div><div><b>dont</b><span>de + …</span><i>le plan <b>dont</b> il parle · il piano di cui parla</i></div></div>
+<p class="tip">💡 <b>dont</b> remplace un complément introduit par <b>de</b> : parler <b>de</b>, avoir besoin <b>de</b>, se souvenir <b>de</b>, avoir peur <b>de</b>, être fier <b>de</b>… Il sert aussi pour le complément du nom : un chat <b>dont</b> les yeux brillent <i>(i cui occhi)</i>.</p><div class="exs"><div class="ex"><button class="say" data-say="Minuit est un chat qui adore faire des bêtises." aria-label="Écouter">🔊</button><div><p class="fr">Minuit est un chat <b class='k'>qui</b> adore faire des bêtises.</p><p class="it">Minuit è un gatto <b class='k'>che</b> adora combinare guai.</p></div></div><div class="ex"><button class="say" data-say="C&#x27;est un plan dont il est très fier." aria-label="Écouter">🔊</button><div><p class="fr">C'est un plan <b class='k'>dont</b> il est très fier.</p><p class="it">È un piano <b class='k'>di cui</b> è molto fiero.</p></div></div><div class="ex"><button class="say" data-say="Voici le grenier où il cache ses trésors." aria-label="Écouter">🔊</button><div><p class="fr">Voici le grenier <b class='k'>où</b> il cache ses trésors.</p><p class="it">Ecco la soffitta <b class='k'>dove</b> nasconde i suoi tesori.</p></div></div></div></div><div class="box" id="r-rel2"><h3>Après une préposition : lequel, auquel, duquel</h3><div class="formula"><span>préposition</span> + <span class="y">lequel · laquelle · lesquels · lesquelles</span></div>
+<div class="two"><div><p class="mini">à + lequel</p><p><b>auquel</b> · à laquelle · <b>auxquels</b> · <b>auxquelles</b></p><i>le bal <b>auquel</b> je pense · il ballo a cui penso</i></div><div><p class="mini">de + lequel (près de, à côté de…)</p><p><b>duquel</b> · de laquelle · <b>desquels</b> · <b>desquelles</b></p><i>la tour près de <b>laquelle</b> il dort · la torre vicino alla quale dorme</i></div></div>
+<p>Et pour dire <i>ciò che</i> : <b>ce qui</b> (sujet), <b>ce que</b> (COD), <b>ce dont</b> (de + …).</p><div class="exs"><div class="ex"><button class="say" data-say="Le coussin sur lequel il dort appartient à la reine." aria-label="Écouter">🔊</button><div><p class="fr">Le coussin <b class='k'>sur lequel</b> il dort appartient à la reine.</p><p class="it">Il cuscino <b class='k'>su cui</b> dorme appartiene alla regina.</p></div></div><div class="ex"><button class="say" data-say="C&#x27;est un secret auquel il pense jour et nuit." aria-label="Écouter">🔊</button><div><p class="fr">C'est un secret <b class='k'>auquel</b> il pense jour et nuit.</p><p class="it">È un segreto <b class='k'>a cui</b> pensa giorno e notte.</p></div></div><div class="ex"><button class="say" data-say="Ce que Minuit préfère, c&#x27;est renverser les verres." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Ce que</b> Minuit préfère, c'est renverser les verres.</p><p class="it"><b class='k'>Ciò che</b> Minuit preferisce è rovesciare i bicchieri.</p></div></div></div></div></div></section>
+<section class="sec" id="s2" style="--c:#e2702a;--cl:#fff0e4;--cd:#b8501a"><div class="sechead" style="background-image:url(img/s2.jpg);background-position:center 22%"><div class="lab"><span class="num">🦊</span><div><p class="who">Filou, le renard voleur</p><h2>Les pronoms compléments</h2><p>i pronomi complemento: le, lui, y, en e il loro ordine</p></div></div></div>
+<div class="secbody"><p class="lead">Filou a bien lu La Fontaine : c&#x27;est lui qui a pris le fromage du corbeau ! Avec lui, on remplace les noms par des pronoms.</p><p class="leadit">Filou ha letto bene La Fontaine: è lui che ha preso il formaggio al corvo! Con lui sostituiamo i nomi con i pronomi.</p><h4 class="ph4">🃏 Les cartes de révision <i>· gira le carte</i></h4><div class="cards"><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🦊</span><b>le · la · les</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">COD : remplace un nom sans préposition.</p><div class="fex"><button class="say" data-say="Le fromage ? Je le veux !" aria-label="Écouter">🔊</button><div><p class="fr">Le fromage ? Je le veux !</p><p class="it">Il formaggio? Lo voglio!</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🦊</span><b>lui · leur</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">COI : à + une personne.</p><div class="fex"><button class="say" data-say="Il parle aux poules ? Oui, il leur parle." aria-label="Écouter">🔊</button><div><p class="fr">Il parle aux poules ? Oui, il leur parle.</p><p class="it">Parla alle galline? Sì, parla loro.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🦊</span><b>y</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">à + une chose, ou un lieu.</p><div class="fex"><button class="say" data-say="Tu penses à ton plan ? Oui, j&#x27;y pense." aria-label="Écouter">🔊</button><div><p class="fr">Tu penses à ton plan ? Oui, j&#x27;y pense.</p><p class="it">Pensi al tuo piano? Sì, ci penso.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🦊</span><b>en</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">de + une chose, ou une quantité.</p><div class="fex"><button class="say" data-say="Des œufs ? Il en a mangé six." aria-label="Écouter">🔊</button><div><p class="fr">Des œufs ? Il en a mangé six.</p><p class="it">Delle uova? Ne ha mangiate sei.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🦊</span><b>l&#x27;ordre</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">me → le → lui → y → en</p><div class="fex"><button class="say" data-say="Il ne me le dira jamais." aria-label="Écouter">🔊</button><div><p class="fr">Il ne me le dira jamais.</p><p class="it">Non me lo dirà mai.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🦊</span><b>l&#x27;impératif</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">Affirmatif : après le verbe, avec un trait d&#x27;union.</p><div class="fex"><button class="say" data-say="Donne-les-moi !" aria-label="Écouter">🔊</button><div><p class="fr">Donne-les-moi !</p><p class="it">Dammele!</p></div></div></div></div></div></div><div class="box" id="r-pro1"><h3>Quel pronom choisir ?</h3><div class="four"><div><b>le · la · l' · les</b><span>COD</span><i>Le fromage ? Il <b>le</b> vole. · lo ruba</i></div><div><b>lui · leur</b><span>à + personne</span><i>Il <b>lui</b> parle. · gli / le parla</i></div><div><b>y</b><span>à + chose, lieu</span><i>J'<b>y</b> pense. Il <b>y</b> va. · ci penso</i></div><div><b>en</b><span>de + chose, quantité</span><i>Il <b>en</b> vole trois. · ne ruba tre</i></div></div>
+<p class="tip">💡 <b>me, te, nous, vous</b> sont à la fois COD et COI. Avec <b>penser à</b> + personne, on garde le pronom tonique : je pense <b>à lui</b>.</p><div class="exs"><div class="ex"><button class="say" data-say="Le fromage ? Filou le vole au corbeau." aria-label="Écouter">🔊</button><div><p class="fr">Le fromage ? Filou <b class='k'>le</b> vole au corbeau.</p><p class="it">Il formaggio? Filou <b class='k'>lo</b> ruba al corvo.</p></div></div><div class="ex"><button class="say" data-say="Il lui fait mille compliments." aria-label="Écouter">🔊</button><div><p class="fr">Il <b class='k'>lui</b> fait mille compliments.</p><p class="it"><b class='k'>Gli</b> fa mille complimenti.</p></div></div><div class="ex"><button class="say" data-say="Des poules ? Il en a volé trois cette nuit." aria-label="Écouter">🔊</button><div><p class="fr">Des poules ? Il <b class='k'>en</b> a volé trois cette nuit.</p><p class="it">Delle galline? <b class='k'>Ne</b> ha rubate tre stanotte.</p></div></div><div class="ex"><button class="say" data-say="Le poulailler ? Il y retourne chaque soir." aria-label="Écouter">🔊</button><div><p class="fr">Le poulailler ? Il <b class='k'>y</b> retourne chaque soir.</p><p class="it">Il pollaio? <b class='k'>Ci</b> torna ogni sera.</p></div></div></div></div><div class="box" id="r-pro2"><h3>L&#x27;ordre, l&#x27;impératif et l&#x27;accord</h3><div class="formula"><span>me · te · se · nous · vous</span> → <span>le · la · les</span> → <span class="y">lui · leur</span> → <span class="y">y</span> → <span class="y">en</span> + verbe</div>
+<div class="two"><div><p class="mini">phrase négative, passé composé</p><p>Il <b>ne le lui a pas</b> rendu.</p><i>Non gliel'ha restituito.</i></div><div><p class="mini">impératif affirmatif</p><p><b>Rends-le-lui !</b> · <b>Donne-m'en !</b></p><i>négatif : Ne le lui rends pas !</i></div></div>
+<p class="tip">💡 Au passé composé, le participe s'accorde avec le <b>COD placé avant</b> : Les poules ? Il <b>les</b> a volé<b>es</b>. Avec <b>en</b>, pas d'accord : il <b>en</b> a volé trois.</p><div class="exs"><div class="ex"><button class="say" data-say="Le fromage ? Filou ne le lui rendra jamais." aria-label="Écouter">🔊</button><div><p class="fr">Le fromage ? Filou ne <b class='k'>le lui</b> rendra jamais.</p><p class="it">Il formaggio? Filou non <b class='k'>glielo</b> restituirà mai.</p></div></div><div class="ex"><button class="say" data-say="Rends-le-lui tout de suite !" aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Rends-le-lui</b> tout de suite !</p><p class="it"><b class='k'>Ridaglielo</b> subito!</p></div></div><div class="ex"><button class="say" data-say="Les poules ? Il les a cachées dans la forêt." aria-label="Écouter">🔊</button><div><p class="fr">Les poules ? Il <b class='k'>les</b> a <b class='k'>cachées</b> dans la forêt.</p><p class="it">Le galline? <b class='k'>Le</b> ha <b class='k'>nascoste</b> nel bosco.</p></div></div></div></div></div></section>
+<section class="sec" id="s3" style="--c:#3d4fc4;--cl:#e9ecff;--cd:#27348f"><div class="sechead" style="background-image:url(img/s3.jpg);background-position:center"><div class="lab"><span class="num">🦇</span><div><p class="who">Le comte Ombrelune</p><h2>Le plus-que-parfait et les temps du récit</h2><p>il trapassato prossimo e la concordanza dei tempi</p></div></div></div>
+<div class="secbody"><p class="lead">Le comte Ombrelune raconte ses nuits… au passé. Et pour revenir sur ce qui s&#x27;était passé avant, il utilise le plus-que-parfait.</p><p class="leadit">Il conte Ombrelune racconta le sue notti… al passato. E per tornare su ciò che era successo prima, usa il trapassato prossimo.</p><h4 class="ph4">🃏 Les cartes de révision <i>· gira le carte</i></h4><div class="cards"><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🦇</span><b>formation</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">avoir / être à l&#x27;imparfait + participe passé.</p><div class="fex"><button class="say" data-say="J&#x27;avais fini mon dîner." aria-label="Écouter">🔊</button><div><p class="fr">J&#x27;avais fini mon dîner.</p><p class="it">Avevo finito la mia cena.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🦇</span><b>avoir ou être ?</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">Être : verbes de mouvement et verbes pronominaux.</p><div class="fex"><button class="say" data-say="Elle était montée dans la tour." aria-label="Écouter">🔊</button><div><p class="fr">Elle était montée dans la tour.</p><p class="it">Era salita nella torre.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🦇</span><b>l&#x27;accord</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">Avec être, le participe s&#x27;accorde avec le sujet.</p><div class="fex"><button class="say" data-say="Les sorcières s&#x27;étaient cachées." aria-label="Écouter">🔊</button><div><p class="fr">Les sorcières s&#x27;étaient cachées.</p><p class="it">Le streghe si erano nascoste.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🦇</span><b>quand ?</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">Une action passée avant une autre action passée.</p><div class="fex"><button class="say" data-say="Quand je suis arrivé, il était parti." aria-label="Écouter">🔊</button><div><p class="fr">Quand je suis arrivé, il était parti.</p><p class="it">Quando sono arrivato, era partito.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🦇</span><b>rapporter</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">Passé composé → plus-que-parfait.</p><div class="fex"><button class="say" data-say="Il a dit qu&#x27;il avait vu un fantôme." aria-label="Écouter">🔊</button><div><p class="fr">Il a dit qu&#x27;il avait vu un fantôme.</p><p class="it">Ha detto che aveva visto un fantasma.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🦇</span><b>futur → ?</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">Au discours rapporté passé : conditionnel.</p><div class="fex"><button class="say" data-say="Elle a dit qu&#x27;elle viendrait." aria-label="Écouter">🔊</button><div><p class="fr">Elle a dit qu&#x27;elle viendrait.</p><p class="it">Ha detto che sarebbe venuta.</p></div></div></div></div></div></div><div class="box" id="r-pqp"><h3>Le plus-que-parfait : le passé du passé</h3><div class="formula"><span>avoir</span> ou <span class="y">être</span> à l'imparfait + participe passé</div>
+<div class="three"><div><p class="mini">avec avoir</p><p>j'<b>avais caché</b></p><p>il <b>avait pris</b></p></div><div><p class="mini">avec être</p><p>elle <b>était partie</b></p><p>ils <b>étaient arrivés</b></p></div><div><p class="mini">pronominal</p><p>je <b>m'étais caché(e)</b></p><p>nous <b>nous étions promis</b></p></div></div>
+<p>On l'utilise pour une action passée qui a eu lieu <b>avant</b> une autre action passée. C'est le <i>trapassato prossimo</i> italien (<i>avevo nascosto</i>).</p><div class="exs"><div class="ex"><button class="say" data-say="Quand les invités sont arrivés, le comte avait déjà disparu." aria-label="Écouter">🔊</button><div><p class="fr">Quand les invités sont arrivés, le comte <b class='k'>avait</b> déjà <b class='k'>disparu</b>.</p><p class="it">Quando gli invitati sono arrivati, il conte <b class='k'>era</b> già <b class='k'>sparito</b>.</p></div></div><div class="ex"><button class="say" data-say="Il avait caché la clé sous un vieux tapis." aria-label="Écouter">🔊</button><div><p class="fr">Il <b class='k'>avait caché</b> la clé sous un vieux tapis.</p><p class="it"><b class='k'>Aveva nascosto</b> la chiave sotto un vecchio tappeto.</p></div></div><div class="ex"><button class="say" data-say="La comtesse était partie avant minuit." aria-label="Écouter">🔊</button><div><p class="fr">La comtesse <b class='k'>était partie</b> avant minuit.</p><p class="it">La contessa <b class='k'>era partita</b> prima di mezzanotte.</p></div></div></div></div><div class="box" id="r-conc"><h3>Raconter et rapporter : la concordance des temps</h3><p>Dans un récit, chaque temps a son rôle : l'<b>imparfait</b> décrit le décor, le <b>passé composé</b> fait avancer l'histoire, le <b>plus-que-parfait</b> revient en arrière.</p>
+<div class="three"><div><p class="mini">présent → imparfait</p><p>« Je <b>suis</b> fatigué. »</p><i>Il a dit qu'il <b>était</b> fatigué.</i></div><div><p class="mini">passé composé → plus-que-parfait</p><p>« J'<b>ai perdu</b> ma cape. »</p><i>Il a dit qu'il <b>avait perdu</b> sa cape.</i></div><div><p class="mini">futur → conditionnel</p><p>« Je <b>reviendrai</b>. »</p><i>Il a dit qu'il <b>reviendrait</b>.</i></div></div>
+<p class="tip">💡 L'italien dit <i>« ha detto che sarebbe tornato »</i>, le français dit <b>qu'il reviendrait</b> : conditionnel présent.</p><div class="exs"><div class="ex"><button class="say" data-say="Le majordome a avoué qu&#x27;il avait oublié de fermer la porte." aria-label="Écouter">🔊</button><div><p class="fr">Le majordome a avoué qu'il <b class='k'>avait oublié</b> de fermer la porte.</p><p class="it">Il maggiordomo ha confessato che <b class='k'>aveva dimenticato</b> di chiudere la porta.</p></div></div><div class="ex"><button class="say" data-say="Le comte a promis qu&#x27;il reviendrait avant l&#x27;aube." aria-label="Écouter">🔊</button><div><p class="fr">Le comte a promis qu'il <b class='k'>reviendrait</b> avant l'aube.</p><p class="it">Il conte ha promesso che <b class='k'>sarebbe tornato</b> prima dell'alba.</p></div></div></div></div></div></section>
+<section class="sec" id="s4" style="--c:#12957a;--cl:#e1f6ef;--cd:#0b6b58"><div class="sechead" style="background-image:url(img/s4.jpg);background-position:center"><div class="lab"><span class="num">🗿</span><div><p class="who">La Gargouille de Notre-Dame</p><h2>Le conditionnel et les phrases avec si</h2><p>il condizionale e il periodo ipotetico</p></div></div></div>
+<div class="secbody"><p class="lead">Du haut de Notre-Dame, la Gargouille a tout vu : Quasimodo, Esmeralda, Frollo… Elle passe ses journées à imaginer ce qui serait arrivé si…</p><p class="leadit">Dall&#x27;alto di Notre-Dame, la Gargouille ha visto tutto: Quasimodo, Esmeralda, Frollo… Passa le giornate a immaginare cosa sarebbe successo se…</p><h4 class="ph4">🃏 Les cartes de révision <i>· gira le carte</i></h4><div class="cards"><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🗿</span><b>formation</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">Radical du futur + terminaisons de l&#x27;imparfait.</p><div class="fex"><button class="say" data-say="Nous partirions demain." aria-label="Écouter">🔊</button><div><p class="fr">Nous partirions demain.</p><p class="it">Partiremmo domani.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🗿</span><b>à quoi ça sert ?</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">Politesse, souhait, conseil.</p><div class="fex"><button class="say" data-say="Tu devrais te reposer." aria-label="Écouter">🔊</button><div><p class="fr">Tu devrais te reposer.</p><p class="it">Dovresti riposarti.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🗿</span><b>le passé</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">aurais / serais + participe : regret, reproche.</p><div class="fex"><button class="say" data-say="Tu aurais pu me prévenir !" aria-label="Écouter">🔊</button><div><p class="fr">Tu aurais pu me prévenir !</p><p class="it">Avresti potuto avvisarmi!</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🗿</span><b>si + présent</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">→ futur : c&#x27;est probable.</p><div class="fex"><button class="say" data-say="S&#x27;il pleut, je resterai dedans." aria-label="Écouter">🔊</button><div><p class="fr">S&#x27;il pleut, je resterai dedans.</p><p class="it">Se piove, resterò dentro.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🗿</span><b>si + imparfait</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">→ conditionnel présent : on imagine.</p><div class="fex"><button class="say" data-say="Si j&#x27;étais libre, je voyagerais." aria-label="Écouter">🔊</button><div><p class="fr">Si j&#x27;étais libre, je voyagerais.</p><p class="it">Se fossi libera, viaggerei.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🗿</span><b>si + plus-que-parfait</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">→ conditionnel passé : c&#x27;est trop tard.</p><div class="fex"><button class="say" data-say="Si j&#x27;avais su, je serais venue." aria-label="Écouter">🔊</button><div><p class="fr">Si j&#x27;avais su, je serais venue.</p><p class="it">Se l&#x27;avessi saputo, sarei venuta.</p></div></div></div></div></div></div><div class="box" id="r-cond"><h3>Le conditionnel présent et passé</h3><div class="formula">radical du futur + <span>-ais · -ais · -ait · -ions · -iez · -aient</span></div>
+<div class="four"><div><b>être</b><i>je serais</i></div><div><b>avoir</b><i>j'aurais</i></div><div><b>pouvoir</b><i>je pourrais</i></div><div><b>vouloir</b><i>je voudrais</i></div></div>
+<p>Aussi : faire → je <b>ferais</b> · aller → j'<b>irais</b> · devoir → je <b>devrais</b> · savoir → je <b>saurais</b> · venir → je <b>viendrais</b> · voir → je <b>verrais</b>.</p>
+<p>Il exprime la <b>politesse</b>, le <b>souhait</b>, le <b>conseil</b>. Au passé (<b>aurais / serais</b> + participe), il exprime le <b>regret</b> ou le <b>reproche</b> : j'<b>aurais dû</b>, tu <b>aurais pu</b>.</p><div class="exs"><div class="ex"><button class="say" data-say="Je voudrais dormir un peu : pourriez-vous parler moins fort ?" aria-label="Écouter">🔊</button><div><p class="fr">Je <b class='k'>voudrais</b> dormir un peu : <b class='k'>pourriez</b>-vous parler moins fort ?</p><p class="it"><b class='k'>Vorrei</b> dormire un po': <b class='k'>potreste</b> parlare più piano?</p></div></div><div class="ex"><button class="say" data-say="J&#x27;aurais dû rester sur ma tour." aria-label="Écouter">🔊</button><div><p class="fr">J'<b class='k'>aurais dû</b> rester sur ma tour.</p><p class="it"><b class='k'>Avrei dovuto</b> restare sulla mia torre.</p></div></div></div></div><div class="box" id="r-si"><h3>Les trois hypothèses avec si</h3><div class="three hyp"><div><p class="mini">1 · probable</p><p><b>si + présent</b> → futur</p><i>Si tu <b>viens</b> à Paris, tu me <b>verras</b>.</i></div><div><p class="mini">2 · imaginaire</p><p><b>si + imparfait</b> → conditionnel présent</p><i>Si je <b>pouvais</b> voler, je m'<b>enfuirais</b>.</i></div><div><p class="mini">3 · passé irréel</p><p><b>si + plus-que-parfait</b> → conditionnel passé</p><i>Si elle <b>était restée</b>, il <b>aurait été</b> heureux.</i></div></div>
+<p class="tip">💡 Après <b>si</b>, jamais de futur ni de conditionnel : <b>si j'avais</b>, comme en italien <i>se avessi</i>. On peut aussi mélanger : si + plus-que-parfait → conditionnel présent quand la conséquence est dans le présent (Si j'<b>avais dormi</b>, je <b>serais</b> en forme aujourd'hui).</p><div class="exs"><div class="ex"><button class="say" data-say="Si tu viens à Paris, tu me verras sur la tour nord." aria-label="Écouter">🔊</button><div><p class="fr">Si tu <b class='k'>viens</b> à Paris, tu me <b class='k'>verras</b> sur la tour nord.</p><p class="it">Se <b class='k'>vieni</b> a Parigi, mi <b class='k'>vedrai</b> sulla torre nord.</p></div></div><div class="ex"><button class="say" data-say="Si je pouvais voler, je m&#x27;enfuirais de la cathédrale." aria-label="Écouter">🔊</button><div><p class="fr">Si je <b class='k'>pouvais</b> voler, je m'<b class='k'>enfuirais</b> de la cathédrale.</p><p class="it">Se <b class='k'>potessi</b> volare, <b class='k'>fuggirei</b> dalla cattedrale.</p></div></div><div class="ex"><button class="say" data-say="Si Esmeralda était restée, Quasimodo aurait été heureux." aria-label="Écouter">🔊</button><div><p class="fr">Si Esmeralda <b class='k'>était restée</b>, Quasimodo <b class='k'>aurait été</b> heureux.</p><p class="it">Se Esmeralda <b class='k'>fosse rimasta</b>, Quasimodo <b class='k'>sarebbe stato</b> felice.</p></div></div></div></div></div></section>
+<section class="sec" id="s5" style="--c:#cf2f62;--cl:#ffe6ee;--cd:#9c1d47"><div class="sechead" style="background-image:url(img/s5.jpg);background-position:center"><div class="lab"><span class="num">🧙‍♀️</span><div><p class="who">Malvina, la sorcière</p><h2>Le subjonctif</h2><p>il congiuntivo: formazione e uso</p></div></div></div>
+<div class="secbody"><p class="lead">Malvina exige, ordonne, doute… et chaque fois, elle utilise le subjonctif. Dernier sortilège avant les défis !</p><p class="leadit">Malvina esige, ordina, dubita… e ogni volta usa il congiuntivo. Ultimo incantesimo prima delle sfide!</p><h4 class="ph4">🃏 Les cartes de révision <i>· gira le carte</i></h4><div class="cards"><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🧙‍♀️</span><b>formation</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">Radical de ils au présent + -e, -es, -e, -ions, -iez, -ent.</p><div class="fex"><button class="say" data-say="Il faut que tu choisisses." aria-label="Écouter">🔊</button><div><p class="fr">Il faut que tu choisisses.</p><p class="it">Bisogna che tu scelga.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🧙‍♀️</span><b>être · avoir</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">que je sois, que tu aies… à connaître par cœur !</p><div class="fex"><button class="say" data-say="Il faut que nous soyons prêts." aria-label="Écouter">🔊</button><div><p class="fr">Il faut que nous soyons prêts.</p><p class="it">Bisogna che siamo pronti.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🧙‍♀️</span><b>faire · pouvoir · savoir</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">que je fasse, que je puisse, que je sache.</p><div class="fex"><button class="say" data-say="Je veux que tu saches la vérité." aria-label="Écouter">🔊</button><div><p class="fr">Je veux que tu saches la vérité.</p><p class="it">Voglio che tu sappia la verità.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🧙‍♀️</span><b>les déclencheurs</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">volonté, nécessité, sentiment, doute.</p><div class="fex"><button class="say" data-say="J&#x27;ai peur qu&#x27;il fasse nuit." aria-label="Écouter">🔊</button><div><p class="fr">J&#x27;ai peur qu&#x27;il fasse nuit.</p><p class="it">Ho paura che faccia buio.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🧙‍♀️</span><b>les conjonctions</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">pour que, bien que, avant que, sans que…</p><div class="fex"><button class="say" data-say="Parle-lui avant qu&#x27;elle parte." aria-label="Écouter">🔊</button><div><p class="fr">Parle-lui avant qu&#x27;elle parte.</p><p class="it">Parlale prima che parta.</p></div></div></div></div></div><div class="fc" tabindex="0"><div class="fci"><div class="fcf"><span class="fav">🧙‍♀️</span><b>le piège</b><small>Tocca per girare ↻</small></div>
+<div class="fcb"><p class="rl">espérer que, penser que, être sûr que → indicatif.</p><div class="fex"><button class="say" data-say="Je pense qu&#x27;elle a raison." aria-label="Écouter">🔊</button><div><p class="fr">Je pense qu&#x27;elle a raison.</p><p class="it">Penso che abbia ragione.</p></div></div></div></div></div></div><div class="box" id="r-subj1"><h3>Former le subjonctif</h3><div class="formula">que + radical de <span>ils</span> au présent + <span class="y">-e · -es · -e · -ions · -iez · -ent</span></div>
+<p>ils <b>prenn</b>ent → que je <b>prenne</b>, que nous <b>prenions</b> · ils <b>finiss</b>ent → que tu <b>finisses</b></p>
+<div class="four"><div><b>être</b><i>que je sois · que nous soyons</i></div><div><b>avoir</b><i>que j'aie · qu'il ait</i></div><div><b>faire</b><i>que je fasse</i></div><div><b>aller</b><i>que j'aille · que nous allions</i></div></div>
+<p>Aussi : pouvoir → que je <b>puisse</b> · savoir → que je <b>sache</b> · vouloir → que je <b>veuille</b>. Au passé : que j'<b>aie fini</b>, que je <b>sois venue</b>.</p><div class="exs"><div class="ex"><button class="say" data-say="Malvina veut que tout le royaume lui obéisse." aria-label="Écouter">🔊</button><div><p class="fr">Malvina veut que tout le royaume lui <b class='k'>obéisse</b>.</p><p class="it">Malvina vuole che tutto il regno le <b class='k'>obbedisca</b>.</p></div></div><div class="ex"><button class="say" data-say="Je suis ravie que tu sois venue à mon bal." aria-label="Écouter">🔊</button><div><p class="fr">Je suis ravie que tu <b class='k'>sois venue</b> à mon bal.</p><p class="it">Sono felicissima che tu <b class='k'>sia venuta</b> al mio ballo.</p></div></div></div></div><div class="box" id="r-subj2"><h3>Subjonctif ou indicatif ?</h3><div class="two"><div><p class="mini">+ subjonctif</p><p><b>volonté</b> : vouloir que, exiger que</p><p><b>nécessité</b> : il faut que</p><p><b>sentiment</b> : avoir peur que, être content que</p><p><b>doute</b> : douter que, je ne pense pas que</p><p><b>conjonctions</b> : pour que, bien que, avant que, à condition que, sans que</p></div><div><p class="mini">+ indicatif</p><p><b>certitude</b> : être sûr que, il est certain que</p><p><b>opinion</b> : penser que, croire que</p><p><b>espérer que</b> (attention !)</p><p><b>après que</b>, parce que, pendant que</p></div></div>
+<p class="tip">💡 Même sujet → infinitif : je veux <b>partir</b> (et non « que je parte ») · <b>avant de</b> partir / <b>avant que</b> tu partes.</p><div class="exs"><div class="ex"><button class="say" data-say="Bien qu&#x27;elle soit méchante, elle adore son chat." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Bien qu'</b>elle <b class='k'>soit</b> méchante, elle adore son chat.</p><p class="it"><b class='k'>Benché sia</b> cattiva, adora il suo gatto.</p></div></div><div class="ex"><button class="say" data-say="Je ne pense pas qu&#x27;elle puisse changer." aria-label="Écouter">🔊</button><div><p class="fr">Je <b class='k'>ne pense pas qu'</b>elle <b class='k'>puisse</b> changer.</p><p class="it"><b class='k'>Non penso che possa</b> cambiare.</p></div></div><div class="ex"><button class="say" data-say="J&#x27;espère qu&#x27;elle viendra au bal." aria-label="Écouter">🔊</button><div><p class="fr">J'<b class='k'>espère qu'</b>elle <b class='k'>viendra</b> au bal.</p><p class="it"><b class='k'>Spero che venga</b> al ballo.</p></div></div></div></div></div></section>
+
+<div class="exzone" id="e1"><div class="exintro"><h2>Les défis des méchants ✏️</h2><p>Six défis et une production écrite. Le score en haut à droite compte tes bonnes réponses du premier coup.</p><p class="it">Sei sfide e una produzione scritta. Il punteggio in alto a destra conta le risposte giuste al primo tentativo. Se sbagli, ti spiego perché.</p></div>
+
+<section class="exo" id="ex1s" style="--c:#7b4ce0;--cl:#efe8ff;--cd:#5530b5"><div class="ext"><span class="exn">😼</span><div><p class="ety">Défi 1 · Pronoms relatifs</p><h3>Le grimoire de Minuit : choisis le bon pronom relatif.</h3><p class="eit">Il libro di magia di Minuit: scegli il pronome relativo giusto.</p></div></div>
+<div class="exbody"><div class="qlist" id="e1q"></div></div></section>
+
+<section class="exo" id="ex2s" style="--c:#e2702a;--cl:#fff0e4;--cd:#b8501a"><div class="ext"><span class="exn">🦊</span><div><p class="ety">Défi 2 · Pronoms compléments</p><h3>Les ruses de Filou : réponds en remettant les mots dans l'ordre.</h3><p class="eit">Le astuzie di Filou: rispondi rimettendo le parole in ordine. Attenzione, a volte c'è un'etichetta in più che non serve!</p></div></div>
+<div class="exbody" id="e2q"></div></section>
+
+<section class="exo" id="ex3s" style="--c:#3d4fc4;--cl:#e9ecff;--cd:#27348f"><div class="exph" style="background-image:url(img/lune.jpg)"></div><div class="ext"><span class="exn">🦇</span><div><p class="ety">Défi 3 · Temps du passé et concordance</p><h3>Le journal secret du comte : conjugue les verbes.</h3><p class="eit">Il diario segreto del conte: coniuga i verbi al tempo giusto (passé composé, imparfait, plus-que-parfait, condizionale). Poi tocca ✓.</p></div></div>
+<div class="exbody"><div class="story"><h4>Journal du comte Ombrelune</h4><p class="by">nuit du 31 octobre · écrit à la plume</p><div id="e3q"></div></div></div></section>
+
+<section class="exo" id="ex4s" style="--c:#12957a;--cl:#e1f6ef;--cd:#0b6b58"><div class="ext"><span class="exn">🗿</span><div><p class="ety">Défi 4 · Conditionnel et hypothèses</p><h3>Les rêveries de la Gargouille : choisis la bonne forme.</h3><p class="eit">Le fantasie della Gargouille: scegli la forma giusta.</p></div></div>
+<div class="exbody"><div class="qlist" id="e4q"></div></div></section>
+
+<section class="exo" id="ex5s" style="--c:#cf2f62;--cl:#ffe6ee;--cd:#9c1d47"><div class="exph" style="background-image:url(img/pommes.jpg)"></div><div class="ext"><span class="exn">🧙‍♀️</span><div><p class="ety">Défi 5 · Subjonctif ou indicatif ?</p><h3>Le chaudron de Malvina : écris le verbe à la bonne forme.</h3><p class="eit">Il calderone di Malvina: scrivi il verbo alla forma giusta. Congiuntivo o indicativo? Attenzione alle trappole!</p></div></div>
+<div class="exbody sent" id="e5q"></div></section>
+
+<section class="exo x6" id="ex6s" style="--c:#2b1a4f;--cl:#efe8ff;--cd:#2b1a4f"><div class="ext"><span class="exn">😈</span><div><p class="ety">Défi 6 · Grande révision par SMS</p><h3>Le groupe des Méchants prépare un bal masqué : complète les messages.</h3><p class="eit">Il gruppo dei Cattivi prepara un ballo in maschera: completa i messaggi (anche i tuoi!).</p></div></div>
+<div class="exbody"><div class="phone"><div class="scr" id="scr"><div class="phead"><span class="gava">😈</span><div><div class="pname">Le Club des Méchants</div><div class="pstat" id="pstat">6 membres · en ligne</div></div></div><div class="msgs" id="msgs"></div></div></div>
+<div class="chips2" id="chips"></div><div class="chathint" id="chathint"></div></div></section>
+
+<section class="exo" id="ex7s" style="--c:#5530b5;--cl:#efe8ff;--cd:#2b1a4f"><div class="exph" style="background-image:url(img/prod.jpg)"></div><div class="ext"><span class="exn">✍️</span><div><p class="ety">Production écrite · environ 100 mots</p><h3>Pourquoi aimons-nous les méchants ?</h3><p class="eit">Perché amiamo i cattivi? Non conta nel punteggio: Irène la corregge a parte.</p></div></div>
+<div class="exbody">
+<div class="quote"><p>« Le laid existe à côté du beau, le difforme près du gracieux, le grotesque au revers du sublime, le mal avec le bien, l'ombre avec la lumière. »</p><p class="src">VICTOR HUGO · PRÉFACE DE CROMWELL, 1827</p><p class="it">« Il brutto esiste accanto al bello, il deforme vicino al grazioso, il grottesco sul rovescio del sublime, il male con il bene, l'ombra con la luce. »</p></div>
+<div class="sujet"><p><b>Dans un texte d'environ 100 mots, explique pourquoi les « méchants » nous fascinent. Appuie-toi sur un personnage que tu connais : chez Victor Hugo, dans un roman, un anime, une série ou un film. Un méchant peut-il nous émouvoir ?</b></p>
+<p class="it">In un testo di circa 100 parole, spiega perché i « cattivi » ci affascinano. Prendi come esempio un personaggio che conosci: in Victor Hugo, in un romanzo, un anime, una serie o un film. Un cattivo può commuoverci?</p></div>
+<h4 class="ph4">Pour trouver tes idées</h4>
+<div class="prompt"><ul>
+<li><b>Qu'est-ce qui rend un méchant intéressant ?</b> <i>son passé, ses blessures, son intelligence, sa liberté, son humour…</i></li>
+<li><b>Chez Hugo, le bien et le mal se mélangent.</b> <i>Quasimodo est laid mais généreux ; Javert est dur, mais il croit faire son devoir ; Jean Valjean, l'ancien forçat, devient un homme juste.</i></li>
+<li><b>Et la part d'ombre des poètes ?</b> <i>Verlaine, le « poète maudit », est aussi fascinant parce qu'il n'est pas parfait.</i></li>
+<li><b>Et toi ?</b> <i>Quel méchant te plaît, et pourquoi ? Est-ce qu'on l'aime malgré ses défauts, ou à cause d'eux ?</i></li>
+</ul></div>
+<h4 class="ph4">Organise ton texte</h4>
+<div class="plan">
+<div><span class="pn">1</span><p><b>Introduction · 1 ou 2 phrases</b><br><i>On pense souvent que… Pourtant, …</i></p></div>
+<div><span class="pn">2</span><p><b>Développement · 3 ou 4 phrases</b><br><i>D'abord, … · En effet, … · Prenons l'exemple de…, un personnage dont…</i></p></div>
+<div><span class="pn">3</span><p><b>Conclusion · 1 ou 2 phrases</b><br><i>Finalement, un bon méchant est un personnage qui… · Si … n'avait pas existé, …</i></p></div>
+</div>
+<h4 class="ph4">Mots utiles</h4>
+<div class="wcards">
+<div><b>fasciner</b><i>affascinare</i></div><div><b>un personnage complexe</b><i>un personaggio complesso</i></div><div><b>la part d'ombre</b><i>il lato oscuro</i></div>
+<div><b>émouvoir</b><i>commuovere</i></div><div><b>être rejeté(e)</b><i>essere respinto/a</i></div><div><b>attachant(e)</b><i>che fa affezionare</i></div>
+<div><b>la vengeance</b><i>la vendetta</i></div><div><b>se racheter</b><i>riscattarsi</i></div><div><b>le bien et le mal</b><i>il bene e il male</i></div>
+</div>
+<div class="chips" style="margin-top:12px"><span>d'abord</span><span>en effet</span><span>pourtant</span><span>cependant</span><span>c'est pourquoi</span><span>bien que + subjonctif</span><span>finalement</span></div>
+<p class="defi">🎯 <b>Défi</b> · Utilise dans ton texte : un pronom relatif <b>dont</b> ou <b>lequel</b>, un <b>subjonctif</b> (bien que, il faut que…) et une hypothèse au passé (<b>si + plus-que-parfait</b>).</p>
+<textarea id="prod" placeholder="Pourquoi aimons-nous les méchants ?&#10;&#10;On pense souvent que…"></textarea>
+<div class="prodbar"><span id="wc">0 mot</span><button id="copy" class="btn" type="button">📋 Copier mon texte</button></div>
+<p class="copyhelp" id="copyhelp">Le texte est copié : tu peux le coller dans un message pour Irène.</p>
+<p class="tip">Ton texte est envoyé à Irène avec tes résultats (bouton en bas de la page). Il ne compte pas dans le score.</p>
+</div></section>
+
+<div class="printbox"><p>🖨️ Tu veux garder la révision sur papier ? Imprime seulement la partie didactique (règles et cartes), sans les exercices. Tu peux aussi choisir « Enregistrer en PDF ».</p><button class="btn" type="button" onclick="window.print()">Imprimer la révision</button></div>
+
+<section class="exo" id="revoir" style="--c:#12957a;--cl:#e1f6ef;--cd:#0b6b58"><div class="ext"><span class="exn">★</span><div><p class="ety">À revoir</p><h3>Les points à relire</h3><p class="eit">Tocca un punto per tornare alla regola.</p></div></div><div class="exbody"><div id="revlist"></div>
+<div class="send"><h4>📩 Envoyer mes résultats à Irène</h4><p>Le bouton ouvre ta messagerie avec un e-mail déjà écrit pour Irène : ton score, tes erreurs (ta réponse et la bonne réponse) et ton texte. Tu n'as plus qu'à appuyer sur « Envoyer ».</p>
+<label for="sname">Ton prénom</label><input id="sname" type="text" value="Marta" autocomplete="given-name">
+<button class="btn" id="sendbtn" type="button">Envoyer à Irène</button><p class="st" id="sendst" role="status"></p></div>
+<button class="btn ghost" id="reset" type="button">Recommencer les défis</button></div></section>
+</div>
+</main>
+<div class="paper" style="background:transparent;box-shadow:none;margin-top:0;margin-bottom:0"><details class="credits"><summary>Crédits photos</summary><p>Photos : Unsplash (licence Unsplash).</p></details></div>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+<script>const DATA={"e1": [{"t": "Minuit est le chat ___ a renversé l'encre sur le grimoire.", "o": ["qui", "que", "dont"], "ans": "qui", "r": "r-rel1", "it": "Minuit è il gatto che ha rovesciato l'inchiostro sul libro di magia.", "why": "Qui è il soggetto del verbo « a renversé »: chi ha rovesciato l'inchiostro? Il gatto → qui.", "full": "Minuit est le chat qui a renversé l'encre sur le grimoire."}, {"t": "Le grimoire ___ Malvina cherche partout est sous le lit.", "o": ["que", "qui", "dont"], "ans": "que", "r": "r-rel1", "it": "Il libro di magia che Malvina cerca dappertutto è sotto il letto.", "why": "Il verbo « cherche » ha già il suo soggetto (Malvina); il libro è il complemento oggetto → que.", "full": "Le grimoire que Malvina cherche partout est sous le lit."}, {"t": "C'est une formule ___ elle a besoin pour sa potion.", "o": ["dont", "que", "où"], "ans": "dont", "r": "r-rel1", "it": "È una formula di cui ha bisogno per la sua pozione.", "why": "Si dice « avoir besoin DE quelque chose »: un complemento introdotto da de → dont (di cui).", "full": "C'est une formule dont elle a besoin pour sa potion."}, {"t": "La tour ___ il se cache est pleine de toiles d'araignée.", "o": ["où", "dont", "que"], "ans": "où", "r": "r-rel1", "it": "La torre in cui si nasconde è piena di ragnatele.", "why": "Si tratta di un luogo (in cui, dove) → où.", "full": "La tour où il se cache est pleine de toiles d'araignée."}, {"t": "La table sous ___ il dort est couverte de poussière.", "o": ["laquelle", "lequel", "qui"], "ans": "laquelle", "r": "r-rel2", "it": "Il tavolo sotto cui dorme è coperto di polvere.", "why": "Dopo una preposizione (sous), per una cosa si usa lequel / laquelle. « La table » è femminile → sous laquelle.", "full": "La table sous laquelle il dort est couverte de poussière."}, {"t": "Le bal ___ il pense depuis des semaines aura lieu samedi.", "o": ["auquel", "duquel", "dont"], "ans": "auquel", "r": "r-rel2", "it": "Il ballo a cui pensa da settimane si terrà sabato.", "why": "Si dice « penser À quelque chose ». à + lequel = auquel (le bal è maschile).", "full": "Le bal auquel il pense depuis des semaines aura lieu samedi."}], "e2": [{"q": "Filou a-t-il rendu le fromage au corbeau ?", "qit": "Filou ha restituito il formaggio al corvo?", "ans": ["Non,", "il", "ne", "le", "lui", "a", "pas", "rendu"], "extra": [], "end": ".", "r": "r-pro2", "it": "No, non glielo ha restituito.", "why": "Ordine dei pronomi: le (COD) prima di lui (COI), tutti e due davanti all'ausiliare: ne + le + lui + a + pas + rendu.", "full": "Non, il ne le lui a pas rendu."}, {"q": "Combien de poules a-t-il volées ?", "qit": "Quante galline ha rubato?", "ans": ["Il", "en", "a", "volé", "trois"], "extra": ["volées"], "end": ".", "r": "r-pro1", "it": "Ne ha rubate tre.", "why": "« en » sostituisce « de poules » con una quantità e si mette davanti all'ausiliare. Con en il participio NON si accorda: volé.", "full": "Il en a volé trois."}, {"q": "Tu penses souvent au poulailler, Filou ?", "qit": "Pensi spesso al pollaio, Filou?", "ans": ["Oui,", "j'", "y", "pense", "tous", "les", "jours"], "extra": ["en"], "end": ".", "r": "r-pro1", "it": "Sì, ci penso tutti i giorni.", "why": "Si dice « penser À quelque chose » (una cosa, non una persona) → y. « en » sostituisce un complemento con de.", "full": "Oui, j'y pense tous les jours."}, {"q": "Il va parler aux poules ?", "qit": "Parlerà alle galline?", "ans": ["Oui,", "il", "va", "leur", "parler", "ce", "soir"], "extra": ["lui"], "end": ".", "r": "r-pro1", "it": "Sì, parlerà loro stasera.", "why": "parler À + persone al plurale (aux poules) → leur. Con un verbo + infinito, il pronome va davanti all'infinito: va leur parler.", "full": "Oui, il va leur parler ce soir."}, {"q": "Et les œufs, où sont-ils ?", "qit": "E le uova, dove sono?", "ans": ["Il", "les", "a", "cachés", "dans", "la", "forêt"], "extra": ["caché"], "end": ".", "r": "r-pro2", "it": "Li ha nascosti nel bosco.", "why": "Il COD « les » (les œufs, maschile plurale) è prima di avoir → il participio si accorda: cachés.", "full": "Il les a cachés dans la forêt."}], "e3": [{"fr": "Le 31 octobre, quand je [[suis rentré]]{rentrer}<r-conc>, il [[faisait]]{faire}<r-conc> nuit noire au château. Quelqu'un [[avait ouvert]]{ouvrir}<r-pqp> la porte de la crypte et mes chauves-souris [[s'étaient envolées|s’étaient envolées]]{s'envoler}<r-pqp>.", "it": "Il 31 ottobre, quando sono rientrato, al castello era buio pesto. Qualcuno aveva aperto la porta della cripta e i miei pipistrelli erano volati via.", "why": ["Azione puntuale che fa avanzare la storia → passé composé. Rentrer si coniuga con être; il conte è un uomo → suis rentré.", "Descrizione del contesto (il buio) → imparfait: il faisait.", "Qualcuno aveva aperto la porta PRIMA che il conte rientrasse → plus-que-parfait: avoir all'imperfetto + participio.", "Azione anteriore → plus-que-parfait. Verbo pronominale → être; accordo con « chauves-souris » (femminile plurale in francese): envolées."], "plain": "Le 31 octobre, quand je suis rentré, il faisait nuit noire au château. Quelqu'un avait ouvert la porte de la crypte et mes chauves-souris s'étaient envolées."}, {"fr": "Le lendemain, mon majordome m'a avoué qu'il [[avait oublié]]{oublier}<r-conc> de fermer la porte. Il m'a juré qu'il [[ferait]]{faire}<r-conc> plus attention à l'avenir.", "it": "Il giorno dopo, il mio maggiordomo mi ha confessato che aveva dimenticato di chiudere la porta. Mi ha giurato che avrebbe fatto più attenzione in futuro.", "why": ["Discorso indiretto al passato: « J'ai oublié » diventa « qu'il avait oublié » (passé composé → plus-que-parfait).", "Discorso indiretto al passato: « Je ferai attention » diventa « qu'il ferait » (futuro → condizionale PRESENTE, mentre l'italiano dice « avrebbe fatto »)."], "plain": "Le lendemain, mon majordome m'a avoué qu'il avait oublié de fermer la porte. Il m'a juré qu'il ferait plus attention à l'avenir."}, {"fr": "Si j'[[avais su]]{savoir}<r-si>, je [[serais rentré]]{rentrer}<r-si> plus tôt !", "it": "Se l'avessi saputo, sarei rientrato prima!", "why": ["Ipotesi irreale nel passato: si + plus-que-parfait (j'avais su). Mai il condizionale dopo si.", "Conseguenza di un'ipotesi irreale nel passato → condizionale passato: je serais rentré (être perché rentrer è un verbo di movimento)."], "plain": "Si j'avais su, je serais rentré plus tôt !"}], "e4": [{"t": "Si tu viens à Paris, tu ___ la Gargouille sur la tour nord.", "o": ["verras", "verrais", "aurais vu"], "ans": "verras", "r": "r-si", "it": "Se vieni a Parigi, vedrai la Gargouille sulla torre nord.", "why": "Ipotesi probabile: si + presente (viens) → futuro (verras).", "full": "Si tu viens à Paris, tu verras la Gargouille sur la tour nord."}, {"t": "Si je pouvais quitter ma tour, je ___ en Italie.", "o": ["partirais", "partirai", "serais partie"], "ans": "partirais", "r": "r-si", "it": "Se potessi lasciare la mia torre, partirei per l'Italia.", "why": "Ipotesi immaginaria: si + imparfait (pouvais) → condizionale presente (partirais).", "full": "Si je pouvais quitter ma tour, je partirais en Italie."}, {"t": "Si Quasimodo avait osé parler, Esmeralda l'___ écouté.", "o": ["aurait", "avait", "aura"], "ans": "aurait", "r": "r-si", "it": "Se Quasimodo avesse osato parlare, Esmeralda l'avrebbe ascoltato.", "why": "Ipotesi irreale nel passato: si + plus-que-parfait (avait osé) → condizionale passato (aurait écouté).", "full": "Si Quasimodo avait osé parler, Esmeralda l'aurait écouté."}, {"t": "Si j'___ des ailes, je volerais jusqu'à la Seine.", "o": ["avais", "aurais", "aurai"], "ans": "avais", "r": "r-si", "it": "Se avessi le ali, volerei fino alla Senna.", "why": "Dopo si non si usa mai il condizionale: si + imparfait (si j'avais), come in italiano « se avessi ».", "full": "Si j'avais des ailes, je volerais jusqu'à la Seine."}, {"t": "Tu ___ me prévenir que les touristes arrivaient !", "o": ["aurais dû", "devrais", "avais dû"], "ans": "aurais dû", "r": "r-cond", "it": "Avresti dovuto avvisarmi che arrivavano i turisti!", "why": "Rimprovero su un fatto ormai passato → condizionale passato di devoir: tu aurais dû (avresti dovuto).", "full": "Tu aurais dû me prévenir que les touristes arrivaient !"}, {"t": "Si j'avais dormi cette nuit, aujourd'hui je ___ en forme.", "o": ["serais", "serai", "sois"], "ans": "serais", "r": "r-si", "it": "Se avessi dormito stanotte, oggi sarei in forma.", "why": "Ipotesi nel passato ma conseguenza nel presente (aujourd'hui) → si + plus-que-parfait, poi condizionale presente: je serais.", "full": "Si j'avais dormi cette nuit, aujourd'hui je serais en forme."}], "e5": [{"fr": "Il faut que tu [[fasses]]{faire}<r-subj1> cette potion avant minuit.", "it": "Bisogna che tu faccia questa pozione prima di mezzanotte.", "why": ["Il faut que + congiuntivo. Faire è irregolare: que tu fasses."], "plain": "Il faut que tu fasses cette potion avant minuit."}, {"fr": "Bien qu'elle [[ait]]{avoir}<r-subj1> un cœur de pierre, elle adore son chat.", "it": "Benché abbia un cuore di pietra, adora il suo gatto.", "why": ["Bien que + congiuntivo. Avoir: que j'aie, qu'elle ait."], "plain": "Bien qu'elle ait un cœur de pierre, elle adore son chat."}, {"fr": "J'espère que le prince [[viendra|vient]]{venir}<r-subj2> au bal.", "it": "Spero che il principe venga al ballo.", "why": ["Attenzione: espérer que + INDICATIVO (qui il futuro: viendra), mentre l'italiano usa il congiuntivo « venga »."], "plain": "J'espère que le prince viendra au bal."}, {"fr": "Elle prépare un philtre pour que le roi [[s'endorme|s’endorme]]{s'endormir}<r-subj2>.", "it": "Prepara un filtro perché il re si addormenti.", "why": ["Pour que + congiuntivo. Ils s'endorment → qu'il s'endorme."], "plain": "Elle prépare un philtre pour que le roi s'endorme."}, {"fr": "Je ne pense pas qu'elle [[puisse]]{pouvoir}<r-subj2> changer.", "it": "Non penso che possa cambiare.", "why": ["Je ne pense pas que (dubbio) + congiuntivo. Pouvoir è irregolare: qu'elle puisse."], "plain": "Je ne pense pas qu'elle puisse changer."}, {"fr": "Je suis sûre qu'elle [[sait]]{savoir}<r-subj2> la vérité.", "it": "Sono sicura che sa la verità.", "why": ["Être sûr que esprime una certezza → indicativo presente: elle sait (non « sache »)."], "plain": "Je suis sûre qu'elle sait la vérité."}], "sms": [{"w": "mal", "t": "Bonsoir mes chers méchants ! 🎃 Samedi, grand bal masqué au château. Il faut que tout le monde ___ là à 21 heures !", "o": ["soit", "est", "sera"], "ans": "soit", "r": "r-subj1", "it": "Buonasera miei cari cattivi! Sabato, gran ballo in maschera al castello. Bisogna che tutti siano lì alle 21!", "why": "Il faut que + congiuntivo. Être → qu'il soit (tout le monde è singolare).", "full": "Bonsoir mes chers méchants ! 🎃 Samedi, grand bal masqué au château. Il faut que tout le monde soit là à 21 heures !"}, {"w": "fil", "t": "J'apporterai le fromage ___ j'ai volé au corbeau 🧀", "o": ["que", "dont", "qui"], "ans": "que", "r": "r-rel1", "it": "Porterò il formaggio che ho rubato al corvo.", "why": "« j' » è il soggetto di « ai volé »; il formaggio è il complemento oggetto → que.", "full": "J'apporterai le fromage que j'ai volé au corbeau 🧀"}, {"w": "min", "t": "Moi, je viendrai avec mon nouveau collier. Il brille dans le noir 😼", "it": "Io verrò con il mio nuovo collare. Brilla al buio.", "full": "Moi, je viendrai avec mon nouveau collier. Il brille dans le noir 😼"}, {"w": "com", "t": "Hélas, j'arriverai en retard. Si j'avais su, j'___ mon carrosse plus tôt 🦇", "o": ["aurais réservé", "avais réservé", "réserverais"], "ans": "aurais réservé", "r": "r-si", "it": "Ahimè, arriverò in ritardo. Se l'avessi saputo, avrei prenotato la mia carrozza prima.", "why": "Si + plus-que-parfait (j'avais su) → condizionale passato: j'aurais réservé.", "full": "Hélas, j'arriverai en retard. Si j'avais su, j'aurais réservé mon carrosse plus tôt 🦇"}, {"w": "me", "t": "Pas de problème ! Et le cadeau pour Malvina, tu ___as acheté ?", "o": ["l'", "lui", "en"], "ans": "l'", "r": "r-pro1", "it": "Nessun problema! E il regalo per Malvina, l'hai comprato?", "why": "« le cadeau » è un COD maschile → le, che diventa l' davanti a « as ».", "full": "Pas de problème ! Et le cadeau pour Malvina, tu l'as acheté ?"}, {"w": "com", "t": "Bien sûr ! Je ___ ai acheté un grimoire ancien 📕", "o": ["lui", "l'", "leur"], "ans": "lui", "r": "r-pro1", "it": "Certo! Le ho comprato un antico libro di magia.", "why": "acheter quelque chose À quelqu'un (à Malvina, una persona) → lui (le / gli in italiano).", "full": "Bien sûr ! Je lui ai acheté un grimoire ancien 📕"}, {"w": "gar", "t": "Moi, je ne viendrai pas. Je ne pense pas qu'on ___ me laisser entrer : je suis en pierre ! 🗿", "o": ["puisse", "peut", "pourra"], "ans": "puisse", "r": "r-subj2", "it": "Io non verrò. Non penso che mi si possa far entrare: sono di pietra!", "why": "Je ne pense pas que + congiuntivo. Pouvoir → qu'on puisse.", "full": "Moi, je ne viendrai pas. Je ne pense pas qu'on puisse me laisser entrer : je suis en pierre ! 🗿"}, {"w": "me", "t": "Mais si ! Si tu ___, on dansera ensemble 💃", "o": ["viens", "viendras", "venais"], "ans": "viens", "r": "r-si", "it": "Ma sì! Se vieni, balleremo insieme.", "why": "Ipotesi probabile: si + presente (viens) → futuro (dansera). Mai il futuro dopo si.", "full": "Mais si ! Si tu viens, on dansera ensemble 💃"}, {"w": "mal", "t": "Bravo Marta ! Et les bougies ? Apporte-___ dix, s'il te plaît 🕯️", "o": ["en", "les", "y"], "ans": "en", "r": "r-pro2", "it": "Brava Marta! E le candele? Portane dieci, per favore.", "why": "Una quantità (dix bougies) → en. All'imperativo affermativo il pronome va dopo il verbo, con il trattino: apporte-en.", "full": "Bravo Marta ! Et les bougies ? Apporte-en dix, s'il te plaît 🕯️"}, {"w": "fil", "t": "Au fait, Minuit, tu te souviens du soir ___ tu as mangé tout le gâteau ? 😂", "o": ["où", "que", "dont"], "ans": "où", "r": "r-rel1", "it": "A proposito, Minuit, ti ricordi la sera in cui hai mangiato tutta la torta?", "why": "Si parla di un momento (la sera in cui) → où, anche per il tempo.", "full": "Au fait, Minuit, tu te souviens du soir où tu as mangé tout le gâteau ? 😂"}, {"w": "min", "t": "N'importe quoi ! Quand je suis arrivé, le comte l'___ déjà mangé 🙀", "o": ["avait", "a", "aurait"], "ans": "avait", "r": "r-pqp", "it": "Macché! Quando sono arrivato, il conte l'aveva già mangiata.", "why": "Il conte l'ha mangiata PRIMA che Minuit arrivasse → plus-que-parfait: l'avait déjà mangé.", "full": "N'importe quoi ! Quand je suis arrivé, le comte l'avait déjà mangé 🙀"}, {"w": "mal", "t": "Silence ! À samedi, et soyez terriblement méchants ! 😈", "it": "Silenzio! A sabato, e siate terribilmente cattivi!", "full": "Silence ! À samedi, et soyez terriblement méchants ! 😈"}], "who": {"mal": ["Malvina", "🧙‍♀️", "#cf2f62"], "fil": ["Filou", "🦊", "#e2702a"], "min": ["Minuit", "😼", "#7b4ce0"], "com": ["Le comte", "🦇", "#3d4fc4"], "gar": ["La Gargouille", "🗿", "#12957a"], "me": ["Toi", "", ""]}, "note": {"r-rel1": "Pronoms relatifs simples (qui, que, dont, où) : refaire le point sur la fonction du pronom, surtout dont avec les verbes construits avec de.", "r-rel2": "Pronoms relatifs composés : préposition + lequel / laquelle et les contractions auquel, duquel.", "r-pro1": "Choix du pronom complément : COD (le, l') / COI (lui, leur) / y / en.", "r-pro2": "Place et ordre des pronoms : doubles pronoms, impératif affirmatif, accord du participe avec le COD placé avant.", "r-pqp": "Plus-que-parfait : formation (avoir / être à l'imparfait + participe) et antériorité dans le récit.", "r-conc": "Temps du récit et discours rapporté : imparfait / passé composé / plus-que-parfait, futur → conditionnel présent.", "r-cond": "Conditionnel passé (regret, reproche : tu aurais dû) et ses formes irrégulières.", "r-si": "Phrases avec si : les trois systèmes hypothétiques, jamais de conditionnel après si.", "r-subj1": "Formes du subjonctif, surtout les irréguliers (être, avoir, faire, pouvoir).", "r-subj2": "Subjonctif ou indicatif : il faut que, bien que, pour que, je ne pense pas que + subjonctif ; espérer que, être sûr que + indicatif."}};const AUDIO={"Au fait, Minuit, tu te souviens du soir où tu as mangé tout le gâteau ?": "38cc9c1bf7.mp3", "Bien qu'elle ait un cœur de pierre, elle adore son chat.": "c5754a473e.mp3", "Bien qu'elle soit méchante, elle adore son chat.": "3971f82eaf.mp3", "Bien sûr ! Je lui ai acheté un grimoire ancien": "bdead01f50.mp3", "Bonsoir mes chers méchants ! Samedi, grand bal masqué au château. Il faut que tout le monde soit là à 21 heures !": "2f645c3162.mp3", "Bravo Marta ! Et les bougies ? Apporte-en dix, s'il te plaît": "a65d7b8e90.mp3", "C'est un plan dont il est très fier.": "b63669e2d7.mp3", "C'est un secret auquel il pense jour et nuit.": "c033bb07d8.mp3", "C'est une formule dont elle a besoin pour sa potion.": "aee7690ded.mp3", "Ce que Minuit préfère, c'est renverser les verres.": "46ef533293.mp3", "Des poules ? Il en a volé trois cette nuit.": "8b1bf80283.mp3", "Des œufs ? Il en a mangé six.": "39ecb4e9d0.mp3", "Dis-moi ce dont tu as besoin.": "546bc77aae.mp3", "Donne-les-moi !": "13fb370a8f.mp3", "Elle a dit qu'elle viendrait.": "8ba04476b3.mp3", "Elle prépare un philtre pour que le roi s'endorme.": "30c80ef538.mp3", "Elle était montée dans la tour.": "a32c58f88d.mp3", "Hélas, j'arriverai en retard. Si j'avais su, j'aurais réservé mon carrosse plus tôt": "24af157206.mp3", "Il a dit qu'il avait vu un fantôme.": "36ffad2cbd.mp3", "Il avait caché la clé sous un vieux tapis.": "d9971e6c40.mp3", "Il en a volé trois.": "32d1d4a2b6.mp3", "Il faut que nous soyons prêts.": "9a8b817225.mp3", "Il faut que tu choisisses.": "0898964fc4.mp3", "Il faut que tu fasses cette potion avant minuit.": "a2de8b8fe9.mp3", "Il les a cachés dans la forêt.": "5e445ce9cd.mp3", "Il lui fait mille compliments.": "190c7fc8ae.mp3", "Il ne me le dira jamais.": "0f9e9227ec.mp3", "Il parle aux poules ? Oui, il leur parle.": "1e15cccf38.mp3", "J'ai peur qu'il fasse nuit.": "bca0add2ae.mp3", "J'apporterai le fromage que j'ai volé au corbeau": "d0754be7bf.mp3", "J'aurais dû rester sur ma tour.": "90240cb085.mp3", "J'avais fini mon dîner.": "324c252520.mp3", "J'espère qu'elle viendra au bal.": "05a5d67098.mp3", "J'espère que le prince viendra au bal.": "126f1f6532.mp3", "Je me souviens du jour où il a volé le gâteau.": "cf06fff311.mp3", "Je ne pense pas qu'elle puisse changer.": "72bd6917a7.mp3", "Je pense qu'elle a raison.": "cdebccf3b7.mp3", "Je suis ravie que tu sois venue à mon bal.": "966e904e87.mp3", "Je suis sûre qu'elle sait la vérité.": "9f1d55c90e.mp3", "Je veux que tu saches la vérité.": "9989b1c20e.mp3", "Je voudrais dormir un peu : pourriez-vous parler moins fort ?": "1eb44181c8.mp3", "La comtesse était partie avant minuit.": "47e067abf1.mp3", "La table sous laquelle il dort est couverte de poussière.": "266ce10427.mp3", "La tour où il se cache est pleine de toiles d'araignée.": "4d5b1c4ece.mp3", "Le 31 octobre, quand je suis rentré, il faisait nuit noire au château. Quelqu'un avait ouvert la porte de la crypte et mes chauves-souris s'étaient envolées.": "036c0c2b17.mp3", "Le bal auquel il pense depuis des semaines aura lieu samedi.": "569816ae00.mp3", "Le chat qui miaule a faim.": "e7c33731cd.mp3", "Le comte a promis qu'il reviendrait avant l'aube.": "0374087369.mp3", "Le coussin sur lequel il dort appartient à la reine.": "8fa879ffde.mp3", "Le fromage ? Filou le vole au corbeau.": "d0d2587eab.mp3", "Le fromage ? Filou ne le lui rendra jamais.": "c42418f703.mp3", "Le fromage ? Je le veux !": "917a940523.mp3", "Le grimoire que Malvina cherche partout est sous le lit.": "fd4af8c49b.mp3", "Le lendemain, mon majordome m'a avoué qu'il avait oublié de fermer la porte. Il m'a juré qu'il ferait plus attention à l'avenir.": "af1af69ee7.mp3", "Le majordome a avoué qu'il avait oublié de fermer la porte.": "6384ca47f8.mp3", "Le poulailler ? Il y retourne chaque soir.": "6ff32c13b5.mp3", "Le trésor auquel il s'intéresse est dans la tour.": "4086f83ac6.mp3", "Le vase que Minuit a cassé valait une fortune.": "97382d8739.mp3", "Les poules ? Il les a cachées dans la forêt.": "56bfa77d9b.mp3", "Les sorcières s'étaient cachées.": "34f402c2b9.mp3", "Mais si ! Si tu viens, on dansera ensemble": "33e164f89d.mp3", "Malvina veut que tout le royaume lui obéisse.": "c42907e6bd.mp3", "Minuit est le chat qui a renversé l'encre sur le grimoire.": "4cbc673295.mp3", "Minuit est un chat qui adore faire des bêtises.": "e6f4b74f27.mp3", "Moi, je ne viendrai pas. Je ne pense pas qu'on puisse me laisser entrer : je suis en pierre !": "67aa94c68a.mp3", "Moi, je viendrai avec mon nouveau collier. Il brille dans le noir": "7587ebe15a.mp3", "N'importe quoi ! Quand je suis arrivé, le comte l'avait déjà mangé": "fdcf6f43a7.mp3", "Non, il ne le lui a pas rendu.": "c09791b620.mp3", "Nous partirions demain.": "2521c0ee88.mp3", "Oui, il va leur parler ce soir.": "b3808fada5.mp3", "Oui, j'y pense tous les jours.": "068b96d0d9.mp3", "Parle-lui avant qu'elle parte.": "1967855283.mp3", "Pas de problème ! Et le cadeau pour Malvina, tu l'as acheté ?": "9273d90f34.mp3", "Quand je suis arrivé, il était parti.": "1ba4e3a38f.mp3", "Quand les invités sont arrivés, le comte avait déjà disparu.": "8d6dd97c14.mp3", "Rends-le-lui tout de suite !": "ab152afeff.mp3", "S'il pleut, je resterai dedans.": "78439efc27.mp3", "Si Esmeralda était restée, Quasimodo aurait été heureux.": "a0721109cd.mp3", "Si Quasimodo avait osé parler, Esmeralda l'aurait écouté.": "b9b0e3e12e.mp3", "Si j'avais des ailes, je volerais jusqu'à la Seine.": "2b29a94eff.mp3", "Si j'avais dormi cette nuit, aujourd'hui je serais en forme.": "6402d5ce8f.mp3", "Si j'avais su, je serais rentré plus tôt !": "930d5cbda4.mp3", "Si j'avais su, je serais venue.": "7b06213ba2.mp3", "Si j'étais libre, je voyagerais.": "283ee75246.mp3", "Si je pouvais quitter ma tour, je partirais en Italie.": "a1d788f8b6.mp3", "Si je pouvais voler, je m'enfuirais de la cathédrale.": "b8759b7a52.mp3", "Si tu viens à Paris, tu me verras sur la tour nord.": "446ba174b4.mp3", "Si tu viens à Paris, tu verras la Gargouille sur la tour nord.": "1faaf58bde.mp3", "Silence ! À samedi, et soyez terriblement méchants !": "20e7f597b5.mp3", "Tu aurais dû me prévenir que les touristes arrivaient !": "7f36ffcbe1.mp3", "Tu aurais pu me prévenir !": "cb1344fc1a.mp3", "Tu devrais te reposer.": "b5351bc4df.mp3", "Tu penses à ton plan ? Oui, j'y pense.": "b9fdb4d02d.mp3", "Voici le grenier où il cache ses trésors.": "87a1aebbd9.mp3", "Voilà la clé dont j'ai besoin.": "431f80fe8a.mp3"};</script>
+<script>(function(){
+const KEY="marta-club-des-mechants-v1";
+let S={items:{},prod:""};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REG={};
+function reg(id,rule,label,answer,ex,num,why){REG[id]={rule,label,answer,ex,num,why};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<7;i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*45;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+function whyHTML(w,ans){return `<div class="why">💡 <b>Perché?</b> ${esc(w)}${ans?` <br>✓ <b>${esc(ans)}</b>`:""}</div>`;}
+/* voix */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i,/julie/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name)&&/fr-FR/i.test(v.lang));if(v){VOICE=v;return;}}
+ VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+function akey(t){return t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu,"").replace(/\s+/g," ").trim();}
+function speak(t,btn){const f=AUDIO[akey(t)];
+ if(CUR){CUR.pause();}if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t));u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.92;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}
+ speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const t=e.target.closest(".itb");if(t){const p=t.closest(".msg,.para,.q,.tq");const x=p&&p.querySelector(".it,.pit,.itx");if(x)x.classList.toggle("on");return;}
+ const c=e.target.closest(".fc");if(c)c.classList.toggle("on");},true);
+document.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".fc");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();c.classList.toggle("on");}});
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ï","ô","œ","ë","É","À","Ç"];
+function accBar(getEl){const d=document.createElement("div");d.className="acc";
+ ACC.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("mousedown",e=>e.preventDefault());b.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});
+  const ins=()=>{const el=getEl();if(!el||el.disabled)return;const s=el.selectionStart??el.value.length,en=el.selectionEnd??el.value.length;
+   el.value=el.value.slice(0,s)+c+el.value.slice(en);el.focus();try{el.setSelectionRange(s+1,s+1);}catch(e){}el.dispatchEvent(new Event("input"));};
+  b.onclick=ins;b.addEventListener("touchend",e=>{e.preventDefault();ins();});d.appendChild(b);});
+ return d;}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+
+/* ===== QCM (défis 1 et 4) ===== */
+function qcm(list,box,ex,pre){list.forEach((q,i)=>{const id=pre+i;reg(id,q.r,"« "+q.t+" »",q.ans,ex,i+1,q.why);
+ const d=document.createElement("div");d.className="q";const x=S.items[id];
+ const slot=(st)=>esc(q.t).replace("___",st?`<span class="slot ${st}">${esc(q.ans)}</span>`:'<span class="slot">?</span>');
+ d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span><span class="tx">${slot(x&&x.ok?(x.wrong?"ko":"ok"):"")}</span></p><div class="opts"></div><div class="fb"></div><div class="qfoot"></div><p class="itx">${esc(q.it)}</p>`;
+ const opts=$(".opts",d),fb=$(".fb",d),foot=$(".qfoot",d);
+ const finish=(ok)=>{$(".tx",d).innerHTML=slot(ok?"ok":"ko");foot.innerHTML=sayBtn(q.full)+'<button class="itb" type="button">IT</button>';};
+ shuffle(q.o).forEach(o=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=o;opts.appendChild(c);
+  if(x&&x.ok){c.disabled=true;if(o===q.ans)c.classList.add("ok");else if(x.g&&x.g.includes(o))c.classList.add("ko");}
+  c.onclick=()=>{if(it(id).ok)return;$$(".chip",opts).forEach(z=>z.disabled=true);
+   if(o===q.ans){c.classList.add("ok");good(id,c);finish(true);speak(q.full);}
+   else{c.classList.add("ko");bad(id,c,o);$$(".chip",opts).forEach(z=>{if(z.textContent===q.ans)z.classList.add("ok");});it(id).ok=true;save();upd();finish(false);fb.innerHTML=whyHTML(q.why,q.full);}};});
+ if(x&&x.ok){finish(!x.wrong);if(x.wrong)fb.innerHTML=whyHTML(q.why,q.full);}
+ box.appendChild(d);});}
+qcm(DATA.e1,$("#e1q"),1,"e1_");
+
+/* ===== Défi 2 · étiquettes ===== */
+(function(){const box=$("#e2q");
+ DATA.e2.forEach((q,i)=>{const id="e2_"+i;reg(id,q.r,"« "+q.q+" » → "+q.full,q.full,2,i+1,q.why);
+  const d=document.createElement("div");d.className="tq";
+  d.innerHTML=`<p class="qq"><span class="qn" style="display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cl);color:var(--cd);font:700 13px var(--sans);margin-right:6px">${i+1}</span>🦊 <b>${esc(q.q)}</b></p><p class="qit">${esc(q.qit)}</p><div class="zone"></div><div class="fb"></div><p class="itx">${esc(q.it)}</p>`;
+  const zone=$(".zone",d),fb=$(".fb",d);
+  const shown=(ok)=>{zone.innerHTML=`<div class="done${ok?"":" was"}">${sayBtn(q.full)}<span>${esc(q.full)}</span><button class="itb" type="button" style="margin-left:auto">IT</button></div>`;};
+  const x=S.items[id];
+  if(x&&x.ok){shown(!x.wrong);if(x.wrong)fb.innerHTML=whyHTML(q.why);box.appendChild(d);return;}
+  zone.innerHTML=`<div class="line"></div><div class="bank"></div><div class="tbar"><button class="sbtn" type="button">Vérifier ✓</button><button class="sbtn light" type="button">Effacer</button><span style="color:var(--muted);font-size:14px">… <b>${esc(q.end)}</b></span></div>`;
+  const line=$(".line",zone),bank=$(".bank",zone);
+  const toks=shuffle(q.ans.concat(q.extra));
+  toks.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="tile";b.textContent=t;
+   b.onclick=()=>{(b.parentNode===bank?line:bank).appendChild(b);fb.innerHTML="";};bank.appendChild(b);});
+  const [ck,cl]=$$(".sbtn",zone);
+  cl.onclick=()=>{$$(".tile",line).forEach(b=>bank.appendChild(b));fb.innerHTML="";};
+  ck.onclick=()=>{const got=$$(".tile",line).map(b=>b.textContent);if(!got.length)return;
+   if(got.join("|")===q.ans.join("|")){const was=it(id).wrong;good(id,line);shown(!was);if(was)fb.innerHTML=whyHTML(q.why);speak(q.full);}
+   else{bad(id,line,got.join(" ").replace(/' /g,"'"));fb.innerHTML=whyHTML(q.why)+'<button class="sbtn light" type="button" style="margin-top:6px">Voir la réponse</button>';
+    $(".sbtn",fb).onclick=()=>{it(id).ok=true;save();upd();shown(false);fb.innerHTML=whyHTML(q.why);};}};
+  box.appendChild(d);});
+})();
+
+/* ===== Textes à trous (défis 3 et 5) ===== */
+function gaps(list,box,ex,pre){const RX=/\[\[(.+?)\]\]\{(.+?)\}<(.+?)>/g;let n=0;let FOCUS=null;const bar=accBar(()=>FOCUS);
+ list.forEach((p,pi)=>{const bl=[];let r;RX.lastIndex=0;while((r=RX.exec(p.fr))){bl.push({ans:r[1].split("|"),inf:r[2],rule:r[3]});}
+  bl.forEach((b,k)=>{n++;b.id=pre+pi+"_"+k;b.num=n;b.why=(p.why||[])[k]||"";
+   let j=0;const lab=p.fr.replace(RX,(m,a,inf)=>(j++===k?"___ ("+inf+")":a.split("|")[0]));
+   const cut=((lab.match(/[^.!?]*___[^.!?]*[.!?]?/)||[lab])[0]).trim();reg(b.id,b.rule,"« "+cut+" »",b.ans[0],ex,n,b.why);});
+  const d=document.createElement("div");d.className="para";let j=0;
+  const body=esc(p.fr).replace(/\[\[(.+?)\]\]\{(.+?)\}&lt;(.+?)&gt;/g,()=>{const b=bl[j++];const x=S.items[b.id];
+   if(x&&x.ok)return `<span class="filled${x.wrong?" was":""}">${esc(b.ans[0])}</span>`;
+   return `<span class="blank" data-k="${j-1}"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(b.inf)}"><button type="button">✓</button></span><span class="inf">(${esc(b.inf)})</span>`;});
+  d.innerHTML=`<div class="ptxt">${body}</div><div class="pfb"></div><div class="pbar"><button class="itb" type="button">IT</button></div><div class="pit">${esc(p.it)}</div>`;
+  const fb=$(".pfb",d);
+  const old=bl.filter(b=>S.items[b.id]&&S.items[b.id].wrong&&S.items[b.id].ok);if(old.length)fb.innerHTML=old.map(b=>whyHTML(b.why,b.ans[0])).join("");
+  const finish=()=>{if(!$(".blank",d)&&!$(".say",$(".pbar",d))){$(".pbar",d).insertAdjacentHTML("afterbegin",sayBtn(p.plain));}};
+  $$(".blank",d).forEach(sp=>{const b=bl[+sp.dataset.k],inp=$("input",sp);
+   inp.addEventListener("focus",()=>{FOCUS=inp;sp.parentNode.insertBefore(bar,sp.nextSibling.nextSibling);});
+   const check=()=>{const v=norm(inp.value);if(!v)return;
+    if(b.ans.some(a=>norm(a)===v)){const x=it(b.id);const inf=sp.nextElementSibling;if(inf&&inf.classList.contains("inf"))inf.remove();
+     if(bar.parentNode&&FOCUS===inp){bar.remove();FOCUS=null;}
+     const f=document.createElement("span");f.className="filled"+(x.wrong?" was":"");f.textContent=b.ans[0];sp.replaceWith(f);good(b.id,f);finish();
+     const cur=fb.querySelector('[data-b="'+b.id+'"]');if(cur)cur.remove();
+     if(x.wrong)fb.insertAdjacentHTML("beforeend",whyHTML(b.why,b.ans[0]));
+     if(!$(".blank",d))speak(p.plain);
+     const nx=$(".blank input",box);if(nx)nx.focus({preventScroll:true});return;}
+    if(b.ans.some(a=>noacc(norm(a))===noacc(v))){fb.querySelectorAll("[data-b]").forEach(z=>z.remove());fb.insertAdjacentHTML("beforeend",`<span data-b="${b.id}">Presque ! Vérifie les accents. · Quasi! Controlla gli accenti.</span>`);return;}
+    sp.classList.add("bad");bad(b.id,sp,inp.value);
+    fb.querySelectorAll("[data-b]").forEach(z=>z.remove());
+    fb.insertAdjacentHTML("beforeend",`<div data-b="${b.id}">${whyHTML(b.why)}<span style="font-size:13.5px">Riprova… (${esc(b.inf)}) <button class="sol" type="button">voir la réponse</button></span></div>`);
+    $(".sol",fb.querySelector('[data-b="'+b.id+'"]')).onclick=()=>{inp.value=b.ans[0];check();};};
+   $("button",sp).onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+   inp.addEventListener("input",()=>sp.classList.remove("bad"));});
+  finish();box.appendChild(d);});}
+gaps(DATA.e3,$("#e3q"),3,"e3_");
+qcm(DATA.e4,$("#e4q"),4,"e4_");
+gaps(DATA.e5,$("#e5q"),5,"e5_");
+
+/* ===== Défi 6 · SMS de groupe ===== */
+(function(){const D=DATA.sms,W=DATA.who,msgs=$("#msgs"),scr=$("#scr"),chips=$("#chips"),hint=$("#chathint"),pst=$("#pstat");
+ const base=pst.textContent;
+ let n=0;D.forEach((m,i)=>{if(m.ans){n++;m.id="sms"+i;m.num=n;reg(m.id,m.r,"SMS : « "+m.t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,"").trim()+" »",m.ans,6,n,m.why);}});
+ const hh=["21:02","21:03","21:03","21:05","21:06","21:06","21:08","21:09","21:10","21:11","21:12","21:13"];
+ function down(){setTimeout(()=>{scr.scrollTop=scr.scrollHeight;},30);}
+ function render(m,i){const me=m.w==="me";const w=W[m.w];const x=m.ans?S.items[m.id]:null;const done=!m.ans||(x&&x.ok);
+  const d=document.createElement("div");d.className="mw"+(me?" me":"");
+  let t=esc(m.t);if(m.ans){t=t.replace("___",done?`<span class="slot ${x.wrong?"ko":"ok"}">${esc(m.ans)}</span>`:'<span class="slot pending">?</span>');}
+  d.innerHTML=(me?"":`<span class="mav">${w[1]}</span>`)+`<div class="msg">${me?"":`<div class="nm" style="color:${w[2]}">${esc(w[0])}</div>`}<div class="txt">${t}</div><div class="it">${esc(m.it)}</div><div class="mrow">${done?sayBtn(m.full):""}<button class="itb" type="button">IT</button><span class="time">${hh[i]||""}${me?" ✓✓":""}</span></div></div>`;
+  msgs.appendChild(d);down();return d;}
+ function fill(d,m,ok){const s=$(".slot",d);s.className="slot "+(ok?"ok":"ko");s.textContent=m.ans;$(".mrow",d).insertAdjacentHTML("afterbegin",sayBtn(m.full));}
+ function typing(m,cb){const t=document.createElement("div");t.className="typing"+(m.w==="me"?" me":"");t.innerHTML="<i></i><i></i><i></i>";msgs.appendChild(t);down();
+  if(m.w!=="me")pst.textContent=W[m.w][0]+" est en train d'écrire…";setTimeout(()=>{t.remove();pst.textContent=base;cb();},m.w==="me"?700:1300);}
+ function ask(i,d){const m=D[i];hint.innerHTML=m.w==="me"?"À toi ! Choisis la bonne forme pour ton message. · <i>Tocca a te!</i>":"Complète le message "+({com:"du comte",gar:"de la Gargouille"}[m.w]||"de "+W[m.w][0])+". · <i>Completa il messaggio.</i>";
+  chips.innerHTML="";let lock=false;
+  shuffle(m.o).forEach(o=>{const c=document.createElement("button");c.className="chip";c.type="button";c.textContent=o;
+   c.onclick=()=>{if(lock)return;lock=true;const ok=o===m.ans;c.classList.add(ok?"ok":"ko");
+    fill(d,m,ok);speak(m.full);
+    if(ok){good(m.id,c);setTimeout(()=>{chips.innerHTML="";hint.textContent="";next(i+1,true);},1300);}
+    else{bad(m.id,c,o);$$(".chip",chips).forEach(z=>{if(z.textContent===m.ans)z.classList.add("ok");});it(m.id).ok=true;save();upd();
+     hint.innerHTML=whyHTML(m.why,m.ans)+'<button class="sbtn" type="button" style="margin-top:8px;--c:#7b4ce0">Continuer ▸</button>';
+     $(".sbtn",hint).onclick=()=>{chips.innerHTML="";hint.textContent="";next(i+1,true);};}};
+   chips.appendChild(c);});}
+ function next(i,anim){if(i>=D.length){hint.innerHTML='<div class="chatend">😈 Conversation terminée ! Bravo Marta ! · Conversazione finita!</div>';return;}
+  const m=D[i];const show=()=>{const d=render(m,i);if(m.ans)ask(i,d);else setTimeout(()=>next(i+1,true),anim?700:0);};
+  if(anim)typing(m,show);else show();}
+ let k=0;while(k<D.length&&(!D[k].ans||(S.items[D[k].id]&&S.items[D[k].id].ok)))k++;
+ const any=D.some(m=>m.ans&&S.items[m.id]&&S.items[m.id].ok);
+ if(any){for(let i=0;i<k;i++)render(D[i],i);if(k<D.length){if(D[k].ans){const d=render(D[k],k);ask(k,d);}else next(k,false);}else next(D.length);}
+ else{hint.textContent="Malvina est en train d'écrire… · Malvina sta scrivendo…";let started=false;const go=()=>{if(started)return;started=true;hint.textContent="";next(0,true);};
+  if("IntersectionObserver" in window){const ob=new IntersectionObserver(e=>{if(e[0].isIntersecting){ob.disconnect();go();}},{threshold:.35});ob.observe($(".phone"));}else go();}
+})();
+
+/* ===== Production ===== */
+(function(){const ta=$("#prod"),wc=$("#wc");ta.value=S.prod||"";
+ ta.parentNode.insertBefore(accBar(()=>ta),ta.nextSibling);
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿœŒ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot")+" · objectif : environ 100";return n;};count();
+ let t;ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(()=>{S.prod=ta.value;save();},200);});
+ const keep=()=>{S.prod=ta.value;save();};window.addEventListener("pagehide",keep);ta.addEventListener("blur",keep);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")keep();});
+ $("#copy").onclick=()=>{keep();const txt="Marta · Le Club des Méchants\nPourquoi aimons-nous les méchants ?\n\n"+ta.value.trim()+"\n\n("+count()+" mots)";
+  const ok=()=>{const h=$("#copyhelp");h.classList.add("on");setTimeout(()=>h.classList.remove("on"),5000);};
+  const fb=()=>{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();ok();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fb);else fb();};
+})();
+
+/* ===== À revoir, envoi, reset ===== */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);const h=t&&t.querySelector("h3");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Défi ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b> · ${esc(ruleTitle(r.rule))}</span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.r);if(!t)return;
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+(function(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuie encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les défis";},4000);return;}
+ S={items:{},prod:S.prod};save();location.reload();};})();
+(function(){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");
+ if(S.sentAt)st.textContent="Résultats déjà préparés le "+S.sentAt+". Tu peux les renvoyer si tu as refait des défis.";
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Marta";
+  const wrong=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+  const lines=wrong.map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse)";
+   return "• Défi "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+"\n   → Règle : "+ruleTitle(r.rule);});
+  const cnt={};wrong.forEach(id=>{const r=REG[id].rule;cnt[r]=(cnt[r]||0)+1;});
+  const rk=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+  const note=rk.length?("Points à faire revoir à "+name+", du plus urgent au moins urgent :\n"+rk.map(r=>"- "+DATA.note[r]+" ("+cnt[r]+(cnt[r]>1?" erreurs":" erreur")+")").join("\n")+(done<tot?"\n- Attention : "+(tot-done)+" questions n'ont pas encore été faites.":"")):(done<tot?"Aucune erreur sur les questions faites, mais "+(tot-done)+" questions n'ont pas encore été faites.":"Aucune erreur : la grammaire de la révision est maîtrisée. On peut passer à des exercices de type examen.");
+  const prod=(($("#prod")&&$("#prod").value)||S.prod||"").trim();const nw=prod?(prod.match(/[\wÀ-ÿœŒ'’-]+/g)||[]).length:0;
+  const body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : Le Club des Méchants · Grande révision de grammaire\nScore (défis seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir 🎉")+"\n\n=== PRODUCTION ÉCRITE · Pourquoi aimons-nous les méchants ? ===\n"+(prod?("("+nw+" mots)\n\n"+prod):"(pas encore écrite)")+"\n\n"+name+"\n\n=== NOTE POUR IRÈNE ===\n"+note;
+  const subject="Résultats de "+name+" · Le Club des Méchants";
+  const copied=()=>{st.textContent="Ta messagerie s'ouvre avec le message déjà écrit : appuie sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, colle-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fb=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fb);else fb();}catch(e){fb();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};})();
+upd();
+})();</script>
+</body></html>
