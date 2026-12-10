@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il mio, il tuo, il suo… di chi è? · parte didattica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;0,800;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1f2540;--mut:#5d6478;--bg:#fdf3ec;--teal:#2f5fb3;--coral:#c2407a;--saffron:#b86a12;--plum:#3d8a62;--tt:#e7eefb;--tc:#fbe6ef;--ts:#fdeed9;--tp:#e3f3ea;--ok:#1f8f5a;--ko:#d13b3b;--line:#e8dcd4;--pa:#fff6dc;--pb:#eaf1fd;--pc:#fde9f0;--pd:#e2f5f1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,h5{font-family:Poppins,sans-serif;margin:0;line-height:1.15}
+.en{color:var(--mut);font-style:italic;font-size:.9em;display:block}
+b.k{color:var(--coral)}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+.band{padding:clamp(22px,3.5vw,44px) max(3.5vw,14px);max-width:1180px;margin:18px auto;background:var(--pg,#fff);border-radius:28px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;max-width:1180px;margin:0 auto;padding:18px max(4vw,14px) 0}
+.hero-ph img{width:100%;height:100%;min-height:300px;max-height:440px;object-fit:cover;object-position:50% 38%;border-radius:22px 0 0 22px}
+.hero-t{background:linear-gradient(135deg,#cfe0ff 0%,#f9d7e6 55%,#ffeec2 100%);border-radius:0 22px 22px 0;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.tag{align-self:flex-start;background:var(--coral);color:#fff;border-radius:99px;padding:4px 14px;font:600 13px Poppins}
+.hero h1{font-size:clamp(32px,4.4vw,50px);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.sub{font-weight:700;margin:4px 0 0}.cap{font-size:13px;color:var(--mut);margin:6px 0 0}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,14px);max-width:1180px;margin:0 auto;position:sticky;top:0;background:#fdf3ecf2;z-index:5;border-bottom:1px solid var(--line)}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font:600 14px Poppins;padding:6px 12px;border-radius:99px;background:#fff}
+.toc a:hover{background:var(--ts)}
+/* score */
+#score{position:fixed;top:10px;right:12px;z-index:20;background:var(--ink);color:#fff;border-radius:99px;padding:7px 16px;font:600 15px Poppins;box-shadow:0 4px 14px #0003}
+#score b{color:#ffd36b}
+/* section heads */
+.sh{display:flex;gap:14px;align-items:center;margin-bottom:18px;border-bottom:3px solid var(--c);padding-bottom:10px}
+.sh .num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 20px Poppins}
+.sh h2{font-size:clamp(24px,3vw,32px);color:var(--c)}
+.box{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.theory .box{border-color:color-mix(in srgb,var(--c,var(--teal)) 30%,white)}
+.box h4{font-size:18px;margin-bottom:10px}.box h4 .en{display:inline;font-size:14px;font-family:Nunito}
+.mt{margin-top:16px}.center{text-align:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.two .box{margin:0}
+.inner{background:var(--ts);border-left:5px solid var(--saffron);border-radius:12px;padding:10px 14px;margin:12px 0}
+.inner p{margin:4px 0}
+.no{text-decoration:line-through;color:var(--mut);margin-left:10px;font-size:.92em}
+.pt{width:100%;border-collapse:collapse}.pt td{padding:6px 10px;border-bottom:1px solid var(--line)}
+.pt td:first-child{font-size:20px;color:var(--plum);width:30%}
+
+.uses li{margin:4px 0}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.cmp>div{border-radius:14px;padding:12px}.cmp p{margin:4px 0}
+.cmp .c1{background:var(--tt)}.cmp .c2{background:var(--tp)}
+.cmp h5{font-size:14px;color:var(--teal)}.cmp .c2 h5{color:var(--plum)}
+.formula{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-weight:800;margin:10px 0}
+.formula span{border:2px solid var(--coral);color:var(--coral);border-radius:99px;padding:4px 14px;background:#fff}
+.cvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cv{display:flex;gap:8px;align-items:center;background:var(--tc);border-radius:10px;padding:6px 10px}
+.cv .ar{color:var(--coral)}
+.qt{width:100%;border-collapse:collapse;margin:10px 0}.qt th{font:600 13px Poppins;color:var(--mut);text-align:left;padding:6px 8px;background:#f6f5f2}
+.qt td{padding:7px 8px;border-bottom:1px solid var(--line)}.qt td b{color:var(--teal);font-size:1.05em}
+.exs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.exl{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
+.exl .it{display:block}
+.ph{margin:0}.ph img{border-radius:14px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ph figcaption{font-size:13px;color:var(--mut);margin-top:4px;font-style:italic}
+.ph.wide img{aspect-ratio:21/8;margin-top:16px}
+/* exercises */
+
+.exb{margin:24px 0 30px}
+.eh{display:flex;gap:14px;align-items:flex-start;background:var(--c);color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:14px}
+.eh .code{flex:none;font:700 22px Poppins;background:#ffffff2e;border-radius:12px;padding:4px 10px}
+.eh h3{font-size:20px}.eh .en{color:#ffffffe0}
+.model{margin-top:8px;display:flex;flex-direction:column;gap:2px;background:#ffffff26;border-radius:10px;padding:8px 12px;font-size:15px}
+.lead{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;transition:border-color .2s}
+.item .q b{display:block}
+.item.ok{border-color:var(--ok);background:#f3fbf6}.item.ko{border-color:var(--ko);background:#fdf4f4}
+.gap{display:inline-block;min-width:54px;border-bottom:2px dashed var(--coral);color:var(--coral);text-align:center}
+.hint{display:inline-block;background:#eceae6;color:var(--mut);border-radius:99px;padding:1px 10px;font-size:13px;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 18px;min-height:44px;font-weight:700}
+.opt:hover{border-color:var(--teal)}
+.small .opt{padding:6px 13px}
+.opt.pick.good,.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.pick.bad{background:var(--ko);border-color:var(--ko);color:#fff;text-decoration:line-through}
+.item.answered .opt{cursor:default}
+.row{display:flex;gap:8px;margin-top:10px}
+.row input,#sname,textarea{flex:1;font:16px Nunito;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid #127a7f55;border-color:var(--teal)}
+.chk{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:8px 16px;min-height:44px;font-weight:700}
+.chk.big{padding:12px 22px;margin-top:10px}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.acc button{border:1px solid var(--line);background:#f6f5f2;border-radius:8px;min-width:34px;min-height:32px;font-weight:700}
+.item.answered .acc{display:none}
+.fb{display:none;margin-top:10px;align-items:center;gap:8px;flex-wrap:wrap}
+.item.answered .fb{display:flex}
+.sol{font-weight:800;color:var(--ok)}.item.ko .sol::before{content:"✓ ";}
+.why{flex-basis:100%;color:var(--mut)}
+.yours{color:var(--ko);font-weight:700}
+.au{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--tt);color:var(--teal);display:inline-grid;place-items:center}
+.au svg{width:20px;height:20px}.au:hover{background:var(--teal);color:#fff}
+.au.playing{background:var(--coral);color:#fff}
+.au.later{display:none}.item.answered .au.later{display:inline-grid}
+.talk{display:flex;gap:12px;align-items:flex-start;background:var(--tp);border-radius:14px;padding:12px 16px;margin-top:14px}
+.talk .tl{flex:none;background:var(--plum);color:#fff;border-radius:99px;padding:3px 12px;font:600 13px Poppins}
+.talk b{display:block}
+.spgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sp{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;position:relative}
+.sp b{display:block}.sp .say{font:600 12px Poppins;color:var(--plum)}
+.done{align-self:flex-start;margin-top:6px;border:2px solid var(--teal);color:var(--teal);background:#fff;border-radius:99px;padding:5px 14px;font-weight:700;min-height:36px}
+.sp.is-done{border-color:var(--ok);background:#f3fbf6}.sp.is-done>.done,.card.is-done .done{background:var(--ok);border-color:var(--ok);color:#fff}
+.sp.is-done>.done::before,.card.is-done .done::before{content:"✓ "}
+.exb>.sp:only-of-type{background:none;border:0;padding:0}
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
+.scene{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.scene h5{font-size:16px;color:var(--coral)}.scene p{margin:6px 0 2px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pills span{background:var(--ts);border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px}
+.mus{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:16px;align-items:start}
+.mus.rev{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr)}.mus.rev .ph{order:2}
+.mus .ph img{aspect-ratio:auto;max-height:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;font-weight:800;min-height:44px}
+.chip.sel{outline:3px solid var(--saffron);border-color:var(--saffron)}
+.chip .au{width:30px;height:30px}
+.baskets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bask{border:3px dashed var(--teal);background:var(--tt);border-radius:16px;min-height:96px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bask b{font:700 20px Poppins;color:var(--teal)}.bask .in{font-size:14px;color:var(--ink)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;background:#fff;border-radius:16px;padding:10px}
+.pair .vs{font:700 18px Poppins;color:var(--coral)}
+.pair .ph img{aspect-ratio:1}
+.par{margin-bottom:12px}.txt{font-size:18px;line-height:1.9;margin:0}
+.w{cursor:pointer;border-radius:6px;padding:1px 1px}.w.item{border:0;padding:1px;background:none;position:static}.w:hover{background:var(--ts)}
+.w.sel{background:var(--saffron);color:#fff}
+.w.dm.ok{background:var(--ok);color:#fff}.w.dm.ko{outline:2px dashed var(--ko);color:var(--ko);font-weight:800}
+.w.bad{background:#f6d5d5;text-decoration:line-through}
+.txtbox{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px}
+.pen{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pen .en{display:none;flex-basis:100%}.pen.show .en{display:block}
+.trb{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;font-size:14px;color:var(--mut)}
+.findres{font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;align-items:center}
+.flip{width:100%;aspect-ratio:3/4;position:relative;perspective:900px;cursor:pointer}
+.fr,.bk{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;transition:transform .5s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center;border:2px solid var(--line);background:#fff;overflow:hidden}
+.fr img{width:100%;height:58%;object-fit:cover;border-radius:10px}.fr .emo{font-size:58px;line-height:1.2}
+.fr b{font:700 18px Poppins;color:var(--teal)}.fr small{color:var(--mut)}
+.bk{transform:rotateY(180deg);background:var(--tt)}.bk b{color:var(--coral)}.bk p{margin:0;font-weight:700}
+.flip.on .fr{transform:rotateY(180deg)}.flip.on .bk{transform:rotateY(360deg)}
+.fq{flex-direction:row;align-items:flex-start;gap:12px}.fq>div{flex:1}.fq .done{margin-top:0}
+details summary{cursor:pointer;color:var(--teal);font-weight:700;margin-top:6px}
+.wc{color:var(--mut);font-size:14px}
+.endgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#revlist a{color:var(--teal);font-weight:700}
+.rv{border-bottom:1px solid var(--line);padding:8px 0}
+.print-only{display:none}
+.vtab{width:100%;border-collapse:collapse}.vtab td{border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.star{position:absolute;pointer-events:none;color:#f2b134;font-size:18px;animation:st 1s ease-out forwards;z-index:3}
+@keyframes st{0%{opacity:0;transform:translate(0,0) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.star{display:none}.fr,.bk{transition:none}}
+@media(max-width:860px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.spgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-ph img{border-radius:22px 22px 0 0;min-height:220px}.hero-t{border-radius:0 0 22px 22px}
+.two,.grid2,.exs,.role,.mus,.mus.rev,.pairs,.endgrid,.spgrid{grid-template-columns:1fr}.mus.rev .ph{order:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cvs{grid-template-columns:1fr 1fr}.baskets{gap:6px}.bask b{font-size:17px}body{font-size:16px}#score{font-size:13px;padding:6px 12px}}
+/* print: theory only */
+@page{size:A4;margin:14mm 14mm 16mm}
+@media print{
+ body{font-size:11.5pt;line-height:1.45;zoom:.82}.exs{margin-bottom:4mm}
+ #score,.toc,.ex,.au,.acc{display:none!important}.ph.wide img{aspect-ratio:auto;height:62mm;object-fit:cover}
+ .ex.theory-v{display:block!important}.theory-v .cards,.theory-v .sh .en{display:none}
+ .print-only{display:table!important}
+ .hero{grid-template-columns:1fr 1fr;padding:0}.hero-ph img{max-height:60mm;min-height:0}.hero h1{font-size:24pt}
+ .band{padding:5mm 0;max-width:none}
+ .sh{margin-bottom:8px}.sh .num{width:32px;height:32px;font-size:14pt}.sh h2{font-size:16pt}
+ .box{padding:9px 12px;margin-bottom:8px;break-inside:avoid}.box h4{font-size:12pt}
+ .exl{padding:5px 8px;break-inside:avoid}.exs{gap:6px}
+ .two{gap:10px}.ph img{max-height:48mm}
+ .sh{break-after:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #r-pron,#r-fam,#vocab{break-before:page!important}
+ .exs{display:block;column-count:2;column-gap:8px}.exl{display:flex;margin-bottom:6px;width:100%}
+ .two{display:block;column-count:2;column-gap:10px}.two .box{display:inline-block;width:100%;margin-bottom:8px}
+ .theory{break-inside:auto}.vtab td{padding:3px 6px}.vtab tr{break-inside:avoid}
+ .exl b.it{font-size:10pt}.exl .en{font-size:8.5pt}.pt td{padding:3px 8px}.pt td:first-child{font-size:12pt}
+ .hero-t .cap{display:none}
+}
+
+.qt.pos td{font-weight:700;color:var(--teal)}.qt.pos tr:nth-child(4) td{background:var(--tc)}.qt.pos tr:nth-child(7) td{background:var(--tp)}
+.qt.pos td.en{font-weight:400;color:var(--mut)}
+.note{flex-basis:100%;color:#8a5a00;background:#fff3cf;border-radius:10px;padding:6px 10px;font-size:14px}
+.obj{align-items:flex-start}.obj .emo{font-size:40px;line-height:1}
+.txtbox .pen{margin-top:4px}
+.exb>.sp:only-of-type,.exb>.sp[data-sp="e2"]{background:none;border:0;padding:0;margin-top:10px}
+@media print{body{background:#fff}.band{background:#fff!important;border-radius:0;margin:0 auto}}
+</style></head>
+<body>
+<header class="hero"><div class="hero-ph"><img src="img/guggenheim.jpg" alt="La casa di Peggy Guggenheim sul Canal Grande, Venezia"></div><div class="hero-t"><span class="tag">Italiano · Capitolo 11</span><h1>Il mio, il tuo, <em>il suo</em>…<br>di chi è?</h1><p class="sub">Gli aggettivi e i pronomi possessivi, e i possessivi con i nomi di famiglia</p><p class="en">Possessive adjectives and pronouns, and possessives with family nouns</p><p class="cap">In copertina: la casa di Peggy Guggenheim sul Canal Grande, Venezia</p></div></header><section class="band theory" id="r-agg" style="--pg:var(--pb)"><header class="sh" style="--c:var(--coral)"><span class="num">1</span><div><h2>Gli aggettivi possessivi</h2><p class="en">Possessive adjectives: my, your, his, her…</p></div></header><div class="two"><div class="box"><h4>Le forme <i class="en">The forms</i></h4><table class="qt pos"><tr><th>maschile sing.</th><th>femminile sing.</th><th>maschile pl.</th><th>femminile pl.</th><th></th></tr><tr><td>il mio</td><td>la mia</td><td>i miei</td><td>le mie</td><td class="en">my</td></tr><tr><td>il tuo</td><td>la tua</td><td>i tuoi</td><td>le tue</td><td class="en">your (tu)</td></tr><tr><td>il suo</td><td>la sua</td><td>i suoi</td><td>le sue</td><td class="en">his · her · your (Lei)</td></tr><tr><td>il nostro</td><td>la nostra</td><td>i nostri</td><td>le nostre</td><td class="en">our</td></tr><tr><td>il vostro</td><td>la vostra</td><td>i vostri</td><td>le vostre</td><td class="en">your (voi)</td></tr><tr><td>il loro</td><td>la loro</td><td>i loro</td><td>le loro</td><td class="en">their</td></tr></table></div><div class="box"><h4>Come funzionano? <i class="en">How do they work?</i></h4><p>Il possessivo si accorda con la <b class="k">cosa posseduta</b>, non con la persona.</p><p class="en">The possessive agrees with the thing owned, not with the owner.</p><div class="formula"><span>articolo</span>+<span>possessivo</span>+<span>nome</span></div><p class="center"><b>la mia</b> borsa · <b>i miei</b> amici</p><p class="en center">Italian puts the article before the possessive.</p><div class="inner" id="r-suo"><p><b class="k">Attenzione!</b> <b>suo, sua, suoi, sue</b> = his <b>e</b> her (e anche your, con il Lei).</p><p>il <b>suo</b> cappotto = his coat / her coat · Signora, il <b>Suo</b> cappotto = your coat</p><p class="en">English looks at the owner (his / her); Italian looks at the object: cappotto is masculine → il suo, whoever owns it.</p></div><div class="inner" id="r-loro"><p><b class="k">Attenzione!</b> <b>loro</b> non cambia mai: il loro figlio, la loro casa, i loro amici, le loro scarpe.</p><p class="en">“loro” (their) never changes; only the article changes.</p></div></div></div><div class="exs"><div class="exl"><button class="au" data-a="a004" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">La mia borsa è nuova.</b><i class="en">My bag is new.</i></div></div><div class="exl"><button class="au" data-a="a005" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Marco porta i suoi occhiali da sole.</b><i class="en">Marco is wearing his sunglasses.</i></div></div><div class="exl"><button class="au" data-a="a006" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Giulia porta il suo cappotto rosso.</b><i class="en">Giulia is wearing her red coat. (cappotto is masculine → il suo)</i></div></div><div class="exl"><button class="au" data-a="a007" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">I nostri amici abitano a Milano.</b><i class="en">Our friends live in Milan.</i></div></div><div class="exl"><button class="au" data-a="a008" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">La loro casa è a Venezia.</b><i class="en">Their house is in Venice.</i></div></div></div></section>
+<section class="band theory" id="r-pron" style="--pg:var(--pb)"><header class="sh" style="--c:var(--plum)"><span class="num">2</span><div><h2>I pronomi possessivi</h2><p class="en">Possessive pronouns: mine, yours, his, hers…</p></div></header><div class="two"><div class="box"><h4>Da soli, senza nome <i class="en">On their own, without a noun</i></h4><p>Hanno <b class="k">le stesse forme</b> degli aggettivi, ma <b class="k">sostituiscono il nome</b>. Di solito c'è l'articolo.</p><p class="en">Same forms as the adjectives, but they replace the noun. They usually keep the article.</p><div class="cmp"><div class="c1"><h5>AGGETTIVO</h5><p>La <b>mia</b> borsa è nera.</p><i class="en">My bag is black.</i></div><div class="c2"><h5>PRONOME</h5><p>La <b>tua</b> è rossa.</p><i class="en">Yours is red.</i></div></div><div class="inner"><p><b class="k">Attenzione!</b> Anche qui <b>loro</b> non cambia: Sono i <b>loro</b>.</p><p class="en">“loro” never changes here either.</p></div></div><div class="box"><h4>Due cose utili <i class="en">Two useful things</i></h4><p>Dopo <b class="k">essere</b>, per dire a chi appartiene una cosa, spesso <b class="k">senza articolo</b>:</p><div class="formula"><span>Di chi è?</span>→<span>È mio!</span></div><p class="en center">Whose is it? It's mine!</p><div class="inner"><p><b class="k">Nota bene!</b> <b>i miei, i tuoi, i suoi…</b> possono indicare i <b>genitori</b>.</p><p>I tuoi come stanno? Bene, grazie!</p><p class="en">“i miei, i tuoi…” on their own can mean “my / your parents”.</p></div></div></div><div class="exs"><div class="exl"><button class="au" data-a="a030" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Il mio insegnante è molto severo. E il tuo?</b><i class="en">My teacher is very strict. And yours?</i></div></div><div class="exl"><button class="au" data-a="a031" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Le mie amiche sono tutte di Torino. E le tue?</b><i class="en">My friends are all from Turin. And yours?</i></div></div><div class="exl"><button class="au" data-a="a032" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Di chi è questa borsa? È mia.</b><i class="en">Whose bag is this? It&#x27;s mine.</i></div></div><div class="exl"><button class="au" data-a="a033" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Sono questi i vostri biglietti? No, sono i loro.</b><i class="en">Are these your tickets? No, they&#x27;re theirs.</i></div></div><div class="exl"><button class="au" data-a="a034" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">I tuoi come stanno?</b><i class="en">How are your parents?</i></div></div></div></section>
+<section class="band theory" id="r-fam" style="--pg:var(--pb)"><header class="sh" style="--c:var(--teal)"><span class="num">3</span><div><h2>I possessivi con i nomi di famiglia</h2><p class="en">Possessives with family nouns</p></div></header><div class="two"><div class="box"><div class="cmp"><div class="c1"><h5>SENZA ARTICOLO</h5><p>nome di famiglia <b>al singolare</b></p><p><b>mia</b> madre · <b>tuo</b> padre · <b>suo</b> fratello · <b>nostra</b> zia</p><i class="en">Singular family noun: no article.</i></div><div class="c2"><h5>CON L'ARTICOLO</h5><p><b>le mie</b> sorelle · <b>il loro</b> figlio</p><i class="en">Plural, or with “loro”: article.</i></div></div><div class="formula"><span>mia sorella</span>·<span>le mie sorelle</span></div></div><div class="box"><h4>Usiamo l'articolo con: <i class="en">We use the article with:</i></h4><ol class="uses"><li>il <b class="k">plurale</b>: i miei cugini <i class="en">plural nouns</i></li><li>un <b class="k">altro aggettivo</b>: la mia cara nonna, il nostro zio preferito <i class="en">another adjective</i></li><li>i nomi <b class="k">alterati</b>: la mia sorellina, il tuo fratellino <i class="en">“little sister / brother” forms</i></li><li><b class="k">mamma, papà, babbo</b>: la mia mamma, il tuo papà <i class="en">mum, dad</i></li><li><b class="k">loro</b>: il loro figlio, la loro nonna <i class="en">always with “loro”</i></li></ol></div></div><div class="exs"><div class="exl"><button class="au" data-a="a042" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Mia madre si chiama Anna.</b><i class="en">My mother&#x27;s name is Anna.</i></div></div><div class="exl"><button class="au" data-a="a043" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Le mie cugine partono lunedì per Londra.</b><i class="en">My cousins leave for London on Monday.</i></div></div><div class="exl"><button class="au" data-a="a044" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Il nostro zio preferito arriva domani.</b><i class="en">Our favourite uncle arrives tomorrow.</i></div></div><div class="exl"><button class="au" data-a="a045" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">La mia sorellina ha sei anni.</b><i class="en">My little sister is six.</i></div></div><div class="exl"><button class="au" data-a="a046" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b class="it">Il loro figlio vive a Venezia.</b><i class="en">Their son lives in Venice.</i></div></div></div></section><section class="band" id="vocab" style="--pg:var(--pb)"><header class="sh" style="--c:var(--coral)"><span class="num">G</span><div><h2>Vocabolario da memorizzare</h2><p class="en">Vocabulary to learn · tap a card to turn it over</p></div></header><div class="cards"><div class="card" data-sp="v0"><div class="flip"><div class="fr"><span class="emo">👨‍👩‍👧</span><b>la famiglia</b><small>nome f.</small></div><div class="bk"><b>family</b><p>La mia famiglia è piccola.</p><i class="en">My family is small.</i><button class="au" data-a="a083" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div><button class="done">La so!</button></div><div class="card" data-sp="v1"><div class="flip"><div class="fr"><span class="emo">👫</span><b>i genitori</b><small>nome m. pl.</small></div><div class="bk"><b>parents</b><p>I miei genitori abitano in campagna.</p><i class="en">My parents live in the countryside.</i><button class="au" data-a="a084" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div><button class="done">La so!</button></div><div class="card" data-sp="v2"><div class="flip"><div class="fr"><span class="emo">👧🏻👦🏽</span><b>il fratello · la sorella</b><small>nomi</small></div><div class="bk"><b>brother · sister</b><p>Mia sorella lavora nella moda.</p><i class="en">My sister works in fashion.</i><button class="au" data-a="a085" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div><button class="done">La so!</button></div><div class="card" data-sp="v3"><div class="flip"><div class="fr"><span class="emo">💍</span><b>il marito · la moglie</b><small>nomi</small></div><div class="bk"><b>husband · wife</b><p>Suo marito è italiano.</p><i class="en">Her husband is Italian.</i><button class="au" data-a="a086" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div><button class="done">La so!</button></div><div class="card" data-sp="v4"><div class="flip"><div class="fr"><span class="emo">👶</span><b>il figlio · la figlia</b><small>nomi</small></div><div class="bk"><b>son · daughter</b><p>Il loro figlio studia a Milano.</p><i class="en">Their son studies in Milan.</i><button class="au" data-a="a087" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div><button class="done">La so!</button></div><div class="card" data-sp="v5"><div class="flip"><div class="fr"><span class="emo">👵</span><b>il nonno · la nonna</b><small>nomi</small></div><div class="bk"><b>grandfather · grandmother</b><p>Mia nonna cucina benissimo.</p><i class="en">My grandmother is a great cook.</i><button class="au" data-a="a088" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div><button class="done">La so!</button></div><div class="card" data-sp="v6"><div class="flip"><div class="fr"><span class="emo">🧔</span><b>lo zio · la zia</b><small>nomi</small></div><div class="bk"><b>uncle · aunt</b><p>Nostro zio vive in Sicilia.</p><i class="en">Our uncle lives in Sicily.</i><button class="au" data-a="a089" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div><button class="done">La so!</button></div><div class="card" data-sp="v7"><div class="flip"><div class="fr"><span class="emo">🧑‍🤝‍🧑</span><b>il cugino · la cugina</b><small>nomi</small></div><div class="bk"><b>cousin</b><p>Le mie cugine partono per Londra.</p><i class="en">My cousins are leaving for London.</i><button class="au" data-a="a090" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div><button class="done">La so!</button></div><div class="card" data-sp="v8"><div class="flip"><div class="fr"><img src="img/guggenheim.jpg" alt="" loading="lazy"><b>la collezione</b><small>nome f.</small></div><div class="bk"><b>collection</b><p>La sua collezione è a Venezia.</p><i class="en">Her collection is in Venice.</i><button class="au" data-a="a091" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div><button class="done">La so!</button></div><div class="card" data-sp="v9"><div class="flip"><div class="fr"><img src="img/vangogh-camera.jpg" alt="" loading="lazy"><b>la camera da letto</b><small>nome f.</small></div><div class="bk"><b>bedroom</b><p>La mia camera è piccola ma luminosa.</p><i class="en">My bedroom is small but bright.</i><button class="au" data-a="a092" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div><button class="done">La so!</button></div><div class="card" data-sp="v10"><div class="flip"><div class="fr"><img src="img/skyline.jpg" alt="" loading="lazy"><b>il grattacielo</b><small>nome m.</small></div><div class="bk"><b>skyscraper</b><p>Dal nostro ufficio vediamo i grattacieli.</p><i class="en">From our office we can see the skyscrapers.</i><button class="au" data-a="a093" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div><button class="done">La so!</button></div><div class="card" data-sp="v11"><div class="flip"><div class="fr"><span class="emo">❓</span><b>Di chi è?</b><small>espressione</small></div><div class="bk"><b>Whose is it?</b><p>Di chi è questa sciarpa? È mia.</p><i class="en">Whose scarf is this? It&#x27;s mine.</i><button class="au" data-a="a094" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div><button class="done">La so!</button></div></div><table class="vtab print-only"><tr><td><b>la famiglia</b> <small>nome f.</small></td><td class="en">family</td><td>La mia famiglia è piccola.<br><i class="en">My family is small.</i></td></tr><tr><td><b>i genitori</b> <small>nome m. pl.</small></td><td class="en">parents</td><td>I miei genitori abitano in campagna.<br><i class="en">My parents live in the countryside.</i></td></tr><tr><td><b>il fratello · la sorella</b> <small>nomi</small></td><td class="en">brother · sister</td><td>Mia sorella lavora nella moda.<br><i class="en">My sister works in fashion.</i></td></tr><tr><td><b>il marito · la moglie</b> <small>nomi</small></td><td class="en">husband · wife</td><td>Suo marito è italiano.<br><i class="en">Her husband is Italian.</i></td></tr><tr><td><b>il figlio · la figlia</b> <small>nomi</small></td><td class="en">son · daughter</td><td>Il loro figlio studia a Milano.<br><i class="en">Their son studies in Milan.</i></td></tr><tr><td><b>il nonno · la nonna</b> <small>nomi</small></td><td class="en">grandfather · grandmother</td><td>Mia nonna cucina benissimo.<br><i class="en">My grandmother is a great cook.</i></td></tr><tr><td><b>lo zio · la zia</b> <small>nomi</small></td><td class="en">uncle · aunt</td><td>Nostro zio vive in Sicilia.<br><i class="en">Our uncle lives in Sicily.</i></td></tr><tr><td><b>il cugino · la cugina</b> <small>nomi</small></td><td class="en">cousin</td><td>Le mie cugine partono per Londra.<br><i class="en">My cousins are leaving for London.</i></td></tr><tr><td><b>la collezione</b> <small>nome f.</small></td><td class="en">collection</td><td>La sua collezione è a Venezia.<br><i class="en">Her collection is in Venice.</i></td></tr><tr><td><b>la camera da letto</b> <small>nome f.</small></td><td class="en">bedroom</td><td>La mia camera è piccola ma luminosa.<br><i class="en">My bedroom is small but bright.</i></td></tr><tr><td><b>il grattacielo</b> <small>nome m.</small></td><td class="en">skyscraper</td><td>Dal nostro ufficio vediamo i grattacieli.<br><i class="en">From our office we can see the skyscrapers.</i></td></tr><tr><td><b>Di chi è?</b> <small>espressione</small></td><td class="en">Whose is it?</td><td>Di chi è questa sciarpa? È mia.<br><i class="en">Whose scarf is this? It&#x27;s mine.</i></td></tr></table></section><style>.cards,.au,.acc{display:none!important}.print-only{display:table!important}</style><script>{const go=()=>setTimeout(()=>{try{window.print()}catch(e){}},700);if(location.hash==='#stampa'){if(document.readyState==='complete')go();else addEventListener('load',go)}}</script>
+</body></html>
