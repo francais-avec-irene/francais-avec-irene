@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noël en famille à la montagne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8233a;--green:#2e7d5b;--gold:#e9b12a;--pink:#f28cb1;--blue:#4a7fd4;--lav:#8e6cc9;--ink:#2d2a45;--muted:#6f6a85;--cream:#fffdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#e9f1fb}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.55;min-height:100vh;overflow-x:hidden;
+ background:linear-gradient(170deg,#e4eefb 0%,#efe6f8 30%,#fbe9f0 60%,#fff3e2 85%,#e8f6f0 100%) fixed}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.garland{position:fixed;top:0;left:0;right:0;height:30px;z-index:5;pointer-events:none;
+ background:radial-gradient(circle at 20px 20px,#e9b12a 5px,transparent 6px) 0 0/80px 30px,radial-gradient(circle at 60px 22px,#c8233a 5px,transparent 6px) 0 0/80px 30px,
+ radial-gradient(circle at 40px 22px,#4a7fd4 5px,transparent 6px) 40px 0/80px 30px,radial-gradient(circle at 0 22px,#2e7d5b 5px,transparent 6px) 40px 0/80px 30px;animation:tw 1.8s steps(2) infinite}
+.garland::before{content:"";position:absolute;left:0;right:0;top:4px;height:16px;border-bottom:2px solid #2e7d5b;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.5}
+@keyframes tw{50%{filter:brightness(1.35) saturate(1.2)}}
+main,.hero,.ribbon,.brand{position:relative;z-index:1}
+main{max-width:980px;margin:0 auto;padding:0 14px 30px}
+.brand{max-width:980px;margin:0 auto;padding:40px 14px 10px;text-align:left}
+.brand img{height:74px;border-radius:14px;box-shadow:0 4px 14px #5a4a7a33}
+#score{position:fixed;top:38px;right:12px;z-index:20;background:#fff;color:var(--red);font-family:Fredoka;font-weight:700;font-size:19px;padding:7px 14px;border-radius:30px;box-shadow:0 4px 14px #5a4a7a40;border:2px solid var(--gold)}
+#score.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.25)}}
+.hero{max-width:980px;margin:0 auto;padding:0 14px}
+.hero img{width:100%;height:360px;object-fit:cover;object-position:center 40%;border-radius:26px 26px 0 0;display:block;box-shadow:0 10px 30px #5a4a7a40}
+.hero-tag{position:absolute;top:16px;left:30px;background:#fffffff0;color:var(--red);font-family:Fredoka;font-weight:600;padding:6px 14px;border-radius:20px;font-size:15px}
+.ribbon{max-width:952px;margin:-34px auto 0;background:linear-gradient(135deg,#fff,#fdf1f6 60%,#eef6ff);border-radius:0 0 26px 26px;padding:22px 24px 18px;text-align:center;border-top:6px solid var(--gold);box-shadow:0 10px 30px #5a4a7a33;overflow:hidden}
+.ribbon h1{font-family:"Mountains of Christmas",Fredoka,cursive;font-size:54px;line-height:1.05;margin:6px 0 4px;color:var(--red)}
+.ribbon .sub{font-family:Fredoka;font-size:20px;margin:0;color:var(--green)}
+.ribbon .subit{margin:2px 0 0;color:var(--muted);font-style:italic}
+.mini{display:flex;justify-content:center;gap:16px;margin-top:10px}
+.mini svg{width:70px;height:70px}.mini .f1{animation:hop 2.6s ease-in-out infinite}.mini .f2{animation:sway 3s ease-in-out infinite}.mini .f3{animation:hop 2.6s .9s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-8px)}}@keyframes sway{50%{transform:rotate(4deg)}}
+.it{display:block;color:var(--muted);font-style:italic;font-size:.92em}
+.intro{background:#fff;border-radius:20px;padding:16px 20px;margin:22px 0;box-shadow:0 6px 20px #5a4a7a22;border-left:8px solid var(--pink)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px}
+.toc a{background:#ffffffcc;color:var(--ink);text-decoration:none;padding:7px 13px;border-radius:20px;font-family:Fredoka;font-size:15px;border:2px solid #fff;box-shadow:0 2px 8px #5a4a7a1f}
+.toc a:hover{border-color:var(--pink)}
+.sec,.ex{background:var(--cream);border-radius:26px;padding:0 20px 22px;margin:0 0 26px;box-shadow:0 10px 30px #5a4a7a26;position:relative;overflow:hidden}
+.sec h2,.ex h2{font-family:Fredoka;font-weight:600;margin:0 -20px 18px;padding:14px 20px;color:#fff;font-size:24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sec h2 i,.ex h2 i{font-family:Nunito;font-weight:400;font-size:15px;opacity:.95}
+.sec h2::after{content:"❄";margin-left:auto;font-size:22px;animation:sway 3s infinite}
+.n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ink);font-family:Fredoka;font-weight:700;font-size:20px;flex:none}
+.c1 h2{background:linear-gradient(90deg,#3f7fcf,#7fb6ee)}.c2 h2{background:linear-gradient(90deg,#c8233a,#ee6b86)}
+.c3 h2{background:linear-gradient(90deg,#2e7d5b,#5fbf8f)}.c4 h2{background:linear-gradient(90deg,#7a52c0,#b693ee)}.c5 h2{background:linear-gradient(90deg,#d9792a,#f3b65a)}
+.howto{margin:-6px 0 14px;color:var(--muted);font-size:15px}
+.say{border:none;background:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:16px;box-shadow:0 2px 6px #0002;vertical-align:middle;flex:none;transition:transform .2s}
+.say:hover{transform:scale(1.1)}.say.on{background:var(--gold);animation:bump .6s infinite}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.gal{margin:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px #0001;border:3px solid #fff}
+.gal img{width:100%;height:170px;object-fit:cover;display:block}
+.gal figcaption{padding:10px 12px 12px;font-size:15.5px}
+.gal .place{display:block;font-family:Fredoka;font-weight:600;color:var(--blue);margin-bottom:4px}
+.gal .fr{display:block;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{perspective:1000px;height:340px;cursor:pointer;outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:14px;display:flex;flex-direction:column;box-shadow:0 6px 16px #5a4a7a22}
+.front{background:#fff;border:3px solid #f3e6ee;align-items:center;justify-content:space-between;text-align:center}
+.front::before{content:"❄";position:absolute;top:8px;left:12px;color:#bcd6f2;font-size:18px}
+.svgbox.cimg{width:100%;height:180px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(180deg,#f2f8ff,#fff5f9)}
+.svgbox.cimg svg{height:168px;width:auto;max-width:100%}
+.w,.bw{font-family:Fredoka;font-size:25px;font-weight:600;line-height:1.1}
+.sub{font-family:Nunito;font-size:14px;color:var(--muted);font-weight:600;display:block}
+.art{font-size:.7em;padding:1px 8px;border-radius:10px;color:#fff;vertical-align:middle}
+.art.m{background:#3f7fcf}.art.f{background:#d6477c}.art.p{background:#7a52c0}
+.turn{position:absolute;bottom:10px;right:14px;color:#9ab;font-size:20px}
+.back{transform:rotateY(180deg);background:linear-gradient(180deg,#fffdf8,#fdf0f5);border:3px solid var(--pink);overflow:auto;gap:4px}
+.back .bw{font-size:21px}.gram{font-size:13px;color:var(--muted);font-style:italic}
+.itw{font-weight:700;color:var(--green)}
+.back .cex{margin:4px 0 0;font-weight:600}
+.exit{margin:0;font-style:italic;color:var(--muted);font-size:14px}
+.note{margin-top:auto;background:#fff;border-radius:12px;padding:7px 10px;font-size:13.5px;border-left:4px solid var(--gold)}
+.xgrid{display:grid;gap:16px}
+.xcard{display:flex;gap:16px;background:#fff;border-radius:20px;padding:14px;border:3px solid #d9f0e4;align-items:center}
+.xpic{flex:0 0 150px}.xpic svg{width:150px;height:auto}
+.xbody{flex:1}.xbody h3{font-family:Fredoka;color:var(--green);font-size:24px;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.xit{margin:2px 0 6px;font-weight:700;color:var(--muted)}
+.exl{list-style:none;padding:0;margin:8px 0 0}
+.exl li{padding:7px 0;border-bottom:1px dashed #e4dce8}.exl li:last-child{border:none}
+.exl .fr{font-weight:600}.exl b{color:var(--lav)}
+.xcard .note{margin-top:8px}
+.gintro{background:linear-gradient(135deg,#f5efff,#fff);border-radius:18px;padding:12px 16px;border:2px solid #e2d6f7;margin-bottom:14px}
+.gintro p{margin:6px 0}.quote{background:#fff;border-radius:12px;padding:8px 12px;border-left:5px solid var(--pink)}
+.gduo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gbox{background:#fff;border-radius:18px;padding:12px 16px;border:3px solid;margin-bottom:14px}
+.gbox h3{font-family:Fredoka;margin:0 0 8px;display:flex;align-items:center;gap:8px;font-size:20px}
+.gn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-size:16px}
+.gb1{border-color:#c9b3f0}.gb1 h3{color:#6a43b0}.gb1 .gn{background:#7a52c0}
+.gb2{border-color:#b8e3cd}.gb2 h3{color:var(--green)}.gb2 .gn{background:var(--green)}
+.gb3{border-color:#f6c9a3;background:#fffaf3}.gb3 h3{color:#c4651d}.gb3 .gn{background:#d9792a}
+.gb4{border-color:#bcd3f3}.gb4 h3{color:#2f62ad}.gb4 .gn{background:var(--blue)}
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:Fredoka;font-size:17px;margin:4px 0 6px}
+.formula span{background:#f3eefc;border:2px solid #c9b3f0;border-radius:20px;padding:3px 12px}
+.formula .hl{background:#7a52c0;border-color:#7a52c0;color:#fff}.gb2 .formula span{background:#e9f7ef;border-color:#b8e3cd}.gb2 .formula .hl{background:var(--green);border-color:var(--green)}
+.gb3 .formula span{background:#fff1e3;border-color:#f6c9a3}.formula .hl.ind{background:#d9792a;border-color:#d9792a}
+.inner2{margin-top:10px;background:linear-gradient(135deg,#fff8dc,#fdeef4);border-radius:14px;padding:10px 14px;border:2px dashed var(--gold)}
+.inner2 s{color:#b5a8c0}
+.gwords{background:#fff;border-radius:16px;padding:10px 14px;margin:0 0 14px;border:2px solid #eee4f6}
+.pill{display:inline-block;background:#fdf0f5;color:#a0204f;border:2px solid #f6c6d6;border-radius:20px;padding:3px 11px;margin:3px;font-family:Fredoka;font-size:15px}
+.conjgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cj{background:#f2f7ff;border-radius:14px;padding:8px 12px}.cj h4{margin:0 0 4px;font-family:Fredoka;color:#2f62ad;font-size:18px}.cj p{margin:0;font-size:15.5px;line-height:1.6}.cj b{color:#c8233a}
+.storybook{background:repeating-linear-gradient(0deg,#fffdf8 0 30px,#fbf3e6 30px 31px);border-radius:20px;padding:14px;border:3px solid #f6d2a8}
+.sb-head{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.sb-fox svg{width:110px;height:110px;animation:hop 2.6s infinite}
+.sb-title{font-family:"Mountains of Christmas",Fredoka;font-size:38px;color:#d9792a;margin:0;line-height:1.1}
+.btn{background:linear-gradient(90deg,var(--red),#e2557a);color:#fff;border:none;border-radius:24px;padding:10px 18px;font-family:Fredoka;font-size:16px;cursor:pointer;box-shadow:0 3px 10px #0002}
+.btn:hover{filter:brightness(1.08)}.btn.big{font-size:19px;padding:12px 24px}.btn.green{background:linear-gradient(90deg,#2e7d5b,#4fae80)}
+.page{display:flex;gap:16px;align-items:center;padding:14px 4px;border-bottom:2px dotted #f2d6b8}
+.page:nth-child(odd){flex-direction:row-reverse}
+.vig{flex:0 0 170px;display:grid;place-items:center}
+.vig img{width:170px;height:130px;object-fit:cover;border-radius:16px;border:4px solid #fff;box-shadow:0 4px 12px #0002;transform:rotate(-2deg)}
+.vig .svgbox svg{width:170px;height:auto;max-height:140px}
+.ptxt{flex:1}.ptxt .fr{margin:0;font-size:18px}
+.page.reading{background:#fff4c9;border-radius:14px}
+mark{background:#ffe6cc;color:#a14a0c;border-radius:6px;padding:0 3px;font-weight:700}
+.ittog{border:1px solid #e3d3c0;background:#fff;color:var(--muted);border-radius:12px;font-size:12px;padding:1px 8px;cursor:pointer;margin-top:4px}
+.it.hide{display:none}
+.fin{text-align:center;font-family:"Mountains of Christmas";font-size:32px;color:#d9792a;margin:12px 0 0}
+.exzone{margin-top:34px}
+.exhead{text-align:center;font-family:"Mountains of Christmas",Fredoka;font-size:46px;color:var(--red);margin:0 0 18px;text-shadow:0 2px 0 #fff}
+.exhead span{color:var(--gold)}
+.e1 h2{background:#3f7fcf}.e2 h2{background:#d9792a}.e3 h2{background:#2e7d5b}.e4 h2{background:#7a52c0}.e5 h2{background:#c8233a}.e6 h2{background:#1f8a9a}.e7 h2{background:#d6477c}.prod h2{background:#4a5a9a}
+.q{background:#fff;border-radius:16px;padding:10px 14px;margin:0 0 10px;box-shadow:0 2px 8px #0001}
+.qt{margin:0 0 6px;font-weight:600}
+.qn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f1e9f5;margin-right:8px;font-size:14px;font-family:Fredoka}
+.gap{display:inline-block;min-width:60px;border-bottom:3px solid var(--gold);text-align:center;color:var(--green)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid #e2d7ea;background:#fff;border-radius:20px;padding:6px 16px;font-family:Fredoka;font-size:16px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--pink)}
+.opt.good{background:#d9f4e3;border-color:#3aa86b;color:#155a33}
+.opt.bad{background:#ffe3e7;border-color:#e07a8a;color:#a0204f;opacity:.75}
+.why{display:block;margin-top:6px;font-size:14.5px;color:#8a4a10;background:#fff6e5;border-radius:10px;padding:5px 10px;border-left:4px solid #f0b35a}
+.why:empty{display:none}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mt{height:150px;perspective:800px;cursor:pointer;border:none;background:none;padding:0}
+.mt .mi{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.mt.up .mi,.mt.done .mi{transform:rotateY(180deg)}
+.mt .mf,.mt .mb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;box-shadow:0 3px 10px #0002}
+.mt .mf{background:linear-gradient(135deg,#4a7fd4,#8e6cc9);color:#fff;font-size:44px}
+.mt .mf::after{content:"";position:absolute;inset:6px;border:2px dashed #ffffff70;border-radius:12px}
+.mt .mb{transform:rotateY(180deg);background:#fff;border:3px solid #dfe9f7;font-family:Fredoka;font-size:16px;text-align:center;color:var(--ink)}
+.mt .mb svg{height:84px;width:auto}
+.mt .mb .itl{font-size:18px;color:var(--green)}
+.mt.done .mb{border-color:#3aa86b;background:#f0fbf4}
+.memmsg{min-height:22px;font-weight:600;color:var(--muted);margin-top:8px}
+.treewrap{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start}
+.tg{width:200px;height:auto;position:sticky;top:80px}
+.tg .bulbs circle{fill:#d5d9e0;stroke:#fff;stroke-width:2;transition:fill .5s,filter .5s}
+.tg .bulbs circle.lit{filter:drop-shadow(0 0 6px #ffd34d)}
+#tb0.lit{fill:#e0314f}#tb1.lit{fill:#ffd34d}#tb2.lit{fill:#4a7fd4}#tb3.lit{fill:#f28cb1}#tb4.lit{fill:#9b6be0}#tb5.lit{fill:#ff8a2a}
+#tstar{fill:#d5d9e0;transition:fill .6s}#tstar.lit{fill:#ffd34d;filter:drop-shadow(0 0 8px #ffd34d)}
+.tin{font:inherit;font-weight:700;border:none;border-bottom:3px solid #c8233a;background:#fff6f9;border-radius:6px 6px 0 0;padding:2px 8px;width:130px;color:var(--ink)}
+.tin.good{border-color:#3aa86b;background:#e6f6ec;color:#155a33}.tin.bad{border-color:#e07a8a;background:#ffe3e7}
+.tok{border:none;background:#c8233a;color:#fff;border-radius:50%;width:30px;height:30px;cursor:pointer;margin:0 4px}
+.hint{color:var(--muted);font-size:14px;font-style:italic}
+.msgfb{display:block;font-size:14px;color:#a0204f;font-weight:600}
+.sol{border:none;background:none;color:#2f62ad;text-decoration:underline;cursor:pointer;font-size:14px}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.acc button{border:1px solid #e3d6ea;background:#fffaf3;border-radius:8px;min-width:30px;height:30px;font-size:16px;cursor:pointer;font-family:Nunito;color:var(--ink)}
+.acc button:hover{background:#ffe0ea}
+.oline{min-height:46px;background:#f2fbfc;border:2px dashed #8fd0d8;border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.oline:empty::before{content:"Touche les mots dans l'ordre…";color:#9ab;font-style:italic;padding:4px}
+.otiles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tile{border:2px solid #bfe3e8;background:#fff;border-radius:12px;padding:6px 12px;font-family:Fredoka;font-size:16px;cursor:pointer;color:var(--ink)}
+.tile.used{visibility:hidden}.oline .tile{background:#1f8a9a;color:#fff;border-color:#1f8a9a}
+.ores{font-family:Fredoka;font-size:18px;color:#155a33}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{border:2px dashed #b9c6e8;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-family:Nunito;font-size:15px;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.step{background:#fff;border-radius:14px;padding:8px 12px;border-top:5px solid #8e9ad6;font-size:15px}.step b{display:block;font-family:Fredoka;color:#4a5a9a}
+.letter{background:linear-gradient(135deg,#fff,#f3f5ff);border-radius:18px;padding:10px;border:3px solid #cdd5f3;position:relative}
+.letter::after{content:"❄";position:absolute;right:14px;bottom:8px;font-size:26px;color:#cdd5f3}
+#prod{width:100%;border:none;background:repeating-linear-gradient(0deg,transparent 0 31px,#dfe3f6 31px 32px);font:18px/32px Nunito;resize:vertical;outline:none;padding:0 6px;color:var(--ink)}
+.wc{text-align:right;color:var(--muted);font-size:14px;margin:4px 0 0}
+.printbox,.revoir,.send{background:var(--cream);border-radius:22px;padding:16px 20px;margin:0 0 20px;box-shadow:0 8px 24px #5a4a7a22}
+.revoir h2,.send h2{font-family:Fredoka;margin:0 0 6px;color:var(--red)}
+#revlist a{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0;text-decoration:none;color:var(--ink);border-left:5px solid var(--pink)}
+#revlist .ar{font-size:20px;color:var(--pink)}.ok{color:var(--green);font-weight:600}
+.send label{display:block;margin:6px 0 12px;font-weight:600}
+.send input{font:inherit;border:2px solid #e2d7ea;border-radius:12px;padding:6px 10px}
+.st{font-weight:600;color:var(--muted)}.st.ok{color:var(--green)}
+.small{border:none;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:8px}
+.flash{animation:flash 1.6s}@keyframes flash{0%,60%{box-shadow:0 0 0 6px var(--gold)}}
+.fai-sign{text-align:center;margin:30px 0 6px}
+.fai-sign img{max-width:300px;width:70%;background:#fff;border-radius:16px;padding:8px 14px}
+.credits{text-align:center;color:var(--muted);font-size:12px}
+.star{position:fixed;z-index:50;pointer-events:none;font-size:18px;color:var(--gold);animation:pop 1.1s ease-out forwards;text-shadow:0 0 6px #fff}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1);opacity:0}}
+@media(max-width:700px){.ribbon h1{font-size:40px}.hero img{height:230px}.gduo,.conjgrid{grid-template-columns:1fr}.page,.page:nth-child(odd){flex-direction:column}.card{height:360px}.brand img{height:58px}
+ .xcard{flex-direction:column}.memgrid{grid-template-columns:repeat(3,1fr)}.mt{height:130px}.treewrap{grid-template-columns:1fr}.tg{position:static;width:150px;margin:0 auto;display:block}}
+@media print{
+ body{background:#fff;font-size:12pt}#snow,.garland,.noprint,.exzone,.printbox,.revoir,.send,.say,.ittog,.turn,.mini,.credits,#score{display:none!important}
+ .sec{box-shadow:none;border:1px solid #ddd;break-inside:auto}.sec h2,.gbox,.formula span,.art{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .card{height:auto;perspective:none;break-inside:avoid}.inner{transform:none!important;height:auto}.face{position:static;transform:none;backface-visibility:visible;box-shadow:none}.front{display:none}
+ .it.hide{display:block}.page,.gal,.xcard,.gbox{break-inside:avoid}.hero img{height:200px}.ribbon{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="garland" aria-hidden="true"></div>
+<div id="score" class="noprint" aria-live="polite">⭐ <span id="sc">0</span> / <span id="tot">0</span></div>
+
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+
+<div class="hero">
+  <img src="img/hero.jpg" alt="Les sommets enneigés au coucher du soleil">
+  <span class="hero-tag">🏔️ Leçon de Noël · Lezione di Natale</span>
+</div>
+<div class="ribbon">
+  <h1>Noël en famille à la montagne</h1>
+  <p class="sub">Des mots tout doux, un peu de grammaire… et une histoire pour Maya</p>
+  <p class="subit">Parole dolci, un po' di grammatica… e una storia per Maya</p>
+  <div class="mini" aria-hidden="true"><span class="f1"><svg viewBox="0 0 160 150"><circle cx="80" cy="78" r="66" fill="#fff0e0"/>
+<path d="M34 34l14 40 22-14z" fill="#e8742a"/><path d="M126 34l-14 40-22-14z" fill="#e8742a"/><path d="M40 44l8 22 12-8z" fill="#3a2418"/><path d="M120 44l-8 22-12-8z" fill="#3a2418"/>
+<path d="M30 74c4-20 26-30 50-30s46 10 50 30c-6 22-26 46-50 52-24-6-44-30-50-52z" fill="#f08436"/>
+<path d="M30 74c10 18 30 30 50 52 20-22 40-34 50-52-12 6-26 10-34 8-6 10-10 14-16 16-6-2-10-6-16-16-8 2-22-2-34-8z" fill="#fff"/>
+<path d="M62 80q4-4 8 0M90 80q4-4 8 0" stroke="#2a1a12" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="80" cy="106" rx="7" ry="5" fill="#2a1a12"/><circle cx="58" cy="94" r="5" fill="#f7a0b2" opacity=".7"/><circle cx="102" cy="94" r="5" fill="#f7a0b2" opacity=".7"/>
+<path d="M40 118c26 12 54 12 80 0l4 12c-30 14-58 14-88 0z" fill="#d7263d"/><path d="M100 124l4 22 12-2-4-22z" fill="#d7263d"/><path d="M48 122c22 10 42 10 66 0M102 132l11-2M104 140l10-2" stroke="#fff" stroke-width="3" fill="none"/></svg></span></div>
+</div>
+
+<main>
+<p class="intro">Rita, cette fois, on part à la montagne ❄️ Le feu crépite dans la cheminée, la neige tombe sur les sapins, et toute la famille est réunie. Écoute, retourne les cartes, joue… et raconte l'histoire à Maya !<span class="it">Rita, questa volta si va in montagna. Il fuoco scoppietta nel camino, la neve cade sugli abeti e tutta la famiglia è riunita. Ascolta, gira le carte, gioca… e racconta la storia a Maya!</span></p>
+
+<nav class="toc noprint">
+  <a href="#s1">🏔️ La montagne</a><a href="#s2">🧣 Les mots</a><a href="#s3">💭 Expressions</a><a href="#s4">✨ Grammaire</a><a href="#s5">🦊 L'histoire</a><a href="#exos">⭐ Exercices</a>
+</nav>
+
+<section class="sec c1" id="s1">
+  <h2><span class="n">1</span>Noël à la montagne <i>Natale in montagna</i></h2>
+  <div class="gallery"><figure class="gal"><img src="img/vallee.jpg" alt="La vallée sous la neige" loading="lazy"><figcaption><span class="place">❄ La vallée sous la neige</span><span class="fr">Dans la vallée, les sapins et les toits des chalets sont tout blancs. <button class="say" data-say="Dans la vallée, les sapins et les toits des chalets sont tout blancs." aria-label="Écouter">🔊</button></span><span class="it">Nella valle, gli abeti e i tetti degli chalet sono tutti bianchi.</span></figcaption></figure><figure class="gal"><img src="img/marche.jpg" alt="Le marché de Noël" loading="lazy"><figcaption><span class="place">❄ Le marché de Noël</span><span class="fr">Le soir, on se promène au marché de Noël avec un vin chaud. <button class="say" data-say="Le soir, on se promène au marché de Noël avec un vin chaud." aria-label="Écouter">🔊</button></span><span class="it">La sera si passeggia al mercatino di Natale con un vin brulé.</span></figcaption></figure><figure class="gal"><img src="img/chapelle.jpg" alt="La petite chapelle" loading="lazy"><figcaption><span class="place">❄ La petite chapelle</span><span class="fr">Au pied des sommets, une petite chapelle attend la messe de Noël. <button class="say" data-say="Au pied des sommets, une petite chapelle attend la messe de Noël." aria-label="Écouter">🔊</button></span><span class="it">Ai piedi delle vette, una piccola cappella aspetta la messa di Natale.</span></figcaption></figure><figure class="gal"><img src="img/sapin.jpg" alt="Le sapin du salon" loading="lazy"><figcaption><span class="place">❄ Le sapin du salon</span><span class="fr">Dans le salon, le sapin brille et les cadeaux attendent les enfants. <button class="say" data-say="Dans le salon, le sapin brille et les cadeaux attendent les enfants." aria-label="Écouter">🔊</button></span><span class="it">Nel salotto l&#x27;albero brilla e i regali aspettano i bambini.</span></figcaption></figure></div>
+</section>
+
+<section class="sec c2" id="s2">
+  <h2><span class="n">2</span>Les mots de la leçon <i>Le parole della lezione</i></h2>
+  <p class="howto">👆 Touche une carte pour la retourner. 🔊 pour écouter.<span class="it">Tocca una carta per girarla. 🔊 per ascoltare.</span></p>
+  <div class="cards"><div class="card" id="c-injection" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 160 140"><circle cx="80" cy="70" r="62" fill="#eaf4ff"/>
+<g transform="rotate(-40 80 70)"><rect x="34" y="58" width="74" height="24" rx="6" fill="#fff" stroke="#7aa6d8" stroke-width="3"/>
+<rect x="38" y="62" width="40" height="16" rx="3" fill="#9fd3f5"/><path d="M50 58v8M62 58v8M74 58v8M86 58v8M98 58v8" stroke="#7aa6d8" stroke-width="2"/>
+<rect x="108" y="64" width="10" height="12" rx="2" fill="#7aa6d8"/><rect x="118" y="67" width="22" height="6" rx="3" fill="#c9d6e6"/><rect x="140" y="62" width="6" height="16" rx="3" fill="#7aa6d8"/>
+<path d="M34 70H8" stroke="#9aa9bb" stroke-width="2.5" stroke-linecap="round"/></g>
+<path d="M30 108c0-6 6-12 6-12s6 6 6 12a6 6 0 0 1-12 0z" fill="#5bb4ef"/>
+<g transform="translate(104 98) rotate(20)"><rect x="-22" y="-8" width="44" height="16" rx="8" fill="#f7c9a6"/><rect x="-8" y="-6" width="16" height="12" rx="2" fill="#f2b38a"/><g fill="#e59b72"><circle cx="-16" cy="-2" r="1.2"/><circle cx="-16" cy="3" r="1.2"/><circle cx="16" cy="-2" r="1.2"/><circle cx="16" cy="3" r="1.2"/></g></g></svg></div><div class="w"><span class="art f">une</span> injection <span class="sub">faire une injection</span></div><button class="say" data-say="une injection" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art f">une</span> injection <span class="sub">faire une injection</span></div><div class="gram">nom féminin</div><div class="itw">🇮🇹 un&#x27;iniezione · fare un&#x27;iniezione</div><p class="cex">Avant les vacances, l&#x27;infirmière m&#x27;a fait une injection contre la grippe. <button class="say" data-say="Avant les vacances, l&#x27;infirmière m&#x27;a fait une injection contre la grippe." aria-label="Écouter">🔊</button></p><p class="exit">Prima delle vacanze, l&#x27;infermiera mi ha fatto un&#x27;iniezione contro l&#x27;influenza.</p><div class="note">Dans la vie de tous les jours, on dit aussi <b>une piqûre</b> : faire une piqûre.</div></div>
+</div></div><div class="card" id="c-epais" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 160 140"><rect width="160" height="140" rx="16" fill="#dcecfb"/>
+<g fill="#fff"><circle cx="20" cy="20" r="2"/><circle cx="60" cy="12" r="2.5"/><circle cx="140" cy="24" r="2"/><circle cx="110" cy="10" r="1.8"/><circle cx="34" cy="44" r="1.6"/></g>
+<rect x="38" y="70" width="84" height="56" fill="#b97a4a"/><path d="M38 84h84M38 98h84M38 112h84" stroke="#9b6036" stroke-width="2"/>
+<rect x="70" y="96" width="20" height="30" rx="3" fill="#7a4a2a"/><rect x="46" y="84" width="16" height="14" fill="#ffe08a" stroke="#7a4a2a" stroke-width="2"/><rect x="98" y="84" width="16" height="14" fill="#ffe08a" stroke="#7a4a2a" stroke-width="2"/>
+<path d="M26 74 80 34l54 40z" fill="#8a4f2c"/>
+<path d="M18 78c0-14 28-48 62-48s62 34 62 48c0 6-6 8-14 8-10 0-12-6-20-6s-10 8-28 8-20-8-28-8-12 6-22 6c-8 0-12-2-12-8z" fill="#fff" stroke="#c9ddf0" stroke-width="2"/>
+<path d="M50 84v8M66 86v10M110 84v9" stroke="#e6f3ff" stroke-width="5" stroke-linecap="round"/>
+<rect x="0" y="124" width="160" height="16" fill="#fff"/><path d="M120 30v-6" stroke="#bbb" stroke-width="8"/></svg></div><div class="w">épais / épaisse</div><button class="say" data-say="épais, épaisse" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw">épais / épaisse</div><div class="gram">adjectif</div><div class="itw">🇮🇹 spesso / spessa · fitto / fitta</div><p class="cex">Ce matin, la neige est épaisse : on enfonce jusqu&#x27;aux genoux ! <button class="say" data-say="Ce matin, la neige est épaisse : on enfonce jusqu&#x27;aux genoux !" aria-label="Écouter">🔊</button></p><p class="exit">Stamattina la neve è alta: si sprofonda fino alle ginocchia!</p><div class="note">Au féminin, on double le <b>s</b> : épai<b>ss</b>e. Un pull épais, un brouillard épais (nebbia fitta).</div></div>
+</div></div><div class="card" id="c-couette1" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 160 140"><rect width="160" height="140" rx="16" fill="#efe6fb"/>
+<rect x="104" y="14" width="44" height="40" rx="4" fill="#24365e" stroke="#c9a77c" stroke-width="4"/><path d="M126 14v40M104 34h44" stroke="#c9a77c" stroke-width="3"/>
+<g fill="#fff"><circle cx="112" cy="22" r="1.6"/><circle cx="138" cy="26" r="1.4"/><circle cx="118" cy="44" r="1.8"/><circle cx="142" cy="46" r="1.4"/></g>
+<rect x="14" y="52" width="10" height="70" rx="4" fill="#a8744a"/><rect x="138" y="80" width="10" height="42" rx="4" fill="#a8744a"/>
+<rect x="18" y="96" width="126" height="16" rx="4" fill="#c9915f"/>
+<ellipse cx="44" cy="74" rx="22" ry="12" fill="#fff" stroke="#e3d6f3" stroke-width="2"/>
+<path d="M30 84c10-10 30-6 46-8 26-4 40 2 62 0 6 8 6 22 0 28-36 4-80 4-110 0-6-6-6-14 2-20z" fill="#f4a6c0"/>
+<path d="M40 82c-4 8-4 16 0 24M64 78c-4 10-4 20 0 28M90 78c-4 10-4 20 0 28M116 80c-4 10-4 18 0 26" stroke="#e98aa9" stroke-width="2.5" fill="none"/>
+<g fill="#fff8"><circle cx="52" cy="92" r="2.4"/><circle cx="78" cy="96" r="2.4"/><circle cx="104" cy="92" r="2.4"/><circle cx="128" cy="96" r="2.4"/></g>
+<circle cx="46" cy="72" r="9" fill="#fcdcc1"/><path d="M37 70c2-8 16-8 18 0-6-3-12-3-18 0z" fill="#7a4a2e"/><path d="M42 74q2 2 4 0M48 74q2 2 4 0" stroke="#5a3a2a" stroke-width="1.4" fill="none"/></svg></div><div class="w"><span class="art f">la</span> couette <span class="sub">(du lit)</span></div><button class="say" data-say="la couette" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art f">la</span> couette <span class="sub">(du lit)</span></div><div class="gram">nom féminin</div><div class="itw">🇮🇹 il piumone</div><p class="cex">Le soir, au chalet, on se glisse sous une couette bien chaude. <button class="say" data-say="Le soir, au chalet, on se glisse sous une couette bien chaude." aria-label="Écouter">🔊</button></p><p class="exit">La sera, nello chalet, ci si infila sotto un piumone bello caldo.</p><div class="note">La housse de couette = il copripiumino.</div></div>
+</div></div><div class="card" id="c-couette2" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 160 160"><circle cx="80" cy="84" r="70" fill="#fde8ef"/>
+<path d="M30 70c-14 6-18 30-6 42 4-12 10-22 18-28z" fill="#8a5432"/><path d="M130 70c14 6 18 30 6 42-4-12-10-22-18-28z" fill="#8a5432"/>
+<circle cx="34" cy="70" r="7" fill="#e0314f"/><circle cx="126" cy="70" r="7" fill="#e0314f"/><path d="M28 64l-6-6M28 76l-8 4M132 64l6-6M132 76l8 4" stroke="#e0314f" stroke-width="5" stroke-linecap="round"/>
+<path d="M44 128c6-14 20-20 36-20s30 6 36 20v12H44z" fill="#5b8def"/>
+<circle cx="80" cy="76" r="36" fill="#fde0c8"/>
+<path d="M44 74c0-26 16-40 36-40s36 14 36 40c-6-14-18-22-36-22s-30 8-36 22z" fill="#8a5432"/><path d="M66 40c8 8 20 12 34 12" stroke="#a96a42" stroke-width="3" fill="none"/>
+<ellipse cx="67" cy="78" rx="4.5" ry="5.5" fill="#3b2a2a"/><ellipse cx="93" cy="78" rx="4.5" ry="5.5" fill="#3b2a2a"/><circle cx="68.5" cy="76" r="1.6" fill="#fff"/><circle cx="94.5" cy="76" r="1.6" fill="#fff"/>
+<circle cx="58" cy="90" r="7" fill="#f7a0b2" opacity=".8"/><circle cx="102" cy="90" r="7" fill="#f7a0b2" opacity=".8"/>
+<path d="M72 94q8 8 16 0" stroke="#b04a55" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M52 112c18 8 38 8 56 0l4 10c-20 10-44 10-64 0z" fill="#e0314f"/><path d="M96 116l6 26h10l-6-28z" fill="#e0314f"/><path d="M98 126h10M100 134h10" stroke="#fff" stroke-width="3"/></svg></div><div class="w"><span class="art f">la</span> couette <span class="sub">(dans les cheveux)</span></div><button class="say" data-say="la couette" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art f">la</span> couette <span class="sub">(dans les cheveux)</span></div><div class="gram">nom féminin</div><div class="itw">🇮🇹 il codino · faire une couette</div><p class="cex">Maya a deux couettes avec des rubans rouges. <button class="say" data-say="Maya a deux couettes avec des rubans rouges." aria-label="Écouter">🔊</button></p><p class="exit">Maya ha due codini con dei nastri rossi.</p><div class="note">Même mot, deux sens ! Une seule couette derrière la tête, c'est aussi une <b>queue de cheval</b> (coda di cavallo).</div></div>
+</div></div><div class="card" id="c-pretre" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 160 150"><circle cx="80" cy="78" r="66" fill="#fff4d8"/>
+<path d="M40 146c2-40 16-70 40-70s38 30 40 70z" fill="#2f2f45"/><path d="M80 82v64" stroke="#44445e" stroke-width="2"/>
+<g fill="#44445e"><circle cx="80" cy="98" r="2"/><circle cx="80" cy="110" r="2"/><circle cx="80" cy="122" r="2"/><circle cx="80" cy="134" r="2"/></g>
+<rect x="70" y="74" width="20" height="8" rx="2" fill="#fff"/>
+<circle cx="80" cy="54" r="24" fill="#f5d2b4"/><path d="M56 50c0-18 12-26 24-26s24 8 24 26c-4-10-12-14-24-14s-20 4-24 14z" fill="#9a9aa6"/>
+<path d="M70 54q3 3 6 0M84 54q3 3 6 0" stroke="#4a3a3a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M72 64q8 6 16 0" stroke="#a5525a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="66" cy="62" r="4" fill="#f3a7a7" opacity=".6"/><circle cx="94" cy="62" r="4" fill="#f3a7a7" opacity=".6"/>
+<rect x="104" y="92" width="10" height="26" rx="2" fill="#fff8e6" stroke="#e8d6a8"/><path d="M109 92c-5-6 0-12 0-14 2 4 6 8 0 14z" fill="#ffb627"/><circle cx="109" cy="84" r="12" fill="#ffd96a" opacity=".35"/>
+<path d="M98 106c4 6 10 8 14 8" stroke="#2f2f45" stroke-width="8" stroke-linecap="round"/>
+<g transform="translate(34 24)"><rect x="-2" y="-12" width="4" height="24" fill="#c99a3b"/><rect x="-8" y="-6" width="16" height="4" fill="#c99a3b"/></g></svg></div><div class="w"><span class="art m">le</span> prêtre</div><button class="say" data-say="le prêtre" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art m">le</span> prêtre</div><div class="gram">nom masculin</div><div class="itw">🇮🇹 il prete, il sacerdote</div><p class="cex">À la messe de minuit, le prêtre souhaite un joyeux Noël à tout le village. <button class="say" data-say="À la messe de minuit, le prêtre souhaite un joyeux Noël à tout le village." aria-label="Écouter">🔊</button></p><p class="exit">Alla messa di mezzanotte, il prete augura buon Natale a tutto il paese.</p><div class="note">Le prêtre d'une paroisse, c'est aussi <b>le curé</b> (il parroco). N'oublie pas l'accent : pr<b>ê</b>tre.</div></div>
+</div></div><div class="card" id="c-atmo" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 160 140"><rect width="160" height="140" rx="16" fill="#3a2b4f"/>
+<rect x="30" y="34" width="100" height="92" rx="4" fill="#b9886a"/><rect x="22" y="28" width="116" height="12" rx="3" fill="#8a5a3c"/>
+<rect x="46" y="58" width="68" height="68" rx="34" fill="#2a1a14"/><rect x="46" y="92" width="68" height="34" fill="#2a1a14"/>
+<path d="M60 120c-4-16 8-22 6-34 10 8 6 16 12 20 2-10 8-14 8-24 10 12 16 24 10 38z" fill="#ff8a2a"/><path d="M70 120c-2-10 6-12 6-20 6 6 4 10 8 12 2-6 4-8 4-14 6 8 8 14 4 22z" fill="#ffd34d"/>
+<rect x="56" y="118" width="48" height="6" rx="3" fill="#6b3d22"/>
+<path d="M22 28c10 10 20 10 30 0 10 10 20 10 30 0 10 10 20 10 30 0 10 10 16 10 26 2" stroke="#2e8b57" stroke-width="7" fill="none"/>
+<g><circle cx="37" cy="34" r="3.5" fill="#ffd34d"/><circle cx="67" cy="34" r="3.5" fill="#ff6b8a"/><circle cx="97" cy="34" r="3.5" fill="#7fd1ff"/><circle cx="125" cy="34" r="3.5" fill="#ffd34d"/></g>
+<g transform="translate(118 18)"><rect x="-6" y="-2" width="12" height="16" rx="2" fill="#fff"/><path d="M6 2a5 5 0 0 1 0 8" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M-2-6q2-4 0-8M3-6q2-4 0-8" stroke="#fff8" stroke-width="1.5" fill="none"/></g>
+<circle cx="80" cy="100" r="44" fill="#ffb347" opacity=".12"/></svg></div><div class="w"><span class="art f">l'</span> atmosphère</div><button class="say" data-say="l&#x27;atmosphère" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art f">l'</span> atmosphère</div><div class="gram">nom féminin</div><div class="itw">🇮🇹 l&#x27;atmosfera</div><p class="cex">Avec le feu de cheminée, il y a une atmosphère très chaleureuse. <button class="say" data-say="Avec le feu de cheminée, il y a une atmosphère très chaleureuse." aria-label="Écouter">🔊</button></p><p class="exit">Con il fuoco del camino c&#x27;è un&#x27;atmosfera molto calorosa.</p><div class="note">Féminin, comme en italien : <b>une</b> atmosphère magique. Synonyme : <b>une ambiance</b>.</div></div>
+</div></div><div class="card" id="c-gaspiller" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 160 140"><rect width="160" height="140" rx="16" fill="#e5f6f1"/>
+<path d="M30 30h56a10 10 0 0 1 10 10v14H82V44H30z" fill="#9aa8b8"/><rect x="40" y="18" width="12" height="14" rx="3" fill="#7d8a9a"/><rect x="30" y="14" width="32" height="8" rx="4" fill="#c0392b"/>
+<rect x="82" y="54" width="14" height="8" rx="2" fill="#7d8a9a"/>
+<g fill="#4fb3e8"><path d="M89 70c-4 6-4 10 0 10s4-4 0-10z"/><path d="M89 88c-4 6-4 10 0 10s4-4 0-10z"/><path d="M89 106c-4 6-4 10 0 10s4-4 0-10z"/></g>
+<path d="M56 124h66l-6 8H62z" fill="#cfd8e3"/><ellipse cx="89" cy="122" rx="30" ry="5" fill="#9fd8f5"/>
+<g stroke="#e74c3c" stroke-width="6" stroke-linecap="round"><path d="M114 22l28 28M142 22l-28 28"/></g></svg></div><div class="w">gaspiller</div><button class="say" data-say="gaspiller" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw">gaspiller</div><div class="gram">verbe</div><div class="itw">🇮🇹 sprecare</div><p class="cex">Avec les restes du réveillon, on fait une soupe : on ne gaspille rien ! <button class="say" data-say="Avec les restes du réveillon, on fait une soupe : on ne gaspille rien !" aria-label="Écouter">🔊</button></p><p class="exit">Con gli avanzi del cenone facciamo una zuppa: non sprechiamo niente!</p><div class="note">Le nom : <b>le gaspillage</b> (lo spreco). Le gaspillage alimentaire.</div></div>
+</div></div><div class="card" id="c-depenser" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 160 140"><rect width="160" height="140" rx="16" fill="#fff3dc"/>
+<rect x="22" y="56" width="96" height="62" rx="12" fill="#a0522d"/><rect x="22" y="56" width="96" height="20" rx="10" fill="#8b4513"/><rect x="92" y="78" width="30" height="20" rx="8" fill="#7a3b10"/><circle cx="104" cy="88" r="4" fill="#ffd34d"/>
+<rect x="34" y="40" width="64" height="26" rx="3" fill="#7fc97f" transform="rotate(-12 66 53)"/><circle cx="66" cy="50" r="7" fill="#5ea95e" transform="rotate(-12 66 53)"/>
+<g><circle cx="120" cy="34" r="11" fill="#ffc83d" stroke="#e0a020" stroke-width="3"/><text x="120" y="39" font-size="13" text-anchor="middle" fill="#b07800" font-family="Arial" font-weight="700">€</text></g>
+<g><circle cx="140" cy="62" r="9" fill="#ffc83d" stroke="#e0a020" stroke-width="3"/><text x="140" y="66" font-size="11" text-anchor="middle" fill="#b07800" font-family="Arial" font-weight="700">€</text></g>
+<g><circle cx="132" cy="104" r="10" fill="#ffc83d" stroke="#e0a020" stroke-width="3"/><text x="132" y="108" font-size="12" text-anchor="middle" fill="#b07800" font-family="Arial" font-weight="700">€</text></g>
+<path d="M108 44q6-4 4-10M126 76q6 4 4 12" stroke="#e0a020" stroke-width="2" fill="none" stroke-dasharray="3 3"/></svg></div><div class="w">dépenser</div><button class="say" data-say="dépenser" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw">dépenser</div><div class="gram">verbe</div><div class="itw">🇮🇹 spendere (soldi)</div><p class="cex">Cette année, on ne veut pas dépenser trop d&#x27;argent pour les cadeaux. <button class="say" data-say="Cette année, on ne veut pas dépenser trop d&#x27;argent pour les cadeaux." aria-label="Écouter">🔊</button></p><p class="exit">Quest&#x27;anno non vogliamo spendere troppi soldi per i regali.</p><div class="note">On <b>dépense</b> de l'argent, mais on <b>passe</b> du temps : nous avons passé Noël en famille.</div></div>
+</div></div><div class="card" id="c-roux" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 160 150"><circle cx="80" cy="78" r="66" fill="#fff0e0"/>
+<path d="M34 34l14 40 22-14z" fill="#e8742a"/><path d="M126 34l-14 40-22-14z" fill="#e8742a"/><path d="M40 44l8 22 12-8z" fill="#3a2418"/><path d="M120 44l-8 22-12-8z" fill="#3a2418"/>
+<path d="M30 74c4-20 26-30 50-30s46 10 50 30c-6 22-26 46-50 52-24-6-44-30-50-52z" fill="#f08436"/>
+<path d="M30 74c10 18 30 30 50 52 20-22 40-34 50-52-12 6-26 10-34 8-6 10-10 14-16 16-6-2-10-6-16-16-8 2-22-2-34-8z" fill="#fff"/>
+<ellipse cx="62" cy="80" rx="5" ry="6" fill="#2a1a12"/><ellipse cx="98" cy="80" rx="5" ry="6" fill="#2a1a12"/><circle cx="63.5" cy="78" r="1.8" fill="#fff"/><circle cx="99.5" cy="78" r="1.8" fill="#fff"/>
+<ellipse cx="80" cy="112" rx="8" ry="6" fill="#2a1a12"/><path d="M74 120q6 5 12 0" stroke="#2a1a12" stroke-width="2" fill="none"/></svg></div><div class="w">roux / rousse</div><button class="say" data-say="roux, rousse" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw">roux / rousse</div><div class="gram">adjectif</div><div class="itw">🇮🇹 rosso / rossa (di capelli), fulvo</div><p class="cex">Le petit cousin de Maya est roux, avec plein de taches de rousseur. <button class="say" data-say="Le petit cousin de Maya est roux, avec plein de taches de rousseur." aria-label="Écouter">🔊</button></p><p class="exit">Il cuginetto di Maya ha i capelli rossi, con tante lentiggini.</p><div class="note">Pour les cheveux et le pelage, on dit <b>roux</b>, jamais rouge : un renard roux, une fille rousse.</div></div>
+</div></div><div class="card" id="c-regler" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 160 140"><rect width="160" height="140" rx="16" fill="#e8f0ff"/>
+<rect x="46" y="20" width="62" height="108" rx="12" fill="#2c3e50"/><rect x="54" y="30" width="46" height="30" rx="4" fill="#9fe2bf"/><text x="77" y="50" font-size="13" text-anchor="middle" fill="#1e5a3c" font-family="Arial" font-weight="700">25,00 €</text>
+<g fill="#5d7185"><rect x="56" y="68" width="12" height="9" rx="2"/><rect x="71" y="68" width="12" height="9" rx="2"/><rect x="86" y="68" width="12" height="9" rx="2"/><rect x="56" y="81" width="12" height="9" rx="2"/><rect x="71" y="81" width="12" height="9" rx="2"/><rect x="86" y="81" width="12" height="9" rx="2"/><rect x="56" y="94" width="12" height="9" rx="2"/><rect x="71" y="94" width="12" height="9" rx="2"/></g><rect x="86" y="94" width="12" height="9" rx="2" fill="#2ecc71"/>
+<g transform="rotate(-18 112 96)"><rect x="88" y="80" width="56" height="36" rx="5" fill="#ff7aa2"/><rect x="88" y="88" width="56" height="7" fill="#3b2a40"/><rect x="94" y="100" width="12" height="9" rx="2" fill="#ffd34d"/></g>
+<path d="M120 30a10 10 0 0 1 0 14M128 24a18 18 0 0 1 0 26" stroke="#5b8def" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="w">régler <span class="sub">par carte, en espèces</span></div><button class="say" data-say="régler" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw">régler <span class="sub">par carte, en espèces</span></div><div class="gram">verbe</div><div class="itw">🇮🇹 pagare, saldare</div><p class="cex">Je peux régler par carte ou en espèces ? <button class="say" data-say="Je peux régler par carte ou en espèces ?" aria-label="Écouter">🔊</button></p><p class="exit">Posso pagare con la carta o in contanti?</p><div class="note">Régler = payer, un peu plus soutenu. On règle <b>par carte</b>, <b>par chèque</b>, <b>en espèces</b> (in contanti).</div></div>
+</div></div><div class="card" id="c-gants" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 160 140"><rect width="160" height="140" rx="16" fill="#e3f2ff"/>
+<g transform="translate(24 18) rotate(-10 30 50)"><path d="M10 50V18a6 6 0 0 1 12 0v24-30a6 6 0 0 1 12 0v30-26a6 6 0 0 1 12 0v28-18a6 6 0 0 1 12 0v40c0 18-10 28-26 28S10 84 4 70l-6-14a6 6 0 0 1 10-6z" fill="#d7263d"/>
+<rect x="6" y="88" width="46" height="16" rx="4" fill="#fff"/><path d="M12 92v8M20 92v8M28 92v8M36 92v8M44 92v8" stroke="#e8c8ce" stroke-width="2"/><path d="M14 62h36M14 72h36" stroke="#f26b80" stroke-width="3" stroke-dasharray="4 4"/></g>
+<g transform="translate(78 22) rotate(12 30 50)"><path d="M48 50V18a6 6 0 0 0-12 0v24-30a6 6 0 0 0-12 0v30-26a6 6 0 0 0-12 0v28-18a6 6 0 0 0-12 0v40c0 18 10 28 26 28s28-10 34-24l6-14a6 6 0 0 0-10-6z" fill="#d7263d"/>
+<rect x="4" y="88" width="46" height="16" rx="4" fill="#fff"/><path d="M10 92v8M18 92v8M26 92v8M34 92v8M42 92v8" stroke="#e8c8ce" stroke-width="2"/><path d="M8 62h36M8 72h36" stroke="#f26b80" stroke-width="3" stroke-dasharray="4 4"/></g>
+<g fill="#fff"><path d="M24 20l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/><path d="M140 110l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/></g></svg></div><div class="w"><span class="art p">les</span> gants</div><button class="say" data-say="les gants" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art p">les</span> gants</div><div class="gram">nom masculin pluriel</div><div class="itw">🇮🇹 i guanti</div><p class="cex">N&#x27;oublie pas tes gants : il fait moins dix dehors ! <button class="say" data-say="N&#x27;oublie pas tes gants : il fait moins dix dehors !" aria-label="Écouter">🔊</button></p><p class="exit">Non dimenticare i guanti: fuori ci sono meno dieci gradi!</p><div class="note">Un gant, des gants. Les <b>moufles</b> = le muffole (senza dita separate).</div></div>
+</div></div><div class="card" id="c-echarpe" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner">
+<div class="face front"><div class="svgbox cimg"><svg viewBox="0 0 160 140"><rect width="160" height="140" rx="16" fill="#fff0f4"/>
+<path d="M36 30c30 18 58 18 88 0l6 18c-34 22-66 22-100 0z" fill="#d7263d"/>
+<path d="M98 44l-10 60 22 4 6-62z" fill="#d7263d"/><path d="M56 46l-4 46 20 2 6-44z" fill="#c21f36"/>
+<g stroke="#fff" stroke-width="5" fill="none"><path d="M40 36c28 16 52 16 80 0"/><path d="M92 70l20 3M90 86l20 3"/><path d="M54 62l20 2M53 78l20 2"/></g>
+<g stroke="#d7263d" stroke-width="3" stroke-linecap="round"><path d="M90 106v12M96 107v12M102 108v12M108 109v12"/><path d="M52 94v12M58 95v12M64 95v12M70 96v12"/></g>
+<g fill="#ffd34d"><circle cx="128" cy="22" r="3"/><circle cx="22" cy="104" r="2.5"/></g></svg></div><div class="w"><span class="art f">l'</span> écharpe</div><button class="say" data-say="l&#x27;écharpe" aria-label="Écouter">🔊</button><span class="turn">↻</span></div>
+<div class="face back"><div class="bw"><span class="art f">l'</span> écharpe</div><div class="gram">nom féminin</div><div class="itw">🇮🇹 la sciarpa</div><p class="cex">Mamie a tricoté une écharpe rouge pour Maya. <button class="say" data-say="Mamie a tricoté une écharpe rouge pour Maya." aria-label="Écouter">🔊</button></p><p class="exit">La nonna ha fatto a maglia una sciarpa rossa per Maya.</p><div class="note">Féminin : <b>une</b> écharpe. Tricoter = lavorare a maglia.</div></div>
+</div></div></div>
+</section>
+
+<section class="sec c3" id="s3">
+  <h2><span class="n">3</span>Deux jolies expressions <i>Due belle espressioni</i></h2>
+  <div class="xgrid"><div class="xcard" id="r-oublier"><div class="xpic"><svg viewBox="0 0 160 150"><circle cx="80" cy="70" r="54" fill="#dff0ff" stroke="#b6d6f2" stroke-width="4"/>
+<clipPath id="gc"><circle cx="80" cy="70" r="51"/></clipPath><g clip-path="url(#gc)">
+<rect x="20" y="20" width="120" height="100" fill="#cfe6ff"/><path d="M26 104l26-36 18 22 16-30 30 44z" fill="#fff"/><path d="M52 68l8 10-4 0zM86 60l10 14-6 0z" fill="#9bb8d6"/>
+<rect x="66" y="88" width="28" height="22" fill="#b97a4a"/><path d="M62 90l18-14 18 14z" fill="#fff"/><rect x="76" y="98" width="8" height="12" fill="#7a4a2a"/><rect x="69" y="93" width="6" height="6" fill="#ffe08a"/>
+<rect x="20" y="108" width="120" height="20" fill="#fff"/></g>
+<g fill="#fff"><circle cx="54" cy="44" r="2.2"/><circle cx="96" cy="38" r="2"/><circle cx="110" cy="60" r="2.4"/><circle cx="46" cy="66" r="1.8"/><circle cx="72" cy="50" r="1.6"/></g>
+<path d="M44 40a40 40 0 0 1 22-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+<path d="M34 118h92l10 24H24z" fill="#c0392b"/><rect x="24" y="138" width="112" height="8" rx="3" fill="#962d22"/><path d="M50 128h60" stroke="#ffd34d" stroke-width="3"/>
+<path d="M80 124c-6-6-12-2-8 3l8 6 8-6c4-5-2-9-8-3z" fill="#ffd34d"/></svg></div><div class="xbody"><h3>Je n&#x27;oublierai jamais… <button class="say" data-say="Je n&#x27;oublierai jamais…" aria-label="Écouter">🔊</button></h3><p class="xit">🇮🇹 Non dimenticherò mai…</p><ul class="exl"><li><span class="fr">Je n&#x27;oublierai jamais ce Noël à la montagne.</span> <button class="say" data-say="Je n&#x27;oublierai jamais ce Noël à la montagne." aria-label="Écouter">🔊</button><span class="it">Non dimenticherò mai questo Natale in montagna.</span></li><li><span class="fr">Je n&#x27;oublierai jamais le jour où Maya est née.</span> <button class="say" data-say="Je n&#x27;oublierai jamais le jour où Maya est née." aria-label="Écouter">🔊</button><span class="it">Non dimenticherò mai il giorno in cui è nata Maya.</span></li></ul><div class="note">Futur de <b>oublier</b> : on garde le <b>e</b> de l'infinitif : j'oubli<b>e</b>rai, tu oublieras, nous oublierons. La négation entoure le verbe : je <b>n'</b>oublierai <b>jamais</b>.</div></div></div><div class="xcard" id="r-vieux"><div class="xpic"><svg viewBox="0 0 160 140"><rect width="160" height="140" rx="16" fill="#f6efe2"/>
+<path d="M20 126h120" stroke="#b08a63" stroke-width="4"/><path d="M30 120q50 18 100 0" stroke="#8a5a3c" stroke-width="6" fill="none"/>
+<rect x="44" y="56" width="72" height="44" rx="8" fill="#a8744a"/><rect x="40" y="96" width="80" height="12" rx="4" fill="#8a5a3c"/><path d="M48 108l-6 16M112 108l6 16" stroke="#8a5a3c" stroke-width="6" stroke-linecap="round"/>
+<circle cx="66" cy="62" r="14" fill="#f5d2b4"/><path d="M52 60c0-12 8-18 14-18s14 6 14 18c-4-6-8-8-14-8s-10 2-14 8z" fill="#e9e9ef"/><path d="M60 64q2 2 4 0M68 64q2 2 4 0" stroke="#4a3a3a" stroke-width="1.6" fill="none"/>
+<path d="M52 78c4-4 22-4 28 0v20H52z" fill="#7aa6d8"/>
+<circle cx="96" cy="60" r="14" fill="#f5d2b4"/><path d="M82 60c0-14 8-20 14-20s14 6 14 20c-2-8-6-10-14-10s-12 2-14 10z" fill="#fff"/><circle cx="96" cy="42" r="6" fill="#fff"/><path d="M90 62q2 2 4 0M98 62q2 2 4 0" stroke="#4a3a3a" stroke-width="1.6" fill="none"/>
+<path d="M82 76c4-4 22-4 28 0v22H82z" fill="#e77f9a"/>
+<path d="M78 88c4 4 4 4 4 4" stroke="#f5d2b4" stroke-width="6" stroke-linecap="round"/>
+<path d="M72 98q8-10 16 0" fill="#f4a6c0"/><path d="M76 100l-6 -10M84 100l6-10" stroke="#ccc" stroke-width="2"/>
+<g fill="#e74c3c"><path d="M128 30c-3-3-7 0-4 3l4 4 4-4c3-3-1-6-4-3z"/></g></svg></div><div class="xbody"><h3>les vieux jours <button class="say" data-say="les vieux jours" aria-label="Écouter">🔊</button></h3><p class="xit">🇮🇹 la vecchiaia, gli anni della vecchiaia</p><ul class="exl"><li><span class="fr">Mes grands-parents ont acheté un petit chalet pour leurs vieux jours.</span> <button class="say" data-say="Mes grands-parents ont acheté un petit chalet pour leurs vieux jours." aria-label="Écouter">🔊</button><span class="it">I miei nonni hanno comprato un piccolo chalet per la loro vecchiaia.</span></li><li><span class="fr">Il met de l&#x27;argent de côté pour ses vieux jours.</span> <button class="say" data-say="Il met de l&#x27;argent de côté pour ses vieux jours." aria-label="Écouter">🔊</button><span class="it">Mette da parte dei soldi per la vecchiaia.</span></li></ul><div class="note">Toujours avec un possessif : <b>pour mes vieux jours</b>, pour ses vieux jours, pour leurs vieux jours. C'est une expression douce et affectueuse.</div></div></div></div>
+</section>
+
+<section class="sec c4" id="s4">
+  <h2><span class="n">4</span>Être content(e) que… + subjonctif <i>Esprimere i sentimenti</i></h2>
+  
+<div class="gintro">
+ <p class="quote">✉️ Dans ton message à Claudia, tu as écrit : <i>« Je suis très contente que <b>ce soit</b> la mi-décembre et que nous <b>ayons</b> encore beaucoup de jours avant Noël. »</i></p>
+ <p>Après un <b>sentiment</b> (la joie, la tristesse, la peur, le regret…) + <b>que</b>, le verbe est au <b>subjonctif</b>.<span class="it">Dopo un sentimento + que, il verbo va al congiuntivo.</span></p>
+</div>
+<div class="gduo">
+ <div class="gbox gb1" id="r-subj"><h3><span class="gn">1</span>Deux personnes différentes</h3>
+  <div class="formula"><span>sentiment</span> + <span>que</span> + <span class="hl">subjonctif</span></div>
+  <ul class="exl">
+   <li><span class="fr">Je suis contente que tu <b>sois</b> là pour Noël.</span> <button class="say" data-say="Je suis contente que tu sois là pour Noël." aria-label="Écouter">🔊</button><span class="it">Sono contenta che tu sia qui per Natale.</span></li>
+   <li><span class="fr">Maya est ravie qu&#x27;il y <b>ait</b> de la neige.</span> <button class="say" data-say="Maya est ravie qu&#x27;il y ait de la neige." aria-label="Écouter">🔊</button><span class="it">Maya è felicissima che ci sia la neve.</span></li>
+   <li><span class="fr">Nous sommes heureux que toute la famille <b>puisse</b> venir.</span> <button class="say" data-say="Nous sommes heureux que toute la famille puisse venir." aria-label="Écouter">🔊</button><span class="it">Siamo felici che tutta la famiglia possa venire.</span></li>
+   <li><span class="fr">C&#x27;est dommage que le chalet <b>soit</b> si loin du village.</span> <button class="say" data-say="C&#x27;est dommage que le chalet soit si loin du village." aria-label="Écouter">🔊</button><span class="it">Peccato che lo chalet sia così lontano dal paese.</span></li>
+  </ul>
+ </div>
+ <div class="gbox gb2" id="r-inf"><h3><span class="gn">2</span>La même personne</h3>
+  <div class="formula"><span>sentiment</span> + <span>de</span> + <span class="hl">infinitif</span></div>
+  <ul class="exl">
+   <li><span class="fr">Je suis contente <b>d&#x27;être</b> à la montagne.</span> <button class="say" data-say="Je suis contente d&#x27;être à la montagne." aria-label="Écouter">🔊</button><span class="it">Sono contenta di essere in montagna.</span></li>
+   <li><span class="fr">Maya est ravie <b>de faire</b> un bonhomme de neige.</span> <button class="say" data-say="Maya est ravie de faire un bonhomme de neige." aria-label="Écouter">🔊</button><span class="it">Maya è felicissima di fare un pupazzo di neve.</span></li>
+   <li><span class="fr">Je suis désolée <b>d&#x27;arriver</b> en retard.</span> <button class="say" data-say="Je suis désolée d&#x27;arriver en retard." aria-label="Écouter">🔊</button><span class="it">Mi dispiace di arrivare in ritardo.</span></li>
+  </ul>
+  <div class="inner2">💡 Une seule personne ? <b>de + infinitif</b>. Deux personnes ? <b>que + subjonctif</b>.<span class="it">Una sola persona? de + infinito. Due persone? que + congiuntivo.</span></div>
+ </div>
+</div>
+<div class="gwords"><b>Les sentiments :</b> <span class="pill">être content(e)</span><span class="pill">être heureux / heureuse</span><span class="pill">être ravi(e)</span><span class="pill">être triste</span><span class="pill">être désolé(e)</span><span class="pill">avoir peur</span><span class="pill">regretter</span><span class="pill">c'est dommage</span></div>
+<div class="gbox gb3" id="r-esp"><h3><span class="gn">3</span>Attention à « espérer » !</h3>
+ <div class="formula"><span>espérer que</span> + <span class="hl ind">indicatif</span></div>
+ <p>En italien, on dit « spero che tu venga » (congiuntivo). En français, <b>espérer</b> est suivi de l'<b>indicatif</b>, souvent au futur.<span class="it">In francese, espérer vuole l'indicativo, spesso al futuro.</span></p>
+ <ul class="exl">
+  <li><span class="fr">J&#x27;espère que tu <b>viendras</b> au chalet.</span> <button class="say" data-say="J&#x27;espère que tu viendras au chalet." aria-label="Écouter">🔊</button><span class="it">Spero che tu venga allo chalet.</span></li>
+  <li><span class="fr">J&#x27;espère qu&#x27;il <b>neigera</b> pour Noël.</span> <button class="say" data-say="J&#x27;espère qu&#x27;il neigera pour Noël." aria-label="Écouter">🔊</button><span class="it">Spero che nevichi per Natale.</span></li>
+ </ul>
+</div>
+<div class="gbox gb4" id="r-forms"><h3><span class="gn">4</span>Les formes à connaître</h3>
+ <div class="conjgrid">
+  <div class="cj"><h4>être</h4><p>que je <b>sois</b><br>que tu <b>sois</b><br>qu'il / elle <b>soit</b><br>que nous <b>soyons</b><br>que vous <b>soyez</b><br>qu'ils <b>soient</b></p></div>
+  <div class="cj"><h4>avoir</h4><p>que j'<b>aie</b><br>que tu <b>aies</b><br>qu'il / elle <b>ait</b><br>que nous <b>ayons</b><br>que vous <b>ayez</b><br>qu'ils <b>aient</b></p></div>
+  <div class="cj"><h4>et aussi…</h4><p>pouvoir → que je <b>puisse</b>, que vous <b>puissiez</b><br>faire → que je <b>fasse</b>, que tu <b>fasses</b><br>venir → que je <b>vienne</b><br>aller → que j'<b>aille</b></p></div>
+ </div>
+ <div class="inner2">🧩 Les autres verbes : on prend <b>ils</b> au présent, on enlève <b>-ent</b>, on ajoute <b>-e, -es, -e, -ions, -iez, -ent</b>.<br>ils part<s>ent</s> → que je <b>parte</b> · ils attend<s>ent</s> → que tu <b>attendes</b><span class="it">Gli altri verbi: si parte da « ils » al presente, si toglie -ent e si aggiungono le desinenze.</span></div>
+</div>
+
+</section>
+
+<section class="sec c5" id="s5">
+  <h2><span class="n">5</span>L'histoire à raconter à Maya <i>La storia da raccontare a Maya</i></h2>
+  <div class="storybook" id="r-story">
+    <div class="sb-head"><div class="sb-fox"><svg viewBox="0 0 160 150"><circle cx="80" cy="78" r="66" fill="#fff0e0"/>
+<path d="M34 34l14 40 22-14z" fill="#e8742a"/><path d="M126 34l-14 40-22-14z" fill="#e8742a"/><path d="M40 44l8 22 12-8z" fill="#3a2418"/><path d="M120 44l-8 22-12-8z" fill="#3a2418"/>
+<path d="M30 74c4-20 26-30 50-30s46 10 50 30c-6 22-26 46-50 52-24-6-44-30-50-52z" fill="#f08436"/>
+<path d="M30 74c10 18 30 30 50 52 20-22 40-34 50-52-12 6-26 10-34 8-6 10-10 14-16 16-6-2-10-6-16-16-8 2-22-2-34-8z" fill="#fff"/>
+<path d="M62 80q4-4 8 0M90 80q4-4 8 0" stroke="#2a1a12" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="80" cy="106" rx="7" ry="5" fill="#2a1a12"/><circle cx="58" cy="94" r="5" fill="#f7a0b2" opacity=".7"/><circle cx="102" cy="94" r="5" fill="#f7a0b2" opacity=".7"/>
+<path d="M40 118c26 12 54 12 80 0l4 12c-30 14-58 14-88 0z" fill="#d7263d"/><path d="M100 124l4 22 12-2-4-22z" fill="#d7263d"/><path d="M48 122c22 10 42 10 66 0M102 132l11-2M104 140l10-2" stroke="#fff" stroke-width="3" fill="none"/></svg></div><div><h3 class="sb-title">Maya et le petit renard roux</h3><p class="it">Maya e la piccola volpe rossa</p><button class="btn" id="playall">▶ Écouter toute l'histoire</button></div></div>
+    <div class="page" id="p0"><div class="vig"><img src="img/vallee.jpg" alt="" loading="lazy"></div><div class="ptxt"><p class="fr">Cette année, Maya passe Noël à la montagne avec toute sa famille. Ils dorment dans un petit <mark>chalet</mark> en bois, au milieu des sapins. <button class="say" data-say="Cette année, Maya passe Noël à la montagne avec toute sa famille. Ils dorment dans un petit chalet en bois, au milieu des sapins." aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">Quest&#x27;anno Maya passa il Natale in montagna con tutta la famiglia. Dormono in un piccolo chalet di legno, in mezzo agli abeti.</p></div></div><div class="page" id="p1"><div class="vig"><div class="svgbox"><svg viewBox="0 0 160 140"><rect width="160" height="140" rx="16" fill="#efe6fb"/>
+<rect x="104" y="14" width="44" height="40" rx="4" fill="#24365e" stroke="#c9a77c" stroke-width="4"/><path d="M126 14v40M104 34h44" stroke="#c9a77c" stroke-width="3"/>
+<g fill="#fff"><circle cx="112" cy="22" r="1.6"/><circle cx="138" cy="26" r="1.4"/><circle cx="118" cy="44" r="1.8"/><circle cx="142" cy="46" r="1.4"/></g>
+<rect x="14" y="52" width="10" height="70" rx="4" fill="#a8744a"/><rect x="138" y="80" width="10" height="42" rx="4" fill="#a8744a"/>
+<rect x="18" y="96" width="126" height="16" rx="4" fill="#c9915f"/>
+<ellipse cx="44" cy="74" rx="22" ry="12" fill="#fff" stroke="#e3d6f3" stroke-width="2"/>
+<path d="M30 84c10-10 30-6 46-8 26-4 40 2 62 0 6 8 6 22 0 28-36 4-80 4-110 0-6-6-6-14 2-20z" fill="#f4a6c0"/>
+<path d="M40 82c-4 8-4 16 0 24M64 78c-4 10-4 20 0 28M90 78c-4 10-4 20 0 28M116 80c-4 10-4 18 0 26" stroke="#e98aa9" stroke-width="2.5" fill="none"/>
+<g fill="#fff8"><circle cx="52" cy="92" r="2.4"/><circle cx="78" cy="96" r="2.4"/><circle cx="104" cy="92" r="2.4"/><circle cx="128" cy="96" r="2.4"/></g>
+<circle cx="46" cy="72" r="9" fill="#fcdcc1"/><path d="M37 70c2-8 16-8 18 0-6-3-12-3-18 0z" fill="#7a4a2e"/><path d="M42 74q2 2 4 0M48 74q2 2 4 0" stroke="#5a3a2a" stroke-width="1.4" fill="none"/></svg></div></div><div class="ptxt"><p class="fr">Le matin, Maya se réveille sous sa grosse <mark>couette</mark>. Elle regarde par la fenêtre : tout est blanc ! La neige est <mark>épaisse</mark> comme de la crème chantilly. <button class="say" data-say="Le matin, Maya se réveille sous sa grosse couette. Elle regarde par la fenêtre : tout est blanc ! La neige est épaisse comme de la crème chantilly." aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">La mattina Maya si sveglia sotto il suo grosso piumone. Guarda dalla finestra: è tutto bianco! La neve è alta come la panna montata.</p></div></div><div class="page" id="p2"><div class="vig"><div class="svgbox"><svg viewBox="0 0 160 160"><circle cx="80" cy="84" r="70" fill="#fde8ef"/>
+<path d="M30 70c-14 6-18 30-6 42 4-12 10-22 18-28z" fill="#8a5432"/><path d="M130 70c14 6 18 30 6 42-4-12-10-22-18-28z" fill="#8a5432"/>
+<circle cx="34" cy="70" r="7" fill="#e0314f"/><circle cx="126" cy="70" r="7" fill="#e0314f"/><path d="M28 64l-6-6M28 76l-8 4M132 64l6-6M132 76l8 4" stroke="#e0314f" stroke-width="5" stroke-linecap="round"/>
+<path d="M44 128c6-14 20-20 36-20s30 6 36 20v12H44z" fill="#5b8def"/>
+<circle cx="80" cy="76" r="36" fill="#fde0c8"/>
+<path d="M44 74c0-26 16-40 36-40s36 14 36 40c-6-14-18-22-36-22s-30 8-36 22z" fill="#8a5432"/><path d="M66 40c8 8 20 12 34 12" stroke="#a96a42" stroke-width="3" fill="none"/>
+<ellipse cx="67" cy="78" rx="4.5" ry="5.5" fill="#3b2a2a"/><ellipse cx="93" cy="78" rx="4.5" ry="5.5" fill="#3b2a2a"/><circle cx="68.5" cy="76" r="1.6" fill="#fff"/><circle cx="94.5" cy="76" r="1.6" fill="#fff"/>
+<circle cx="58" cy="90" r="7" fill="#f7a0b2" opacity=".8"/><circle cx="102" cy="90" r="7" fill="#f7a0b2" opacity=".8"/>
+<path d="M72 94q8 8 16 0" stroke="#b04a55" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M52 112c18 8 38 8 56 0l4 10c-20 10-44 10-64 0z" fill="#e0314f"/><path d="M96 116l6 26h10l-6-28z" fill="#e0314f"/><path d="M98 126h10M100 134h10" stroke="#fff" stroke-width="3"/></svg></div></div><div class="ptxt"><p class="fr">Maman lui fait deux <mark>couettes</mark>, une à droite, une à gauche. « Mets ton <mark>écharpe</mark> et tes <mark>gants</mark>, ma chérie, il fait très froid dehors ! » dit Mamie. <button class="say" data-say="Maman lui fait deux couettes, une à droite, une à gauche. « Mets ton écharpe et tes gants, ma chérie, il fait très froid dehors ! » dit Mamie." aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">La mamma le fa due codini, uno a destra e uno a sinistra. «Metti la sciarpa e i guanti, tesoro, fuori fa molto freddo!» dice la nonna.</p></div></div><div class="page" id="p3"><div class="vig"><div class="svgbox"><svg viewBox="0 0 200 150"><rect width="200" height="150" rx="16" fill="#e6f1fb"/>
+<path d="M100 8l44 60h-20l34 44h-24l30 30H36l30-30H42l34-44H56z" fill="#2e7d5b"/><path d="M58 70q42 10 84 0M50 112q50 10 100 0" stroke="#fff" stroke-width="6" fill="none" opacity=".9"/>
+<rect x="0" y="128" width="200" height="22" fill="#fff"/>
+<g transform="translate(70 96)"><path d="M48 30c18 4 30-6 26-18-2 10-14 14-26 10z" fill="#f08436"/><path d="M68 16c4-2 6-4 6-4 0 6-2 10-6 12z" fill="#fff"/>
+<ellipse cx="34" cy="28" rx="22" ry="12" fill="#f08436"/><circle cx="16" cy="18" r="12" fill="#f08436"/><path d="M8 10l2-12 8 8zM18 6l6-10 4 10z" fill="#e8742a"/>
+<path d="M6 22c4 4 10 4 14 0-2 6-10 8-14 0z" fill="#fff"/><circle cx="12" cy="16" r="1.8" fill="#2a1a12"/><circle cx="20" cy="16" r="1.8" fill="#2a1a12"/><circle cx="6" cy="21" r="2" fill="#2a1a12"/></g>
+<g stroke="#9cc6ea" stroke-width="2"><path d="M60 118l-4-3M60 124l-5 1M156 116l4-3M156 122l5 1"/></g></svg></div></div><div class="ptxt"><p class="fr">Dans le jardin, Maya voit de petites traces dans la neige. Elle les suit jusqu&#x27;au grand sapin. Sous les branches, un petit renard <mark>roux</mark> tremble de froid. <button class="say" data-say="Dans le jardin, Maya voit de petites traces dans la neige. Elle les suit jusqu&#x27;au grand sapin. Sous les branches, un petit renard roux tremble de froid." aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">In giardino, Maya vede delle piccole impronte nella neve. Le segue fino al grande abete. Sotto i rami, una piccola volpe rossa trema di freddo.</p></div></div><div class="page" id="p4"><div class="vig"><div class="svgbox"><svg viewBox="0 0 160 150"><circle cx="80" cy="78" r="66" fill="#fff0e0"/>
+<path d="M34 34l14 40 22-14z" fill="#e8742a"/><path d="M126 34l-14 40-22-14z" fill="#e8742a"/><path d="M40 44l8 22 12-8z" fill="#3a2418"/><path d="M120 44l-8 22-12-8z" fill="#3a2418"/>
+<path d="M30 74c4-20 26-30 50-30s46 10 50 30c-6 22-26 46-50 52-24-6-44-30-50-52z" fill="#f08436"/>
+<path d="M30 74c10 18 30 30 50 52 20-22 40-34 50-52-12 6-26 10-34 8-6 10-10 14-16 16-6-2-10-6-16-16-8 2-22-2-34-8z" fill="#fff"/>
+<path d="M62 80q4-4 8 0M90 80q4-4 8 0" stroke="#2a1a12" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="80" cy="106" rx="7" ry="5" fill="#2a1a12"/><circle cx="58" cy="94" r="5" fill="#f7a0b2" opacity=".7"/><circle cx="102" cy="94" r="5" fill="#f7a0b2" opacity=".7"/>
+<path d="M40 118c26 12 54 12 80 0l4 12c-30 14-58 14-88 0z" fill="#d7263d"/><path d="M100 124l4 22 12-2-4-22z" fill="#d7263d"/><path d="M48 122c22 10 42 10 66 0M102 132l11-2M104 140l10-2" stroke="#fff" stroke-width="3" fill="none"/></svg></div></div><div class="ptxt"><p class="fr">« Tu as froid, petit renard ? » Maya enlève son <mark>écharpe</mark> rouge et la pose doucement autour de son cou. Le renard la regarde avec ses yeux brillants, puis il part en courant dans la forêt. <button class="say" data-say="« Tu as froid, petit renard ? » Maya enlève son écharpe rouge et la pose doucement autour de son cou. Le renard la regarde avec ses yeux brillants, puis il part en courant dans la forêt." aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">«Hai freddo, piccola volpe?» Maya si toglie la sciarpa rossa e gliela mette delicatamente intorno al collo. La volpe la guarda con gli occhi lucidi, poi scappa via correndo nel bosco.</p></div></div><div class="page" id="p5"><div class="vig"><img src="img/chapelle.jpg" alt="" loading="lazy"></div><div class="ptxt"><p class="fr">Le soir du réveillon, toute la famille va à la petite église du village. Le <mark>prêtre</mark> allume les bougies et tout le monde chante. Quelle <mark>atmosphère</mark> magique ! <button class="say" data-say="Le soir du réveillon, toute la famille va à la petite église du village. Le prêtre allume les bougies et tout le monde chante. Quelle atmosphère magique !" aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">La sera della vigilia, tutta la famiglia va nella piccola chiesa del paese. Il prete accende le candele e tutti cantano. Che atmosfera magica!</p></div></div><div class="page" id="p6"><div class="vig"><div class="svgbox"><svg viewBox="0 0 160 150"><circle cx="80" cy="75" r="66" fill="#fff6dc"/>
+<path d="M30 100c30-10 70-10 100 0l-4 14c-30-8-62-8-92 0z" fill="#d7263d"/><path d="M36 104c28-8 60-8 88 0" stroke="#fff" stroke-width="4" fill="none"/>
+<g transform="translate(80 66)"><ellipse rx="26" ry="36" fill="#d9a520"/>
+<g fill="#f3c74a" stroke="#b07f10" stroke-width="2"><path d="M-14-24q14-10 28 0-14 8-28 0z"/><path d="M-20-10q20-10 40 0-20 8-40 0z"/><path d="M-22 4q22-10 44 0-22 8-44 0z"/><path d="M-20 18q20-10 40 0-20 8-40 0z"/><path d="M-12 30q12-8 24 0-12 6-24 0z"/></g>
+<path d="M-3-36v-10" stroke="#7a5a1a" stroke-width="4" stroke-linecap="round"/></g>
+<g fill="#ffe27a"><path d="M126 30l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M30 34l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/><circle cx="118" cy="62" r="2.5"/><circle cx="40" cy="64" r="2"/></g></svg></div></div><div class="ptxt"><p class="fr">Quand ils rentrent au chalet, Maya trouve son <mark>écharpe</mark> rouge devant la porte. Et dedans, il y a une petite pomme de pin toute dorée. « Merci, petit renard ! » murmure Maya. <button class="say" data-say="Quand ils rentrent au chalet, Maya trouve son écharpe rouge devant la porte. Et dedans, il y a une petite pomme de pin toute dorée. « Merci, petit renard ! » murmure Maya." aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">Quando tornano allo chalet, Maya trova la sua sciarpa rossa davanti alla porta. E dentro c&#x27;è una piccola pigna tutta dorata. «Grazie, piccola volpe!» sussurra Maya.</p></div></div><div class="page" id="p7"><div class="vig"><div class="svgbox"><svg viewBox="0 0 200 150"><defs><linearGradient id="ns" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b5a"/><stop offset="1" stop-color="#4a5a9a"/></linearGradient></defs>
+<rect width="200" height="150" rx="16" fill="url(#ns)"/>
+<g fill="#fff"><circle cx="20" cy="20" r="1.6"/><circle cx="50" cy="34" r="1.2"/><circle cx="84" cy="14" r="1.8"/><circle cx="120" cy="30" r="1.3"/><circle cx="170" cy="16" r="1.7"/><circle cx="186" cy="44" r="1.2"/><circle cx="140" cy="10" r="1.2"/></g>
+<path d="M156 30a14 14 0 1 0 12 20 11 11 0 1 1-12-20z" fill="#fff3b0"/>
+<path d="M0 120l40-56 22 26 30-50 36 48 22-22 50 54z" fill="#dfe9f7"/><path d="M40 64l10 14-8-2-6 6zM92 40l12 16-8-2-8 8zM150 76l10 12-8-2z" fill="#fff"/>
+<rect x="0" y="118" width="200" height="32" fill="#f4f8ff"/>
+<rect x="78" y="100" width="44" height="30" fill="#b97a4a"/><path d="M72 104l28-22 28 22z" fill="#fff"/><rect x="86" y="108" width="10" height="9" fill="#ffd34d"/><rect x="104" y="108" width="10" height="9" fill="#ffd34d"/>
+<circle cx="91" cy="112" r="10" fill="#ffd34d" opacity=".25"/></svg></div></div><div class="ptxt"><p class="fr">Ce soir-là, sous sa <mark>couette</mark>, Maya dit à Mamie : « <mark>Je n&#x27;oublierai jamais</mark> ce Noël. » Mamie sourit. Dehors, les étoiles brillent au-dessus des montagnes. <button class="say" data-say="Ce soir-là, sous sa couette, Maya dit à Mamie : « Je n&#x27;oublierai jamais ce Noël. » Mamie sourit. Dehors, les étoiles brillent au-dessus des montagnes." aria-label="Écouter">🔊</button></p><button class="ittog">IT</button><p class="it hide">Quella sera, sotto il piumone, Maya dice alla nonna: «Non dimenticherò mai questo Natale.» La nonna sorride. Fuori, le stelle brillano sopra le montagne.</p></div></div>
+    <p class="fin">✨ Fin ✨</p>
+  </div>
+</section>
+
+<div id="exos" class="exzone">
+<div class="exhead"><span>❄</span> Exercices <span>❄</span></div>
+
+<section class="ex e1"><h2><span class="n">1</span>Le jeu de mémoire <i>Il gioco della memoria</i></h2>
+  <p class="howto">Retourne deux cartes : trouve le mot français et sa traduction.<span class="it">Gira due carte: trova la parola francese e la sua traduzione.</span></p>
+  <div id="ex1"></div></section>
+<section class="ex e2"><h2><span class="n">2</span>Payer, régler, dépenser… ? <i>Pagare, spendere, sprecare…?</i></h2><div id="ex2"></div></section>
+<section class="ex e3"><h2><span class="n">3</span>Le sapin magique <i>L'albero magico</i></h2>
+  <p class="howto">Chaque bonne réponse allume une boule du sapin. Allume-les toutes pour faire briller l'étoile !<span class="it">Ogni risposta giusta accende una pallina. Accendile tutte per far brillare la stella!</span></p>
+  <div class="treewrap"><div><svg viewBox="0 0 220 240" class="tg"><rect x="100" y="206" width="20" height="24" rx="3" fill="#8a5a3b"/>
+<path d="M110 30l50 64h-24l40 52h-26l40 56H30l40-56H44l40-52H60z" fill="#2e7d5b"/><path d="M110 30l50 64h-24l40 52h-26l40 56h-80z" fill="#256b4c"/>
+<path d="M70 96q40 16 80-2M56 148q54 18 110 0M44 196q66 16 132 0" stroke="#ffd34d" stroke-width="3" fill="none" stroke-dasharray="2 5" stroke-linecap="round"/>
+<g class="bulbs"><circle id="tb0" cx="92" cy="84" r="9"/><circle id="tb1" cx="132" cy="110" r="9"/><circle id="tb2" cx="78" cy="132" r="9"/><circle id="tb3" cx="146" cy="160" r="9"/><circle id="tb4" cx="96" cy="178" r="9"/><circle id="tb5" cx="132" cy="192" r="9"/></g>
+<path id="tstar" d="M110 6l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z"/></svg></div><div id="ex3"></div></div></section>
+<section class="ex e4"><h2><span class="n">4</span>Subjonctif ou infinitif ? <i>Congiuntivo o infinito?</i></h2><div id="ex4"></div></section>
+<section class="ex e5"><h2><span class="n">5</span>Écris le verbe au subjonctif <i>Scrivi il verbo al congiuntivo</i></h2><div id="ex5"></div></section>
+<section class="ex e6"><h2><span class="n">6</span>Remets la phrase dans l'ordre <i>Rimetti la frase in ordine</i></h2>
+  <p class="howto">Touche les mots dans le bon ordre. Touche un mot de la ligne pour l'enlever.<span class="it">Tocca le parole nell'ordine giusto. Tocca una parola della riga per toglierla.</span></p>
+  <div id="ex6"></div></section>
+<section class="ex e7"><h2><span class="n">7</span>L'histoire de Maya : vrai ou faux ? <i>Vero o falso?</i></h2><div id="ex7"></div></section>
+
+<section class="ex prod"><h2><span class="n">✍️</span>Mon plus beau souvenir de Noël <i>Il mio più bel ricordo di Natale</i></h2>
+  <p>Raconte un Noël que tu n'oublieras jamais, en 6 à 8 phrases. Utilise « je n'oublierai jamais », une phrase avec « j'étais si heureuse que + subjonctif » et trois mots de la leçon. Ce texte ne compte pas dans le score.<span class="it">Racconta un Natale che non dimenticherai mai, in 6-8 frasi. Usa « je n'oublierai jamais », una frase con « j'étais si heureuse que + congiuntivo » e tre parole della lezione. Questo testo non conta nel punteggio.</span></p>
+  <div class="steps">
+    <div class="step"><b>1 · Quand ? Où ?</b>C'était en quelle année ? À la mer, à la montagne, à Rome ?<span class="it">Quando? Dove?</span></div>
+    <div class="step"><b>2 · Avec qui ?</b>Qui était là ? La famille, des amis ?<span class="it">Con chi?</span></div>
+    <div class="step"><b>3 · L'atmosphère</b>Décris : la lumière, les odeurs, le froid, la musique…<span class="it">Descrivi l'atmosfera.</span></div>
+    <div class="step"><b>4 · Le moment spécial</b>Qu'est-ce qui s'est passé ?<span class="it">Cosa è successo?</span></div>
+    <div class="step"><b>5 · Pourquoi ?</b>Pourquoi tu ne l'oublieras jamais ?<span class="it">Perché non lo dimenticherai mai?</span></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="letter"><textarea id="prod" rows="9" placeholder="Je n'oublierai jamais le Noël de…"></textarea></div>
+  <p class="wc"><span id="wc">0 mot</span></p>
+</section>
+</div>
+
+<div class="printbox noprint"><p>🖨️ Tu veux garder la leçon sur papier ? Imprime seulement la partie didactique, sans les exercices. Tu peux aussi choisir « Enregistrer en PDF ».</p><button class="btn" id="printbtn">Imprimer la leçon</button></div>
+
+<section class="revoir noprint" id="final"><h2>📌 À revoir</h2><p class="it">Gli errori appaiono qui: tocca per tornare alla regola.</p><div id="revlist"></div></section>
+
+<section class="send noprint"><h2>💌 Envoyer mes résultats à Irène</h2>
+  <label>Ton prénom : <input id="sname" value="Rita" autocomplete="off"></label>
+  <button class="btn big" id="sendbtn">Envoyer à Irène</button><p id="sendst" class="st"></p>
+  <button class="small" id="reset">Recommencer les exercices</button>
+</section>
+
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+<p class="credits">Photos : Wikimedia Commons (CC BY-SA, CC BY, CC0).</p>
+</main>
+
+<script>const AUDIO={"${esc(t)}": "05d97c8d2e.mp3", "Au chalet, il y a une atmosphère chaleureuse.": "632bbf0dd1.mp3", "Au pied des sommets, une petite chapelle attend la messe de Noël.": "48f85a950d.mp3", "Avant les vacances, l'infirmière m'a fait une injection contre la grippe.": "e948f52343.mp3", "Avec le feu de cheminée, il y a une atmosphère très chaleureuse.": "648fd79996.mp3", "Avec les restes du réveillon, on fait une soupe : on ne gaspille rien !": "e193282df7.mp3", "C'est dommage que le chalet soit si loin du village.": "bcceef5420.mp3", "C'est dommage que vous ne puissiez pas rester.": "6c095d3d32.mp3", "Ce matin, la neige est épaisse : on enfonce jusqu'aux genoux !": "22464c9d53.mp3", "Ce soir-là, sous sa couette, Maya dit à Mamie : « Je n'oublierai jamais ce Noël. » Mamie sourit. Dehors, les étoiles brillent au-dessus des montagnes.": "b14570c58c.mp3", "Cette année, Maya passe Noël à la montagne avec toute sa famille. Ils dorment dans un petit chalet en bois, au milieu des sapins.": "a31c5d38c7.mp3", "Cette année, j'ai dépensé beaucoup d'argent pour les cadeaux.": "c1b429e79c.mp3", "Cette année, on ne veut pas dépenser trop d'argent pour les cadeaux.": "b7103ceaf9.mp3", "Dans la vallée, les sapins et les toits des chalets sont tout blancs.": "707ede021f.mp3", "Dans le jardin, Maya voit de petites traces dans la neige. Elle les suit jusqu'au grand sapin. Sous les branches, un petit renard roux tremble de froid.": "f80ccb8c32.mp3", "Dans le salon, le sapin brille et les cadeaux attendent les enfants.": "74e0e1d4f0.mp3", "Il met de l'argent de côté pour ses vieux jours.": "7e82eb78fa.mp3", "Ils ont acheté un chalet pour leurs vieux jours.": "b414c98315.mp3", "J'espère qu'il neigera pour Noël.": "76a40fc922.mp3", "J'espère que tu as pris tes gants !": "71c5a30f55.mp3", "J'espère que tu viendras au chalet.": "320a9e26b8.mp3", "Je n'oublierai jamais ce Noël à la montagne.": "bd84d8166b.mp3", "Je n'oublierai jamais le jour où Maya est née.": "43d0e0164f.mp3", "Je n'oublierai jamais…": "77a4f507e3.mp3", "Je peux régler par carte ou en espèces ?": "2f4b220c82.mp3", "Je préfère régler par carte : je n'ai pas de monnaie.": "1676d466ac.mp3", "Je suis contente d'être à la montagne.": "0de05e205b.mp3", "Je suis contente que tu sois là pour Noël.": "e1ac785b2b.mp3", "Je suis contente que tu sois là.": "e9f74908be.mp3", "Je suis contente que tu viennes à la montagne avec nous.": "e3c69b3ec5.mp3", "Je suis désolée d'arriver en retard.": "87c84239b7.mp3", "Je suis désolée d'être en retard.": "af3197e53a.mp3", "Je suis heureuse que nous ayons une semaine de vacances.": "9679932326.mp3", "Je suis ravie que tu fasses le voyage avec nous.": "9b50cf07c9.mp3", "La couche de neige est très épaisse.": "1469723216.mp3", "La cousine de Maya est rousse comme sa maman.": "b9bc4b49f3.mp3", "Le matin, Maya se réveille sous sa grosse couette. Elle regarde par la fenêtre : tout est blanc ! La neige est épaisse comme de la crème chantilly.": "65b2023e45.mp3", "Le petit cousin de Maya est roux, avec plein de taches de rousseur.": "71d7e02b54.mp3", "Le petit renard roux dort sous le sapin.": "1b7718b232.mp3", "Le renard rapporte l'écharpe avec une pomme de pin dorée.": "6fe59597bf.mp3", "Le soir du réveillon, toute la famille va à la petite église du village. Le prêtre allume les bougies et tout le monde chante. Quelle atmosphère magique !": "c3c9b53e9b.mp3", "Le soir, au chalet, on se glisse sous une couette bien chaude.": "1d9d6973da.mp3", "Le soir, on se promène au marché de Noël avec un vin chaud.": "49580c6462.mp3", "Les enfants sont tristes que la neige parte.": "8e3604e82b.mp3", "Madame, vous réglez par carte ou en espèces ?": "2508314e73.mp3", "Maman fait deux couettes à Maya.": "dc2f81effd.mp3", "Maman lui fait deux couettes, une à droite, une à gauche. « Mets ton écharpe et tes gants, ma chérie, il fait très froid dehors ! » dit Mamie.": "a26866ac51.mp3", "Mamie a tricoté une écharpe pour Maya.": "6065e3ed8d.mp3", "Mamie a tricoté une écharpe rouge pour Maya.": "917a6fd3e6.mp3", "Mamie est contente que Maya soit là.": "4e2e9ada07.mp3", "Mamie porte un pull très épais.": "55665e3e2b.mp3", "Maya a deux couettes avec des rubans rouges.": "4e1996f67d.mp3", "Maya donne son écharpe au renard.": "dac89d4fa5.mp3", "Maya est ravie de faire un bonhomme de neige.": "f2fe77f68c.mp3", "Maya est ravie qu'il y ait de la neige.": "ca8e1a4bf7.mp3", "Maya met son écharpe et ses gants.": "8e1ac863f2.mp3", "Maya passe Noël à la montagne.": "6dff4f2098.mp3", "Mes grands-parents ont acheté un petit chalet pour leurs vieux jours.": "60004eb5d8.mp3", "N'oublie pas tes gants : il fait moins dix dehors !": "ffceb0a229.mp3", "Ne gaspille pas l'eau chaude : la douche est pour toute la famille !": "28a3625e7e.mp3", "Nous avons passé une semaine merveilleuse à la montagne.": "3559879072.mp3", "Nous sommes heureux que toute la famille puisse venir.": "ec37709805.mp3", "Nous sommes heureux que toute la famille soit réunie.": "ca91dd7e43.mp3", "Quand ils rentrent au chalet, Maya trouve son écharpe rouge devant la porte. Et dedans, il y a une petite pomme de pin toute dorée. « Merci, petit renard ! » murmure Maya.": "6d403e9a6e.mp3", "Sous le sapin, Maya trouve un petit renard roux.": "381040a5b9.mp3", "Vous pouvez aussi payer en espèces.": "3d85a152bc.mp3", "dépenser": "7ed48460a9.mp3", "gaspiller": "f531c5de1b.mp3", "l'atmosphère": "a4c46e073d.mp3", "l'écharpe": "a823eddc0c.mp3", "la couette": "3c9cdc1e37.mp3", "le prêtre": "15efb58687.mp3", "les gants": "692b6a2c91.mp3", "les vieux jours": "69639e26d9.mp3", "roux, rousse": "90c7f54090.mp3", "régler": "b4a33bc0e0.mp3", "une injection": "26a80cbd38.mp3", "« Tu as froid, petit renard ? » Maya enlève son écharpe rouge et la pose doucement autour de son cou. Le renard la regarde avec ses yeux brillants, puis il part en courant dans la forêt.": "074c7eb200.mp3", "À l'église, le prêtre allume les bougies.": "37c5d37370.mp3", "À la messe de minuit, le prêtre souhaite un joyeux Noël à tout le village.": "963a2a8633.mp3", "épais, épaisse": "81668708c9.mp3"};const DATA={"mem": [["les gants", "i guanti", "gants", "c-gants"], ["l'écharpe", "la sciarpa", "echarpe", "c-echarpe"], ["la couette (du lit)", "il piumone", "couette_lit", "c-couette1"], ["la couette (cheveux)", "il codino", "maya", "c-couette2"], ["le prêtre", "il prete", "pretre", "c-pretre"], ["une injection", "un'iniezione", "injection", "c-injection"]], "ex2": [["Madame, vous ___ par carte ou en espèces ?", ["réglez", "dépensez", "gaspillez"], 0, "Madame, vous réglez par carte ou en espèces ?", "Alla cassa si usa régler (= pagare). Dépenser = spendere in generale.", "c-regler"], ["Nous avons ___ une semaine merveilleuse à la montagne.", ["dépensé", "passé", "réglé"], 1, "Nous avons passé une semaine merveilleuse à la montagne.", "Per il tempo si dice passer (trascorrere), non dépenser: dépenser è solo per i soldi.", "c-depenser"], ["Ne ___ pas l'eau chaude : la douche est pour toute la famille !", ["gaspille", "dépense", "règle"], 0, "Ne gaspille pas l'eau chaude : la douche est pour toute la famille !", "Sprecare = gaspiller.", "c-gaspiller"], ["Cette année, j'ai ___ beaucoup d'argent pour les cadeaux.", ["passé", "dépensé", "réglé"], 1, "Cette année, j'ai dépensé beaucoup d'argent pour les cadeaux.", "Spendere soldi = dépenser de l'argent.", "c-depenser"], ["Je préfère régler ___ : je n'ai pas de monnaie.", ["en carte", "avec la carte", "par carte"], 2, "Je préfère régler par carte : je n'ai pas de monnaie.", "Si dice régler / payer par carte (con la carta).", "c-regler"], ["Vous pouvez aussi payer ___.", ["en espèces", "en espèce", "par espèces"], 0, "Vous pouvez aussi payer en espèces.", "In contanti = en espèces, sempre al plurale.", "c-regler"]], "ex3": [["Mamie porte un pull très ___.", ["épais", "épaisse"], 0, "Mamie porte un pull très épais.", "Pull è maschile: épais.", "c-epais"], ["La couche de neige est très ___.", ["épais", "épaisse"], 1, "La couche de neige est très épaisse.", "Couche è femminile: épaisse, con due s.", "c-epais"], ["Le petit renard ___ dort sous le sapin.", ["rouge", "roux", "rousse"], 1, "Le petit renard roux dort sous le sapin.", "Per il pelo e i capelli si dice roux, non rouge. Renard è maschile: roux.", "c-roux"], ["La cousine de Maya est ___ comme sa maman.", ["roux", "rouge", "rousse"], 2, "La cousine de Maya est rousse comme sa maman.", "Al femminile: rousse.", "c-roux"], ["Au chalet, il y a ___ atmosphère chaleureuse.", ["un", "une"], 1, "Au chalet, il y a une atmosphère chaleureuse.", "Atmosphère è femminile, come in italiano: une atmosphère.", "c-atmo"], ["Maya met ___ et ses gants.", ["sa écharpe", "son écharpe", "ses écharpe"], 1, "Maya met son écharpe et ses gants.", "Davanti a una vocale, sa diventa son: son écharpe (anche se écharpe è femminile).", "c-echarpe"]], "ex4": [["Je suis contente que tu ___ à la montagne avec nous.", ["viens", "viennes", "venir"], 1, "Je suis contente que tu viennes à la montagne avec nous.", "Due persone diverse (je / tu): que + congiuntivo → que tu viennes.", "r-subj"], ["Maya est ravie ___ un bonhomme de neige.", ["qu'elle fasse", "de faire", "qu'elle fait"], 1, "Maya est ravie de faire un bonhomme de neige.", "Stessa persona (Maya è felice / Maya fa): de + infinito.", "r-inf"], ["Nous sommes heureux que toute la famille ___ réunie.", ["est", "soit", "être"], 1, "Nous sommes heureux que toute la famille soit réunie.", "Sentimento + que + congiuntivo: soit.", "r-subj"], ["J'espère que tu ___ tes gants !", ["as pris", "aies pris", "avoir pris"], 0, "J'espère que tu as pris tes gants !", "Attenzione: espérer que + indicativo (non congiuntivo come in italiano).", "r-esp"], ["C'est dommage que le chalet ___ si loin du village.", ["est", "sera", "soit"], 2, "C'est dommage que le chalet soit si loin du village.", "C'est dommage que (peccato che) + congiuntivo: soit.", "r-subj"], ["Je suis désolée ___ en retard.", ["d'être", "que je sois", "que je suis"], 0, "Je suis désolée d'être en retard.", "Stessa persona (io sono dispiaciuta / io sono in ritardo): de + infinito → d'être.", "r-inf"]], "ex5": [["Je suis heureuse que nous ", " une semaine de vacances.", ["ayons"], "avoir", "Avoir al congiuntivo: que nous ayons (con la y).", "r-forms"], ["Mamie est contente que Maya ", " là.", ["soit"], "être", "Être al congiuntivo: qu'elle soit.", "r-forms"], ["C'est dommage que vous ne ", " pas rester.", ["puissiez"], "pouvoir", "Pouvoir al congiuntivo: que vous puissiez.", "r-forms"], ["Je suis ravie que tu ", " le voyage avec nous.", ["fasses"], "faire", "Faire al congiuntivo: que tu fasses.", "r-forms"], ["Les enfants sont tristes que la neige ", ".", ["parte"], "partir", "Ils partent → que la neige parte.", "r-forms"]], "ex6": [[["Je", "n'oublierai", "jamais", "ce", "Noël", "à", "la", "montagne"], "Je n'oublierai jamais ce Noël à la montagne.", "Non dimenticherò mai questo Natale in montagna.", "r-oublier"], [["Mamie", "a", "tricoté", "une", "écharpe", "pour", "Maya"], "Mamie a tricoté une écharpe pour Maya.", "La nonna ha fatto a maglia una sciarpa per Maya.", "c-echarpe"], [["Ils", "ont", "acheté", "un", "chalet", "pour", "leurs", "vieux", "jours"], "Ils ont acheté un chalet pour leurs vieux jours.", "Hanno comprato uno chalet per la loro vecchiaia.", "r-vieux"], [["Je", "suis", "contente", "que", "tu", "sois", "là"], "Je suis contente que tu sois là.", "Sono contenta che tu sia qui.", "r-subj"]], "ex6o": [[5, 2, 7, 0, 4, 1, 6, 3], [4, 0, 6, 2, 5, 1, 3], [6, 2, 8, 0, 4, 1, 7, 3, 5], [3, 6, 0, 4, 2, 5, 1]], "ex7": [["Maya passe Noël au bord de la mer.", ["Vrai", "Faux"], 1, "Maya passe Noël à la montagne.", "Falso: Maya passa il Natale in montagna, in uno chalet.", "p0"], ["Maman fait deux couettes à Maya.", ["Vrai", "Faux"], 0, "Maman fait deux couettes à Maya.", "Vero: due codini, uno a destra e uno a sinistra.", "p2"], ["Sous le sapin, Maya trouve un petit renard roux.", ["Vrai", "Faux"], 0, "Sous le sapin, Maya trouve un petit renard roux.", "Vero: una piccola volpe rossa che trema di freddo.", "p3"], ["Maya donne ses gants au renard.", ["Vrai", "Faux"], 1, "Maya donne son écharpe au renard.", "Falso: gli dà la sua sciarpa (son écharpe), non i guanti.", "p4"], ["À l'église, le prêtre allume les bougies.", ["Vrai", "Faux"], 0, "À l'église, le prêtre allume les bougies.", "Vero: il prete accende le candele.", "p5"], ["Le renard rapporte l'écharpe avec une pomme de pin dorée.", ["Vrai", "Faux"], 0, "Le renard rapporte l'écharpe avec une pomme de pin dorée.", "Vero: nella sciarpa c'è una piccola pigna dorata.", "p6"]], "story": ["Cette année, Maya passe Noël à la montagne avec toute sa famille. Ils dorment dans un petit chalet en bois, au milieu des sapins.", "Le matin, Maya se réveille sous sa grosse couette. Elle regarde par la fenêtre : tout est blanc ! La neige est épaisse comme de la crème chantilly.", "Maman lui fait deux couettes, une à droite, une à gauche. « Mets ton écharpe et tes gants, ma chérie, il fait très froid dehors ! » dit Mamie.", "Dans le jardin, Maya voit de petites traces dans la neige. Elle les suit jusqu'au grand sapin. Sous les branches, un petit renard roux tremble de froid.", "« Tu as froid, petit renard ? » Maya enlève son écharpe rouge et la pose doucement autour de son cou. Le renard la regarde avec ses yeux brillants, puis il part en courant dans la forêt.", "Le soir du réveillon, toute la famille va à la petite église du village. Le prêtre allume les bougies et tout le monde chante. Quelle atmosphère magique !", "Quand ils rentrent au chalet, Maya trouve son écharpe rouge devant la porte. Et dedans, il y a une petite pomme de pin toute dorée. « Merci, petit renard ! » murmure Maya.", "Ce soir-là, sous sa couette, Maya dit à Mamie : « Je n'oublierai jamais ce Noël. » Mamie sourit. Dehors, les étoiles brillent au-dessus des montagnes."], "memsvg": {"gants": "<svg viewBox=\"0 0 160 140\"><rect width=\"160\" height=\"140\" rx=\"16\" fill=\"#e3f2ff\"/>\n<g transform=\"translate(24 18) rotate(-10 30 50)\"><path d=\"M10 50V18a6 6 0 0 1 12 0v24-30a6 6 0 0 1 12 0v30-26a6 6 0 0 1 12 0v28-18a6 6 0 0 1 12 0v40c0 18-10 28-26 28S10 84 4 70l-6-14a6 6 0 0 1 10-6z\" fill=\"#d7263d\"/>\n<rect x=\"6\" y=\"88\" width=\"46\" height=\"16\" rx=\"4\" fill=\"#fff\"/><path d=\"M12 92v8M20 92v8M28 92v8M36 92v8M44 92v8\" stroke=\"#e8c8ce\" stroke-width=\"2\"/><path d=\"M14 62h36M14 72h36\" stroke=\"#f26b80\" stroke-width=\"3\" stroke-dasharray=\"4 4\"/></g>\n<g transform=\"translate(78 22) rotate(12 30 50)\"><path d=\"M48 50V18a6 6 0 0 0-12 0v24-30a6 6 0 0 0-12 0v30-26a6 6 0 0 0-12 0v28-18a6 6 0 0 0-12 0v40c0 18 10 28 26 28s28-10 34-24l6-14a6 6 0 0 0-10-6z\" fill=\"#d7263d\"/>\n<rect x=\"4\" y=\"88\" width=\"46\" height=\"16\" rx=\"4\" fill=\"#fff\"/><path d=\"M10 92v8M18 92v8M26 92v8M34 92v8M42 92v8\" stroke=\"#e8c8ce\" stroke-width=\"2\"/><path d=\"M8 62h36M8 72h36\" stroke=\"#f26b80\" stroke-width=\"3\" stroke-dasharray=\"4 4\"/></g>\n<g fill=\"#fff\"><path d=\"M24 20l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z\"/><path d=\"M140 110l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z\"/></g></svg>", "echarpe": "<svg viewBox=\"0 0 160 140\"><rect width=\"160\" height=\"140\" rx=\"16\" fill=\"#fff0f4\"/>\n<path d=\"M36 30c30 18 58 18 88 0l6 18c-34 22-66 22-100 0z\" fill=\"#d7263d\"/>\n<path d=\"M98 44l-10 60 22 4 6-62z\" fill=\"#d7263d\"/><path d=\"M56 46l-4 46 20 2 6-44z\" fill=\"#c21f36\"/>\n<g stroke=\"#fff\" stroke-width=\"5\" fill=\"none\"><path d=\"M40 36c28 16 52 16 80 0\"/><path d=\"M92 70l20 3M90 86l20 3\"/><path d=\"M54 62l20 2M53 78l20 2\"/></g>\n<g stroke=\"#d7263d\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M90 106v12M96 107v12M102 108v12M108 109v12\"/><path d=\"M52 94v12M58 95v12M64 95v12M70 96v12\"/></g>\n<g fill=\"#ffd34d\"><circle cx=\"128\" cy=\"22\" r=\"3\"/><circle cx=\"22\" cy=\"104\" r=\"2.5\"/></g></svg>", "couette_lit": "<svg viewBox=\"0 0 160 140\"><rect width=\"160\" height=\"140\" rx=\"16\" fill=\"#efe6fb\"/>\n<rect x=\"104\" y=\"14\" width=\"44\" height=\"40\" rx=\"4\" fill=\"#24365e\" stroke=\"#c9a77c\" stroke-width=\"4\"/><path d=\"M126 14v40M104 34h44\" stroke=\"#c9a77c\" stroke-width=\"3\"/>\n<g fill=\"#fff\"><circle cx=\"112\" cy=\"22\" r=\"1.6\"/><circle cx=\"138\" cy=\"26\" r=\"1.4\"/><circle cx=\"118\" cy=\"44\" r=\"1.8\"/><circle cx=\"142\" cy=\"46\" r=\"1.4\"/></g>\n<rect x=\"14\" y=\"52\" width=\"10\" height=\"70\" rx=\"4\" fill=\"#a8744a\"/><rect x=\"138\" y=\"80\" width=\"10\" height=\"42\" rx=\"4\" fill=\"#a8744a\"/>\n<rect x=\"18\" y=\"96\" width=\"126\" height=\"16\" rx=\"4\" fill=\"#c9915f\"/>\n<ellipse cx=\"44\" cy=\"74\" rx=\"22\" ry=\"12\" fill=\"#fff\" stroke=\"#e3d6f3\" stroke-width=\"2\"/>\n<path d=\"M30 84c10-10 30-6 46-8 26-4 40 2 62 0 6 8 6 22 0 28-36 4-80 4-110 0-6-6-6-14 2-20z\" fill=\"#f4a6c0\"/>\n<path d=\"M40 82c-4 8-4 16 0 24M64 78c-4 10-4 20 0 28M90 78c-4 10-4 20 0 28M116 80c-4 10-4 18 0 26\" stroke=\"#e98aa9\" stroke-width=\"2.5\" fill=\"none\"/>\n<g fill=\"#fff8\"><circle cx=\"52\" cy=\"92\" r=\"2.4\"/><circle cx=\"78\" cy=\"96\" r=\"2.4\"/><circle cx=\"104\" cy=\"92\" r=\"2.4\"/><circle cx=\"128\" cy=\"96\" r=\"2.4\"/></g>\n<circle cx=\"46\" cy=\"72\" r=\"9\" fill=\"#fcdcc1\"/><path d=\"M37 70c2-8 16-8 18 0-6-3-12-3-18 0z\" fill=\"#7a4a2e\"/><path d=\"M42 74q2 2 4 0M48 74q2 2 4 0\" stroke=\"#5a3a2a\" stroke-width=\"1.4\" fill=\"none\"/></svg>", "maya": "<svg viewBox=\"0 0 160 160\"><circle cx=\"80\" cy=\"84\" r=\"70\" fill=\"#fde8ef\"/>\n<path d=\"M30 70c-14 6-18 30-6 42 4-12 10-22 18-28z\" fill=\"#8a5432\"/><path d=\"M130 70c14 6 18 30 6 42-4-12-10-22-18-28z\" fill=\"#8a5432\"/>\n<circle cx=\"34\" cy=\"70\" r=\"7\" fill=\"#e0314f\"/><circle cx=\"126\" cy=\"70\" r=\"7\" fill=\"#e0314f\"/><path d=\"M28 64l-6-6M28 76l-8 4M132 64l6-6M132 76l8 4\" stroke=\"#e0314f\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path d=\"M44 128c6-14 20-20 36-20s30 6 36 20v12H44z\" fill=\"#5b8def\"/>\n<circle cx=\"80\" cy=\"76\" r=\"36\" fill=\"#fde0c8\"/>\n<path d=\"M44 74c0-26 16-40 36-40s36 14 36 40c-6-14-18-22-36-22s-30 8-36 22z\" fill=\"#8a5432\"/><path d=\"M66 40c8 8 20 12 34 12\" stroke=\"#a96a42\" stroke-width=\"3\" fill=\"none\"/>\n<ellipse cx=\"67\" cy=\"78\" rx=\"4.5\" ry=\"5.5\" fill=\"#3b2a2a\"/><ellipse cx=\"93\" cy=\"78\" rx=\"4.5\" ry=\"5.5\" fill=\"#3b2a2a\"/><circle cx=\"68.5\" cy=\"76\" r=\"1.6\" fill=\"#fff\"/><circle cx=\"94.5\" cy=\"76\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"58\" cy=\"90\" r=\"7\" fill=\"#f7a0b2\" opacity=\".8\"/><circle cx=\"102\" cy=\"90\" r=\"7\" fill=\"#f7a0b2\" opacity=\".8\"/>\n<path d=\"M72 94q8 8 16 0\" stroke=\"#b04a55\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M52 112c18 8 38 8 56 0l4 10c-20 10-44 10-64 0z\" fill=\"#e0314f\"/><path d=\"M96 116l6 26h10l-6-28z\" fill=\"#e0314f\"/><path d=\"M98 126h10M100 134h10\" stroke=\"#fff\" stroke-width=\"3\"/></svg>", "pretre": "<svg viewBox=\"0 0 160 150\"><circle cx=\"80\" cy=\"78\" r=\"66\" fill=\"#fff4d8\"/>\n<path d=\"M40 146c2-40 16-70 40-70s38 30 40 70z\" fill=\"#2f2f45\"/><path d=\"M80 82v64\" stroke=\"#44445e\" stroke-width=\"2\"/>\n<g fill=\"#44445e\"><circle cx=\"80\" cy=\"98\" r=\"2\"/><circle cx=\"80\" cy=\"110\" r=\"2\"/><circle cx=\"80\" cy=\"122\" r=\"2\"/><circle cx=\"80\" cy=\"134\" r=\"2\"/></g>\n<rect x=\"70\" y=\"74\" width=\"20\" height=\"8\" rx=\"2\" fill=\"#fff\"/>\n<circle cx=\"80\" cy=\"54\" r=\"24\" fill=\"#f5d2b4\"/><path d=\"M56 50c0-18 12-26 24-26s24 8 24 26c-4-10-12-14-24-14s-20 4-24 14z\" fill=\"#9a9aa6\"/>\n<path d=\"M70 54q3 3 6 0M84 54q3 3 6 0\" stroke=\"#4a3a3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M72 64q8 6 16 0\" stroke=\"#a5525a\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/>\n<circle cx=\"66\" cy=\"62\" r=\"4\" fill=\"#f3a7a7\" opacity=\".6\"/><circle cx=\"94\" cy=\"62\" r=\"4\" fill=\"#f3a7a7\" opacity=\".6\"/>\n<rect x=\"104\" y=\"92\" width=\"10\" height=\"26\" rx=\"2\" fill=\"#fff8e6\" stroke=\"#e8d6a8\"/><path d=\"M109 92c-5-6 0-12 0-14 2 4 6 8 0 14z\" fill=\"#ffb627\"/><circle cx=\"109\" cy=\"84\" r=\"12\" fill=\"#ffd96a\" opacity=\".35\"/>\n<path d=\"M98 106c4 6 10 8 14 8\" stroke=\"#2f2f45\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n<g transform=\"translate(34 24)\"><rect x=\"-2\" y=\"-12\" width=\"4\" height=\"24\" fill=\"#c99a3b\"/><rect x=\"-8\" y=\"-6\" width=\"16\" height=\"4\" fill=\"#c99a3b\"/></g></svg>", "injection": "<svg viewBox=\"0 0 160 140\"><circle cx=\"80\" cy=\"70\" r=\"62\" fill=\"#eaf4ff\"/>\n<g transform=\"rotate(-40 80 70)\"><rect x=\"34\" y=\"58\" width=\"74\" height=\"24\" rx=\"6\" fill=\"#fff\" stroke=\"#7aa6d8\" stroke-width=\"3\"/>\n<rect x=\"38\" y=\"62\" width=\"40\" height=\"16\" rx=\"3\" fill=\"#9fd3f5\"/><path d=\"M50 58v8M62 58v8M74 58v8M86 58v8M98 58v8\" stroke=\"#7aa6d8\" stroke-width=\"2\"/>\n<rect x=\"108\" y=\"64\" width=\"10\" height=\"12\" rx=\"2\" fill=\"#7aa6d8\"/><rect x=\"118\" y=\"67\" width=\"22\" height=\"6\" rx=\"3\" fill=\"#c9d6e6\"/><rect x=\"140\" y=\"62\" width=\"6\" height=\"16\" rx=\"3\" fill=\"#7aa6d8\"/>\n<path d=\"M34 70H8\" stroke=\"#9aa9bb\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g>\n<path d=\"M30 108c0-6 6-12 6-12s6 6 6 12a6 6 0 0 1-12 0z\" fill=\"#5bb4ef\"/>\n<g transform=\"translate(104 98) rotate(20)\"><rect x=\"-22\" y=\"-8\" width=\"44\" height=\"16\" rx=\"8\" fill=\"#f7c9a6\"/><rect x=\"-8\" y=\"-6\" width=\"16\" height=\"12\" rx=\"2\" fill=\"#f2b38a\"/><g fill=\"#e59b72\"><circle cx=\"-16\" cy=\"-2\" r=\"1.2\"/><circle cx=\"-16\" cy=\"3\" r=\"1.2\"/><circle cx=\"16\" cy=\"-2\" r=\"1.2\"/><circle cx=\"16\" cy=\"3\" r=\"1.2\"/></g></g></svg>"}};</script>
+<script>(function(){
+const KEY="rita-montagne-v1";
+let S={items:{},prod:"",mem:[],ord:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const sy=["★","❄","✦","★","❄","✦","★"];
+ for(let i=0;i<7;i++){const s=document.createElement("span");s.className="star";s.textContent=sy[i];
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*45;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";if(i%3===1)s.style.color="#9cc6ea";document.body.appendChild(s);setTimeout(()=>s.remove(),1400);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+
+/* audio */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name));if(v){VOICE=v;return;}}VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+const akey=t=>t.replace(/\s+/g," ").trim();
+function stop(){if(CUR){CUR.onended=null;CUR.pause();CUR=null;}if("speechSynthesis" in window)speechSynthesis.cancel();$$(".say.on").forEach(b=>b.classList.remove("on"));}
+function speak(t,btn,onend){const f=AUDIO[akey(t)];stop();
+ const end=()=>{if(btn)btn.classList.remove("on");if(onend)onend();};
+ if(btn)btn.classList.add("on");
+ if(f){CUR=new Audio("audio/"+f);CUR.onended=end;CUR.onerror=()=>{if(btn)btn.classList.remove("on");};CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window)){end();return;}
+ const u=new SpeechSynthesisUtterance(akey(t));u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.92;u.onend=end;speechSynthesis.speak(u);}
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const t=e.target.closest(".ittog");if(t){t.nextElementSibling.classList.toggle("hide");return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+(function(){const b=$("#playall");let playing=false;
+ b.onclick=()=>{if(playing){playing=false;stop();$$(".page").forEach(p=>p.classList.remove("reading"));b.textContent="▶ Écouter toute l'histoire";return;}
+  playing=true;b.textContent="⏸ Arrêter";let i=0;
+  const next=()=>{$$(".page").forEach(p=>p.classList.remove("reading"));if(!playing||i>=DATA.story.length){playing=false;b.textContent="▶ Écouter toute l'histoire";return;}
+   const pg=$("#p"+i);pg.classList.add("reading");pg.scrollIntoView({behavior:"smooth",block:"center"});const t=DATA.story[i];i++;speak(t,null,()=>setTimeout(next,700));};
+  next();};})();
+
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+/* accents */
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ï","ô","œ","ë","É","À","Ç"];
+function accBar(target){const d=document.createElement("div");d.className="acc";
+ ACC.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("mousedown",e=>e.preventDefault());
+  b.onclick=()=>{const el=target;if(!el||el.disabled)return;const s=el.selectionStart??el.value.length,en=el.selectionEnd??el.value.length;
+   el.value=el.value.slice(0,s)+c+el.value.slice(en);el.focus();el.setSelectionRange(s+1,s+1);el.dispatchEvent(new Event("input"));};d.appendChild(b);});
+ return d;}
+
+/* 1 · mémoire */
+(function(){const box=$("#ex1"),L=DATA.mem;
+ L.forEach((m,i)=>reg("mem"+i,m[3],"Mémoire : "+m[0]+" = …",m[1],1,i+1));
+ const tiles=[];L.forEach((m,i)=>{tiles.push({i,side:"fr"});tiles.push({i,side:"it"});});
+ const ord=[3,8,0,11,5,2,9,6,1,10,7,4];
+ box.innerHTML='<div class="memgrid"></div><p class="memmsg"></p>';const g=$(".memgrid",box),msg=$(".memmsg",box);
+ let open=[],lock=false;
+ ord.forEach(k=>{const t=tiles[k],m=L[t.i];const b=document.createElement("button");b.className="mt";b.dataset.i=t.i;
+  const inner=t.side==="fr"?`${DATA.memsvg[m[2]]}<span>${esc(m[0])}</span>`:`<span class="itl">🇮🇹 ${esc(m[1])}</span>`;
+  b.innerHTML=`<div class="mi"><div class="mf">❄</div><div class="mb">${inner}</div></div>`;
+  b.onclick=()=>{if(lock||b.classList.contains("up")||b.classList.contains("done"))return;b.classList.add("up");open.push(b);
+   if(t.side==="fr")speak(m[0].replace(/ \(.*\)/,""));
+   if(open.length===2){const [a,c]=open;
+    if(a.dataset.i===c.dataset.i){const i=+a.dataset.i;[a,c].forEach(x=>{x.classList.remove("up");x.classList.add("done");});open=[];
+     if(!S.mem.includes(i)){S.mem.push(i);save();}good("mem"+i,c);msg.textContent=`Oui ! ${L[i][0]} = ${L[i][1]}`;
+     if(S.mem.length===L.length)msg.textContent="Bravo, toutes les paires sont trouvées ! ❄";}
+    else{lock=true;msg.textContent="Pas encore… regarde bien et réessaie !";setTimeout(()=>{a.classList.remove("up");c.classList.remove("up");open=[];lock=false;},1000);}}};
+  g.appendChild(b);});
+ S.mem.forEach(i=>$$(`.mt[data-i="${i}"]`,g).forEach(x=>x.classList.add("done")));
+ if(S.mem.length===L.length)msg.textContent="Bravo, toutes les paires sont trouvées ! ❄";})();
+
+/* QCM : [txt, opts, ans, full, why, rule] */
+function qcm(box,list,prefix,exn,onGood){
+ list.forEach((q,i)=>{const [txt,opts,ans,full,why,rule]=q;const id=prefix+i;
+  reg(id,rule,txt,full,exn,i+1);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(txt).replace("___",'<span class="gap">&nbsp;</span>')}</p><div class="opts"></div><span class="why"></span>`;
+  const o=$(".opts",d),w=$(".why",d);const x=it(id);x.t=x.t||[];
+  const finish=()=>{const gp=$(".gap",d);if(gp)gp.textContent=opts[ans];if(!$(".say",o))o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);if(onGood)onGood(i);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);w.textContent="💡 "+why;}};
+   o.appendChild(b);});
+  if(x.wrong)w.textContent="💡 "+why;
+  if(x.ok)finish();box.appendChild(d);});
+}
+qcm($("#ex2"),DATA.ex2,"r",2);
+const lightTree=()=>{let n=0;DATA.ex3.forEach((q,i)=>{const on=!!(S.items["t"+i]&&S.items["t"+i].ok);$("#tb"+i).classList.toggle("lit",on);if(on)n++;});
+ const st=$("#tstar"),was=st.classList.contains("lit");st.classList.toggle("lit",n===DATA.ex3.length);if(n===DATA.ex3.length&&!was&&document.readyState==="complete")stars(st);};
+qcm($("#ex3"),DATA.ex3,"t",3,()=>setTimeout(lightTree,30));
+qcm($("#ex4"),DATA.ex4,"s",4);
+qcm($("#ex7"),DATA.ex7,"v",7);
+
+/* 5 · écrire */
+(function(){const box=$("#ex5");
+ DATA.ex5.forEach((q,i)=>{const [pre,post,ans,hint,why,r]=q;const id="w"+i;const full=pre+ans[0]+post;reg(id,r,pre+"___"+post+" ("+hint+")",ans[0],5,i+1);const x=it(id);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(pre)}<input class="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(hint)}"> <button class="tok" aria-label="Vérifier">✓</button>${esc(post)} <span class="after"></span></p><span class="hint">(${esc(hint)})</span><span class="msgfb"></span><span class="why"></span>`;
+  const inp=$("input",d),ok=$(".tok",d),fb=$(".msgfb",d),w=$(".why",d);
+  const bar=accBar(inp);d.appendChild(bar);
+  const fin=()=>{inp.value=ans[0];inp.classList.add("good");inp.disabled=true;ok.remove();bar.remove();$(".after",d).innerHTML=sayBtn(full);fb.textContent="";};
+  const check=()=>{const v=norm(inp.value);if(!v)return;
+   if(ans.some(a=>norm(a)===v)){fin();good(id,inp);speak(full);return;}
+   if(ans.some(a=>noacc(norm(a))===noacc(v))){fb.textContent="Presque ! Vérifie les accents.";return;}
+   inp.classList.add("bad");bad(id,inp,inp.value);w.textContent="💡 "+why;
+   fb.innerHTML='Essaie encore… <button class="sol">voir la réponse</button>';$(".sol",fb).onclick=()=>{inp.value=ans[0];check();};};
+  ok.onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});inp.addEventListener("input",()=>inp.classList.remove("bad"));
+  if(x.wrong)w.textContent="💡 "+why;
+  if(x.ok)fin();box.appendChild(d);});})();
+
+/* 6 · ordre */
+(function(){const box=$("#ex6");
+ DATA.ex6.forEach((q,i)=>{const [words,full,itl,r]=q;const id="o"+i;reg(id,r,"Remettre en ordre : "+words.slice().sort().join(" / "),full,6,i+1);const x=it(id);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span><span class="hint">${esc(itl)}</span></p><div class="otiles"></div><div class="oline"></div><button class="btn green ochk">Vérifier</button> <span class="msgfb"></span>`;
+  const tz=$(".otiles",d),line=$(".oline",d),chk=$(".ochk",d),fb=$(".msgfb",d);
+  const order=DATA.ex6o[i];
+  order.forEach(k=>{const t=document.createElement("button");t.className="tile";t.textContent=words[k];t.dataset.k=k;
+   t.onclick=()=>{if(t.classList.contains("used"))return;t.classList.add("used");const c=document.createElement("button");c.className="tile";c.textContent=words[k];c.dataset.k=k;
+    c.onclick=()=>{c.remove();t.classList.remove("used");};line.appendChild(c);};tz.appendChild(t);});
+  const fin=()=>{tz.remove();chk.remove();line.outerHTML=`<p class="ores">✓ ${esc(full)} ${sayBtn(full)}</p>`;fb.textContent="";};
+  chk.onclick=()=>{const got=$$(".tile",line).map(t=>t.textContent);if(got.length<words.length){fb.textContent="Utilise tous les mots.";return;}
+   if(got.join(" ")===words.join(" ")){fin();good(id,d);speak(full);}
+   else{bad(id,line,got.join(" "));fb.textContent="Pas tout à fait… Regarde où va le verbe.";}};
+  if(x.ok)fin();box.appendChild(d);});})();
+
+/* production */
+(function(){const ta=$("#prod"),wc=$("#wc");ta.value=S.prod||"";
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿœ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot");return n;};count();
+ const sv=()=>{S.prod=ta.value;save();};let t;
+ ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(sv,150);});ta.addEventListener("blur",sv);
+ window.addEventListener("pagehide",sv);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")sv();});
+ ta.parentNode.after(accBar(ta));
+ ["Je n'oublierai jamais le Noël de…","C'était à…","Toute la famille était là : ","Il y avait une atmosphère…","Dehors, la neige était épaisse et…","J'étais si heureuse que…","Ce souvenir, je le garderai pour mes vieux jours."].forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.onclick=()=>{const v=ta.value;ta.value=v+(v&&!/[\s\n]$/.test(v)?" ":"")+c;ta.focus();ta.dispatchEvent(new Event("input"));};$("#chips").appendChild(b);});
+})();
+
+/* à revoir */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+const RT={"r-subj":"Grammaire · Sentiment + que + subjonctif","r-inf":"Grammaire · Même personne : de + infinitif","r-esp":"Grammaire · Espérer que + indicatif","r-forms":"Grammaire · Les formes du subjonctif","r-oublier":"Expression · Je n'oublierai jamais","r-vieux":"Expression · Les vieux jours","r-story":"L'histoire de Maya"};
+function ruleTitle(r){if(RT[r])return RT[r];const t=document.getElementById(r);if(!t)return r;
+ if(t.classList.contains("card"))return "Carte : "+t.querySelector(".bw").textContent.replace(/\s+/g," ").trim();
+ if(t.classList.contains("page"))return "L'histoire de Maya (paragraphe "+(+r.slice(1)+1)+")";return r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici. ❄</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b><br><small>→ ${esc(ruleTitle(r.rule))}</small></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.r);if(!t)return;
+  if(t.classList.contains("card")&&!t.classList.contains("flip"))t.classList.add("flip");
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+
+/* note pour Irène */
+const NOTE={
+ "r-subj":"le subjonctif après un sentiment (être content(e) que, c'est dommage que + subjonctif)",
+ "r-inf":"la règle de la même personne : être content(e) DE + infinitif (et pas « que je + subjonctif »)",
+ "r-esp":"espérer que + indicatif (piège : en italien « sperare che » + congiuntivo)",
+ "r-forms":"les formes du subjonctif de être, avoir, pouvoir, faire et la formation à partir de « ils » (que je parte)",
+ "r-oublier":"le futur de « oublier » et la négation ne… jamais (je n'oublierai jamais)",
+ "r-vieux":"l'expression « pour ses vieux jours » (avec possessif)",
+ "c-regler":"régler par carte / en espèces (= payer)","c-depenser":"dépenser (argent) ≠ passer (du temps)","c-gaspiller":"gaspiller (sprecare)",
+ "c-epais":"l'accord épais / épaisse","c-roux":"roux / rousse (jamais « rouge » pour les cheveux)","c-atmo":"le genre de « atmosphère » (féminin)",
+ "c-echarpe":"son écharpe : son devant une voyelle, même au féminin","c-gants":"les gants","c-couette1":"la couette (piumone)","c-couette2":"la couette (codino)",
+ "c-pretre":"le prêtre","c-injection":"une injection / faire une injection"};
+function noteIrene(){const seen=[],story=[];ordered().filter(id=>S.items[id]&&S.items[id].wrong).forEach(id=>{const r=REG[id].rule;
+  if(/^p\d/.test(r)){if(!story.includes(r))story.push(r);return;}if(NOTE[r]&&!seen.includes(NOTE[r]))seen.push(NOTE[r]);});
+ if(story.length)seen.push("la compréhension de l'histoire de Maya (paragraphe"+(story.length>1?"s ":" ")+story.map(r=>+r.slice(1)+1).join(", ")+")");
+ if(!seen.length)return "Aucune erreur dans les exercices : la leçon est acquise, on peut passer à la suite.";
+ return "Points à faire revoir à l'élève :\n"+seen.map(s=>"- "+s).join("\n");}
+
+/* envoi */
+function rapport(name){return ordered().filter(id=>S.items[id]&&S.items[id].wrong).map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse écrite)";
+  return "• Exercice "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});}
+(function(){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Tu peux les renvoyer si tu as refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Rita";const lines=rapport(name);const prod=($("#prod").value||"").trim();const nw=prod?(prod.match(/[\wÀ-ÿœ'’-]+/g)||[]).length:0;
+  const body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : Noël en famille à la montagne (injection, épais, couette, prêtre, atmosphère, gaspiller, dépenser, roux, régler, gants, écharpe, je n'oublierai jamais, les vieux jours · être content que + subjonctif)\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir ❄")+"\n\n=== PRODUCTION ÉCRITE · Mon plus beau souvenir de Noël ===\n"+(prod?("("+nw+" mots)\n\n"+prod):"(pas encore écrite)")+"\n\n"+name+"\n\n---\n📝 Note pour Irène\n"+noteIrene();
+  const subject="Résultats de "+name+" · Noël en famille à la montagne";
+  const copied=()=>{st.className="st ok";st.textContent="Ta messagerie s'ouvre avec le message déjà écrit : appuie sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, colle-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  window.__lastBody=body;
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};})();
+(function(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuie encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ const p=S.prod;S={items:{},prod:p,mem:[],ord:{}};save();location.reload();};})();
+$("#printbtn").onclick=()=>window.print();
+lightTree();upd();
+
+/* neige */
+(function(){const c=$("#snow"),x=c.getContext("2d");let W,H,F=[];
+ const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;};rs();addEventListener("resize",rs);
+ const n=Math.min(80,Math.round(innerWidth/13));
+ for(let i=0;i<n;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*3,s:.3+Math.random()*.8,d:Math.random()*6});
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ (function loop(t){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.95)";x.shadowColor="rgba(120,150,200,.55)";x.shadowBlur=4;
+  F.forEach(f=>{x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();if(!reduce){f.y+=f.s;f.x+=Math.sin((t/1500)+f.d)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}}});
+  if(!reduce)requestAnimationFrame(loop);})(0);})();
+})();
+</script>
+</body>
+</html>
