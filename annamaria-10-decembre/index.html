@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Annamaria · Leçon du 10 décembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>:root{--sans:Outfit;--disp:Outfit;--serif:Lora;--ink:#2c2a3a;--muted:#6b6878;--deep:#3a2d6b;
+--a1:#f2b705;--a1d:#b88400;--a1l:#fff3c4;--a2:#14b8a6;--a2d:#0d8a7c;--a2l:#d5f5f0;--a3:#ff7a59;--a3d:#d8512f;--a3l:#ffe4dc;
+--a4:#8b6fd6;--a4d:#6447b8;--a4l:#ece6fb;--a5:#3aa0e8;--a5d:#1f73b5;--a5l:#dff0fc;--line:#ece4d4;--paper:#fffdf7;
+--bg:linear-gradient(160deg,#fff3c4 0%,#fff8e8 40%,#dff6f1 100%)}
+
+.printbox{margin:28px 26px 0;padding:16px 18px;border-radius:18px;background:#fff;border:2px dashed var(--a1);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.printbox p{margin:0;font-size:14.5px;color:var(--muted);flex:1 1 220px}
+@media print{
+ @page{size:A4;margin:10mm 11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html{scroll-behavior:auto}
+ body{background:#fff!important}
+ .brand,.paper,.fai-sign{zoom:.68}
+ .score,.toc,.exzone,.printbox,.say,.play,.turn,.tap,.credits,#carte,.tabs,.daynav,.dayex,.recinfo,.intro .tip,.intro .who3,.hero .credit,.sechead .credit,.dayhead .credit,.ccr,.pcap{display:none!important}
+ .brand{padding:0}.brand img{width:70px;height:70px}
+ .paper{box-shadow:none!important;margin:0!important;max-width:none;border-radius:0;background:#fff}
+ .hero{height:170px;padding:14px}.hero h1{font-size:32px}
+ .intro{padding:10px 8px 0}
+ .sec{margin:14px 0 0!important;box-shadow:none;border:1.5px solid var(--line);border-radius:16px}
+ .sechead,.dayhead{height:90px!important;padding:10px}
+ .dayhead{margin:16px 0 0!important;box-shadow:none!important}
+ .lab{padding:6px 12px 6px 6px}.num,.dnum{width:38px;height:38px}
+ .secbody{padding:12px 12px}
+ .lead{margin:0 0 10px}
+ .box{break-inside:auto;padding:12px 14px;margin:0 0 12px}
+ .box h3,.lab,.dayhead,h2,h3,h4{break-after:avoid}
+ .ex,.card,.step,.two>div,.three>div,.pair,.spell>div,.qq>div,.step,.irr div,.conjt div,.formula,.tip{break-inside:avoid}
+ .exs{gap:5px}.ex{padding:5px 10px;box-shadow:none}
+ .cards{grid-template-columns:1fr 1fr 1fr!important;gap:8px}
+ .card{height:auto!important;perspective:none}
+ .card .inner{transform:none!important;height:auto;display:flex;flex-direction:column}
+ .face{position:relative!important;inset:auto;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none!important}
+ .front{border-radius:12px 12px 0 0;border-bottom:0}.front .ph{height:95px!important;flex:none!important}.fw{display:none!important}
+ .back{transform:none!important;border-radius:0 0 12px 12px;padding:8px!important;gap:4px!important;background:#fff!important;color:var(--ink)!important;border:2px solid var(--a1l);border-top:0}
+ .back .cat{background:var(--a1l)}.back .note{background:var(--a2l)!important;color:var(--ink)}.back .bw{color:var(--deep)}.back .bex{border:1px solid var(--line)}
+ .day{display:block!important;animation:none!important;opacity:1!important}
+ .daybody{margin:0!important;padding:8px 0 0!important}
+ .mood{margin:0 0 4px}
+ .timeline{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;padding-left:0!important;margin-top:6px}
+ .timeline:before,.step:before{display:none}
+ .step{margin:0!important}
+ .when{margin-bottom:3px}
+ .pcard{height:auto!important;perspective:none}
+ .pcard .inner{transform:none!important;height:auto}
+ .pf{position:relative!important;height:105px!important;inset:auto;box-shadow:none!important;border-radius:12px 12px 0 0}
+ .pf .cap{padding:20px 12px 8px}.pf h3{font-size:18px}.pf p{display:none}
+ .pb{position:relative!important;inset:auto;transform:none!important;overflow:visible;border-radius:0 0 12px 12px;box-shadow:none!important;padding:10px 12px!important;gap:5px!important}
+ .pb h4{display:none}
+ .fai-sign{padding:10px 0 0;break-before:avoid}.fai-sign img{max-width:220px}
+ a{color:inherit;text-decoration:none}
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans),system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;background:var(--bg) fixed}
+.brand{max-width:980px;margin:0 auto;padding:14px 22px 0;display:flex;justify-content:flex-start}
+.brand img{width:92px;height:92px;display:block}
+.paper{max-width:980px;margin:10px auto 40px;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(20,60,70,.16)}
+b.k{color:var(--a1d);font-weight:700}
+.hero{position:relative;height:340px;background-size:cover;background-position:center 55%;display:flex;align-items:flex-end;padding:26px}
+.htag{position:absolute;top:20px;left:22px;background:#fff;color:var(--deep);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.htitle{background:rgba(255,255,255,.93);border-radius:20px;padding:16px 22px;max-width:600px;box-shadow:0 8px 24px rgba(0,0,0,.15);border-left:6px solid var(--a1)}
+.hdate{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--a2d);font-weight:700}
+.hero h1{margin:2px 0 4px;font-family:var(--disp);font-size:38px;line-height:1.12;color:var(--deep);font-weight:700}
+.hsub{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.credit{position:absolute;right:14px;bottom:10px;color:#fff;font-size:11px;text-shadow:0 1px 3px #000;opacity:.9}
+.rainbow{height:6px;background:linear-gradient(90deg,var(--a1),var(--a3),var(--a2),var(--a4),var(--a1))}
+.intro{padding:22px 34px 6px}
+.intro p{margin:0 0 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{text-decoration:none;font-size:13px;padding:6px 13px;border-radius:30px;background:#fff;border:1.5px solid var(--line);color:var(--deep);font-weight:600}
+.toc a.go{background:var(--a1);border-color:var(--a1);color:#fff}
+.sec{margin:26px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(20,60,70,.07)}
+.sechead{position:relative;height:200px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px}
+.sechead .credit{top:8px;bottom:auto}
+.lab{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.lab h2{margin:0;font-family:var(--disp);font-size:21px;line-height:1.2;color:var(--deep)}
+.lab p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:var(--a1)}
+.c2 .num{background:var(--a2)}.c3 .num{background:var(--a3)}.c4 .num{background:var(--a4)}
+.secbody{padding:22px 24px 26px}
+.lead{margin:0 0 16px;font-size:16.5px}
+.box{border-radius:18px;padding:16px 18px;margin:0 0 18px;border:2px solid var(--a1l);background:#fcfffe}
+.c2 .box{border-color:var(--a2l);background:#fffdf6}.c3 .box{border-color:var(--a3l);background:#fbfdff}.c4 .box{border-color:var(--a4l);background:#fffbfa}
+.box h3{margin:0 0 10px;font-size:17.5px;color:var(--deep);font-family:var(--disp)}
+.box ul{margin:0 0 10px;padding-left:20px}
+.box.nest{background:var(--a3l);border:0;border-left:6px solid var(--a3)}
+.box.gold{background:linear-gradient(135deg,var(--a2l),#fff);border:2px solid var(--a2)}
+.two,.three{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px}
+.three{grid-template-columns:repeat(3,1fr)}
+.two>div,.three>div{background:#fff;border-radius:14px;padding:12px 14px;border:1.5px solid var(--line)}
+.two p,.three p{margin:2px 0}
+.mini{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--a1d);margin:0 0 4px!important;text-transform:uppercase}
+.c2 .mini{color:var(--a2d)}.c3 .mini{color:var(--a3d)}.c4 .mini{color:var(--a4d)}
+i.t,.two i,.three i{font-family:var(--serif);color:var(--muted)}
+.tip{background:var(--a2l);border-radius:12px;padding:9px 13px;margin:10px 0 0;font-size:14.5px}
+.formula{background:#fff;border:1.5px dashed var(--a1);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+.formula span{display:inline-block;background:var(--a1);color:#fff;border-radius:20px;padding:0 10px;font-weight:700;margin:1px 0}
+.formula span.y{background:var(--a2)}.formula span.b{background:var(--a3)}.formula span.p{background:var(--a4)}
+.exs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ex{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.ex p{margin:0}.ex .fr{font-family:var(--serif);font-size:16.5px}.ex .it,.bex .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.ex .it b.k,.bex .it b.k{color:inherit}
+.say{flex:none;border:0;background:var(--a1l);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;transition:transform .15s}
+.say:active,.say.on{transform:scale(1.15);background:var(--a2l)}
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:6px}
+.card{perspective:1100px;height:320px;cursor:pointer;outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.25,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(20,60,70,.16)}
+.front{background:#fff;display:flex;flex-direction:column;border:3px solid var(--a1l)}
+.front .ph{flex:1;background-size:cover;background-position:center;position:relative}
+.fw{padding:11px 12px 13px;text-align:center}
+.fw .w{display:block;font-weight:700;font-size:18px;line-height:1.25;color:var(--deep)}
+.fw .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.turn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-weight:700;color:var(--deep);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.back{transform:rotateY(180deg);padding:15px 14px;display:flex;flex-direction:column;gap:6px;color:#fff;background:linear-gradient(150deg,var(--a1d),var(--a1))}
+.k2 .back{background:linear-gradient(150deg,var(--a2d),var(--a2))}.k3 .back{background:linear-gradient(150deg,var(--a3d),var(--a3))}.k4 .back{background:linear-gradient(150deg,var(--a4d),var(--a4))}
+.k2 .front{border-color:var(--a2l)}.k3 .front{border-color:var(--a3l)}.k4 .front{border-color:var(--a4l)}
+.bw{font-weight:700;font-size:18.5px;line-height:1.2}
+.cat{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.25);border-radius:20px;padding:1px 9px;font-size:11.5px;letter-spacing:.05em}
+.tr{font-family:var(--serif);font-style:italic;font-size:15px;opacity:.97}
+.bex{display:flex;gap:8px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:12px;padding:8px 9px;margin-top:2px}
+.bex p{margin:0}.bex .fr{font-family:var(--serif);font-size:14.5px}.bex .it{font-size:13px}
+.bex .say{width:30px;height:30px;font-size:13px}
+.note{margin:auto 0 0;font-size:12.5px;background:rgba(0,0,0,.15);border-radius:10px;padding:6px 9px;line-height:1.4}
+.pcap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 5px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:10.5px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+/* exercices */
+.exzone{margin-top:34px;padding:10px 0 30px;background:linear-gradient(180deg,var(--a1l),rgba(255,255,255,0))}
+.exintro{text-align:center;padding:18px 20px 0}
+.exintro h2{margin:0;font-size:30px;color:var(--deep);font-family:var(--disp)}
+.exintro p{margin:4px 0 0;color:var(--muted)}
+.exo{margin:24px 26px 0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 18px rgba(20,60,70,.08)}
+.exhead{display:flex;flex-direction:column;color:#fff}
+.exph{height:130px;background-size:cover;background-position:center}
+.ext{display:flex;gap:14px;align-items:center;padding:14px 20px;background:linear-gradient(120deg,var(--a1d),var(--a1))}
+.x2 .ext{background:linear-gradient(120deg,var(--a2d),var(--a2))}.x3 .ext{background:linear-gradient(120deg,var(--a3d),var(--a3))}.x4 .ext{background:linear-gradient(120deg,var(--a4d),var(--a4))}.x5 .ext{background:linear-gradient(120deg,var(--deep),var(--a3d))}
+.exn{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:24px;font-weight:700}
+.ety{margin:0;font-size:11.5px;letter-spacing:.16em;opacity:.92;text-transform:uppercase}
+.exhead h3{margin:0;font-size:18px;line-height:1.3}
+.eit{margin:0;font-family:var(--serif);font-style:italic;opacity:.94;font-size:14px}
+.exbody{padding:18px 20px 22px}
+.q{padding:12px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.qt{margin:0 0 8px;font-family:var(--serif);font-size:17px}
+.qt .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--a1l);text-align:center;color:var(--a1d);font-weight:700;font-family:var(--sans)}
+.qit{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin:-4px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid var(--line);background:#fff;border-radius:30px;padding:6px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--deep)}
+.opt.long{border-radius:14px;text-align:left;font-family:var(--serif);font-size:15.5px;width:100%}
+.opt.good{background:#dff5ee;border-color:#2fb98f;color:#13704f;font-weight:600}
+.opt.bad{background:#fde5df;border-color:#ec8a74;color:#b4442b;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a1l);color:var(--deep);font-size:12px;font-weight:700;margin-right:6px;font-family:var(--sans);vertical-align:2px}
+.match{display:grid;grid-template-columns:1fr 1.3fr;gap:10px 16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.mi.sel{border-color:var(--a3);background:var(--a3l)}
+.mi.done{border-color:#2fb98f;background:#e5f7f1;cursor:default}
+.mi .tag{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#2fb98f;color:#fff;font-size:12px;text-align:center;margin-right:6px}
+.blank{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.blank input,.tin{font:inherit;font-size:15px;border:2px solid var(--a1l);border-radius:10px;padding:2px 7px;width:130px;background:#fff;color:var(--deep)}
+.blank button,.tok{border:0;background:var(--a1);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700}
+.blank.bad input,.tin.bad{border-color:#ec8a74;background:#fde5df}
+.tin.good{border-color:#2fb98f;background:#e5f7f1;color:#13704f;font-weight:600}
+.hint{font-size:12.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.msgfb{font-size:12.5px;color:#b4442b;display:block}
+.sol{border:0;background:none;color:var(--a4d);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+.filled{color:#13704f;font-weight:700;background:#e5f7f1;border-radius:6px;padding:0 5px}
+.ord{padding:12px 0;border-bottom:1px dashed var(--line)}
+.line{min-height:46px;border:2px dashed var(--a1l);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;background:#fbfffe}
+.line.good{border:2px solid #2fb98f;background:#e5f7f1}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer;background:var(--a2l);color:var(--deep);font-weight:600;box-shadow:0 2px 0 var(--a2)}
+.line .tile{background:#fff;box-shadow:0 2px 0 var(--line)}
+.tile.used{visibility:hidden}
+.small{font-size:13px;border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline}
+.items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.item{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 13px;font:inherit;font-size:15px;cursor:pointer}
+.item.sel{border-color:var(--a3);background:var(--a3l);transform:translateY(-2px)}
+.item.done{display:none}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{border:0;border-radius:18px 18px 12px 12px;padding:14px 8px 12px;color:#fff;cursor:pointer;font:inherit;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bin b{font-size:17px;line-height:1.2}.bin small{font-size:12.5px;opacity:.95}
+.bin .lid{width:70%;height:8px;border-radius:6px;background:rgba(0,0,0,.18);margin-bottom:8px}
+.bin .in{font-size:13px;margin-top:6px;line-height:1.35}
+.tri-msg{min-height:26px;margin-top:12px;font-family:var(--serif);font-style:italic;color:var(--deep);text-align:center}
+.sujet{background:var(--a3l);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.sujet p{margin:0 0 6px}.sujet .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips span{background:var(--a1l);border-radius:20px;padding:4px 11px;font-size:13.5px;color:var(--deep)}
+.prompt{background:var(--a2l);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.prompt ul{margin:6px 0 0;padding-left:20px}.prompt li{margin:3px 0;font-size:14.5px}
+.plan{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.plan>div{display:flex;gap:10px;align-items:flex-start;background:#f7fbfb;border-radius:14px;padding:10px 12px}
+.plan p{margin:0;font-size:14.5px}.plan i{font-family:var(--serif);color:var(--muted)}
+.pn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.defi{border:2px dashed var(--a2);border-radius:14px;padding:8px 12px;background:var(--a2l);font-size:14.5px}
+textarea{width:100%;min-height:610px;border:2px solid var(--a1l);border-radius:16px;font:16px/30px var(--serif);color:var(--ink);padding:8px 14px;background:#fff repeating-linear-gradient(#fff 0 29px,var(--a1l) 29px 30px);background-attachment:local;resize:vertical}
+.prodbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+#wc{font-size:13px;color:var(--muted)}
+.btn{border:0;background:linear-gradient(120deg,var(--a1d),var(--a1));color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:30px;cursor:pointer;box-shadow:0 6px 14px rgba(20,120,110,.25)}
+.btn.ghost{background:#fff;color:var(--muted);border:1.5px solid #ddd;box-shadow:none;font-weight:500;font-size:14px;margin-top:14px}
+.copyhelp{display:none;color:#13704f;font-size:14px;margin:8px 0 0}.copyhelp.on{display:block}
+.send{margin-top:18px;padding:16px;border-radius:16px;background:var(--a1l);border:1.5px solid var(--line)}
+.send h4{margin:0 0 4px;color:var(--deep);font-size:17px}
+.send p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.send label{display:block;font-size:14px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.send input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+.send .btn{width:100%}
+.send .st{margin:10px 0 0;font-size:14px;font-weight:700}
+.send .st.ok{color:#13704f}.send .st.ko{color:#b3261e}
+#revlist a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--a2l);border:1.5px solid var(--a2);border-radius:14px;padding:9px 12px;margin-bottom:8px}
+#revlist a b{color:var(--a4d)}
+#revlist a span.ar{margin-left:auto;color:var(--a4d);font-weight:700}
+#revlist .ok{color:var(--muted);font-style:italic}
+.score{position:fixed;top:12px;right:12px;z-index:50;background:rgba(255,255,255,.97);border-radius:30px;padding:6px 14px;box-shadow:0 6px 18px rgba(20,60,70,.22);display:flex;align-items:center;gap:6px;font-weight:700;color:var(--deep)}
+.score b{font-size:19px}.score small{color:var(--muted)}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.star{position:fixed;pointer-events:none;z-index:60;font-size:18px;color:#f2b628;animation:fly 1s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg)}}
+.flash{animation:flash 1.4s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--a2)}100%{box-shadow:none}}
+.credits{font-size:11.5px;color:var(--muted);padding:8px 26px}.credits summary{cursor:pointer}.credits ul{padding-left:18px;margin:6px 0}.credits li{margin:2px 0}.credits a{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fai-sign{text-align:center;padding:26px 16px 30px}.fai-sign img{width:100%;max-width:300px;height:auto;display:inline-block}
+@media (max-width:680px){
+ .paper{margin:6px 0 0;border-radius:0}
+ .brand{padding:10px 12px 0}.brand img{width:70px;height:70px}
+ .hero{height:270px;padding:16px}.hero h1{font-size:26px}.hsub{font-size:13px}.htitle{padding:12px 16px}
+ .intro{padding:18px 16px 4px}
+ .sec,.exo{margin:18px 10px 0}
+ .secbody{padding:16px 13px 20px}.exbody{padding:14px 13px 18px}
+ .two,.three{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr;gap:10px}
+ .card{height:330px}
+ .fw .w{font-size:15.5px}.bw{font-size:15.5px}.back{padding:11px 10px}
+ .match{grid-template-columns:.9fr 1.1fr;gap:8px}.mi{font-size:13.5px;padding:8px 9px}
+ .lab h2{font-size:18px}
+}
+@media (max-width:480px){.cards{grid-template-columns:1fr}.card{height:300px}.fw .w{font-size:18px}.bw{font-size:18px}.back{padding:15px 14px}}
+
+/* cahier de liaison */
+.cahier{background:#fffef8 repeating-linear-gradient(#fffef8 0 31px,#cfe6f3 31px 32px);border-radius:12px;padding:18px 18px 18px 54px;position:relative;box-shadow:inset 0 0 0 1px #e6efe9,0 6px 16px rgba(0,0,0,.06);font-family:var(--serif);font-size:16.5px;line-height:32px}
+.cahier:before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:#f19a9a}
+.cahier .who{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--a3d);margin-top:6px;line-height:26px}
+.cahier .who.p{color:var(--a4d)}
+.cahier p{margin:0 0 4px}
+.cahier .sig{font-family:"Caveat",cursive;font-size:22px;color:#2b5a9c}
+.cahier .blank input{background:rgba(255,255,255,.9)}
+/* phonétique */
+.mouth{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 16px}
+.step{border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.step .big{font-size:34px;font-weight:800;color:var(--deep);line-height:1.1}
+.step b{color:var(--deep)}.step span{font-size:14px}.step i{font-family:var(--serif);color:var(--muted);font-size:13.5px}
+.s1{background:var(--a3l)}.s2{background:var(--a1l)}.s3{background:var(--a2l)}
+.arrowrow{text-align:center;font-family:var(--serif);font-size:18px;color:var(--deep);margin:4px 0 14px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 6px}
+.pair{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
+.pair .w{display:flex;align-items:center;gap:6px;font-size:16px}
+.pair .w b{font-weight:700}
+.pair .w.y b{color:var(--a1d)}.pair .w.u b{color:var(--a4d)}
+.pair .vs{font-size:12px;color:var(--muted)}
+.pair .say{width:30px;height:30px;font-size:13px}
+.pair small{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:12px;line-height:1.2}
+.spell{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.spell>div{border-radius:16px;padding:12px 14px}
+.spell .sy{background:var(--a1l)}.spell .su{background:var(--a4l)}
+.spell h4{margin:0 0 6px;font-size:16px;color:var(--deep)}
+.spell p{margin:3px 0;font-size:15px}
+/* écoute */
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.play{border:0;background:linear-gradient(135deg,var(--a3d),var(--a3));color:#fff;width:46px;height:46px;border-radius:50%;font-size:19px;cursor:pointer;box-shadow:0 4px 10px rgba(36,112,168,.3)}
+.play.on{transform:scale(1.1)}
+.uou{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.uou .opt{font-size:16px;font-weight:700;min-width:58px}
+.wgap{font-family:var(--serif);font-size:19px;letter-spacing:.02em}
+.wgap u{text-decoration:none;display:inline-block;min-width:30px;border-bottom:2px solid var(--a1);text-align:center;color:var(--a1d);font-weight:700}
+/* enregistrement */
+.rec{display:flex;flex-direction:column;gap:10px}
+.recrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#f7fbfb;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.recrow p{margin:0;flex:1 1 220px;font-family:var(--serif);font-size:16.5px}
+.recrow p i{display:block;font-size:13.5px;color:var(--muted)}
+.rbtn{border:0;border-radius:30px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--a4l);color:var(--a4d)}
+.rbtn.on{background:var(--a4);color:#fff;animation:pulse 1s infinite}
+.rbtn.pl{background:var(--a1l);color:var(--a1d)}
+.rbtn:disabled{opacity:.4;cursor:default}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(240,124,90,.25)}}
+.recinfo{font-size:13.5px;color:var(--muted);font-style:italic}
+.qq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.qq>div{border-radius:18px;padding:14px 16px}
+.qq .qa{background:var(--a1l)}.qq .qb{background:var(--a3l)}
+.qq h4{margin:0 0 4px;font-size:26px;font-family:var(--disp);color:var(--deep)}
+.qq p{margin:3px 0;font-size:15px}
+.qq .sch{font-family:var(--serif);background:#fff;border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.qq .sch b{color:var(--a4d)}
+@media (max-width:680px){.mouth,.spell,.qq{grid-template-columns:1fr}.cahier{padding:14px 10px 14px 40px;font-size:15.5px}.cahier:before{left:28px}}
+
+/* === 3 décembre : ajouts === */
+.c5 .num{background:var(--a5)}.c5 .box{border-color:var(--a5l)}.c5 .mini{color:var(--a5d)}
+.k5 .back{background:linear-gradient(150deg,var(--a5d),var(--a5))}.k5 .front{border-color:var(--a5l)}
+.k1 .back{background:linear-gradient(150deg,#a87800,#e0a800)}
+.c1 .num{background:var(--a1d)}
+.btn{background:linear-gradient(120deg,var(--deep),var(--a4));box-shadow:0 6px 14px rgba(58,45,107,.25)}
+.toc a.go{background:var(--deep);border-color:var(--deep)}
+.hero{background-position:center 50%}
+.htitle{border-left-color:var(--a1)}
+.hdate{color:var(--a3d)}
+.rainbow{background:linear-gradient(90deg,var(--a1),var(--a3),var(--a4),var(--a5),var(--a2))}
+.fw .sub{display:flex;align-items:center;justify-content:center;gap:6px}
+.fw .sub .say{width:28px;height:28px;font-size:12px}
+.fw .sub span{font-size:11.5px;letter-spacing:.04em}
+.ph.emo{display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff 0,var(--a5l) 45%,var(--a2l) 100%)}
+.k5:nth-child(2n) .ph.emo{background:radial-gradient(circle at 30% 25%,#fff 0,var(--a1l) 45%,var(--a3l) 100%)}
+.k5:nth-child(3n) .ph.emo{background:radial-gradient(circle at 30% 25%,#fff 0,var(--a4l) 45%,var(--a5l) 100%)}
+.ph.emo span{font-size:86px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
+.note{background:rgba(255,255,255,.2)}
+.gbox{background:#fff!important;border:2px solid var(--a4l)!important;border-top:8px solid var(--a4)!important}
+.gbox:nth-of-type(2){border-top-color:var(--a2)!important}
+.gbox:nth-of-type(3){border-top-color:var(--a3)!important}
+.gbox:nth-of-type(4){border-top-color:var(--a5)!important}
+.gbox:nth-of-type(5){border-top-color:var(--a1)!important}
+.gbox h3{font-size:19px}
+.gbox .box.nest{margin:12px 0 0;background:var(--a5l);border-left-color:var(--a5)}
+.gbox .box.nest h3{font-size:16px}
+.gbox .box.nest li{margin:4px 0}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.four>div{border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:3px}
+.four>div:nth-child(1){background:var(--a1l)}.four>div:nth-child(2){background:var(--a2l)}.four>div:nth-child(3){background:var(--a3l)}.four>div:nth-child(4){background:var(--a4l)}
+.four b{color:var(--deep)}.four i{font-family:var(--serif);color:var(--muted);font-size:13.5px}
+.scale{display:flex;align-items:center;gap:0;margin:12px 0 6px;flex-wrap:wrap}
+.scale span{padding:6px 14px;font-weight:700;color:#fff;font-size:14px}
+.scale span:nth-child(1){background:#f6c94a;border-radius:20px 0 0 20px;color:var(--deep)}
+.scale span:nth-child(2){background:var(--a3)}
+.scale span:nth-child(3){background:var(--a3d);border-radius:0 20px 20px 0}
+.scale:after{content:"❤️ de plus en plus fort";font-size:12.5px;color:var(--muted);margin-left:10px;font-family:var(--serif);font-style:italic}
+.conjs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.conjt{border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.conjt h4{margin:0;padding:9px 12px;background:var(--a1l);color:var(--deep);font-size:16px}
+.conjt h4 i{font-family:var(--serif);font-weight:400;color:var(--muted);font-size:13.5px}
+.conjt:nth-child(2) h4{background:var(--a2l)}.conjt:nth-child(3) h4{background:var(--a3l)}
+.cr{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 4px 12px;border-top:1px solid var(--line);font-size:15px}
+.cr .say{width:28px;height:28px;font-size:12px}
+/* téléphone */
+.phone{max-width:560px;margin:0 auto;border-radius:30px;background:#f4efe6;border:8px solid #2c2a3a;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.15)}
+.ptop{display:flex;gap:10px;align-items:center;background:#fff;padding:10px 14px;border-bottom:1px solid #e8e1d4}
+.ptop small{display:block;color:#2fb98f;font-size:12px}
+.pav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a3),var(--a1));color:#fff;display:grid;place-items:center;font-weight:800}
+.chat{padding:14px 12px 16px;display:flex;flex-direction:column;gap:12px;background:#f4efe6 radial-gradient(circle at 10px 10px,rgba(0,0,0,.025) 2px,transparent 2px) 0 0/22px 22px}
+.bub{max-width:88%;padding:10px 13px 9px;border-radius:18px;box-shadow:0 2px 4px rgba(0,0,0,.07);position:relative}
+.bub.m{align-self:flex-start;background:#fff;border-bottom-left-radius:5px}
+.bub.a{align-self:flex-end;background:#dcf5d4;border-bottom-right-radius:5px}
+.bub .qt{font-size:16px;margin:0 0 7px}
+.bub .who{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.bub.m .who{color:var(--a3d)}.bub.a .who{color:#2b8a4b}
+.bub .opts{gap:6px}.bub .opt{padding:5px 12px;font-size:14.5px}
+.bub .qit{margin:6px 0 0;display:none}.bub.done .qit{display:block}
+.bub .time{display:block;text-align:right;font-size:11px;color:#9a948a;margin-top:4px}
+/* conjugaison */
+.cj{padding:12px 0;border-bottom:1px dashed var(--line)}
+.cj:last-child{border-bottom:0}
+.cj .qt{line-height:2.1}
+.cj .vb{display:inline-block;background:var(--a2l);color:var(--a2d);font-weight:700;border-radius:20px;padding:0 10px;font-family:var(--sans);font-size:14px;margin:0 3px}
+.cj .tin{width:170px}
+.cj .tok{margin-left:3px}
+.cj .fb{display:block;font-size:13px;color:#b4442b;min-height:0}
+.cj .qit{margin:2px 0 0}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.acc button{border:1px solid var(--line);background:#fffaf0;border-radius:8px;min-width:30px;height:30px;font-size:16px;cursor:pointer;font-family:var(--sans);color:var(--ink);padding:0 6px}
+.acc button:active{background:var(--a1l)}
+textarea#prod{min-height:390px}
+@media (max-width:680px){.four{grid-template-columns:1fr 1fr}.conjs{grid-template-columns:1fr}.phone{border-width:6px;border-radius:24px}.ph.emo span{font-size:72px}}
+@media print{.phone,.cj,.acc{display:none!important}.conjs{grid-template-columns:1fr 1fr 1fr!important}.conjt,.four>div,.gbox .box.nest{break-inside:avoid}.ph.emo{height:95px!important;flex:none!important}.ph.emo span{font-size:54px}.fw .sub span{display:none}.cr .say{display:none}.scale:after{content:""}}
+
+/* === 10 décembre : Côte d'Azur === */
+:root{--a1:#f2b705;--a1d:#b88400;--a1l:#fff1bf;--a2:#12b3a8;--a2d:#0b857c;--a2l:#d3f4f0;--a3:#e0478f;--a3d:#b02a6a;--a3l:#fde0ee;
+--a4:#2b7fd4;--a4d:#1b5ea4;--a4l:#dcebfb;--a5:#8b6fd6;--a5d:#6447b8;--a5l:#ece6fb;--deep:#1d3a5f;--paper:#fffdf8;
+--bg:linear-gradient(160deg,#fde4f0 0%,#fff5d6 45%,#d9f3f4 100%)}
+.paper{background:linear-gradient(180deg,#fffaf2,#f6fbfd)}
+.htitle{border-left-color:var(--a3)}.hdate{color:var(--a3d)}
+.rainbow{background:linear-gradient(90deg,var(--a3),var(--a1),var(--a2),var(--a4),var(--a3))}
+.btn{background:linear-gradient(120deg,var(--a3d),var(--a3));box-shadow:0 6px 14px rgba(176,42,106,.22)}
+.toc a.go{background:var(--a3);border-color:var(--a3)}
+.c1 .num{background:var(--a1d)}.c1 .box{border-color:var(--a1l)}
+.k1 .back{background:linear-gradient(150deg,#a87800,#e3ab00)}.k1 .front{border-color:var(--a1l)}
+.k3 .back{background:linear-gradient(150deg,var(--a3d),var(--a3))}
+.secbody{background:linear-gradient(180deg,#fff,#fffdf7)}
+.c3 .secbody{background:linear-gradient(180deg,#fff,#fff6fa)}.c2 .secbody{background:linear-gradient(180deg,#fff,#f3fcfb)}
+.c4 .secbody{background:linear-gradient(180deg,#fff,#f4f9ff)}.c1 .secbody{background:linear-gradient(180deg,#fff,#fffaea)}
+.c5 .secbody{background:linear-gradient(180deg,#fff,#f8f5ff)}
+.ph.emo{background:radial-gradient(circle at 30% 25%,#fff 0,var(--a1l) 45%,var(--a3l) 100%)!important}
+.k1:nth-child(6) .ph.emo{background:radial-gradient(circle at 30% 25%,#fff 0,var(--a2l) 45%,var(--a4l) 100%)!important}
+.gbox{border-top-color:var(--a4)!important}
+.gbox+.gbox{border-top-color:var(--a3)!important}
+table.gt{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);font-size:15px;background:#fff}
+.gt th{background:var(--a4l);color:var(--deep);text-align:left;padding:8px 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.gt td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.gt tr:nth-child(odd) td{background:#fbfdff}
+.gbox+.gbox .gt th{background:var(--a3l)}
+.gt.tt td:nth-child(3){font-family:var(--serif)}
+.gt i{font-family:var(--serif);color:var(--muted)}
+.tts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 6px}
+.tts:before{content:"Écoute les exemples :";font-size:13px;color:var(--muted);margin-right:4px}
+/* carte postale */
+.postcard{position:relative;background:#fffdf6;border-radius:6px;padding:22px 22px 16px;border:1px solid #eadfca;box-shadow:0 10px 24px rgba(0,0,0,.08);background-image:repeating-linear-gradient(transparent 0 35px,#eef3f7 35px 36px)}
+.postcard:before{content:"";position:absolute;inset:6px;border:2px dashed var(--a3l);border-radius:4px;pointer-events:none}
+.pcstamp{position:absolute;top:14px;right:16px;width:58px;height:70px;border-radius:4px;background:linear-gradient(160deg,var(--a2l),var(--a4l));border:3px dotted #fff;outline:2px solid var(--a4);display:grid;place-items:center;font-size:30px;transform:rotate(4deg)}
+.pchead{margin:0 80px 8px 0;font-family:"Caveat",cursive;font-size:22px;color:var(--a4d)}
+.pcsign{margin:12px 0 0;text-align:right;font-family:"Caveat",cursive;font-size:24px;color:var(--a3d)}
+.postcard .q{border-bottom-color:#efe6d6}
+/* explications */
+.why{display:none;margin:8px 0 0;background:#fff6e8;border-left:4px solid var(--a3);border-radius:8px;padding:7px 11px;font-size:14px;line-height:1.45}
+.why.on{display:block}
+.why b{color:var(--a3d)}
+/* écoute */
+.lq{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.lq .play{flex:none}
+.lq .opts .opt{font-weight:700;font-size:16px;min-width:86px;text-align:center}
+.lq .heard{display:none;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px;width:100%}
+.lq.done .heard{display:block}
+@media (max-width:680px){.postcard{padding:18px 12px 12px}.pchead{font-size:19px;margin-right:70px}.pcstamp{width:48px;height:58px;font-size:24px}.gt{font-size:13.5px}.gt td,.gt th{padding:6px 7px}}
+@media print{.tts,.postcard{display:none!important}table.gt{break-inside:avoid}.pairs .say{display:none}}
+.back .note b.k{color:#fff;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:680px){
+ .gt.tt tr:first-child{display:none}
+ .gt.tt tr{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"w i" "q q" "e e";border-top:1px solid var(--line);padding:6px 4px}
+ .gt.tt tr:nth-child(2){border-top:0}
+ .gt.tt td{border:0;padding:2px 6px;background:none!important}
+ .gt.tt td:nth-child(1){grid-area:w;font-size:16px}.gt.tt td:nth-child(2){grid-area:q}.gt.tt td:nth-child(3){grid-area:e;font-size:15.5px}.gt.tt td:nth-child(4){grid-area:i}
+ .gt.tt tr:nth-child(odd){background:#fbfdff}
+}
+</style></head><body>
+<div class="score" id="score"><span>⭐</span><b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+<main class="paper">
+<header class="hero" style="background-image:url(img/hero.jpg)"><div class="htag">Vocabulaire · expressions · grammaire</div>
+<div class="htitle"><p class="hdate">Annamaria · 10 décembre</p><h1>Un week-end sur la Côte d'Azur</h1>
+<p class="hsub">Saint-Paul-de-Vence, Saint-Jean-Cap-Ferrat · au resto, au marché · depuis, il y a, pendant, dans, pour</p></div></header><div class="rainbow"></div>
+<div class="intro"><p>Annamaria, voici ta leçon après ton beau week-end sur la Côte. <b>Retourne les cartes</b> pour découvrir les mots, touche <b>🔊</b> pour écouter, puis fais les exercices. Tes réponses restent enregistrées : tu peux fermer la page et revenir quand tu veux.</p>
+<nav class="toc"><a href="#s1">Saint-Paul-de-Vence</a><a href="#s2">Saint-Jean-Cap-Ferrat</a><a href="#s3">Au restaurant ou à la maison ?</a><a href="#s4">Au marché </a><a href="#s5">Prononciation</a><a href="#s6">Grammaire</a><a href="#e1" class="go">Exercices ✏️</a></nav></div>
+<section class="sec c3" id="s1"><div class="sechead" style="background-image:url(img/s1.jpg)"><div class="lab"><span class="num">01</span><div><h2>Saint-Paul-de-Vence, un vrai coup de cœur</h2><p>amici, tappe imperdibili, colpo di fulmine, affascinante, c&#x27;è gente, strapieno</p></div></div></div><div class="secbody"><p class="lead">Les mots pour raconter une visite dans un joli village… et la foule !</p><div class="cards"><div class="card k3" tabindex="0" id="r-copain"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_copain.jpg)"><span class="pcap">Renoir, Le Déjeuner des canotiers (1881)</span></div><div class="fw"><span class="w">un copain, une copine</span><span class="sub"><button class="say" data-say="un copain" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">un copain, une copine</span><span class="cat">nom</span><span class="tr">un amico, un&#x27;amica</span><div class="bex"><button class="say" data-say="Ce week-end, je pars au bord de la mer avec une copine." aria-label="Écouter">🔊</button><div><p class="fr">Ce week-end, je pars au bord de la mer avec une <b class='k'>copine</b>.</p><p class="it">Questo fine settimana vado al mare con un&#x27;<b class='k'>amica</b>.</p></div></div><p class="note">Attention : <b class='k'>mon copain / ma copine</b> peut aussi vouloir dire « il mio ragazzo / la mia ragazza ».</p></div></div></div><div class="card k3" tabindex="0" id="r-incont"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_incontournable.jpg)"><span class="pcap">Fondation Maeght, Saint-Paul-de-Vence</span></div><div class="fw"><span class="w">les incontournables</span><span class="sub"><button class="say" data-say="les incontournables" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">les incontournables</span><span class="cat">nom masculin pluriel</span><span class="tr">le tappe imperdibili</span><div class="bex"><button class="say" data-say="La Fondation Maeght fait partie des incontournables de la région." aria-label="Écouter">🔊</button><div><p class="fr">La Fondation Maeght fait partie des <b class='k'>incontournables</b> de la région.</p><p class="it">La Fondation Maeght è una delle <b class='k'>tappe imperdibili</b> della zona.</p></div></div><p class="note">Aussi adjectif : un musée <b class='k'>incontournable</b> = da non perdere.</p></div></div></div><div class="card k3" tabindex="0" id="r-coeur"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_coeur.jpg)"><span class="pcap">Une ruelle de Saint-Paul-de-Vence</span></div><div class="fw"><span class="w">un coup de cœur</span><span class="sub"><button class="say" data-say="un coup de cœur" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">un coup de cœur</span><span class="cat">expression</span><span class="tr">un colpo di fulmine (per un luogo, un oggetto)</span><div class="bex"><button class="say" data-say="Saint-Paul-de-Vence, ça a été un vrai coup de cœur !" aria-label="Écouter">🔊</button><div><p class="fr">Saint-Paul-de-Vence, ça a été un vrai <b class='k'>coup de cœur</b> !</p><p class="it">Saint-Paul-de-Vence è stato un vero <b class='k'>colpo di fulmine</b>!</p></div></div><p class="note">avoir un coup de cœur <b class='k'>pour</b> quelque chose</p></div></div></div><div class="card k3" tabindex="0" id="r-fascinant"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_fascinant.jpg)"><span class="pcap">Saint-Paul-de-Vence</span></div><div class="fw"><span class="w">fascinant, fascinante</span><span class="sub"><button class="say" data-say="fascinant" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">fascinant, fascinante</span><span class="cat">adjectif</span><span class="tr">affascinante</span><div class="bex"><button class="say" data-say="Les vieilles ruelles de pierre sont fascinantes." aria-label="Écouter">🔊</button><div><p class="fr">Les vieilles ruelles de pierre sont <b class='k'>fascinantes</b>.</p><p class="it">Le vecchie stradine di pietra sono <b class='k'>affascinanti</b>.</p></div></div><p class="note">Masculin : le <b class='k'>t</b> final est muet. Féminin : on entend le <b class='k'>t</b>.</p></div></div></div><div class="card k3" tabindex="0" id="r-monde"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_monde.jpg)"><span class="pcap">Marché du cours Saleya, Nice</span></div><div class="fw"><span class="w">il y a du monde</span><span class="sub"><button class="say" data-say="il y a du monde" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">il y a du monde</span><span class="cat">expression</span><span class="tr">c&#x27;è (tanta) gente</span><div class="bex"><button class="say" data-say="Le dimanche matin, il y a du monde au marché." aria-label="Écouter">🔊</button><div><p class="fr">Le dimanche matin, <b class='k'>il y a du monde</b> au marché.</p><p class="it">La domenica mattina <b class='k'>c&#x27;è tanta gente</b> al mercato.</p></div></div><p class="note">On dit toujours <b class='k'>du</b> monde, avec l&#x27;article partitif.</p></div></div></div><div class="card k3" tabindex="0" id="r-bonde"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_bonde.jpg)"><span class="pcap">Nice, une plage en été</span></div><div class="fw"><span class="w">c&#x27;est bondé</span><span class="sub"><button class="say" data-say="c&#x27;est bondé" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">c&#x27;est bondé</span><span class="cat">expression</span><span class="tr">è strapieno, pieno zeppo</span><div class="bex"><button class="say" data-say="En août, les plages de Nice sont bondées." aria-label="Écouter">🔊</button><div><p class="fr">En août, les plages de Nice sont <b class='k'>bondées</b>.</p><p class="it">Ad agosto le spiagge di Nizza sono <b class='k'>strapiene</b>.</p></div></div><p class="note">bondé s&#x27;accorde : un bus bondé, une plage <b class='k'>bondée</b>, des trains <b class='k'>bondés</b>.</p></div></div></div></div></div></section><section class="sec c2" id="s2"><div class="sechead" style="background-image:url(img/s2.jpg)"><div class="lab"><span class="num">02</span><div><h2>Saint-Jean-Cap-Ferrat, au bord de la mer</h2><p>in riva al mare, vicino a, lì vicino, fino a, la mattina dopo, fare colazione, passeggiare</p></div></div></div><div class="secbody"><p class="lead">Pour raconter une journée au bord de l&#x27;eau, du petit déjeuner à la promenade.</p><div class="cards"><div class="card k2" tabindex="0" id="r-bord"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_bord.jpg)"><span class="pcap">Saint-Jean-Cap-Ferrat</span></div><div class="fw"><span class="w">au bord de la mer</span><span class="sub"><button class="say" data-say="au bord de la mer" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">au bord de la mer</span><span class="cat">locution</span><span class="tr">in riva al mare</span><div class="bex"><button class="say" data-say="Nous avons déjeuné dans un petit restaurant au bord de la mer." aria-label="Écouter">🔊</button><div><p class="fr">Nous avons déjeuné dans un petit restaurant <b class='k'>au bord de la mer</b>.</p><p class="it">Abbiamo pranzato in un ristorantino <b class='k'>in riva al mare</b>.</p></div></div><p class="note">On dit aussi <b class='k'>en bord de mer</b> : une promenade en bord de mer.</p></div></div></div><div class="card k2" tabindex="0" id="r-pres"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_pres.jpg)"><span class="pcap">Le port de Saint-Jean-Cap-Ferrat</span></div><div class="fw"><span class="w">près de…</span><span class="sub"><button class="say" data-say="près de" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">près de…</span><span class="cat">préposition</span><span class="tr">vicino a</span><div class="bex"><button class="say" data-say="Notre hôtel était tout près du port." aria-label="Écouter">🔊</button><div><p class="fr">Notre hôtel était tout <b class='k'>près du</b> port.</p><p class="it">Il nostro albergo era vicinissimo <b class='k'>al</b> porto.</p></div></div><p class="note">près <b class='k'>du</b> port · près <b class='k'>de la</b> plage · près <b class='k'>de l&#x27;</b>église · près <b class='k'>des</b> villas</p></div></div></div><div class="card k2" tabindex="0" id="r-presla"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_presla.jpg)"><span class="pcap">Plage Paloma, Cap Ferrat</span></div><div class="fw"><span class="w">près de là</span><span class="sub"><button class="say" data-say="près de là" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">près de là</span><span class="cat">locution</span><span class="tr">lì vicino</span><div class="bex"><button class="say" data-say="Il y a une jolie petite plage juste près de là." aria-label="Écouter">🔊</button><div><p class="fr">Il y a une jolie petite plage juste <b class='k'>près de là</b>.</p><p class="it">C&#x27;è una bella spiaggetta proprio <b class='k'>lì vicino</b>.</p></div></div><p class="note">près d&#x27;ici = qui vicino</p></div></div></div><div class="card k2" tabindex="0" id="r-jusqua"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_jusqua.jpg)"><span class="pcap">Le phare du Cap Ferrat</span></div><div class="fw"><span class="w">jusqu&#x27;à</span><span class="sub"><button class="say" data-say="jusqu&#x27;à" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">jusqu&#x27;à</span><span class="cat">préposition</span><span class="tr">fino a</span><div class="bex"><button class="say" data-say="Nous avons marché jusqu&#x27;au phare." aria-label="Écouter">🔊</button><div><p class="fr">Nous avons marché <b class='k'>jusqu&#x27;au</b> phare.</p><p class="it">Abbiamo camminato <b class='k'>fino al</b> faro.</p></div></div><p class="note">jusqu&#x27;<b class='k'>au</b> · jusqu&#x27;<b class='k'>à la</b> · jusqu&#x27;<b class='k'>aux</b> · <b class='k'>jusque-là</b> = fino a lì, fino ad allora</p></div></div></div><div class="card k2" tabindex="0" id="r-matin"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_matin.jpg)"><span class="pcap">Le soleil sur la Méditerranée</span></div><div class="fw"><span class="w">le matin suivant</span><span class="sub"><button class="say" data-say="le matin suivant" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">le matin suivant</span><span class="cat">expression</span><span class="tr">la mattina dopo</span><div class="bex"><button class="say" data-say="Le matin suivant, il faisait un soleil magnifique." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Le matin suivant</b>, il faisait un soleil magnifique.</p><p class="it"><b class='k'>La mattina dopo</b> c&#x27;era un sole magnifico.</p></div></div><p class="note">Très courant aussi : <b class='k'>le lendemain matin</b>.</p></div></div></div><div class="card k2" tabindex="0" id="r-petitdej"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_petitdej.jpg)"></div><div class="fw"><span class="w">prendre le petit déjeuner</span><span class="sub"><button class="say" data-say="prendre le petit déjeuner" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">prendre le petit déjeuner</span><span class="cat">verbe</span><span class="tr">fare colazione</span><div class="bex"><button class="say" data-say="Nous avons pris le petit déjeuner sur la terrasse, face à la mer." aria-label="Écouter">🔊</button><div><p class="fr">Nous avons <b class='k'>pris le petit déjeuner</b> sur la terrasse, face à la mer.</p><p class="it">Abbiamo <b class='k'>fatto colazione</b> in terrazza, davanti al mare.</p></div></div><p class="note">prendre → j&#x27;ai <b class='k'>pris</b> · le petit déjeuner = la colazione</p></div></div></div><div class="card k2" tabindex="0" id="r-promener"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_promener.jpg)"><span class="pcap">Promenade Maurice-Rouvier, Cap Ferrat</span></div><div class="fw"><span class="w">se promener</span><span class="sub"><button class="say" data-say="se promener" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">se promener</span><span class="cat">verbe pronominal</span><span class="tr">passeggiare, fare una passeggiata</span><div class="bex"><button class="say" data-say="Après le petit déjeuner, nous nous sommes promenés sur le sentier du littoral." aria-label="Écouter">🔊</button><div><p class="fr">Après le petit déjeuner, <b class='k'>nous nous sommes promenés</b> sur le sentier du littoral.</p><p class="it">Dopo colazione <b class='k'>abbiamo passeggiato</b> sul sentiero costiero.</p></div></div><p class="note">Passé composé avec <b class='k'>être</b> : nous nous sommes promené<b class='k'>s</b> (promené<b class='k'>es</b> entre femmes).</p></div></div></div></div></div></section><section class="sec c4" id="s3"><div class="sechead" style="background-image:url(img/s3.jpg)"><div class="lab"><span class="num">03</span><div><h2>Au restaurant ou à la maison ?</h2><p>sul posto, da asporto, la consegna, il fattorino, la mancia, la ricevuta, scaricare</p></div></div></div><div class="secbody"><p class="lead">Commander, se faire livrer, payer : les mots de tous les jours.</p><div class="cards"><div class="card k4" tabindex="0" id="r-surplace"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_surplace.jpg)"></div><div class="fw"><span class="w">sur place, à emporter ou en livraison</span><span class="sub"><button class="say" data-say="sur place, à emporter ou en livraison" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">sur place, à emporter ou en livraison</span><span class="cat">expressions</span><span class="tr">sul posto, da asporto o a domicilio</span><div class="bex"><button class="say" data-say="Un croissant, s&#x27;il vous plaît. Sur place ou à emporter ?" aria-label="Écouter">🔊</button><div><p class="fr">Un croissant, s&#x27;il vous plaît. <b class='k'>Sur place ou à emporter ?</b></p><p class="it">Un cornetto, per favore. <b class='k'>Lo consuma qui o lo porta via?</b></p></div></div><p class="note">Sur certains menus, on lit aussi « à livrer ».</p></div></div></div><div class="card k4" tabindex="0" id="r-livraison"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_livraison.jpg)"></div><div class="fw"><span class="w">la livraison</span><span class="sub"><button class="say" data-say="la livraison" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">la livraison</span><span class="cat">nom féminin</span><span class="tr">la consegna</span><div class="bex"><button class="say" data-say="La livraison est gratuite à partir de vingt euros." aria-label="Écouter">🔊</button><div><p class="fr">La <b class='k'>livraison</b> est gratuite à partir de vingt euros.</p><p class="it">La <b class='k'>consegna</b> è gratuita a partire da venti euro.</p></div></div><p class="note">livrer = consegnare · se faire livrer = farsi consegnare</p></div></div></div><div class="card k4" tabindex="0" id="r-livreur"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_livreur.jpg)"></div><div class="fw"><span class="w">le livreur, la livreuse</span><span class="sub"><button class="say" data-say="le livreur" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">le livreur, la livreuse</span><span class="cat">nom</span><span class="tr">il fattorino, la fattorina (il rider)</span><div class="bex"><button class="say" data-say="Le livreur sonne : les pizzas sont arrivées !" aria-label="Écouter">🔊</button><div><p class="fr">Le <b class='k'>livreur</b> sonne : les pizzas sont arrivées !</p><p class="it">Il <b class='k'>fattorino</b> suona: sono arrivate le pizze!</p></div></div><p class="note">On dit aussi un livreur <b class='k'>à vélo</b>, <b class='k'>à scooter</b>.</p></div></div></div><div class="card k4" tabindex="0" id="r-delai"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_delai.jpg)"></div><div class="fw"><span class="w">le délai de livraison</span><span class="sub"><button class="say" data-say="le délai de livraison" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">le délai de livraison</span><span class="cat">nom masculin</span><span class="tr">il tempo di consegna</span><div class="bex"><button class="say" data-say="Le délai de livraison est de trente minutes environ." aria-label="Écouter">🔊</button><div><p class="fr">Le <b class='k'>délai de livraison</b> est de trente minutes environ.</p><p class="it">Il <b class='k'>tempo di consegna</b> è di circa trenta minuti.</p></div></div><p class="note">Faux ami : un délai = un tempo, una scadenza · un ritardo = <b class='k'>un retard</b>.</p></div></div></div><div class="card k4" tabindex="0" id="r-pret"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_pret.jpg)"></div><div class="fw"><span class="w">C&#x27;est prêt !</span><span class="sub"><button class="say" data-say="C&#x27;est prêt !" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">C&#x27;est prêt !</span><span class="cat">expression</span><span class="tr">È pronto!</span><div class="bex"><button class="say" data-say="Paolo, à table, c&#x27;est prêt !" aria-label="Écouter">🔊</button><div><p class="fr">Paolo, à table, <b class='k'>c&#x27;est prêt</b> !</p><p class="it">Paolo, a tavola, <b class='k'>è pronto</b>!</p></div></div><p class="note">prêt s&#x27;accorde : la pizza est <b class='k'>prête</b>, les pâtes sont <b class='k'>prêtes</b>.</p></div></div></div><div class="card k4" tabindex="0" id="r-pourboire"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_pourboire.jpg)"></div><div class="fw"><span class="w">le pourboire</span><span class="sub"><button class="say" data-say="le pourboire" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">le pourboire</span><span class="cat">nom masculin</span><span class="tr">la mancia</span><div class="bex"><button class="say" data-say="Le serveur était adorable : nous lui avons laissé un pourboire." aria-label="Écouter">🔊</button><div><p class="fr">Le serveur était adorable : nous lui avons laissé un <b class='k'>pourboire</b>.</p><p class="it">Il cameriere è stato gentilissimo: gli abbiamo lasciato la <b class='k'>mancia</b>.</p></div></div><p class="note">laisser un pourboire = lasciare la mancia</p></div></div></div><div class="card k4" tabindex="0" id="r-recu"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_recu.jpg)"></div><div class="fw"><span class="w">le reçu</span><span class="sub"><button class="say" data-say="le reçu" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">le reçu</span><span class="cat">nom masculin</span><span class="tr">la ricevuta</span><div class="bex"><button class="say" data-say="Vous voulez le reçu ? Oui, merci." aria-label="Écouter">🔊</button><div><p class="fr">Vous voulez le <b class='k'>reçu</b> ? Oui, merci.</p><p class="it">Vuole la <b class='k'>ricevuta</b>? Sì, grazie.</p></div></div><p class="note">Au supermarché, on dit souvent <b class='k'>le ticket de caisse</b> (lo scontrino).</p></div></div></div><div class="card k4" tabindex="0" id="r-telech"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_telecharger.jpg)"></div><div class="fw"><span class="w">télécharger</span><span class="sub"><button class="say" data-say="télécharger" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">télécharger</span><span class="cat">verbe</span><span class="tr">scaricare</span><div class="bex"><button class="say" data-say="Tu peux télécharger le reçu sur l&#x27;application." aria-label="Écouter">🔊</button><div><p class="fr">Tu peux <b class='k'>télécharger</b> le reçu sur l&#x27;application.</p><p class="it">Puoi <b class='k'>scaricare</b> la ricevuta dall&#x27;app.</p></div></div><p class="note">je télécharge · le téléchargement</p></div></div></div></div></div></section><section class="sec c1" id="s4"><div class="sechead" style="background-image:url(img/s4.jpg)"><div class="lab"><span class="num">04</span><div><h2>Au marché : prix et produits de saison</h2><p>costare, non più di, di stagione, le ciliegie, assaggiare, provare, comunque, i centesimi</p></div></div></div><div class="secbody"><p class="lead">Au marché ou en boutique, pour demander, goûter, essayer… et payer.</p><div class="cards"><div class="card k1" tabindex="0" id="r-couter"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_couter.jpg)"></div><div class="fw"><span class="w">coûter</span><span class="sub"><button class="say" data-say="coûter" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">coûter</span><span class="cat">verbe</span><span class="tr">costare</span><div class="bex"><button class="say" data-say="Combien coûtent les poivrons ? Quatre euros le kilo." aria-label="Écouter">🔊</button><div><p class="fr">Combien <b class='k'>coûtent</b> les poivrons ? Quatre euros le kilo.</p><p class="it">Quanto <b class='k'>costano</b> i peperoni? Quattro euro al chilo.</p></div></div><p class="note">Ça coûte combien ? = Quanto costa? · Ça coûte cher = costa caro</p></div></div></div><div class="card k1" tabindex="0" id="r-pasplus"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_pasplus.jpg)"></div><div class="fw"><span class="w">pas plus de</span><span class="sub"><button class="say" data-say="pas plus de" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">pas plus de</span><span class="cat">locution</span><span class="tr">non più di</span><div class="bex"><button class="say" data-say="Pas plus de deux pains au chocolat, Paolo !" aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Pas plus de</b> deux pains au chocolat, Paolo !</p><p class="it"><b class='k'>Non più di</b> due pain au chocolat, Paolo!</p></div></div><p class="note">pas plus de + nom : pas plus de dix minutes</p></div></div></div><div class="card k1" tabindex="0" id="r-saison"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_saison.jpg)"></div><div class="fw"><span class="w">de saison</span><span class="sub"><button class="say" data-say="de saison" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">de saison</span><span class="cat">locution</span><span class="tr">di stagione</span><div class="bex"><button class="say" data-say="J&#x27;achète surtout des fruits et des légumes de saison." aria-label="Écouter">🔊</button><div><p class="fr">J&#x27;achète surtout des fruits et des légumes <b class='k'>de saison</b>.</p><p class="it">Compro soprattutto frutta e verdura <b class='k'>di stagione</b>.</p></div></div><p class="note">hors saison = fuori stagione</p></div></div></div><div class="card k1" tabindex="0" id="r-cerises"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_cerises.jpg)"></div><div class="fw"><span class="w">les cerises</span><span class="sub"><button class="say" data-say="les cerises" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">les cerises</span><span class="cat">nom féminin pluriel</span><span class="tr">le ciliegie</span><div class="bex"><button class="say" data-say="En juin, les cerises de Provence sont délicieuses." aria-label="Écouter">🔊</button><div><p class="fr">En juin, les <b class='k'>cerises</b> de Provence sont délicieuses.</p><p class="it">A giugno le <b class='k'>ciliegie</b> della Provenza sono deliziose.</p></div></div><p class="note">une cerise · le cerisier = il ciliegio</p></div></div></div><div class="card k1" tabindex="0" id="r-gouter"><div class="inner"><div class="face front"><div class="ph emo"><span>🧀</span></div><div class="fw"><span class="w">goûter</span><span class="sub"><button class="say" data-say="goûter" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">goûter</span><span class="cat">verbe</span><span class="tr">assaggiare</span><div class="bex"><button class="say" data-say="Vous voulez goûter ce fromage ? Avec plaisir !" aria-label="Écouter">🔊</button><div><p class="fr">Vous voulez <b class='k'>goûter</b> ce fromage ? Avec plaisir !</p><p class="it">Vuole <b class='k'>assaggiare</b> questo formaggio? Con piacere!</p></div></div><p class="note">le goûter = la merenda : Paolo prend son goûter à quatre heures.</p></div></div></div><div class="card k1" tabindex="0" id="r-essayer"><div class="inner"><div class="face front"><div class="ph emo"><span>👗</span></div><div class="fw"><span class="w">essayer</span><span class="sub"><button class="say" data-say="essayer" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">essayer</span><span class="cat">verbe</span><span class="tr">provare</span><div class="bex"><button class="say" data-say="Je peux essayer cette robe jaune ?" aria-label="Écouter">🔊</button><div><p class="fr">Je peux <b class='k'>essayer</b> cette robe jaune ?</p><p class="it">Posso <b class='k'>provare</b> questo vestito giallo?</p></div></div><p class="note">Un plat, on le <b class='k'>goûte</b>. Un vêtement, une activité, on les <b class='k'>essaie</b>. · j&#x27;essaie ou j&#x27;essaye</p></div></div></div><div class="card k1" tabindex="0" id="r-toute"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_toutefacon.jpg)"></div><div class="fw"><span class="w">de toute façon</span><span class="sub"><button class="say" data-say="de toute façon" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">de toute façon</span><span class="cat">locution</span><span class="tr">comunque, in ogni caso</span><div class="bex"><button class="say" data-say="Il pleut ? De toute façon, on avait prévu d&#x27;aller au musée." aria-label="Écouter">🔊</button><div><p class="fr">Il pleut ? <b class='k'>De toute façon</b>, on avait prévu d&#x27;aller au musée.</p><p class="it">Piove? <b class='k'>Comunque</b> avevamo previsto di andare al museo.</p></div></div><p class="note">Pour donner un argument final : ça ne change rien !</p></div></div></div><div class="card k1" tabindex="0" id="r-centimes"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_centimes.jpg)"></div><div class="fw"><span class="w">les centimes</span><span class="sub"><button class="say" data-say="les centimes" aria-label="Écouter">🔊</button> <span>tocca per girare</span></span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">les centimes</span><span class="cat">nom masculin pluriel</span><span class="tr">i centesimi</span><div class="bex"><button class="say" data-say="Le café coûte un euro cinquante : un euro et cinquante centimes." aria-label="Écouter">🔊</button><div><p class="fr">Le café coûte un euro cinquante : un euro et cinquante <b class='k'>centimes</b>.</p><p class="it">Il caffè costa un euro e cinquanta: un euro e cinquanta <b class='k'>centesimi</b>.</p></div></div><p class="note">On prononce « san-time ». Voir l&#x27;encadré sur les prix plus bas.</p></div></div></div></div></div></section>
+<section class="sec c5" id="s5"><div class="sechead" style="background-image:url(img/s5.jpg);background-position:center 30%"><div class="lab"><span class="num">05</span><div><h2>Prononciation : -ail, -aille et les prix</h2><p>come si pronunciano détail, portail… e i centesimi</p></div></div></div><div class="secbody">
+<div class="box" id="g-ail"><h3>-ail et -aille : on entend [aj]</h3>
+<p>Le <b>l</b> ne se prononce pas comme en italien : on entend un petit son <b>[j]</b>, comme dans « ahi ». <b>-ail</b> (masculin) et <b>-aille</b> (souvent féminin) se prononcent <b>pareil</b>.</p>
+<div class="pairs"><div class="pair"><span class="w"><b>un détail</b></span><button class="say" data-say="un détail" aria-label="Écouter">🔊</button><small>un dettaglio</small></div><div class="pair"><span class="w"><b>un portail</b></span><button class="say" data-say="un portail" aria-label="Écouter">🔊</button><small>un cancello</small></div><div class="pair"><span class="w"><b>un éventail</b></span><button class="say" data-say="un éventail" aria-label="Écouter">🔊</button><small>un ventaglio</small></div><div class="pair"><span class="w"><b>le travail</b></span><button class="say" data-say="le travail" aria-label="Écouter">🔊</button><small>il lavoro</small></div><div class="pair"><span class="w"><b>l&#x27;ail</b></span><button class="say" data-say="l&#x27;ail" aria-label="Écouter">🔊</button><small>l&#x27;aglio</small></div><div class="pair"><span class="w"><b>un vitrail</b></span><button class="say" data-say="un vitrail" aria-label="Écouter">🔊</button><small>una vetrata</small></div><div class="pair"><span class="w"><b>la paille</b></span><button class="say" data-say="la paille" aria-label="Écouter">🔊</button><small>la paglia</small></div><div class="pair"><span class="w"><b>la taille</b></span><button class="say" data-say="la taille" aria-label="Écouter">🔊</button><small>la taglia</small></div><div class="pair"><span class="w"><b>une médaille</b></span><button class="say" data-say="une médaille" aria-label="Écouter">🔊</button><small>una medaglia</small></div></div>
+<div class="ex"><button class="say" data-say="Ce portail est magnifique : regarde les détails !" aria-label="Écouter">🔊</button><div><p class="fr">Ce <b class='k'>portail</b> est magnifique : regarde les <b class='k'>détails</b> !</p><p class="it">Questo cancello è magnifico: guarda i dettagli!</p></div></div>
+<p class="tip">💡 Pluriel en <b>-ails</b> : des détails, des portails, des éventails. Mais : le travail → les <b>travaux</b>, un vitrail → des <b>vitraux</b>.</p></div>
+<div class="box" id="g-prix"><h3>Dire un prix avec les centimes</h3>
+<p>À l'oral, on ne dit ni « virgule » ni « centimes » après les euros : <b>2,50 € = deux euros cinquante</b>. On dit « centimes » seulement quand il n'y a pas d'euros : <b>0,50 € = cinquante centimes</b>.</p>
+<div class="pairs"><div class="pair"><span class="w"><b>0,20 €</b></span><button class="say" data-say="vingt centimes" aria-label="Écouter">🔊</button><small>vingt centimes</small></div><div class="pair"><span class="w"><b>0,50 €</b></span><button class="say" data-say="cinquante centimes" aria-label="Écouter">🔊</button><small>cinquante centimes</small></div><div class="pair"><span class="w"><b>0,60 €</b></span><button class="say" data-say="soixante centimes" aria-label="Écouter">🔊</button><small>soixante centimes</small></div><div class="pair"><span class="w"><b>0,70 €</b></span><button class="say" data-say="soixante-dix centimes" aria-label="Écouter">🔊</button><small>soixante-dix centimes</small></div><div class="pair"><span class="w"><b>1,20 €</b></span><button class="say" data-say="un euro vingt" aria-label="Écouter">🔊</button><small>un euro vingt</small></div><div class="pair"><span class="w"><b>2,50 €</b></span><button class="say" data-say="deux euros cinquante" aria-label="Écouter">🔊</button><small>deux euros cinquante</small></div><div class="pair"><span class="w"><b>9,90 €</b></span><button class="say" data-say="neuf euros quatre-vingt-dix" aria-label="Écouter">🔊</button><small>neuf euros quatre-vingt-dix</small></div></div>
+<div class="box nest"><h3>Les liaisons avec « euro »</h3><div class="pairs"><div class="pair"><span class="w"><b>un euro</b></span><button class="say" data-say="un euro" aria-label="Écouter">🔊</button><small>liaison [n]</small></div><div class="pair"><span class="w"><b>deux euros</b></span><button class="say" data-say="deux euros" aria-label="Écouter">🔊</button><small>liaison [z]</small></div><div class="pair"><span class="w"><b>trois euros</b></span><button class="say" data-say="trois euros" aria-label="Écouter">🔊</button><small>liaison [z]</small></div><div class="pair"><span class="w"><b>dix euros</b></span><button class="say" data-say="dix euros" aria-label="Écouter">🔊</button><small>liaison [z]</small></div><div class="pair"><span class="w"><b>vingt euros</b></span><button class="say" data-say="vingt euros" aria-label="Écouter">🔊</button><small>liaison [t]</small></div><div class="pair"><span class="w"><b>cent euros</b></span><button class="say" data-say="cent euros" aria-label="Écouter">🔊</button><small>liaison [t]</small></div></div>
+<p style="margin:8px 0 0;font-size:14.5px">Et « centime » se prononce [sɑ̃tim], « san-time » : le <b>e</b> final est muet.</p></div></div>
+</div></section>
+<section class="sec c4" id="s6"><div class="sechead" style="background-image:url(img/s6.jpg)"><div class="lab"><span class="num">06</span><div><h2>Grammaire</h2><p>près de, jusqu'à · depuis, il y a, pendant, dans, pour</p></div></div></div><div class="secbody">
+<div class="box gbox" id="g-art"><h3>1 · près de, jusqu'à : attention aux articles</h3>
+<p>Avec <b>le</b> et <b>les</b>, la préposition et l'article se contractent, comme en italien (« vicino <b>al</b> porto »).</p>
+<table class="gt"><tr><th></th><th>près de…</th><th>jusqu'à…</th></tr>
+<tr><td><b>le</b></td><td>près <b class='k'>du</b> port</td><td>jusqu'<b class='k'>au</b> phare</td></tr>
+<tr><td><b>la</b></td><td>près <b class='k'>de la</b> plage</td><td>jusqu'<b class='k'>à la</b> plage</td></tr>
+<tr><td><b>l'</b></td><td>près <b class='k'>de l'</b>hôtel</td><td>jusqu'<b class='k'>à l'</b>église</td></tr>
+<tr><td><b>les</b></td><td>près <b class='k'>des</b> villas</td><td>jusqu'<b class='k'>aux</b> remparts</td></tr></table>
+<div class="exs"><div class="ex"><button class="say" data-say="Notre hôtel était près du port de Saint-Jean." aria-label="Écouter">🔊</button><div><p class="fr">Notre hôtel était <b class='k'>près du</b> port de Saint-Jean.</p><p class="it">Il nostro albergo era <b class='k'>vicino al</b> porto di Saint-Jean.</p></div></div><div class="ex"><button class="say" data-say="Paolo a couru jusqu&#x27;aux balançoires." aria-label="Écouter">🔊</button><div><p class="fr">Paolo a couru <b class='k'>jusqu&#x27;aux</b> balançoires.</p><p class="it">Paolo è corso <b class='k'>fino alle</b> altalene.</p></div></div></div>
+<p class="tip">💡 Sans nom : <b>près de là</b> = lì vicino · <b>jusque-là</b> = fino a lì, fino ad allora (on n'écrit pas « jusqu'à là »).</p></div>
+<div class="box gbox" id="g-temps"><h3>2 · Le temps : depuis, il y a, pendant, dans, pour</h3>
+<table class="gt tt"><tr><th>mot</th><th>quand ?</th><th>exemple</th><th>italien</th></tr>
+<tr><td><b class='k'>depuis</b></td><td>ça a commencé dans le passé et ça <b>continue</b></td><td>J'apprends le français depuis trois ans.</td><td><i>da</i></td></tr>
+<tr><td><b class='k'>il y a</b></td><td>un moment <b>passé</b>, l'action est finie</td><td>Je suis allée à Nice il y a deux semaines.</td><td><i>fa</i></td></tr>
+<tr><td><b class='k'>pendant</b></td><td>la <b>durée</b> d'une action</td><td>Nous avons marché pendant deux heures.</td><td><i>per, durante</i></td></tr>
+<tr><td><b class='k'>dans</b></td><td>un moment dans le <b>futur</b></td><td>Le livreur arrive dans dix minutes.</td><td><i>tra, fra</i></td></tr>
+<tr><td><b class='k'>pour</b></td><td>une durée <b>prévue</b> (partir, aller, venir…)</td><td>Nous partons à Paris pour cinq jours.</td><td><i>per</i></td></tr></table>
+<div class="tts"><button class="say" data-say="J&#x27;apprends le français depuis trois ans." aria-label="Écouter">🔊</button><button class="say" data-say="Je suis allée à Nice il y a deux semaines." aria-label="Écouter">🔊</button><button class="say" data-say="Nous avons marché pendant deux heures." aria-label="Écouter">🔊</button><button class="say" data-say="Le livreur arrive dans dix minutes." aria-label="Écouter">🔊</button><button class="say" data-say="Nous partons à Paris pour cinq jours." aria-label="Écouter">🔊</button></div>
+<p class="tip">💡 « tra tre giorni » = <b>dans</b> trois jours (jamais « entre ») · « tre giorni fa » = <b>il y a</b> trois jours.</p></div>
+</div></section>
+<div class="exzone"><div class="exintro" id="e1"><h2>Exercices ✏️</h2><p>Quatre petits exercices et une réflexion facultative. Le score en haut à droite compte tes bonnes réponses du premier coup.</p></div><section class="exo x3" id="ex1s"><div class="exhead"><div class="ext"><span class="exn">1</span><div><p class="ety">Vocabulaire · carte postale</p><h3>Complète la carte postale de Sophie.</h3><p class="eit">Scegli la parola giusta: se sbagli, leggi la spiegazione.</p></div></div></div><div class="exbody"><div class="postcard"><div class="pcstamp">🌊</div><p class="pchead">Saint-Jean-Cap-Ferrat, le 6 décembre</p><div id="ex1"></div><p class="pcsign">Je t'embrasse, Sophie</p></div></div></section><section class="exo x4" id="ex2s"><div class="exhead"><div class="ext"><span class="exn">2</span><div><p class="ety">Vocabulaire · au resto, au marché</p><h3>Choisis le bon mot.</h3><p class="eit">Scegli tra le tre proposte.</p></div></div></div><div class="exbody"><div id="ex2"></div></div></section><section class="exo x2" id="ex3s"><div class="exhead"><div class="ext"><span class="exn">3</span><div><p class="ety">Écoute · les prix</p><h3>Écoute et choisis le bon prix.</h3><p class="eit">Tocca ▶ per ascoltare, poi scegli il prezzo.</p></div></div></div><div class="exbody"><div id="ex3"></div></div></section><section class="exo x1" id="ex4s"><div class="exhead"><div class="ext"><span class="exn">4</span><div><p class="ety">Grammaire · le temps</p><h3>Depuis, il y a, pendant, dans ou pour ?</h3><p class="eit">Un solo esercizio sul tempo: scegli la parola giusta.</p></div></div></div><div class="exbody"><div id="ex4"></div></div></section><section class="exo x5" id="ex5s"><div class="exhead"><div class="exph" style="background-image:url(img/prod.jpg);background-position:center 60%"></div><div class="ext"><span class="exn">✍️</span><div><p class="ety">Petite réflexion · facultative</p><h3>Noël : le plus beau cadeau, c'est le temps ?</h3><p class="eit">Facoltativa, se hai tempo: non conta nel punteggio. Ne parliamo all'inizio della prossima lezione.</p></div></div></div><div class="exbody">
+<div class="sujet"><p>Pendant les fêtes, on court souvent : les cadeaux, les courses, les repas, et partout il y a du monde ! Pourtant, nos plus jolis souvenirs de Noël sont souvent de petits moments tout simples : une promenade, un jeu de société, un gâteau préparé ensemble, un chocolat chaud…</p>
+<p class="it">Durante le feste si corre sempre: i regali, la spesa, i pranzi, e dappertutto c'è tanta gente! Eppure i nostri ricordi di Natale più belli sono spesso piccoli momenti semplicissimi: una passeggiata, un gioco da tavolo, un dolce preparato insieme, una cioccolata calda…</p>
+<p><b>Pour toi, qu'est-ce qui rend les vacances de Noël vraiment magiques ? Écris 8 à 10 lignes.</b></p><p class="it">Secondo te, che cosa rende davvero magiche le vacanze di Natale? Scrivi 8-10 righe.</p></div>
+<div class="prompt"><b>Pour trouver des idées</b><ul><li>Quel est ton plus joli souvenir de Noël quand tu étais petite ?</li><li>Tu as une petite tradition que tu adores (avec Paolo, ta famille ou tes copines) ?</li><li>Pendant les vacances, tu préfères rester à la maison ou partir ? Pourquoi ?</li><li>Pour toi, un beau cadeau, c'est plutôt un objet ou un moment ?</li></ul></div>
+<div class="chips"><span>pendant les vacances</span><span>depuis…</span><span>il y a… ans</span><span>un coup de cœur</span><span>de toute façon</span><span>se promener</span><span>prendre le petit déjeuner</span><span>il y a du monde</span><span>fascinant</span></div>
+<div class="plan"><div><span class="pn">1</span><p><b>Un souvenir.</b><br><i>Quand j'étais petite, à Noël, nous… · Il y a … ans, …</i></p></div>
+<div><span class="pn">2</span><p><b>Ce que tu aimes aujourd'hui.</b><br><i>Depuis que Paolo est né, … · Chaque année, nous… · Ce que j'adore, c'est…</i></p></div>
+<div><span class="pn">3</span><p><b>Ta réponse à la question.</b><br><i>Pour moi, le plus beau cadeau, c'est… · De toute façon, …</i></p></div></div>
+<textarea id="prod" placeholder="Pour moi, Noël, c'est…"></textarea>
+<div class="prodbar"><span id="wc">0 mot</span><button id="copy" class="btn">📋 Copier pour Irène</button></div>
+<p class="copyhelp" id="copyhelp">Le texte est copié : colle-le dans un message pour Irène.</p>
+<p class="tip">Ton texte part avec tes résultats (bouton en bas de la page). Il ne compte pas dans le score : Irène le corrige à part.</p></div></section>
+<div class="printbox"><p>🖨️ Tu veux garder la leçon sur papier ? Imprime seulement la partie didactique, sans les exercices. Tu peux aussi choisir « Enregistrer en PDF ».</p><button class="btn" type="button" onclick="window.print()">Imprimer la leçon</button></div>
+<section class="exo x5" id="revoir"><div class="exhead"><div class="ext"><span class="exn">★</span><div><p class="ety">À revoir</p><h3>Les points à relire</h3><p class="eit">Tocca un punto per tornare alla regola.</p></div></div></div><div class="exbody"><div id="revlist"></div>
+<div class="send" id="send"><h4>📩 Envoyer mes résultats à Irène</h4><p>Le bouton ouvre ta messagerie avec un e-mail déjà écrit pour Irène : ton score, tes erreurs (ta réponse et la bonne réponse) et ta réflexion. Tu n'as plus qu'à appuyer sur « Envoyer ».</p>
+<label for="sname">Ton prénom</label><input id="sname" type="text" value="Annamaria" autocomplete="given-name">
+<button class="btn" id="sendbtn" type="button">Envoyer à Irène</button><p class="st" id="sendst" role="status"></p></div>
+<button class="btn ghost" id="reset">Recommencer les exercices</button></div></section></div>
+</main>
+<div class="paper" style="background:transparent;box-shadow:none;margin-top:0;margin-bottom:0"><details class="credits"><summary>Crédits photos</summary><ul><li>Saint-Paul-de-Vence · G CHP - G CHP · CC BY-SA 2.5 · <a href="https://commons.wikimedia.org/wiki/File:Saint-Paul-de-Vence.JPG">Wikimedia Commons</a></li><li>Vue du village de Saint-Paul-de-Vence depuis la route de La Colle · Jpchevreau · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Vue_du_village_de_Saint-Paul-de-Vence_depuis_la_route_de_La_Colle.jpg">Wikimedia Commons</a></li><li>Aerial view of Saint-Jean-Cap-Ferrat · Olivier Cleynen · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Saint-Jean-Cap-Ferrat.jpg">Wikimedia Commons</a></li><li>Terrasse en bord de mer - Promenade des Anglais (Nice) en mars 2022 · Benoît Prieur · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Terrasse_en_bord_de_mer_-_Promenade_des_Anglais_(Nice)_en_mars_2022.JPG">Wikimedia Commons</a></li><li>Cours Saleya - Chapelle de la Miséricorde - Nice · dalbera · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Cours_Saleya_-_Chapelle_de_la_Mis%C3%A9ricorde_-_Nice.jpeg">Wikimedia Commons</a></li><li>0 Vaux-le-Vicomte - Portail en fer forgé - Cour d&#x27;honneur du château · Jean-Pol GRANDMONT · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:0_Vaux-le-Vicomte_-_Portail_en_fer_forg%C3%A9_-_Cour_d%27honneur_du_ch%C3%A2teau.JPG">Wikimedia Commons</a></li><li>Villefranche-sur-Mer · Tom Corser · CC BY-SA 2.0 uk · <a href="https://commons.wikimedia.org/wiki/File:Villefranche-sur-Mer.jpg">Wikimedia Commons</a></li><li>Dijon peu avant Noël - marché de Noël de la Place de la République - 28 novembre 2026 · Haldu · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Dijon_peu_avant_No%C3%ABl_-_march%C3%A9_de_No%C3%ABl_de_la_Place_de_la_R%C3%A9publique_-_28_novembre_2026.png">Wikimedia Commons</a></li><li>08 Fondation Maeght · Waterborough · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:08_Fondation_Maeght.JPG">Wikimedia Commons</a></li><li>Saint-Paul-de-Vence (06) Ruelle Maisons 303 · GFreihalter · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Saint-Paul-de-Vence_(06)_Ruelle_Maisons_303.jpg">Wikimedia Commons</a></li><li>Saint-Paul-de-Vence (06) Ruelle Maisons 301 · GFreihalter · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Saint-Paul-de-Vence_(06)_Ruelle_Maisons_301.jpg">Wikimedia Commons</a></li><li>Nice-Saleya2-20071102 · Patrice Semeria · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Nice-Saleya2-20071102.jpg">Wikimedia Commons</a></li><li>Baie des Anges Nice plage · Myrabella · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Baie_des_Anges_Nice_plage.jpg">Wikimedia Commons</a></li><li>20211209 131005 Promenade Maurice Rouvier · Horizon06 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:20211209_131005_Promenade_Maurice_Rouvier.jpg">Wikimedia Commons</a></li><li>Saint-Jean-Cap-Ferrat - Avenue Denis Semeria - View NNE · Txllxt TxllxT · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Saint-Jean-Cap-Ferrat_-_Avenue_Denis_Semeria_-_View_NNE.jpg">Wikimedia Commons</a></li><li>20211209 123405 Plage de la Paloma · Horizon06 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:20211209_123405_Plage_de_la_Paloma.jpg">Wikimedia Commons</a></li><li>Phare du cap Ferrat 003 · X-Javier · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Phare_du_cap_Ferrat_003.jpg">Wikimedia Commons</a></li><li>Mer Méditerranée sunrise @ Chapelle Notre-Dame-du-Mai 03 · Rémih · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Mer_M%C3%A9diterran%C3%A9e_sunrise_@_Chapelle_Notre-Dame-du-Mai_03.jpg">Wikimedia Commons</a></li><li>20211209 130841 Promenade Maurice Rouvier · Horizon06 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:20211209_130841_Promenade_Maurice_Rouvier.jpg">Wikimedia Commons</a></li><li>Quartz wristwatch Mondaine Classic Pure A660.30314.16OM · Alex P. Kok · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Quartz_wristwatch_Mondaine_Classic_Pure_A660.30314.16OM.jpg">Wikimedia Commons</a></li><li>Four à pizza · Papypierre1 · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Four_%C3%A0_pizza.jpg">Wikimedia Commons</a></li><li>ReceiptSwiss · Audrius Meskauskas (Audriusa) · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:ReceiptSwiss.jpg">Wikimedia Commons</a></li><li>28 Friggitello green sweet chili peppers - vegetable price in Bologna, Italy · Marek Ślusarczyk (Tupungato) Photo portfolio · CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:28_Friggitello_green_sweet_chili_peppers_-_vegetable_price_in_Bologna,_Italy.jpg">Wikimedia Commons</a></li><li>Corbeille de pains au chocolat · Thomon · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Corbeille_de_pains_au_chocolat.jpg">Wikimedia Commons</a></li><li>Dégustation vin - Mirer · Véronique PAGNIER · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:D%C3%A9gustation_vin_-_Mirer.jpg">Wikimedia Commons</a></li><li>Cerises dans panier (1) · Cjp24 · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Cerises_dans_panier_(1).jpg">Wikimedia Commons</a></li><li>Euro cents 20160720 · Santeri Viinamäki · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Euro_cents_20160720.jpg">Wikimedia Commons</a></li><li>Pierre-Auguste Renoir, Le Déjeuner des canotiers (1881) · domaine public</li></ul></details></div>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+<script>const AUDIO={"Annamaria est allée à Saint-Paul-de-Vence il y a deux semaines.": "f79b952730.mp3", "Après le petit déjeuner, nous nous sommes promenés sur le sentier du littoral.": "514730f219.mp3", "Au printemps, nous partons à Paris pour cinq jours.": "bfdd90135d.mp3", "C'est prêt !": "1884d8eaed.mp3", "Ce matin, nous avons marché jusqu'au phare du Cap Ferrat.": "47212cd9ff.mp3", "Ce portail est magnifique : regarde les détails !": "df8d9c6e5c.mp3", "Ce week-end, je pars au bord de la mer avec une copine.": "fdcb73be20.mp3", "Ces cerises sont délicieuses : ce sont des fruits de saison.": "3aa2680908.mp3", "Chère Laura, je t'écris de Saint-Paul-de-Vence : ce village, c'est un vrai coup de cœur !": "faa3323d5a.mp3", "Combien coûtent les poivrons ? Quatre euros le kilo.": "60de3a1a5e.mp3", "En août, les plages de Nice sont bondées.": "49fc7975d3.mp3", "En juin, les cerises de Provence sont délicieuses.": "87e05c3c7e.mp3", "Hier, nous avons visité la Fondation Maeght : c'est un des incontournables de la région.": "3a1d780956.mp3", "Il pleut ? De toute façon, on avait envie de rester au chaud.": "69724376f0.mp3", "Il pleut ? De toute façon, on avait prévu d'aller au musée.": "730f89738e.mp3", "Il y a une jolie petite plage juste près de là.": "ba94a05adc.mp3", "J'achète surtout des fruits et des légumes de saison.": "b491e081f4.mp3", "J'apprends le français depuis trois ans.": "91888146a5.mp3", "Je peux essayer ce pull bleu ? Bien sûr, la cabine est au fond.": "bf5ca19e4b.mp3", "Je peux essayer cette robe jaune ?": "486a6ed8aa.mp3", "Je suis allée à Nice il y a deux semaines.": "187c8274da.mp3", "La Fondation Maeght fait partie des incontournables de la région.": "cc733ca37b.mp3", "La livraison est gratuite à partir de vingt euros.": "a502ca6c77.mp3", "La plage était bondée : impossible de trouver une place pour la serviette.": "31b1efd5c9.mp3", "Le café coûte un euro cinquante : un euro et cinquante centimes.": "d78f559d20.mp3", "Le dimanche matin, il y a du monde au marché.": "24360331b2.mp3", "Le délai de livraison est de quarante minutes : on a le temps de mettre la table.": "ccc70c5f15.mp3", "Le délai de livraison est de trente minutes environ.": "f9e15a5f12.mp3", "Le livreur arrive dans dix minutes.": "3ac1f400b7.mp3", "Le livreur arrive à vélo avec les sushis.": "1273c215c9.mp3", "Le livreur sonne : les pizzas sont arrivées !": "332b06c280.mp3", "Le matin suivant, il faisait un soleil magnifique.": "a8dc22b532.mp3", "Le matin suivant, nous avons pris le petit déjeuner face à la mer.": "c75e17e3ab.mp3", "Le samedi, il y a du monde dans les ruelles : on avance tout doucement !": "07179d84e1.mp3", "Le serveur était adorable : nous lui avons laissé un pourboire.": "60ba128790.mp3", "Le serveur était très gentil : nous lui avons laissé un pourboire.": "075ceffad2.mp3", "Les vieilles ruelles de pierre sont fascinantes.": "75730a68ad.mp3", "Ma voisine fait du yoga depuis un an : elle adore ça !": "f9dca70c7e.mp3", "Notre hôtel était près du port de Saint-Jean.": "ef5f5ebfa8.mp3", "Notre hôtel était tout près du port.": "4617ed360a.mp3", "Notre petit hôtel est près du port.": "77478113e8.mp3", "Nous avons déjeuné dans un petit restaurant au bord de la mer.": "9874a79070.mp3", "Nous avons marché jusqu'au phare.": "417b4c858d.mp3", "Nous avons marché pendant deux heures.": "95bfa366e6.mp3", "Nous avons pris le petit déjeuner sur la terrasse, face à la mer.": "8be353feb5.mp3", "Nous nous sommes promenés pendant deux heures sur le sentier.": "794552c01d.mp3", "Nous partons à Paris pour cinq jours.": "dfd822000d.mp3", "Paolo a couru jusqu'aux balançoires.": "2cc1af6f42.mp3", "Paolo joue au basket depuis trois ans.": "9c5adc036e.mp3", "Paolo, à table, c'est prêt !": "bceaeebf30.mp3", "Pas plus de deux pains au chocolat, Paolo !": "eb3de5d6b9.mp3", "Puis nous nous sommes promenés sur le sentier du littoral. Quelle vue fascinante !": "9cd4ca79fe.mp3", "Saint-Paul-de-Vence, ça a été un vrai coup de cœur !": "40d1be5682.mp3", "Tu peux télécharger le reçu sur l'application.": "57d113f9cb.mp3", "Un croissant, s'il vous plaît. Sur place ou à emporter ?": "2ef3157dbb.mp3", "Un euro vingt, s'il vous plaît.": "57bc71bfbb.mp3", "Vous voulez goûter ce fromage ? Avec plaisir !": "dd27d42a0e.mp3", "Vous voulez le reçu ? Oui, merci.": "dc8d249fd7.mp3", "au bord de la mer": "2e45a7d62a.mp3", "c'est bondé": "65badda3be.mp3", "cent euros": "e01a50f6dc.mp3", "cinquante centimes": "b36496763c.mp3", "coûter": "1b69c9ea17.mp3", "de saison": "a239e13c7b.mp3", "de toute façon": "ad5cd2aeb4.mp3", "deux euros": "9a8f84e5cc.mp3", "deux euros cinquante": "f7c30b8b1f.mp3", "dix euros": "c53b5f3f77.mp3", "essayer": "b8c722b681.mp3", "fascinant": "f907897797.mp3", "goûter": "fb7d5cc38c.mp3", "il y a du monde": "26cc13aba9.mp3", "jusqu'à": "b32ac6fff4.mp3", "l'ail": "d9f35450d0.mp3", "la livraison": "9d878c0acb.mp3", "la paille": "91b2ec6975.mp3", "la taille": "dffb953c89.mp3", "le délai de livraison": "9d3f58a2d7.mp3", "le livreur": "ff3a5041b7.mp3", "le matin suivant": "2888463784.mp3", "le pourboire": "4173cf1480.mp3", "le reçu": "4af6bb3552.mp3", "le travail": "ebc4e496a8.mp3", "les centimes": "25663b3e49.mp3", "les cerises": "c5606a01fa.mp3", "les incontournables": "183737dec1.mp3", "neuf euros quatre-vingt-dix": "81710a365f.mp3", "pas plus de": "dafc081dcf.mp3", "prendre le petit déjeuner": "2e54d41437.mp3", "près de": "9b0d60dcd3.mp3", "près de là": "7bf06fe641.mp3", "se promener": "3e416c3221.mp3", "soixante centimes": "3064238121.mp3", "soixante-dix centimes": "ad4dd65197.mp3", "sur place, à emporter ou en livraison": "debdd3c371.mp3", "trois euros": "8665a8d721.mp3", "télécharger": "9377579af4.mp3", "un copain": "6d800e5a11.mp3", "un coup de cœur": "c70c867114.mp3", "un détail": "d2d59f0c48.mp3", "un euro": "b8d9f54619.mp3", "un euro vingt": "c32db66950.mp3", "un portail": "60c5ad387d.mp3", "un vitrail": "2e9403b1eb.mp3", "un éventail": "9f93c5f3db.mp3", "une médaille": "340fcaf444.mp3", "vingt centimes": "5ff57773bf.mp3", "vingt euros": "fedd9df2d4.mp3", "À la boulangerie, la vendeuse demande : « Sur place ou à emporter ? »": "49ad7b1bb1.mp3", "Ça coûte soixante-dix centimes.": "c1bb8d11a0.mp3", "Ça fait deux euros cinquante.": "33f36db43a.mp3", "Ça fait neuf euros quatre-vingt-dix.": "f3ee8725aa.mp3", "Ça fait quatre-vingts centimes.": "9c9102cc5a.mp3"};</script>
+<script>const DATA={"ex1": [["Chère Laura, je t'écris de Saint-Paul-de-Vence : ce village, c'est un vrai ___ !", ["coup de main", "cœur de pierre", "coup de cœur"], 2, "r-coeur", "Cara Laura, ti scrivo da Saint-Paul-de-Vence: questo paese è un vero colpo di fulmine!", "« Un coup de cœur » è il colpo di fulmine per un luogo. « Un coup de main » vuol dire un aiuto."], ["Hier, nous avons visité la Fondation Maeght : c'est un des ___ de la région.", ["incontournables", "détails", "éventails"], 0, "r-incont", "Ieri abbiamo visitato la Fondation Maeght: è una delle tappe imperdibili della zona.", "« Les incontournables » sono i posti da non perdere."], ["Le samedi, ___ dans les ruelles : on avance tout doucement !", ["il y a monde", "il y a du monde", "il y a le monde"], 1, "r-monde", "Il sabato c'è tanta gente nei vicoli: si avanza pianissimo!", "Si dice sempre « il y a du monde », con l'articolo partitivo du."], ["La plage était ___ : impossible de trouver une place pour la serviette.", ["bondé", "prête", "bondée"], 2, "r-bonde", "La spiaggia era strapiena: impossibile trovare un posto per l'asciugamano.", "« Bondé » si accorda con « la plage », che è femminile: bondée."], ["Notre petit hôtel est ___ port.", ["près du", "près de le", "près au"], 0, "g-art", "Il nostro piccolo albergo è vicino al porto.", "de + le diventa du: près du port. « Près de le » non si dice mai."], ["Ce matin, nous avons marché ___ phare du Cap Ferrat.", ["jusque-là", "jusqu'au", "jusqu'à le"], 1, "g-art", "Stamattina abbiamo camminato fino al faro di Cap Ferrat.", "à + le diventa au: jusqu'au phare. « Jusque-là » vuol dire fino a lì, senza nome dopo."], ["___, nous avons pris le petit déjeuner face à la mer.", ["Le matin prochain", "Demain matin", "Le matin suivant"], 2, "r-matin", "La mattina dopo abbiamo fatto colazione davanti al mare.", "Nel racconto al passato si dice « le matin suivant » (o « le lendemain matin »). « Prochain » e « demain » guardano al futuro."], ["Puis nous ___ sur le sentier du littoral. Quelle vue fascinante !", ["nous sommes promenés", "avons promené", "nous avons promenés"], 0, "r-promener", "Poi abbiamo passeggiato sul sentiero costiero. Che vista affascinante!", "« Se promener » è un verbo pronominale: al passé composé si usa être, e il participio si accorda: nous nous sommes promenés."]], "ex2": [["À la boulangerie, la vendeuse demande : « Sur place ou ___ ? »", ["à porter", "à livrer", "à emporter"], 2, "r-surplace", "In panetteria la commessa chiede: « Lo consuma qui o lo porta via? »", "« À emporter » = da asporto. È la risposta fissa a « sur place »."], ["Le ___ arrive à vélo avec les sushis.", ["livreur", "pourboire", "reçu"], 0, "r-livreur", "Il fattorino arriva in bicicletta con il sushi.", "La persona che consegna è « le livreur »."], ["Le ___ de livraison est de quarante minutes : on a le temps de mettre la table.", ["détail", "délai", "retard"], 1, "r-delai", "Il tempo di consegna è di quaranta minuti: abbiamo il tempo di apparecchiare.", "Attenzione al falso amico: « un délai » è il tempo previsto; « un retard » è un ritardo."], ["Le serveur était très gentil : nous lui avons laissé un ___.", ["reçu", "délai", "pourboire"], 2, "r-pourboire", "Il cameriere era molto gentile: gli abbiamo lasciato la mancia.", "La mancia si dice « le pourboire »."], ["Ces cerises sont délicieuses : ce sont des fruits ___.", ["de saison", "en saison", "à la saison"], 0, "r-saison", "Queste ciliegie sono deliziose: è frutta di stagione.", "Si dice « de saison »: des fruits de saison, des légumes de saison."], ["Je peux ___ ce pull bleu ? Bien sûr, la cabine est au fond.", ["coûter", "essayer", "goûter"], 1, "r-essayer", "Posso provare questo maglione blu? Certo, il camerino è in fondo.", "Per un vestito si dice « essayer ». « Goûter » si usa solo per il cibo."], ["Il pleut ? ___, on avait envie de rester au chaud.", ["Pas plus de", "Près de là", "De toute façon"], 2, "r-toute", "Piove? Comunque avevamo voglia di stare al caldo.", "« De toute façon » = comunque, in ogni caso: la pioggia non cambia niente."]], "ex3": [["Ça fait deux euros cinquante.", ["2,15 €", "12,50 €", "2,50 €"], 2, "g-prix", "", "« Deux euros cinquante » = 2,50 €: dopo « euros » il numero indica i centesimi."], ["Ça coûte soixante-dix centimes.", ["0,70 €", "0,60 €", "0,17 €"], 0, "g-prix", "", "« Soixante-dix » = 70: soixante-dix centimes = 0,70 €."], ["Un euro vingt, s'il vous plaît.", ["21 €", "1,20 €", "1,02 €"], 1, "g-prix", "", "« Un euro vingt » = 1,20 €."], ["Ça fait quatre-vingts centimes.", ["0,48 €", "4,80 €", "0,80 €"], 2, "g-prix", "", "« Quatre-vingts » = 4 × 20 = 80: quatre-vingts centimes = 0,80 €."], ["Ça fait neuf euros quatre-vingt-dix.", ["9,90 €", "9,19 €", "99 €"], 0, "g-prix", "", "« Quatre-vingt-dix » = 90: neuf euros quatre-vingt-dix = 9,90 €."]], "ex4": [["Annamaria est allée à Saint-Paul-de-Vence ___ deux semaines.", ["depuis", "dans", "il y a"], 2, "g-temps", "Annamaria è andata a Saint-Paul-de-Vence due settimane fa.", "Azione conclusa nel passato: « il y a » = fa."], ["Ma voisine fait du yoga ___ un an : elle adore ça !", ["depuis", "pendant", "il y a"], 0, "g-temps", "La mia vicina fa yoga da un anno: le piace tantissimo!", "Azione cominciata nel passato che continua ancora oggi: « depuis » = da."], ["Nous nous sommes promenés ___ deux heures sur le sentier.", ["dans", "pendant", "depuis"], 1, "g-temps", "Abbiamo passeggiato per due ore sul sentiero.", "Durata di un'azione finita: « pendant » = per, durante."], ["Le livreur arrive ___ dix minutes.", ["il y a", "depuis", "dans"], 2, "g-temps", "Il fattorino arriva tra dieci minuti.", "Un momento nel futuro: « dans » = tra / fra (mai « entre »)."], ["Au printemps, nous partons à Paris ___ cinq jours.", ["pour", "depuis", "il y a"], 0, "g-temps", "In primavera partiamo per Parigi per cinque giorni.", "Durata prevista con partir, aller, venir: « pour »."], ["Paolo joue au basket ___ trois ans.", ["il y a", "depuis", "dans"], 1, "g-temps", "Paolo gioca a basket da tre anni.", "Paolo gioca ancora oggi: l'azione continua, quindi « depuis » = da."]]};</script>
+<script>(function(){
+const KEY="annamaria-10-decembre-v1";
+
+let S={items:{},prod:"",tri:{},match:{},ord:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<7;i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*45;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+/* voix */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i,/julie/i,/female|femme/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name)&&/fr-FR/i.test(v.lang))||vs.find(v=>p.test(v.name));if(v){VOICE=v;return;}}
+ VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+function akey(t){return t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();}
+function speak(t,btn){const f=(typeof AUDIO!=="undefined")&&AUDIO[akey(t)];
+ if(CUR){CUR.pause();}if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t).replace(/___/g,""));
+ u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.9;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}
+ speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/-/g," ");
+
+/* production */
+function production(title,head){const ta=$("#prod"),wc=$("#wc");ta.value=S.prod||"";
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot");return n;};count();
+ let t;ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(()=>{S.prod=ta.value;save();},150);});
+ window.addEventListener("pagehide",()=>{S.prod=ta.value;save();});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){S.prod=ta.value;save();}});
+ ta.addEventListener("blur",()=>{S.prod=ta.value;save();});
+ $("#copy").onclick=()=>{S.prod=ta.value;save();
+  const txt=`${head}\n${title}\n\n${ta.value.trim()}\n\n(${count()} mots)`;
+  const ok=()=>{const h=$("#copyhelp");h.classList.add("on");setTimeout(()=>h.classList.remove("on"),5000);};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();ok();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fallback);else fallback();};}
+/* à revoir */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);if(!t)return r;const h=t.querySelector("h3")||t.querySelector(".bw")||t.querySelector("h2");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();let t=document.getElementById(a.dataset.r);if(!t)return;
+  const card=t.closest(".card");if(card&&!card.classList.contains("flip"))card.classList.add("flip");
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+function resetBtn(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuie encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ const p=S.prod;S={items:{},prod:p,tri:{},match:{},ord:{}};save();location.reload();};}
+function rapport(name){const ids=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ return ids.map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse écrite)";
+  return "• Exercice "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});}
+function sender(lesson,subjectDate,prodTitle,extra){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");if(!b)return;
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Tu peux les renvoyer si tu as refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Annamaria";const lines=rapport(name);
+  const prod=(($("#prod")&&$("#prod").value)||S.prod||"").trim();const nw=prod?(prod.match(/[\wÀ-ÿ'’-]+/g)||[]).length:0;
+  let body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : "+lesson+"\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir 🎉");
+  body+="\n\n=== PRODUCTION ÉCRITE · "+prodTitle+" ===\n"+(prod?("("+nw+" mots)\n\n"+prod):"(pas encore écrite)")+"\n\n"+name;
+  if(extra){const x=extra();if(x)body+="\n\n"+x;}
+  const subject="Résultats de "+name+" · "+subjectDate;
+  const copied=()=>{st.className="st ok";st.textContent="Ta messagerie s'ouvre avec le message déjà écrit : appuie sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, colle-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};}
+
+
+/* barre d'accents */
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ô","œ","ë","ï","É","À","Ç"];
+function accBar(el){const d=document.createElement("div");d.className="acc";
+ ACC.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("mousedown",e=>e.preventDefault());
+  b.onclick=()=>{if(!el||el.disabled)return;const s=el.selectionStart??el.value.length,en=el.selectionEnd??el.value.length;
+   el.value=el.value.slice(0,s)+c+el.value.slice(en);el.focus();try{el.setSelectionRange(s+1,s+1);}catch(e){}el.dispatchEvent(new Event("input"));};d.appendChild(b);});
+ return d;}
+
+
+
+/* QCM avec explication : q = [texte, options, index, règle, traduction, explication] */
+function qcmW(box,list,prefix,exn){
+ list.forEach((q,i)=>{const [txt,opts,ans,r,itl,why]=q;const id=prefix+i;
+  const full=txt.replace("___",opts[ans]);
+  reg(id,r,txt,opts[ans],exn,i+1);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(txt).replace("___",'<span class="gap">&nbsp;</span>')}</p><div class="opts"></div>${itl?`<span class="qit" style="display:none">${esc(itl)}</span>`:""}<p class="why"><b>Perché?</b> ${esc(why)}</p>`;
+  const o=$(".opts",d),w=$(".why",d),ti=$(".qit",d);const x=it(id);x.t=x.t||[];
+  if(x.wrong)w.classList.add("on");
+  const finish=()=>{const g=$(".gap",d);if(g)g.textContent=opts[ans];if(ti)ti.style.display="block";if(!$(".say",o))o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}
+    else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);w.classList.add("on");}};
+   o.appendChild(b);});
+  if(x.ok)finish();
+  box.appendChild(d);});
+}
+qcmW($("#ex1"),DATA.ex1,"a",1);
+qcmW($("#ex2"),DATA.ex2,"b",2);
+
+/* ex 3 · écoute des prix : q = [phrase, options, index, règle, "", explication] */
+(function(){const box=$("#ex3");
+ DATA.ex3.forEach((q,i)=>{const [txt,opts,ans,r,,why]=q;const id="c"+i;
+  reg(id,r,"Prix entendu n° "+(i+1)+" : « "+txt+" »",opts[ans],3,i+1);
+  const x=it(id);x.t=x.t||[];
+  const d=document.createElement("div");d.className="q lq";
+  d.innerHTML=`<span class="qn">${i+1}</span><button class="play" aria-label="Écouter">▶</button><div class="opts"></div><span class="heard">« ${esc(txt)} »</span><p class="why"><b>Perché?</b> ${esc(why)}</p>`;
+  const pl=$(".play",d),o=$(".opts",d),w=$(".why",d);
+  pl.onclick=()=>{pl.classList.add("on");speak(txt,pl);setTimeout(()=>pl.classList.remove("on"),1800);};
+  if(x.wrong)w.classList.add("on");
+  const finish=()=>{d.classList.add("done");$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);}
+    else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);w.classList.add("on");}};
+   o.appendChild(b);});
+  if(x.ok)finish();
+  box.appendChild(d);});
+})();
+qcmW($("#ex4"),DATA.ex4,"d",4);
+
+/* réflexion */
+production("Noël : le plus beau cadeau, c'est le temps ?","Annamaria · Petite réflexion · 10 décembre");
+(function(){const ta=$("#prod");ta.parentNode.insertBefore(accBar(ta),ta.nextSibling);})();
+resetBtn();
+
+/* note pour Irène */
+const ADVICE={"g-art": "contractions après près de / jusqu'à (du, des, au, aux) : refaire quelques phrases orales avec des lieux (près du port, jusqu'aux remparts).", "g-temps": "depuis / il y a / pendant / dans / pour : revoir le tableau et lui faire raconter 3 phrases sur sa vie (depuis…, il y a…, dans…).", "g-prix": "les prix à l'oral : faire une petite dictée de prix (0,70 €, 2,50 €, 9,90 €) et travailler soixante-dix / quatre-vingts / quatre-vingt-dix.", "r-promener": "passé composé des verbes pronominaux (nous nous sommes promenés) : auxiliaire être et accord.", "r-matin": "le matin suivant / le lendemain matin dans un récit au passé (≠ demain, prochain).", "r-delai": "faux ami délai / retard.", "r-essayer": "essayer (vêtement, activité) / goûter (nourriture).", "r-bonde": "accord de l'adjectif bondé(e).", "r-monde": "il y a du monde (partitif)."};
+function noteIrene(){const w=Object.keys(REG).filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length)return "=== NOTE POUR IRÈNE ===\nAucune erreur dans les exercices : rien de particulier à faire réviser. Tu peux partir directement sur la réflexion de Noël.";
+ const by={};w.forEach(id=>{const r=REG[id].rule;by[r]=(by[r]||0)+1;});
+ const rules=Object.keys(by).sort((a,b)=>by[b]-by[a]);
+ const lines=rules.map(r=>"• "+(ADVICE[r]||("vocabulaire : "+ruleTitle(r)+" (relire la carte et réutiliser le mot à l'oral)."))+(by[r]>1?" ("+by[r]+" erreurs)":""));
+ return "=== NOTE POUR IRÈNE · points à faire réviser ===\n"+lines.join("\n");}
+sender("Annamaria · 10 décembre · Un week-end sur la Côte d'Azur","Leçon du 10 décembre","Noël : le plus beau cadeau, c'est le temps ?",noteIrene);
+upd();
+
+})();</script>
+</body></html>
