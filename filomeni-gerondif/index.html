@@ -185,6 +185,7 @@ textarea.free{min-height:330px;background:#fff;background-image:repeating-linear
 .cnt{font-weight:700;color:var(--violet)}.pnote{font-size:13.5px;color:var(--muted)}
 /* à revoir */
 .revoir{margin-top:36px;border-radius:24px;padding:18px;background:linear-gradient(135deg,var(--sunl),#fff 60%);border:2px solid #f6dc9c;scroll-margin-top:80px}
+.rvpos{display:inline-block;font:700 12px Inter;color:#fff;background:#7a4fb0;border-radius:20px;padding:2px 10px;margin-bottom:4px}
 .revoir h2{margin:0;font-size:24px}.revoir h2 i{font:italic 500 15px Inter;color:var(--muted);margin-left:6px}
 .rvi{color:var(--muted);font-size:14px}
 .rv{background:#fff;border-radius:14px;padding:9px 13px;margin:7px 0;border-left:6px solid var(--coral);font-size:15px}
@@ -452,14 +453,14 @@ function copyTxt(t,btn,lbl){function ok(){btn.textContent="✓ Copié · Copied"
  function fb(){var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(e){}x.remove();ok()}}
 $("#copyprod").onclick=function(){copyTxt("Mon art de voyager\n\n"+prod.value,this,"📋 Copier mon texte · Copy my text")};
 /* à revoir */
-function items(){var L=[];$$(".item").forEach(function(el){L.push({id:el.id,rule:el.dataset.rule,full:el.dataset.full,good:el.dataset.good})});
- CHAT.forEach(function(m){if(m.ans)L.push({id:m.id,rule:m.r,full:"Message : "+m.full,good:m.ans,chat:1})});return L}
+function items(){var L=[];$$(".item").forEach(function(el){var n=/^e(\d+)-(\d+)$/.exec(el.id);L.push({id:el.id,pos:n?"Exercice "+n[1]+" · phrase "+n[2]:"",rule:el.dataset.rule,full:el.dataset.full,good:el.dataset.good})});
+ var k=0;CHAT.forEach(function(m){if(m.ans){k++;L.push({id:m.id,pos:"Exercice 8 · message "+k,rule:m.r,full:"Message : "+m.full,good:m.ans,chat:1})}});return L}
 function revoir(){var h="";items().forEach(function(x){var st=S.a[x.id];if(!st||st.ok)return;
- h+='<div class="rv"><b>'+escH(x.full)+'</b><br>Ta réponse : <span class="yours">'+escH(st.v)+'</span> · Bonne réponse : <span class="good">'+escH(x.good)+'</span><br><a href="#'+x.rule+'">→ Revoir : '+escH(RULES[x.rule]||"")+'</a> · <a href="#'+(x.chat?"m-"+x.id:x.id)+'">l\'exercice</a></div>'});
+ h+='<div class="rv"><span class="rvpos">'+escH(x.pos)+'</span><br><b>'+escH(x.full)+'</b><br>Ta réponse : <span class="yours">'+escH(st.v)+'</span> · Bonne réponse : <span class="good">'+escH(x.good)+'</span><br><a href="#'+x.rule+'">→ Revoir : '+escH(RULES[x.rule]||"")+'</a> · <a href="#'+(x.chat?"m-"+x.id:x.id)+'">l\'exercice</a></div>'});
  $("#rvlist").innerHTML=h||'<div class="rvnone">Rien à revoir pour l\'instant. · Nothing to review yet.</div>'}
 /* envoi */
 (function(){var b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");if(S.sentAt){st.className="st ok";st.textContent="Dernier envoi : "+S.sentAt+". Tu peux renvoyer. · Last sent: "+S.sentAt+"."}
- b.onclick=function(){var L=items(),done=0,err=[];L.forEach(function(x){var s=S.a[x.id];if(!s)return;done++;if(!s.ok)err.push("• "+x.full+"\n   Réponse de l'élève : "+s.v+"\n   Bonne réponse : "+x.good+"\n   À revoir : "+(RULES[x.rule]||""))});
+ b.onclick=function(){var L=items(),done=0,err=[];L.forEach(function(x){var s=S.a[x.id];if(!s)return;done++;if(!s.ok)err.push("• "+x.pos+"\n   Phrase : "+x.full+"\n   Réponse de l'élève : "+s.v+"\n   Bonne réponse : "+x.good+"\n   À revoir : "+(RULES[x.rule]||""))});
   var name=(nm.value||"").trim()||"L'élève",txt=(S.f.prod||"").trim(),nw=txt?txt.split(/\s+/).length:0;
   var subject="Résultats de "+name+" · Participe présent et gérondif";
   var body="Bonjour Irène,\n\nLeçon : En flânant dans Paris · le participe présent et le gérondif\nScore : "+nOk()+" / "+TOTAL+"\nQuestions faites : "+done+" / "+TOTAL+"\n\nÀ REVOIR\n"+(err.length?err.join("\n\n"):"Rien à revoir 🎉")+
