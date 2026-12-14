@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La grande mission de Noël · Révision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8323c;--red2:#e85a5f;--green:#1f7a4d;--green2:#2fa35a;--gold:#f2b632;--night:#1d2a4d;--ink:#2a2440;--mut:#6b6480;
+--cream:#fbf3e6;--mint:#e3f6ee;--rose:#fde8ee;--sky:#e6f0fb;--butter:#fff3c4;--lav:#efe8fb;--snow:#f7fbff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.5;
+background:var(--cream) radial-gradient(circle at 10% 20%,#fff7ec 0,transparent 40%),radial-gradient(circle at 90% 60%,#fdeef1 0,transparent 40%);background-attachment:fixed}
+em,.en{display:block;font-style:italic;color:#7a7190;font-size:.86em;font-weight:400;line-height:1.35}
+h1,h2,h3,.f{font-family:Fredoka,sans-serif}
+b,strong{font-weight:800}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+/* neige */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snow i{position:absolute;top:-20px;color:#fff;text-shadow:0 0 4px #b9cfe8;font-style:normal;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px) rotate(240deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+/* en-tête */
+header.top{position:relative;z-index:3;padding:12px 16px 0;max-width:960px;margin:0 auto;display:flex;align-items:center}
+.logo{width:84px;height:84px;display:block}
+.garland{position:relative;z-index:2;height:46px;margin-top:-8px}
+.garland svg{width:100%;height:46px;display:block}
+.bulb{animation:tw 1.6s ease-in-out infinite}
+.bulb:nth-child(3n){animation-delay:.5s}.bulb:nth-child(3n+1){animation-delay:1s}
+@keyframes tw{0%,100%{opacity:1;filter:drop-shadow(0 0 5px currentColor)}50%{opacity:.35;filter:none}}
+/* barre fixe */
+.bar{position:sticky;top:0;z-index:20;background:rgba(29,42,77,.94);backdrop-filter:blur(6px);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+.steps{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.stp{display:flex;align-items:center;gap:5px;color:#dfe6ff;text-decoration:none;font:600 13px Fredoka;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.stp .bb{width:13px;height:13px;border-radius:50%;background:#56607e;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.stp.done .bb{background:radial-gradient(circle at 35% 30%,#fff6b0,var(--gold) 55%,#c98a00);box-shadow:0 0 8px var(--gold)}
+.stp.done{color:#fff;background:rgba(242,182,50,.18);border-color:rgba(242,182,50,.5)}
+.time{font:600 13px Fredoka;color:#ffe9a6;white-space:nowrap}
+#score{margin-left:auto;background:linear-gradient(135deg,var(--gold),#ffd76a);color:#4a3400;font:700 17px Fredoka;padding:6px 14px;border-radius:99px;box-shadow:0 2px 0 #b98400;white-space:nowrap}
+#score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25)}}
+#sound{background:none;border:0;font-size:20px;color:#fff;padding:2px 4px}
+/* héros */
+.hero{position:relative;z-index:2;margin:6px auto 0;max-width:960px;padding:0 16px}
+.heroimg{height:330px;border-radius:26px;background:#1d2a4d url(img/hero.jpg) center/cover;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(29,42,77,.25)}
+.htitle{position:absolute;left:18px;bottom:18px;right:18px;max-width:560px;background:rgba(255,255,255,.95);border-radius:20px;padding:14px 18px;border-left:8px solid var(--red)}
+.htitle .tag{display:inline-block;font:600 12px Fredoka;letter-spacing:.08em;text-transform:uppercase;background:var(--green);color:#fff;border-radius:99px;padding:3px 10px}
+.htitle h1{margin:6px 0 2px;font-size:34px;line-height:1.1;color:var(--red)}
+.htitle h1 span{color:var(--green)}
+/* sections */
+main{position:relative;z-index:2}
+section.ms{margin:34px auto 0;max-width:960px;padding:0 16px}
+.card{background:#fff;border-radius:24px;box-shadow:0 6px 22px rgba(60,40,90,.08);padding:20px}
+.msb{border-radius:28px;padding:16px;position:relative}
+.m1 .msb{background:var(--mint)}.m2 .msb{background:var(--rose)}.m3 .msb{background:var(--sky)}.m4 .msb{background:var(--butter)}.m5 .msb{background:var(--lav)}.m0 .msb{background:#fdeedd}
+.banner{height:220px;border-radius:22px;background-size:cover;background-position:center;position:relative;margin-bottom:-36px}
+.mhead{position:relative;margin:0 14px;background:#fff;border-radius:20px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.mnum{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:700 26px Fredoka;color:#fff;background:radial-gradient(circle at 35% 30%,#ff8d8f,var(--red) 60%,#8e1b23);box-shadow:0 3px 0 #7a1219}
+.m2 .mnum{background:radial-gradient(circle at 35% 30%,#7fe0a8,var(--green) 60%,#0f4d30);box-shadow:0 3px 0 #0f4d30}
+.m3 .mnum{background:radial-gradient(circle at 35% 30%,#9fc3ff,#2d64c8 60%,#183a7a);box-shadow:0 3px 0 #183a7a}
+.m4 .mnum{background:radial-gradient(circle at 35% 30%,#fff1a8,#e0a200 60%,#8a6200);box-shadow:0 3px 0 #8a6200}
+.m5 .mnum{background:radial-gradient(circle at 35% 30%,#d6b8ff,#7a4fd6 60%,#43278a);box-shadow:0 3px 0 #43278a}
+.mhead h2{margin:0;font-size:25px;line-height:1.15}
+.mhead .sub{font:600 14px Fredoka;color:var(--mut)}
+.dur{margin-left:auto;font:600 13px Fredoka;background:#f3eefc;color:#5b4a8a;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.stage{display:flex;align-items:center;gap:8px;margin:22px 4px 10px;font:700 15px Fredoka;letter-spacing:.06em;text-transform:uppercase;color:#5b4a8a}
+.stage .pill{background:#fff;border-radius:99px;padding:4px 12px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.stage .ln{flex:1;height:2px;background:repeating-linear-gradient(90deg,rgba(91,74,138,.35) 0 8px,transparent 8px 14px)}
+/* règle */
+.rule{background:#fff;border-radius:22px;padding:4px 0 6px;box-shadow:0 6px 22px rgba(60,40,90,.08);overflow:hidden;border:3px solid #fff}
+.rule .rh{display:flex;align-items:center;gap:10px;padding:12px 18px;background:linear-gradient(90deg,var(--red),#e2575c);color:#fff}
+.m2 .rule .rh{background:linear-gradient(90deg,var(--green),#3aa86d)}
+.m3 .rule .rh{background:linear-gradient(90deg,#2d64c8,#4b86e6)}
+.m4 .rule .rh{background:linear-gradient(90deg,#d08f00,#efb42a)}
+.rule .rh h3{margin:0;font-size:21px}
+.rule .rh em{color:rgba(255,255,255,.9)}
+.rrow{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 18px;border-top:1px dashed #eadff5}
+.rrow:first-of-type{border-top:0}
+.rk{font:700 13px Fredoka;letter-spacing:.07em;text-transform:uppercase;color:#fff;border-radius:12px;padding:6px 8px;text-align:center;align-self:start}
+.k1{background:#7a4fd6}.k2{background:#13a6a0}.k3{background:#e2575c}.k4{background:#e0a200}.k5{background:#2d64c8}.k6{background:#1f7a4d}
+.ex{display:flex;align-items:flex-start;gap:8px;margin:5px 0}
+.ex>span{flex:1}
+.hl{color:var(--red);font-weight:800}.hg{color:var(--green);font-weight:800}.hb{color:#2d64c8;font-weight:800}.ho{color:#c27c00;font-weight:800}.hp{color:#7a4fd6;font-weight:800}
+.inbox{background:#f6f1ff;border-left:5px solid #7a4fd6;border-radius:12px;padding:10px 14px;margin:8px 0}
+.inbox.y{background:#fff6d6;border-color:#e0a200}.inbox.g{background:#e7f7ee;border-color:var(--green)}.inbox.r{background:#ffecee;border-color:var(--red)}.inbox.b{background:#e8f0ff;border-color:#2d64c8}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+.chip{background:#fff;border:2px solid #e7dcf7;border-radius:99px;padding:4px 12px;font-weight:700}
+.seg{display:inline-flex;border-radius:10px;overflow:hidden;font-weight:800;border:2px solid #e7dcf7;vertical-align:middle;margin:2px 0}
+.seg i{font-style:normal;padding:2px 7px}
+.seg .p{background:#ffe1e3;color:var(--red)}.seg .r{background:#dff5e8;color:var(--green)}.seg .s{background:#e3ecff;color:#2d64c8}
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.formula span{border-radius:12px;padding:5px 11px;font-weight:800;border:2px solid}
+.f1{border-color:#2d64c8;color:#2d64c8;background:#eef4ff}.f2{border-color:var(--red);color:var(--red);background:#fff0f1}.f3{border-color:#7a4fd6;color:#7a4fd6;background:#f5efff}.f4{border-color:var(--green);color:var(--green);background:#ebf8f1}.f5{border-color:#c27c00;color:#c27c00;background:#fff7df}
+.trap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.trap div{background:#fff;border:2px dashed #f3b6bb;border-radius:14px;padding:8px 10px;text-align:center}
+.trap .big{font:600 18px Fredoka;color:var(--green)}
+.tbl{border-collapse:separate;border-spacing:0;width:100%;margin:6px 0;border-radius:12px;overflow:hidden;border:2px solid #f0e2b4}
+.tbl td,.tbl th{padding:6px 10px;border-bottom:1px solid #f4ead0;text-align:left}
+.tbl th{background:#fff4cf;font-family:Fredoka;font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+/* arbre de décision */
+.flow{display:grid;gap:8px}
+.fl{display:grid;grid-template-columns:150px 30px 1fr;align-items:center;gap:6px}
+.fl .q{background:#fff;border:2px solid #f0d27a;border-radius:14px;padding:7px 10px;font-weight:800;text-align:center}
+.fl .ar{text-align:center;font-size:20px;color:#c27c00}
+.fl .r{border-radius:14px;padding:7px 12px;font-weight:700}
+.g1{background:#ffe9ea;border:2px solid #f3a5a9}.g2{background:#e6f6ee;border:2px solid #9fd8b8}.g3{background:#e8efff;border:2px solid #a9c2f2}
+.sub2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+/* audio */
+.au{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:#ffe8a3;color:#7a5600;display:inline-grid;place-items:center;box-shadow:0 2px 0 #e0b84a;vertical-align:middle}
+.au.sm{width:28px;height:28px}
+.au.playing{background:var(--gold);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+/* Oscar */
+.oscar{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+.oscar img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.15);flex:none}
+.bub{position:relative;background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.07);flex:1}
+.bub:before{content:"";position:absolute;left:-9px;top:20px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+.bub .who{font:600 13px Fredoka;color:#c25a00}
+/* oral */
+.oral{background:linear-gradient(135deg,#fff,#fff7e8);border:3px dashed #f2b632;border-radius:20px;padding:12px 16px;margin:14px 0;display:flex;gap:10px;align-items:flex-start}
+.oral .mic{font-size:28px}
+.oral .t{font:700 16px Fredoka;color:#a36a00}
+/* exercice */
+.exo{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 6px 22px rgba(60,40,90,.08);margin:12px 0}
+.exh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.exl{flex:none;font:700 15px Fredoka;color:#fff;background:#7a4fd6;border-radius:12px;padding:4px 10px}
+.m1 .exl{background:var(--green)}.m2 .exl{background:var(--red)}.m3 .exl{background:#2d64c8}.m4 .exl{background:#c27c00}
+.exh .c{font-weight:800}
+.q{border-top:1px dashed #eadff5;padding:12px 0}
+.q:first-of-type{border-top:0}
+.qs{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:#f1ebfb;color:#5b4a8a;font:700 15px Fredoka;display:grid;place-items:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0 36px}
+.opt{border:2px solid #e2d7f3;background:#fff;border-radius:14px;padding:8px 14px;font-weight:700;font-size:16px;transition:transform .15s}
+.opt:hover{transform:translateY(-2px);border-color:#b9a3e6}
+.opt.ok{background:#dff6e8;border-color:#2fa35a;color:#155c35}
+.opt.ko{background:#ffe5e6;border-color:#e2575c;color:#9a1d24;text-decoration:line-through}
+.done .opt{pointer-events:none}
+.opts.col{flex-direction:column;align-items:stretch}
+.opts.col .opt{text-align:left}
+.fb{margin:8px 0 0 36px}
+.fb:empty{display:none}
+.fbx{border-radius:14px;padding:9px 12px}
+.fbx.ok{background:#e9f8ef;border:2px solid #a8dfbf}
+.fbx.ko{background:#fff1f1;border:2px solid #f4b8bb}
+.fbx .row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.fbx .y{color:#1b7a43;font:700 16px Fredoka}.fbx .x{color:#b3262e;font:700 16px Fredoka}
+.why{margin-top:5px}
+.why b.k{color:#7a4fd6}
+.warn{color:#a35a00;font-weight:700;margin-top:4px}
+.yours{margin-top:4px;color:#9a1d24}
+input.t{font:700 17px Nunito;border:2px solid #d9cdef;border-radius:12px;padding:6px 10px;min-width:150px;max-width:100%;background:#fffef8;color:#2a2440}
+input.t:focus{outline:3px solid #ffd76a;border-color:#e0a200}
+input.t.wide{width:100%}
+.val{border:0;background:var(--green);color:#fff;border-radius:12px;padding:8px 14px;font:600 15px Fredoka;box-shadow:0 3px 0 #0f4d30}
+.done .val{display:none}
+.hint{font-size:14px;color:#7a4fd6;font-weight:700}
+.accbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0 0 36px}
+.accbar .al{font-size:12px;color:var(--mut);margin-right:2px}
+.ak{border:1px solid #e2d7f3;background:#faf7ff;border-radius:8px;padding:2px 8px;font:700 15px Nunito;color:#5b4a8a}
+.done .accbar{display:none}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* tri sur les sapins */
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;background:#f7f3ff;border-radius:16px;min-height:56px}
+.orn{position:relative;border:0;border-radius:99px;padding:8px 14px 8px 30px;font:700 16px Nunito;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18),inset 0 -3px 0 rgba(0,0,0,.12);transition:transform .15s}
+.orn:before{content:"";position:absolute;left:9px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.3))}
+.orn:nth-child(4n+1){background:#c8323c}.orn:nth-child(4n+2){background:#1f7a4d}.orn:nth-child(4n+3){background:#2d64c8}.orn:nth-child(4n){background:#c27c00}
+.orn.sel{transform:translateY(-4px) scale(1.08);outline:4px solid #ffd76a}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.bin{border:3px dashed #b9a3e6;border-radius:20px;background:#fff;padding:8px;min-height:150px;text-align:center;transition:background .2s}
+.bin.armed{background:#fffbe6;border-color:#e0a200}
+.bin .bt{font:700 17px Fredoka;color:var(--green)}
+.bin .tree{height:52px;display:block;margin:2px auto}
+.bin .in{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:6px}
+.tok{border-radius:99px;padding:3px 10px;font-weight:800;font-size:14px}
+.tok.ok{background:#dff6e8;color:#155c35}.tok.ko{background:#ffe5e6;color:#9a1d24}
+.log{margin-top:10px;display:grid;gap:6px}
+.lg{border-radius:12px;padding:6px 10px;font-size:15px}
+.lg.ok{background:#eef9f2}.lg.ko{background:#fff2f2}
+/* mots à toucher */
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 36px}
+.wd{border:2px solid #e2d7f3;background:#fff;border-radius:10px;padding:4px 10px;font:700 17px Nunito}
+.wd.on{background:#fff3c4;border-color:#e0a200}
+.wd.ok{background:#dff6e8;border-color:#2fa35a}
+.wd.ko{background:#ffe5e6;border-color:#e2575c}
+.wd.miss{border-style:dashed;border-color:#2fa35a}
+.wd.fixed{pointer-events:none;color:#8b82a0;border-color:transparent;background:transparent}
+.done .wd{pointer-events:none}
+/* tuiles */
+.board{min-height:48px;margin:6px 0 0 36px;border:3px dashed #a9c2f2;border-radius:14px;padding:8px;background:#f5f8ff;font:700 18px Nunito}
+.board .ph{color:#9aa6c4;font-weight:600;font-size:15px}
+.board.good{border-style:solid;border-color:#2fa35a;background:#eaf8f0}
+.board.bad{border-style:solid;border-color:#e2575c;background:#fff2f2}
+.tiles{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0 36px}
+.tile{border:0;background:#2d64c8;color:#fff;border-radius:12px;padding:7px 13px;font:700 16px Nunito;box-shadow:0 3px 0 #183a7a}
+.tile.used{opacity:.25;pointer-events:none}
+.undo{border:0;background:#eef1f8;border-radius:10px;padding:5px 10px;font-weight:700;color:#4a5578;margin:6px 0 0 36px}
+.done .tiles,.done .undo{display:none}
+/* groupes */
+.grp{display:flex;gap:6px;flex-wrap:wrap}
+.gb{border:2px solid #e2d7f3;background:#fff;border-radius:12px;padding:6px 12px;font:700 15px Fredoka}
+.gb.on{background:#fff3c4;border-color:#e0a200}
+/* fin de mission */
+.mdone{display:none;margin-top:14px;border-radius:20px;padding:12px 16px;background:linear-gradient(135deg,#fff8d6,#fff);border:3px solid var(--gold);align-items:center;gap:12px}
+.mdone.on{display:flex}
+.mdone .orb{font-size:36px;animation:swing 2s ease-in-out infinite;transform-origin:top center}
+@keyframes swing{50%{transform:rotate(12deg)}}
+/* intro */
+.introg{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.tree svg{width:100%;max-width:300px;display:block;margin:0 auto}
+.ball{transition:all .6s}
+.ball.lit{filter:drop-shadow(0 0 7px #ffd24a)}
+.plan{display:grid;gap:7px;margin-top:10px}
+.pl{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:7px 12px;text-decoration:none;color:inherit;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.pl .e{font-size:22px}
+.pl .mm{margin-left:auto;font:600 13px Fredoka;color:#5b4a8a;white-space:nowrap}
+.pl.done{background:#fff8d6}
+/* tournée */
+.route{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 14px}
+.house{text-align:center;font:600 13px Fredoka;color:#6b6480}
+.house svg{width:100%;max-width:70px;display:block;margin:0 auto}
+.house .win{fill:#3b3f5c;transition:fill .5s}
+.house.lit .win{fill:#ffd24a}
+.house.lit .roof{fill:#c8323c}
+.htag{display:inline-block;font:600 12px Fredoka;text-transform:uppercase;letter-spacing:.06em;background:#7a4fd6;color:#fff;border-radius:99px;padding:2px 10px;margin-bottom:4px}
+/* fin */
+.endbox{background:#fff;border-radius:24px;padding:18px;box-shadow:0 6px 22px rgba(60,40,90,.08);margin-top:14px}
+.bigbtn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:16px;padding:12px 20px;font:700 18px Fredoka;color:#fff;background:linear-gradient(135deg,#2d64c8,#4b86e6);box-shadow:0 4px 0 #183a7a}
+.bigbtn.red{background:linear-gradient(135deg,var(--red),#e85a5f);box-shadow:0 4px 0 #7a1219}
+.bilan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.bl{background:#faf7ff;border-radius:14px;padding:8px 10px;text-align:center}
+.bl b{display:block;font:700 22px Fredoka;color:#5b4a8a}
+.revhelp{background:#fff7da;border:2px solid #f2d27a;border-radius:16px;padding:10px 14px;margin:10px 0}
+.revhelp .rn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e0a200;color:#fff;font:700 14px Fredoka;margin-right:6px}
+.fakebtn{display:inline-block;background:#ffd76a;border-radius:8px;padding:0 8px;font-weight:800;color:#5a4100}
+.fakebtn2{display:inline-block;background:#2d64c8;color:#fff;border-radius:8px;padding:0 8px;font-weight:800}
+.rvw{background:#fff;border:2px solid #f4c9cb;border-radius:16px;padding:10px 14px;margin:8px 0}
+.rvx{font:600 13px Fredoka;color:#7a4fd6;text-transform:uppercase;letter-spacing:.05em}
+.rvy{color:#b3262e;font-weight:800}.rvg{color:#1b7a43;font-weight:800}
+.gorule{display:inline-block;margin-top:6px;background:#ffd76a;color:#5a4100;font-weight:800;border-radius:10px;padding:5px 12px;text-decoration:none;box-shadow:0 2px 0 #d4a72c}
+#backrev{visibility:hidden;position:fixed;left:50%;bottom:16px;transform:translate(-50%,120px);z-index:30;border:0;background:#2d64c8;color:#fff;font:700 16px Fredoka;border-radius:99px;padding:10px 18px;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .3s;text-align:center}
+#backrev em{color:#dfe8ff}
+#backrev.on{transform:translate(-50%,0);visibility:visible}
+.flash{animation:flash 1.6s}
+@keyframes flash{0%,100%{box-shadow:0 6px 22px rgba(60,40,90,.08)}30%{box-shadow:0 0 0 6px #ffd76a}}
+.empty{color:var(--mut);font-style:italic}
+.small{font-size:14px;color:var(--mut)}
+.reset{border:0;background:none;color:#8b82a0;text-decoration:underline;font-size:14px;margin-top:10px}
+.sign{text-align:center;margin:40px 0 30px}
+.sign img{width:300px;max-width:80%}
+/* effets */
+.fx{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%);animation:fx 1.2s ease-out forwards}
+@keyframes fx{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(.4);opacity:0}}
+.conf{position:fixed;top:-12px;width:9px;height:14px;z-index:60;pointer-events:none;border-radius:2px;animation:conf linear forwards}
+@keyframes conf{to{transform:translateY(105vh) rotate(720deg)}}
+.sleigh{position:fixed;z-index:61;top:22%;left:-260px;font-size:44px;pointer-events:none;animation:sleigh 4.2s linear forwards;white-space:nowrap}
+@keyframes sleigh{to{left:110vw;transform:translateY(-60px)}}
+/* apparition */
+.rv{opacity:0;transform:translateY(16px);transition:all .6s}
+.rv.in{opacity:1;transform:none}
+#printArea{display:none}
+@media (max-width:700px){
+ body{font-size:16px}.heroimg{height:300px}.htitle h1{font-size:26px}
+ .rrow{grid-template-columns:1fr}.introg{grid-template-columns:1fr}.bins{grid-template-columns:1fr}.trap{grid-template-columns:1fr}
+ .fl{grid-template-columns:1fr}.fl .ar{transform:rotate(90deg)}.sub2{grid-template-columns:1fr}
+ .opts,.fb,.words,.board,.tiles,.undo,.accbar{margin-left:0}.dur{display:none}.logo{width:66px;height:66px}.banner{height:170px}
+}
+/* impression */
+@media print{
+ @page{size:A4;margin:14mm 14mm 16mm}
+ body{background:#fff !important;font-size:11pt;color:#000}
+ body>*:not(#printArea){display:none !important}
+ #printArea{display:block !important}
+ .pa h1{font:700 20pt Fredoka;margin:0 0 2mm;color:#000}
+ .pa h2{font:600 14pt Fredoka;margin:6mm 0 2mm;border-bottom:1.5px solid #000;padding-bottom:1mm;break-after:avoid}
+ .pa h3{font:600 12pt Fredoka;margin:4mm 0 1mm;break-after:avoid}
+ .pa .head{display:flex;align-items:center;gap:4mm;margin-bottom:3mm}
+ .pa .head img{width:18mm;height:18mm}
+ .pa .rbox{border:1px solid #888;border-radius:3mm;padding:2.5mm 4mm;margin:2mm 0;break-inside:avoid}
+ .pa p{margin:1mm 0}
+ .pa ul{margin:1mm 0;padding-left:5mm}
+ .pa table{width:100%;border-collapse:collapse;margin:1mm 0 2mm}
+ .pa td,.pa th{border:1px solid #aaa;padding:1.2mm 2mm;text-align:left;vertical-align:top;font-size:10pt}
+ .pa th{background:#f2f2f2}
+ .pa .okm{font-weight:700}.pa .kom{font-weight:700;text-decoration:underline}
+ .pa tr{break-inside:avoid}
+ .pa .foot{text-align:center;margin-top:8mm}
+ .pa .foot img{width:55mm}
+}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<header class="top"><img class="logo" src="../marque/logo-irene.png" alt="Logo"></header>
+<div class="garland" aria-hidden="true"><svg viewBox="0 0 1000 46" preserveAspectRatio="none" id="garl"></svg></div>
+
+<div class="bar"><div class="wrap">
+ <nav class="steps" id="steps"></nav>
+ <span class="time" id="time"></span>
+ <button id="sound" title="Sons">🔔</button>
+ <div id="score">⭐ <span id="sc">0</span> / <span id="tot">0</span></div>
+</div></div>
+
+<button id="backrev">⬆️ Retour à « À revoir »<em>Back to “À revoir”</em></button>
+
+<div class="hero"><div class="heroimg">
+ <div class="htitle"><span class="tag">Révision · Unité 2 · Les jardiniers en herbe</span>
+  <h1>La grande mission <span>de Noël</span></h1>
+  <em>The big Christmas mission · word families, the infinitive, “qui” and the three verb groups</em></div>
+</div></div>
+
+<main>
+<!-- ================= INTRO ================= -->
+<section class="ms m0 rv" id="s-intro"><div class="msb">
+ <div class="introg">
+  <div>
+   <div class="card">
+    <h2 class="f" style="margin:0 0 6px;color:var(--red)">🎅 Le Père Noël a besoin de toi !</h2>
+    <div class="ex"><button class="au" data-a="a214e74bbe7">♪</button><span>Noël approche ! Cette nuit, une grosse <b class="hb">tempête de neige</b> a soufflé sur l'atelier du Père Noël. Tout est mélangé : les <b class="hl">mots</b>, les <b class="hg">verbes</b> et les étiquettes des <b class="ho">cadeaux</b> !<em>Christmas is coming! Last night a big snowstorm blew over Father Christmas's workshop. Everything is mixed up: the words, the verbs and the gift labels!</em></span></div>
+    <div class="ex"><button class="au" data-a="a041181931a">♪</button><span>Avec <b>Oscar</b>, l'orang-outan lutin, et <b>Flocon</b>, le chat de l'atelier, tu vas réussir <b class="hl">cinq missions</b>. À chaque mission réussie, une <b class="ho">boule s'allume</b> sur le grand sapin.<em>With Oscar the orangutan elf and Flocon the workshop cat, you're going to complete five missions. Each time you complete a mission, a bauble lights up on the big tree.</em></span></div>
+   </div>
+   <div class="oscar"><img src="img/oscar.jpg" alt="Oscar"><div class="bub"><div class="who">Oscar, l'orang-outan lutin</div>
+    <div class="ex"><button class="au sm" data-a="af888040d1d">♪</button><span>Salut Agnia ! Je suis Oscar. Je suis un peu perdu dans l'atelier… Tu m'aides ?<em>Hi Agnia! I'm Oscar. I'm a bit lost in the workshop… Will you help me?</em></span></div></div></div>
+   <div class="oral"><span class="mic">🎤</span><div><div class="t">À toi de parler !</div>
+    <div class="ex"><button class="au sm" data-a="ae6097fffae">♪</button><span>Qu'est-ce que tu aimes faire à Noël ? Réponds à voix haute avec <b>« J'aime… »</b> : <i>J'aime <b class="hg">décorer</b> le sapin. J'aime <b class="hg">ouvrir</b> les cadeaux…</i><em>What do you like doing at Christmas? Answer out loud with “J'aime…”.</em></span></div></div></div>
+  </div>
+  <div>
+   <div class="card tree">
+    <svg viewBox="0 0 300 330" id="bigtree" aria-label="Le sapin des missions">
+     <defs><radialGradient id="gb" cx=".35" cy=".3"><stop offset="0" stop-color="#fff6b0"/><stop offset=".55" stop-color="#f2b632"/><stop offset="1" stop-color="#b37800"/></radialGradient>
+     <radialGradient id="go" cx=".35" cy=".3"><stop offset="0" stop-color="#9aa3bd"/><stop offset="1" stop-color="#4b5470"/></radialGradient>
+     <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fa35a"/><stop offset="1" stop-color="#145c38"/></linearGradient></defs>
+     <rect x="134" y="282" width="32" height="34" rx="4" fill="#8a5a2b"/>
+     <path d="M150 40 L240 140 L205 140 L262 210 L222 210 L285 285 L15 285 L78 210 L38 210 L95 140 L60 140 Z" fill="url(#tg)" stroke="#0f4d30" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M88 150 Q150 175 214 150" fill="none" stroke="#f2b632" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+     <path d="M62 220 Q150 252 240 220" fill="none" stroke="#f2b632" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+     <polygon id="star" points="150,8 158,30 182,30 163,44 170,67 150,53 130,67 137,44 118,30 142,30" fill="#c9c3d6" stroke="#8b82a0" stroke-width="2"/>
+     <g id="b-m1" class="ball"><circle cx="122" cy="122" r="13"/><text x="122" y="127" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#fff">1</text></g>
+     <g id="b-m2" class="ball"><circle cx="186" cy="170" r="13"/><text x="186" y="175" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#fff">2</text></g>
+     <g id="b-m3" class="ball"><circle cx="104" cy="196" r="13"/><text x="104" y="201" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#fff">3</text></g>
+     <g id="b-m4" class="ball"><circle cx="200" cy="250" r="13"/><text x="200" y="255" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#fff">4</text></g>
+     <g id="b-m5" class="ball"><circle cx="96" cy="262" r="13"/><text x="96" y="267" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#fff">5</text></g>
+    </svg>
+    <div class="plan" id="plan"></div>
+    <p class="small" style="text-align:center;margin:8px 0 0">⏱️ Durée de la mission : environ 50 minutes<em>Mission time: about 50 minutes</em></p>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ================= MISSION 1 ================= -->
+<section class="ms m1 rv" id="s-m1"><div class="msb">
+ <div class="banner" style="background-image:url(img/marche.jpg)"></div>
+ <div class="mhead"><div class="mnum">1</div><div><h2>Au marché de Noël</h2><div class="sub">Les mots de la même famille · Word families</div></div><span class="dur">≈ 10 min</span></div>
+
+ <div class="stage"><span class="pill">① La règle</span><span class="ln"></span></div>
+ <div class="rule" id="r-famille">
+  <div class="rh"><span style="font-size:26px">👨‍👩‍👧</span><div><h3>Les mots de la même famille</h3><em>Word families</em></div></div>
+  <div class="rrow"><span class="rk k1">L'idée</span><div>Une <b class="hl">famille de mots</b>, ce sont des mots qui ont <b>la même partie</b> (le <b class="hg">radical</b>) et qui parlent de <b>la même chose</b>.<em>A word family = words that share the same base (the radical) and talk about the same thing.</em></div></div>
+  <div class="rrow"><span class="rk k2">Le livre</span><div>
+   <div class="ex"><button class="au sm" data-a="a2b36fc0ef4">♪</button><span><b class="hg">herb</b>e → l'<b class="hg">herb</b>ier · l'<b class="hg">herb</b>oriste · l'<b class="hg">herb</b>oristerie · <b class="hg">herb</b>ivore · dés<b class="hg">herb</b>er</span></div>
+   <div class="ex"><button class="au sm" data-a="ad637a631ff">♪</button><span><b class="hg">jardin</b> → le <b class="hg">jardin</b>ier · la <b class="hg">jardin</b>ière · la <b class="hg">jardin</b>erie · <b class="hg">jardin</b>er</span></div></div></div>
+  <div class="rrow"><span class="rk k3">À Noël</span><div>
+   <div class="ex"><button class="au sm" data-a="a0dd3de708f">♪</button><span>Il <b class="hl">neig</b>e sur le marché de Noël.<em>It's snowing on the Christmas market.</em></span></div>
+   <div class="ex"><button class="au sm" data-a="a378979abd7">♪</button><span>Le chalet est tout en<b class="hl">neig</b>é.<em>The chalet is all covered in snow.</em></span></div>
+   <div class="ex"><button class="au sm" data-a="ac1f440bac6">♪</button><span>Papa dé<b class="hl">neig</b>e la voiture.<em>Dad clears the snow off the car.</em></span></div></div></div>
+  <div class="rrow"><span class="rk k4">Comment ?</span><div>On ajoute un petit morceau <b>devant</b> ou <b>derrière</b> le radical :<em>You add a small part before or after the base:</em>
+   <div class="chips" style="margin-top:6px"><span class="seg"><i class="p">dé</i><i class="r">neig</i><i class="s">er</i></span><span class="seg"><i class="r">chocolat</i><i class="s">ier</i></span><span class="seg"><i class="r">chocolat</i><i class="s">erie</i></span><span class="seg"><i class="r">patin</i><i class="s">oire</i></span></div>
+   <div class="small"><b style="color:var(--red)">devant</b> · <b style="color:var(--green)">radical</b> · <b style="color:#2d64c8">derrière</b></div></div></div>
+  <div class="rrow" id="r-famille-sens"><span class="rk k5">Attention</span><div><div class="inbox r">Il faut <b>le même sens</b> ! « <b>cho</b>colat » et « <b>ch</b>at » commencent presque pareil, mais un chat n'est pas du chocolat. Ils ne sont <b class="hl">pas</b> de la même famille.<em>They must have the same meaning! “chocolat” and “chat” start almost the same way, but a cat isn't chocolate: not the same family.</em></div></div></div>
+ </div>
+
+ <div class="stage"><span class="pill">② À toi !</span><span class="ln"></span></div>
+ <div class="exo" id="x-m1a"><div class="exh"><span class="exl">A</span><div><span class="c">Range les boules sur le bon sapin.</span> Touche une boule, puis touche son sapin.<em>Sort the baubles onto the right tree. Tap a bauble, then tap its tree.</em></div></div><div class="sortz"></div></div>
+ <div class="exo" id="x-m1b"><div class="exh"><span class="exl">B</span><div><span class="c">L'intrus du marché.</span> Sur chaque stand, un mot n'est pas de la famille. Touche-le !<em>The odd one out. On each stall, one word isn't in the family. Tap it!</em></div></div><div class="qz"></div></div>
+
+ <div class="oral"><span class="mic">🎤</span><div><div class="t">Petit défi à l'oral</div>Comme dans ton livre : trouve <b>trois mots</b> de la famille de « <b>jardin</b> ». Puis, trouve <b>deux mots</b> de la famille de « <b>cuisine</b> ».<em>Like in your book: find three words in the “jardin” family, then two words in the “cuisine” family. Say them out loud.</em></div></div>
+
+ <div class="stage"><span class="pill">③ Le défi</span><span class="ln"></span></div>
+ <div class="exo" id="x-m1c"><div class="exh"><span class="exl">C</span><div><span class="c">Écris le bon mot de la famille.</span><em>Write the right word from the family.</em></div></div><div class="qz"></div></div>
+ <div class="mdone" id="d-m1"><span class="orb">🔴</span><div><b class="f" style="font-size:19px">Mission 1 réussie !</b> La première boule brille sur le sapin.<em>Mission 1 complete! The first bauble is shining on the tree.</em></div></div>
+</div></section>
+
+<!-- ================= MISSION 2 ================= -->
+<section class="ms m2 rv" id="s-m2"><div class="msb">
+ <div class="banner" style="background-image:url(img/biscuits.jpg)"></div>
+ <div class="mhead"><div class="mnum">2</div><div><h2>Dans la cuisine des biscuits</h2><div class="sub">Les verbes à l'infinitif · The infinitive</div></div><span class="dur">≈ 10 min</span></div>
+
+ <div class="stage"><span class="pill">① La règle</span><span class="ln"></span></div>
+ <div class="rule" id="r-inf">
+  <div class="rh"><span style="font-size:26px">📖</span><div><h3>Les verbes à l'infinitif</h3><em>The infinitive</em></div></div>
+  <div class="rrow"><span class="rk k1">L'idée</span><div>L'<b class="hg">infinitif</b>, c'est le <b>nom du verbe</b>. C'est la forme qu'on trouve dans le <b>dictionnaire</b>. Il n'est <b class="hl">pas conjugué</b> : il n'y a pas de <i>je, tu, il, nous…</i><em>The infinitive is the verb's name, the form you find in the dictionary. It isn't conjugated: no je, tu, il, nous…</em></div></div>
+  <div class="rrow"><span class="rk k2">Les fins</span><div><div class="chips"><span class="chip"><b class="hl">-er</b> : décorer</span><span class="chip"><b class="hg">-ir</b> : finir, ouvrir</span><span class="chip"><b class="hb">-re</b> : prendre, lire</span><span class="chip"><b class="hp">-oir</b> : savoir, recevoir</span></div><em>Infinitives end in -er, -ir, -re or -oir.</em></div></div>
+  <div class="rrow"><span class="rk k3">Conjugué ≠ infinitif</span><div>
+   <table class="tbl"><tr><th>Verbe conjugué</th><th>Infinitif</th></tr>
+   <tr><td><div class="ex"><button class="au sm" data-a="a3905b9de77">♪</button><span>Je décor<b>e</b> · Nous décor<b>ons</b> · Ils décor<b>ent</b></span></div></td><td><b class="hg">décorer</b></td></tr>
+   <tr><td><div class="ex"><button class="au sm" data-a="a26a0227d1d">♪</button><span>Elles <b>ouvrent</b> les cadeaux.</span></div></td><td><b class="hg">ouvrir</b></td></tr>
+   <tr><td><div class="ex"><button class="au sm" data-a="aa919a58588">♪</button><span>Il <b>prend</b> le train.</span></div></td><td><b class="hg">prendre</b></td></tr></table></div></div>
+  <div class="rrow"><span class="rk k4">Astuce</span><div><div class="inbox y">Pour trouver l'infinitif, dis <b>« Il faut… »</b> devant le verbe :<div class="ex"><button class="au sm" data-a="ae3b8806166">♪</button><span>Ils <b>prennent</b> le train. → Il faut <b class="hg">prendre</b> le train. ✓</span></div><em>To find the infinitive, say “Il faut…” in front of the verb.</em></div></div></div>
+  <div class="rrow" id="r-inf-deux"><span class="rk k5">2 verbes</span><div>Quand <b>deux verbes</b> se suivent, le <b>deuxième</b> est à l'infinitif. Après <b>« pour »</b> aussi !<em>When two verbs follow each other, the second one is in the infinitive. After “pour” too!</em>
+   <div class="ex"><button class="au sm" data-a="ac90e3e284b">♪</button><span>J'aime <b class="hg">décorer</b> le sapin.</span></div>
+   <div class="ex"><button class="au sm" data-a="a78c93e719e">♪</button><span>Nous allons <b class="hg">prendre</b> le train pour <b class="hg">aller</b> au marché de Noël.</span></div></div></div>
+  <div class="rrow" id="r-inf-pieges"><span class="rk k6">Pièges</span><div>Les <b>pièges rigolos</b> du livre : un verbe peut ressembler à un nom !<em>The funny traps from the book: a verb can look like a noun!</em>
+   <div class="trap" style="margin-top:6px"><div>Nous <b>savons</b><div class="big">savoir</div><span class="small">pas le savon 🧼</span></div><div>Il <b>lit</b><div class="big">lire</div><span class="small">pas le lit 🛏️</span></div><div>Je <b>plante</b><div class="big">planter</div><span class="small">pas la plante 🌱</span></div></div></div></div>
+ </div>
+
+ <div class="stage"><span class="pill">② À toi !</span><span class="ln"></span></div>
+ <div class="exo" id="x-m2a"><div class="exh"><span class="exl">A</span><div><span class="c">Les pièges rigolos de Noël.</span> Quel est l'infinitif du verbe en gras ?<em>Christmas traps. What is the infinitive of the verb in bold?</em></div></div><div class="qz"></div></div>
+ <div class="exo" id="x-m2b"><div class="exh"><span class="exl">B</span><div><span class="c">Chasse aux infinitifs.</span> Touche <b>tous</b> les verbes à l'infinitif, puis valide.<em>Infinitive hunt. Tap all the verbs in the infinitive, then check.</em></div></div><div class="qz"></div></div>
+
+ <div class="stage"><span class="pill">③ Le défi</span><span class="ln"></span></div>
+ <div class="exo" id="x-m2c"><div class="exh"><span class="exl">C</span><div><span class="c">Retrouve l'infinitif.</span> Écris l'infinitif du verbe en gras.<em>Write the infinitive of the verb in bold.</em></div></div><div class="qz"></div></div>
+ <div class="mdone" id="d-m2"><span class="orb">🟢</span><div><b class="f" style="font-size:19px">Mission 2 réussie !</b> Les biscuits sont prêts et la deuxième boule brille.<em>Mission 2 complete! The biscuits are ready and the second bauble is shining.</em></div></div>
+</div></section>
+
+<!-- ================= MISSION 3 ================= -->
+<section class="ms m3 rv" id="s-m3"><div class="msb">
+ <div class="banner" style="background-image:url(img/chat.jpg)"></div>
+ <div class="mhead"><div class="mnum">3</div><div><h2>Au pied du sapin</h2><div class="sub">Les phrases avec « qui » · Sentences with “qui”</div></div><span class="dur">≈ 9 min</span></div>
+
+ <div class="stage"><span class="pill">① La règle</span><span class="ln"></span></div>
+ <div class="rule" id="r-qui">
+  <div class="rh"><span style="font-size:26px">🔎</span><div><h3>Les phrases avec « qui »</h3><em>Sentences with “qui”</em></div></div>
+  <div class="rrow"><span class="rk k1">La question</span><div>Pour savoir <b>qui fait l'action</b>, on pose la question <b class="hb">« Qui… ? »</b><em>To find out who does the action, you ask “Qui…?” (Who…?)</em>
+   <div class="inbox b"><span class="small">Dans ton livre :</span>
+    <div class="ex"><button class="au sm" data-a="aaf976b54ad">♪</button><span>Monet peint des nénuphars. → <b class="hb">Qui</b> peint des nénuphars ? → <b>C'est Monet <span class="hb">qui</span> peint</b> des nénuphars.</span></div></div>
+   <div class="ex"><button class="au sm" data-a="a92475f644c">♪</button><span>Flocon dort sous le sapin. → <b class="hb">Qui</b> dort sous le sapin ? → <b>C'est Flocon <span class="hb">qui</span> dort</b> sous le sapin.<em>Flocon is sleeping under the tree. Who is sleeping under the tree? It's Flocon who is sleeping under the tree.</em></span></div></div></div>
+  <div class="rrow"><span class="rk k2">La phrase</span><div>Pour répondre et <b>montrer qui fait l'action</b> :<em>To answer and show who does the action:</em>
+   <div class="formula"><span class="f1">C'est</span><span class="f2">la personne</span><span class="f3">qui</span><span class="f4">verbe</span><span class="f5">la suite</span></div></div></div>
+  <div class="rrow" id="r-qui-mot"><span class="rk k3">Le mot</span><div><div class="inbox">« <b class="hp">qui</b> » <b>remplace le mot juste avant lui</b>.<div class="ex"><button class="au sm" data-a="a5e14167eae">♪</button><span>C'est <b class="hl">la Mère Noël</b> <b class="hp">qui</b> prépare les biscuits. → <b class="hp">qui</b> = <b class="hl">la Mère Noël</b></span></div><em>“qui” stands for the word just before it.</em></div></div></div>
+  <div class="rrow" id="r-qui-plur"><span class="rk k4">Plusieurs</span><div>Avec <b>plusieurs</b> personnes : <b class="ho">Ce sont … qui</b>, et le verbe est <b>au pluriel</b>.<em>With several people: Ce sont … qui, and the verb is plural.</em>
+   <div class="ex"><button class="au sm" data-a="add20b150a8">♪</button><span><b class="ho">Ce sont</b> les lutins qui <b class="ho">emballent</b> les cadeaux.</span></div></div></div>
+ </div>
+
+ <div class="stage"><span class="pill">② À toi !</span><span class="ln"></span></div>
+ <div class="exo" id="x-m3a"><div class="exh"><span class="exl">A</span><div><span class="c">Qui fait quoi ?</span> Lis, puis choisis la bonne réponse.<em>Who does what? Read, then choose the right answer.</em></div></div><div class="qz"></div></div>
+ <div class="exo" id="x-m3b"><div class="exh"><span class="exl">B</span><div><span class="c">« qui » remplace quel mot ?</span> Touche le groupe de mots que « qui » remplace.<em>Which words does “qui” stand for? Tap them.</em></div></div><div class="qz"></div></div>
+ <div class="exo" id="x-m3c"><div class="exh"><span class="exl">C</span><div><span class="c">Construis la phrase.</span> Touche les étiquettes dans l'ordre. Attention : une étiquette est en trop !<em>Build the sentence. Tap the labels in order. Careful: one label is extra!</em></div></div><div class="qz"></div></div>
+ <div class="oral"><span class="mic">🎤</span><div><div class="t">Petit défi à l'oral</div>Regarde la photo de Flocon. Invente <b>deux phrases</b> avec <b>« C'est … qui … »</b> ou <b>« Ce sont … qui … »</b>.<em>Look at Flocon's photo. Make up two sentences with “C'est … qui …” or “Ce sont … qui …”.</em></div></div>
+
+ <div class="stage"><span class="pill">③ Le défi</span><span class="ln"></span></div>
+ <div class="exo" id="x-m3d"><div class="exh"><span class="exl">D</span><div><span class="c">Réponds avec une phrase complète.</span> Commence par « C'est… ».<em>Answer with a full sentence. Start with “C'est…”.</em></div></div><div class="qz"></div></div>
+ <div class="mdone" id="d-m3"><span class="orb">🔵</span><div><b class="f" style="font-size:19px">Mission 3 réussie !</b> Flocon ronronne sous le sapin.<em>Mission 3 complete! Flocon is purring under the tree.</em></div></div>
+</div></section>
+
+<!-- ================= MISSION 4 ================= -->
+<section class="ms m4 rv" id="s-m4"><div class="msb">
+ <div class="banner" style="background-image:url(img/sapin.jpg)"></div>
+ <div class="mhead"><div class="mnum">4</div><div><h2>La hotte du Père Noël</h2><div class="sub">Les trois groupes de verbes · The three verb groups</div></div><span class="dur">≈ 12 min</span></div>
+
+ <div class="stage"><span class="pill">① La règle</span><span class="ln"></span></div>
+ <div class="rule" id="r-groupes">
+  <div class="rh"><span style="font-size:26px">🎁</span><div><h3>Les trois groupes de verbes</h3><em>The three verb groups</em></div></div>
+  <div class="rrow"><span class="rk k1">Étape 1</span><div>Je regarde la <b>fin de l'infinitif</b>.<em>Step 1: look at the end of the infinitive.</em>
+   <div class="flow" style="margin-top:8px">
+    <div class="fl"><div class="q">-ER</div><div class="ar">➜</div><div class="r g1"><b>1er groupe</b> : décorer, chanter, emballer, planter<br><span class="small">⚠️ sauf <b>aller</b> → 3e groupe !</span></div></div>
+    <div class="fl"><div class="q">-IR</div><div class="ar">➜</div><div class="r" style="background:#fff;border:2px dashed #e0a200">Je fais le <b>test du « nous »</b> (étape 2) 👇</div></div>
+    <div class="fl"><div class="q">-RE · -OIR<br>être · avoir</div><div class="ar">➜</div><div class="r g3"><b>3e groupe</b> : prendre, écrire, rire, savoir, voir…</div></div>
+   </div></div></div>
+  <div class="rrow" id="r-groupes-test"><span class="rk k4">Étape 2</span><div>Le <b class="ho">test du « nous »</b> pour les verbes en <b>-IR</b> : je dis « nous… » au présent.<em>Step 2: the “nous” test for -ir verbs. Say “nous…” in the present tense.</em>
+   <div class="sub2">
+    <div class="r g2" style="border-radius:14px;padding:8px 12px">J'entends <b>-ISSONS</b> → <b>2e groupe</b>
+     <div class="ex"><button class="au sm" data-a="a0179c2c96e">♪</button><span>finir → nous fin<b class="hg">issons</b><br>grandir → nous grand<b class="hg">issons</b><br>choisir → nous chois<b class="hg">issons</b></span></div></div>
+    <div class="r g3" style="border-radius:14px;padding:8px 12px">Pas de -issons → <b>3e groupe</b>
+     <div class="ex"><button class="au sm" data-a="a63f47b0a5a">♪</button><span>ouvrir → nous ouvr<b class="hb">ons</b><br>offrir → nous offr<b class="hb">ons</b><br>venir → nous ven<b class="hb">ons</b> · partir → nous part<b class="hb">ons</b></span></div></div>
+   </div></div></div>
+  <div class="rrow"><span class="rk k2">Le mémo</span><div>
+   <table class="tbl"><tr><th>1er groupe</th><th>2e groupe</th><th>3e groupe</th></tr>
+   <tr><td>les « nombreux » : verbes en <b>-ER</b><br><i>planter, décorer</i></td><td>les « -issez » : verbes en <b>-IR</b><br><i>grandir (vous grandissez)</i></td><td>les « irréguliers »<br><i>avoir, être, aller, venir, rire, écrire…</i></td></tr></table>
+   <em>The 1st group is the biggest (-er). The 2nd group: -ir verbs with -issons / -issez. The 3rd group: irregular verbs.</em></div></div>
+  <div class="rrow" id="r-groupes-aller"><span class="rk k3">3e groupe</span><div><div class="inbox r">Les verbes du 3e groupe sont <b>irréguliers</b> : ils changent beaucoup quand on les conjugue. Et <b>aller</b> finit en -er, mais il est du <b>3e groupe</b> !<em>3rd-group verbs are irregular: they change a lot. And aller ends in -er, but it's in the 3rd group!</em>
+    <div class="ex"><button class="au sm" data-a="ab324fdcf2d">♪</button><span>aller → je <b>vais</b>, nous <b>allons</b> · prendre → je <b>prends</b>, nous <b>prenons</b> · écrire → j'<b>écris</b>, nous <b>écrivons</b></span></div></div></div></div>
+ </div>
+
+ <div class="stage"><span class="pill">② À toi !</span><span class="ln"></span></div>
+ <div class="exo" id="x-m4a"><div class="exh"><span class="exl">A</span><div><span class="c">Le test du « nous ».</span> Choisis la bonne forme. Puis regarde le groupe !<em>The “nous” test. Choose the right form, then look at the group!</em></div></div><div class="qz"></div></div>
+ <div class="exo" id="x-m4b"><div class="exh"><span class="exl">B</span><div><span class="c">Remplis les trois hottes.</span> Touche un verbe, puis touche la bonne hotte.<em>Fill the three sacks. Tap a verb, then tap the right sack.</em></div></div><div class="sortz"></div></div>
+
+ <div class="stage"><span class="pill">③ Le défi</span><span class="ln"></span></div>
+ <div class="exo" id="x-m4c"><div class="exh"><span class="exl">C</span><div><span class="c">Le verbe mystère.</span> Écris l'infinitif du verbe en gras, puis choisis son groupe.<em>Write the infinitive of the verb in bold, then choose its group.</em></div></div><div class="qz"></div></div>
+ <div class="mdone" id="d-m4"><span class="orb">🟡</span><div><b class="f" style="font-size:19px">Mission 4 réussie !</b> La hotte est pleine. Le traîneau peut partir !<em>Mission 4 complete! The sack is full. The sleigh can leave!</em></div></div>
+</div></section>
+
+<!-- ================= MISSION 5 ================= -->
+<section class="ms m5 rv" id="s-m5"><div class="msb">
+ <div class="banner" style="background-image:url(img/rennes.jpg)"></div>
+ <div class="mhead"><div class="mnum">5</div><div><h2>La tournée du Père Noël</h2><div class="sub">Mission finale : les quatre notions · Final mission</div></div><span class="dur">≈ 5 min</span></div>
+ <div class="oscar"><img src="img/oscar.jpg" alt="Oscar"><div class="bub"><div class="who">Oscar</div>
+  <div class="ex"><button class="au sm" data-a="a7e5f2ffba1">♪</button><span>C'est l'heure de la tournée ! Le Père Noël doit passer dans <b>cinq maisons</b>. À chaque bonne réponse, une maison s'allume.<em>It's time for the delivery round! Father Christmas has to visit five houses. Each right answer lights up a house.</em></span></div></div></div>
+ <div class="route" id="route"></div>
+ <div class="exo" id="x-m5"><div class="qz"></div></div>
+ <div class="mdone" id="d-m5"><span class="orb">⭐</span><div><b class="f" style="font-size:19px">Mission accomplie !</b> Toutes les maisons brillent. Merci, Agnia : grâce à toi, Noël est sauvé !<em>Mission accomplished! All the houses are shining. Thanks to you, Agnia, Christmas is saved!</em></div></div>
+</div></section>
+
+<!-- ================= FIN ================= -->
+<section class="ms rv" id="s-fin"><div class="endbox">
+ <h2 class="f" style="margin:0;color:var(--red)">🎄 Mon bilan</h2><em>My results</em>
+ <div class="bilan" id="bilan"></div>
+ <p id="finalscore" class="f" style="font-size:18px;color:#5b4a8a"></p>
+ <button class="bigbtn" id="printbtn">🖨️ Imprimer ma leçon</button>
+ <p class="small">La leçon imprimée contient les règles, les exemples, tes exercices avec les corrections et ton bilan.<em>The printed lesson contains the rules, examples, your exercises with the corrections, and your results.</em></p>
+</div></section>
+
+<section class="ms rv" id="s-revoir"><div class="endbox">
+ <h2 class="f" style="margin:0;color:#7a4fd6">🔁 À revoir</h2><em>To review</em>
+ <div class="revhelp"><b>🧭 Comment faire ?</b><em>How does it work?</em>
+  <div style="margin-top:6px"><span class="rn">1</span><b>Lis ton erreur</b> : ta réponse est en rouge, la bonne réponse est en vert.<em>Read your mistake: your answer is in red, the right answer is in green.</em></div>
+  <div style="margin-top:6px"><span class="rn">2</span><b>Touche le bouton jaune <span class="fakebtn">📖 Revoir la règle</span></b> : la page remonte jusqu'à la règle.<em>Tap the yellow button: the page goes up to the rule.</em></div>
+  <div style="margin-top:6px"><span class="rn">3</span><b>Lis et écoute la règle.</b> Puis touche le bouton bleu <span class="fakebtn2">⬆️ Retour à « À revoir »</span> en bas de l'écran.<em>Read and listen to the rule. Then tap the blue button at the bottom of the screen to come back here.</em></div></div>
+ <div id="review"></div>
+</div></section>
+
+<section class="ms rv" id="s-envoi"><div class="endbox">
+ <h2 class="f" style="margin:0;color:var(--green)">✉️ Envoyer mes résultats à Irène</h2><em>Send my results to Irène</em>
+ <p>Ton prénom : <input class="t" id="sname" value="Agnia" aria-label="prénom"></p>
+ <button class="bigbtn red" id="sendbtn">✉️ Envoyer à Irène</button>
+ <p id="sent" class="small"></p>
+ <button class="reset" id="reset">↺ Tout recommencer · Start again</button>
+</div></section>
+
+<div class="sign"><img src="../marque/signature-irene.png" alt="Le français avec Irène · Cours de français en ligne"></div>
+</main>
+
+<div id="printArea"></div>
+
+<script>
+const D={"missions": [{"k": "m1", "t": "Le marché de Noël", "n": "Les familles de mots", "min": 10, "emo": "🎪"}, {"k": "m2", "t": "La cuisine des biscuits", "n": "L'infinitif", "min": 10, "emo": "🍪"}, {"k": "m3", "t": "Au pied du sapin", "n": "Les phrases avec « qui »", "min": 9, "emo": "🎄"}, {"k": "m4", "t": "La hotte du Père Noël", "n": "Les trois groupes de verbes", "min": 12, "emo": "🎁"}, {"k": "m5", "t": "La tournée du Père Noël", "n": "Mission finale", "min": 5, "emo": "🦌"}], "rules": {"r-famille": "Les familles de mots", "r-famille-sens": "Famille de mots : il faut le même sens", "r-inf": "L'infinitif : le nom du verbe", "r-inf-deux": "Deux verbes qui se suivent", "r-inf-pieges": "Les pièges rigolos de l'infinitif", "r-qui": "La question « Qui… ? » et « C'est… qui… »", "r-qui-mot": "« qui » remplace le mot juste avant", "r-qui-plur": "« Ce sont… qui… » : le verbe au pluriel", "r-groupes": "Les trois groupes de verbes", "r-groupes-test": "Le test du « nous » (-issons)", "r-groupes-aller": "L'exception : aller"}, "note": {"r-famille": "familles de mots : revoir le radical commun et l'ajout d'un morceau devant ou derrière (dé-neig-er, chocolat-ier).", "r-famille-sens": "familles de mots : revoir qu'il faut le même sens, pas seulement le même début (chocolat / chat).", "r-inf": "infinitif : revoir comment passer du verbe conjugué à l'infinitif (astuce « Il faut… ») et les terminaisons -er, -ir, -re, -oir.", "r-inf-deux": "infinitif : revoir que le 2e verbe est à l'infinitif après aimer, aller, vouloir, pouvoir, devoir et après « pour ».", "r-inf-pieges": "infinitif : revoir les pièges verbe / nom (il lit ≠ un lit, nous savons ≠ le savon, je peins ≠ le pain).", "r-qui": "« qui » : revoir la question « Qui… ? » et la réponse « C'est … qui + verbe ».", "r-qui-mot": "« qui » : revoir que « qui » remplace le mot placé juste avant.", "r-qui-plur": "« qui » : revoir « Ce sont … qui » + verbe au pluriel (Ce sont les rennes qui tirent).", "r-groupes": "groupes : revoir le classement à partir de l'infinitif (-er = 1er, -re / -oir = 3e).", "r-groupes-test": "groupes : revoir le test du « nous » pour les verbes en -ir (-issons = 2e groupe, sinon 3e : ouvrir, offrir, venir, partir).", "r-groupes-aller": "groupes : revoir l'exception « aller » (3e groupe)."}, "m1a": {"bins": [{"k": "neige", "lab": "la neige", "emo": "❄️"}, {"k": "decor", "lab": "le décor", "emo": "🎨"}, {"k": "patin", "lab": "le patin", "emo": "⛸️"}], "items": [{"id": "m1a-1", "w": "neiger", "bin": "neige", "why": "On entend « neig- » : neiger, c'est quand la neige tombe.", "en": "You can hear “neig-”: neiger means snow is falling."}, {"id": "m1a-2", "w": "décorer", "bin": "decor", "why": "décor + er : mettre des décorations.", "en": "décor + er: to put up decorations."}, {"id": "m1a-3", "w": "patinoire", "bin": "patin", "why": "patin + oire : l'endroit où on fait du patin.", "en": "patin + oire: the place where you skate."}, {"id": "m1a-4", "w": "enneigé", "bin": "neige", "why": "en + neig + é : couvert de neige.", "en": "en + neig + é: covered in snow."}, {"id": "m1a-5", "w": "décoration", "bin": "decor", "why": "décor + ation : une boule, une guirlande, une étoile…", "en": "décor + ation: a bauble, a garland, a star…"}, {"id": "m1a-6", "w": "patiner", "bin": "patin", "why": "patin + er : glisser avec des patins.", "en": "patin + er: to glide on skates."}, {"id": "m1a-7", "w": "déneiger", "bin": "neige", "why": "dé + neig + er : enlever la neige.", "en": "dé + neig + er: to clear the snow."}, {"id": "m1a-8", "w": "patineuse", "bin": "patin", "why": "patin + euse : la fille qui patine.", "en": "patin + euse: the girl who skates."}, {"id": "m1a-9", "w": "décorateur", "bin": "decor", "why": "décor + ateur : la personne qui décore.", "en": "décor + ateur: the person who decorates."}]}, "m1b": [{"id": "m1b-1", "o": ["chocolat", "chocolatier", "chat", "chocolaterie"], "ans": "chat", "why": "« chat » commence comme « chocolat », mais un chat est un animal : ce n'est pas la même idée.", "en": "“chat” starts like “chocolat”, but a cat is an animal: it's not the same idea.", "full": "L'intrus : chat"}, {"id": "m1b-2", "o": ["cuisine", "coussin", "cuisinier", "cuisiner"], "ans": "coussin", "why": "Un coussin, c'est pour s'asseoir. Il n'a rien à voir avec la cuisine.", "en": "A cushion is for sitting on. It has nothing to do with cooking.", "full": "L'intrus : coussin"}, {"id": "m1b-3", "o": ["lumière", "lumineux", "lune", "illuminer"], "ans": "lune", "why": "La lune brille, mais le mot « lune » n'a pas le morceau « lumi- ».", "en": "The moon shines, but the word “lune” doesn't have the part “lumi-”.", "full": "L'intrus : lune"}, {"id": "m1b-4", "o": ["glace", "glisser", "glaçon", "glacé"], "ans": "glisser", "why": "On glisse sur la glace, mais « glisser » n'a pas le morceau « glac- » : pas la même famille.", "en": "You slide on ice, but “glisser” doesn't have the part “glac-”: not the same family.", "full": "L'intrus : glisser"}], "m1c": [{"id": "m1c-1", "bf": "Au marché de Noël, le", "af": "vend des truffes au chocolat.", "hint": "famille de « chocolat »", "ans": ["chocolatier"], "full": "Au marché de Noël, le chocolatier vend des truffes au chocolat.", "why": "chocolat + ier = le chocolatier : la personne qui fabrique et vend du chocolat.", "en": "At the Christmas market, the chocolate maker sells chocolate truffles.", "a": "aeb9b20640d"}, {"id": "m1c-2", "bf": "Regarde par la fenêtre : il", "af": "! Tout est blanc.", "hint": "famille de « neige » · un verbe", "ans": ["neige"], "full": "Regarde par la fenêtre : il neige ! Tout est blanc.", "why": "Le verbe de la famille, c'est neiger. Au présent, on dit : il neige.", "en": "Look out of the window: it's snowing! Everything is white.", "a": "aded212134f"}, {"id": "m1c-3", "bf": "Ce soir, nous allons", "af": "sur la glace du marché de Noël.", "hint": "famille de « patin » · un verbe", "ans": ["patiner"], "full": "Ce soir, nous allons patiner sur la glace du marché de Noël.", "why": "patin + er = patiner. Après « nous allons », le verbe reste à l'infinitif.", "en": "Tonight we're going to skate on the ice at the Christmas market.", "a": "aa0354e1653"}, {"id": "m1c-4", "bf": "Avec toutes ces guirlandes, les maisons sont très", "af": ".", "hint": "famille de « lumière »", "ans": ["lumineuses", "illuminées"], "soft": {"lumineuse": "« les maisons » sont plusieurs : on écrit lumineuses.", "lumineux": "« les maisons » sont au féminin pluriel : on écrit lumineuses.", "illuminée": "« les maisons » sont plusieurs : on écrit illuminées.", "illuminés": "« les maisons » sont au féminin : on écrit illuminées."}, "full": "Avec toutes ces guirlandes, les maisons sont très lumineuses.", "why": "lumière → lumineux, lumineuse. Les maisons sont plusieurs et au féminin : lumineuses.", "en": "With all these garlands, the houses are very bright.", "a": "a0d066a36c3"}, {"id": "m1c-5", "bf": "Mamie et Agnia", "af": "le sapin ensemble.", "hint": "famille de « décor » · un verbe", "ans": ["décorent"], "soft": {"décore": "Mamie et Agnia = elles : on écrit décorent.", "décorer": "Ici, il faut conjuguer : elles décorent."}, "full": "Mamie et Agnia décorent le sapin ensemble.", "why": "décor + er = décorer. Mamie et Agnia = elles → elles décorent.", "en": "Granny and Agnia decorate the tree together.", "a": "ac75c6bc864"}], "m2a": [{"id": "m2a-1", "s": "Je <b>peins</b> une boule de Noël.", "o": ["peindre", "le pain", "peins"], "ans": "peindre", "full": "Je peins une boule de Noël.", "why": "« Je peins » vient du verbe peindre, comme Monet qui peint ! Le pain, c'est pour manger.", "en": "“Je peins” comes from the verb peindre (to paint). Bread is for eating!", "a": "a9d0bc1f2c3"}, {"id": "m2a-2", "s": "Le Père Noël <b>lit</b> les lettres des enfants.", "o": ["un lit", "lier", "lire"], "ans": "lire", "full": "Le Père Noël lit les lettres des enfants.", "why": "« Il lit » vient du verbe lire. Un lit, c'est pour dormir.", "en": "“Il lit” comes from the verb lire (to read). A bed (un lit) is for sleeping.", "a": "a2760170ab4"}, {"id": "m2a-3", "s": "Nous <b>savons</b> chanter « Petit Papa Noël ».", "o": ["le savon", "savoir", "savonner"], "ans": "savoir", "full": "Nous savons chanter « Petit Papa Noël ».", "why": "« Nous savons » vient du verbe savoir. Le savon, c'est pour se laver les mains !", "en": "“Nous savons” comes from savoir (to know). Soap (le savon) is for washing your hands!", "a": "a2bc1c4da90"}, {"id": "m2a-4", "s": "Les lutins <b>font</b> des biscuits.", "o": ["fondre", "faire", "la fontaine"], "ans": "faire", "full": "Les lutins font des biscuits.", "why": "« Ils font » vient du verbe faire. Fondre, c'est ce que fait la neige au soleil.", "en": "“Ils font” comes from faire (to make). Fondre is what snow does in the sun (to melt).", "a": "a50337e1073"}, {"id": "m2a-5", "s": "Il <b>neige</b> sur le village.", "o": ["la neige", "neiger", "nager"], "ans": "neiger", "full": "Il neige sur le village.", "why": "Ici, « neige » est un verbe : il neige. Son infinitif est neiger. « La neige », c'est le nom.", "en": "Here “neige” is a verb: il neige. Its infinitive is neiger. “La neige” is the noun.", "a": "af73f702b91"}], "m2b": [{"id": "m2b-1", "w": ["Agnia", "aime", "décorer", "le", "sapin."], "ans": [2], "full": "Agnia aime décorer le sapin.", "why": "« aime » est conjugué (Agnia aime). Le 2e verbe est à l'infinitif : décorer.", "en": "“aime” is conjugated. The second verb is in the infinitive: décorer.", "a": "aa0efca8e69"}, {"id": "m2b-2", "w": ["Le", "Père", "Noël", "doit", "préparer", "sa", "tournée."], "ans": [4], "full": "Le Père Noël doit préparer sa tournée.", "why": "« doit » est conjugué (il doit). L'infinitif, c'est préparer.", "en": "“doit” is conjugated. The infinitive is préparer.", "a": "a6831db7528"}, {"id": "m2b-3", "w": ["Nous", "allons", "prendre", "le", "train", "pour", "aller", "au", "marché", "de", "Noël."], "ans": [2, 6], "full": "Nous allons prendre le train pour aller au marché de Noël.", "why": "« allons » est conjugué (nous allons). Il y a deux infinitifs : prendre (après « allons ») et aller (après « pour »).", "en": "“allons” is conjugated. There are two infinitives: prendre and aller (after “pour”).", "a": "a78c93e719e"}, {"id": "m2b-4", "w": ["Oscar", "veut", "ouvrir", "les", "cadeaux", "avant", "minuit !"], "ans": [2], "full": "Oscar veut ouvrir les cadeaux avant minuit !", "why": "« veut » est conjugué (il veut). L'infinitif, c'est ouvrir.", "en": "“veut” is conjugated. The infinitive is ouvrir.", "a": "a392eba1333"}, {"id": "m2b-5", "w": ["Tu", "peux", "finir", "les", "biscuits", "avec", "moi ?"], "ans": [2], "full": "Tu peux finir les biscuits avec moi ?", "why": "« peux » est conjugué (tu peux). L'infinitif, c'est finir.", "en": "“peux” is conjugated. The infinitive is finir.", "a": "a57f216d347"}], "m2c": [{"id": "m2c-1", "s": "Nous <b>choisissons</b> un cadeau pour Mamie.", "ans": ["choisir"], "full": "Nous choisissons un cadeau pour Mamie.", "why": "Nous choisissons → Il faut choisir → choisir.", "en": "We choose a present for Granny. Infinitive: choisir.", "a": "a7552ae7afe"}, {"id": "m2c-2", "s": "Elle <b>offre</b> des chocolats à son frère.", "ans": ["offrir"], "full": "Elle offre des chocolats à son frère.", "why": "Elle offre → Il faut offrir → offrir.", "en": "She gives her brother some chocolates. Infinitive: offrir.", "a": "a2ea3a05ff8"}, {"id": "m2c-3", "s": "Vous <b>ouvrez</b> les cadeaux le 25 décembre.", "ans": ["ouvrir"], "full": "Vous ouvrez les cadeaux le 25 décembre.", "why": "Vous ouvrez → Il faut ouvrir → ouvrir.", "en": "You open the presents on 25 December. Infinitive: ouvrir.", "a": "a1ce825f557"}, {"id": "m2c-4", "s": "Le Père Noël <b>descend</b> par la cheminée.", "ans": ["descendre"], "full": "Le Père Noël descend par la cheminée.", "why": "Il descend → Il faut descendre → descendre (un verbe en -re).", "en": "Father Christmas comes down the chimney. Infinitive: descendre.", "a": "a1b91fd434d"}, {"id": "m2c-5", "s": "Les enfants <b>grandissent</b> vite !", "ans": ["grandir"], "full": "Les enfants grandissent vite !", "why": "Ils grandissent → Il faut grandir → grandir.", "en": "Children grow up fast! Infinitive: grandir.", "a": "a8d51cbed37"}, {"id": "m2c-6", "s": "Tu <b>viens</b> au marché de Noël avec nous ?", "ans": ["venir"], "full": "Tu viens au marché de Noël avec nous ?", "why": "Tu viens → Il faut venir → venir.", "en": "Are you coming to the Christmas market with us? Infinitive: venir.", "a": "a11502d41f0"}], "m3a": [{"id": "m3a-1", "s": "Flocon dort sous le sapin.", "qq": "Qui dort sous le sapin ?", "o": ["C'est Flocon qui dort sous le sapin.", "C'est le sapin qui dort sous Flocon.", "Qui c'est Flocon dort sous le sapin."], "ans": "C'est Flocon qui dort sous le sapin.", "why": "On cherche qui dort : c'est Flocon. On répond : C'est + Flocon + qui + dort…", "en": "Who is sleeping? Flocon. So: C'est Flocon qui dort sous le sapin.", "full": "C'est Flocon qui dort sous le sapin.", "a": "ae64df12847"}, {"id": "m3a-2", "s": "Oscar accroche l'étoile en haut du sapin.", "qq": "Qui accroche l'étoile ?", "o": ["C'est l'étoile qui accroche Oscar.", "C'est Oscar qui accrochent l'étoile.", "C'est Oscar qui accroche l'étoile."], "ans": "C'est Oscar qui accroche l'étoile.", "why": "Oscar est tout seul, donc le verbe reste au singulier : qui accroche.", "en": "Oscar is just one, so the verb stays singular: qui accroche.", "full": "C'est Oscar qui accroche l'étoile.", "a": "ac74792e7e0"}, {"id": "m3a-3", "s": "Les rennes tirent le traîneau.", "qq": "Qui tire le traîneau ?", "o": ["Ce sont les rennes qui tire le traîneau.", "Ce sont les rennes qui tirent le traîneau.", "C'est le traîneau qui tirent les rennes."], "ans": "Ce sont les rennes qui tirent le traîneau.", "why": "Les rennes sont plusieurs : Ce sont les rennes qui tirent (verbe au pluriel).", "en": "There are several reindeer: Ce sont les rennes qui tirent (plural verb).", "full": "Ce sont les rennes qui tirent le traîneau.", "a": "a24b40523d7"}], "m3b": [{"id": "m3b-1", "c": ["C'est", "la Mère Noël", "qui", "prépare", "les biscuits."], "ans": 1, "full": "C'est la Mère Noël qui prépare les biscuits.", "why": "« qui » remplace le mot juste avant lui : la Mère Noël. C'est elle qui prépare les biscuits.", "en": "“qui” stands for the word just before it: la Mère Noël.", "a": "a5e14167eae"}, {"id": "m3b-2", "c": ["C'est", "un petit chat", "qui", "joue", "avec les guirlandes."], "ans": 1, "full": "C'est un petit chat qui joue avec les guirlandes.", "why": "Juste avant « qui », il y a « un petit chat » : c'est lui qui joue.", "en": "Just before “qui” there is “un petit chat”: he's the one playing.", "a": "a136f3ea496"}, {"id": "m3b-3", "c": ["Ce sont", "les lutins", "qui", "emballent", "les cadeaux."], "ans": 1, "full": "Ce sont les lutins qui emballent les cadeaux.", "why": "« qui » = les lutins. Ils sont plusieurs, donc : emballent.", "en": "“qui” = les lutins. There are several of them, so: emballent.", "a": "add20b150a8"}], "m3c": [{"id": "m3c-1", "tiles": ["C'est", "le Père Noël", "qui", "apporte", "les cadeaux."], "dis": "apportent", "full": "C'est le Père Noël qui apporte les cadeaux.", "why": "C'est + la personne + qui + verbe + la suite. Le Père Noël est seul : apporte.", "en": "It's Father Christmas who brings the presents.", "a": "a1f721bc09b"}, {"id": "m3c-2", "tiles": ["Ce sont", "les enfants", "qui", "ouvrent", "les cadeaux."], "dis": "ouvre", "full": "Ce sont les enfants qui ouvrent les cadeaux.", "why": "Les enfants sont plusieurs : Ce sont… qui ouvrent.", "en": "It's the children who open the presents.", "a": "a94debb0a01"}], "m3d": [{"id": "m3d-1", "s": "Agnia décore la porte de la maison.", "qq": "Qui décore la porte ?", "re": "^c'est agnia qui decore la porte( de la maison)?$", "full": "C'est Agnia qui décore la porte.", "why": "On répond : C'est + Agnia + qui + décore + la porte.", "en": "It's Agnia who decorates the door.", "a": "a98316356c4", "acc": "décore"}, {"id": "m3d-2", "s": "Le chocolatier vend des truffes au chocolat.", "qq": "Qui vend des truffes ?", "re": "^c'est le chocolatier qui vend (des|les) truffes( au chocolat)?$", "full": "C'est le chocolatier qui vend des truffes.", "why": "On répond : C'est + le chocolatier + qui + vend + des truffes.", "en": "It's the chocolate maker who sells truffles.", "a": "aff3ed63c68"}], "m4a": [{"id": "m4a-1", "v": "finir", "o": ["nous finissons", "nous finons"], "ans": "nous finissons", "g": 2, "full": "Nous finissons les préparatifs.", "a": "a3c139ff75a"}, {"id": "m4a-2", "v": "ouvrir", "o": ["nous ouvrissons", "nous ouvrons"], "ans": "nous ouvrons", "g": 3, "full": "Nous ouvrons les cadeaux.", "a": "a5199aba15f"}, {"id": "m4a-3", "v": "grandir", "o": ["nous grandissons", "nous grandons"], "ans": "nous grandissons", "g": 2, "full": "Nous grandissons et nous apprenons.", "a": "a58b4178535"}, {"id": "m4a-4", "v": "offrir", "o": ["nous offrissons", "nous offrons"], "ans": "nous offrons", "g": 3, "full": "Nous offrons des chocolats.", "a": "a5538a6c6b4"}, {"id": "m4a-5", "v": "choisir", "o": ["nous choisissons", "nous choisons"], "ans": "nous choisissons", "g": 2, "full": "Nous choisissons un cadeau.", "a": "aa953a297d5"}, {"id": "m4a-6", "v": "venir", "o": ["nous venissons", "nous venons"], "ans": "nous venons", "g": 3, "full": "Nous venons au marché de Noël.", "a": "a71569a5d8c"}], "m4b": {"bins": [{"k": "g1", "lab": "1er groupe", "emo": "🎅"}, {"k": "g2", "lab": "2e groupe", "emo": "🤶"}, {"k": "g3", "lab": "3e groupe", "emo": "🦌"}], "items": [{"id": "m4b-1", "w": "décorer", "bin": "g1", "why": "Il finit en -er → 1er groupe.", "en": "It ends in -er → 1st group.", "rule": "r-groupes"}, {"id": "m4b-2", "w": "finir", "bin": "g2", "why": "nous finissons (-issons) → 2e groupe.", "en": "nous finissons → 2nd group.", "rule": "r-groupes-test"}, {"id": "m4b-3", "w": "prendre", "bin": "g3", "why": "Il finit en -re → 3e groupe.", "en": "It ends in -re → 3rd group.", "rule": "r-groupes"}, {"id": "m4b-4", "w": "aller", "bin": "g3", "why": "Il finit en -er, mais c'est l'exception : aller est du 3e groupe !", "en": "It ends in -er, but it's the exception: aller is in the 3rd group!", "rule": "r-groupes-aller"}, {"id": "m4b-5", "w": "grandir", "bin": "g2", "why": "nous grandissons (-issons) → 2e groupe.", "en": "nous grandissons → 2nd group.", "rule": "r-groupes-test"}, {"id": "m4b-6", "w": "offrir", "bin": "g3", "why": "nous offrons : pas de -issons → 3e groupe.", "en": "nous offrons: no -issons → 3rd group.", "rule": "r-groupes-test"}, {"id": "m4b-7", "w": "emballer", "bin": "g1", "why": "Il finit en -er → 1er groupe.", "en": "It ends in -er → 1st group.", "rule": "r-groupes"}, {"id": "m4b-8", "w": "écrire", "bin": "g3", "why": "Il finit en -re → 3e groupe (j'écris, nous écrivons).", "en": "It ends in -re → 3rd group.", "rule": "r-groupes"}, {"id": "m4b-9", "w": "remplir", "bin": "g2", "why": "nous remplissons (-issons) → 2e groupe.", "en": "nous remplissons → 2nd group.", "rule": "r-groupes-test"}, {"id": "m4b-10", "w": "ouvrir", "bin": "g3", "why": "nous ouvrons : pas de -issons → 3e groupe.", "en": "nous ouvrons: no -issons → 3rd group.", "rule": "r-groupes-test"}]}, "m4c": [{"id": "m4c-1", "s": "Le Père Noël <b>remplit</b> les chaussettes de bonbons.", "inf": "remplir", "g": 2, "full": "Le Père Noël remplit les chaussettes de bonbons.", "why": "remplit → remplir. Test : nous remplissons (-issons) → 2e groupe.", "en": "Father Christmas fills the stockings with sweets.", "rule": "r-groupes-test", "a": "a1f82b8656f"}, {"id": "m4c-2", "s": "Agnia <b>écrit</b> une lettre au Père Noël.", "inf": "écrire", "g": 3, "full": "Agnia écrit une lettre au Père Noël.", "why": "écrit → écrire. Il finit en -re → 3e groupe.", "en": "Agnia writes a letter to Father Christmas.", "rule": "r-groupes", "a": "a32f28ecb1c"}, {"id": "m4c-3", "s": "Nous <b>emballons</b> les cadeaux avec du papier doré.", "inf": "emballer", "g": 1, "full": "Nous emballons les cadeaux avec du papier doré.", "why": "emballons → emballer. Il finit en -er → 1er groupe.", "en": "We wrap the presents in gold paper.", "rule": "r-groupes", "a": "a78e54e93c1"}, {"id": "m4c-4", "s": "Les rennes <b>partent</b> à minuit.", "inf": "partir", "g": 3, "full": "Les rennes partent à minuit.", "why": "partent → partir. Test : nous partons, pas de -issons → 3e groupe.", "en": "The reindeer leave at midnight.", "rule": "r-groupes-test", "a": "a97adeac487"}], "m5": [{"id": "m5-1", "type": "qcm", "house": "Maison 1", "tag": "Famille de mots", "rule": "r-famille", "s": "Dans la maison n° 1, il y a une grande boîte de biscuits. Quel mot est de la famille de « biscuit » ?", "o": ["un bisou", "la biscuiterie", "une bicyclette"], "ans": "la biscuiterie", "full": "La biscuiterie fabrique des biscuits.", "why": "biscuit + erie = la biscuiterie, l'endroit où on fabrique les biscuits. Bisou et bicyclette n'ont pas le même sens.", "en": "biscuit + erie = la biscuiterie, where biscuits are made.", "a": "a030a7e4e63"}, {"id": "m5-2", "type": "text", "house": "Maison 2", "tag": "L'infinitif", "rule": "r-inf", "s": "Les lutins <b>prennent</b> le traîneau.", "lead": "L'infinitif de « prennent » :", "ans": ["prendre"], "full": "Les lutins prennent le traîneau.", "why": "Ils prennent → Il faut prendre → prendre.", "en": "The elves take the sleigh. Infinitive: prendre.", "a": "ae12d32cd62"}, {"id": "m5-3", "type": "qcm", "house": "Maison 3", "tag": "Les phrases avec « qui »", "rule": "r-qui-plur", "s": "Devant la maison n° 3, des carottes ont disparu ! Qui mange les carottes ? Choisis la bonne phrase.", "o": ["C'est les carottes qui mangent les rennes.", "Ce sont les rennes qui mange les carottes.", "Ce sont les rennes qui mangent les carottes."], "ans": "Ce sont les rennes qui mangent les carottes.", "full": "Ce sont les rennes qui mangent les carottes.", "why": "Les rennes sont plusieurs : Ce sont les rennes qui mangent.", "en": "It's the reindeer who are eating the carrots.", "a": "a9b81340005"}, {"id": "m5-4", "type": "qcm", "house": "Maison 4", "tag": "Les groupes", "rule": "r-groupes-aller", "s": "Quel verbe est du 3e groupe ?", "o": ["décorer", "aller", "chanter", "finir"], "ans": "aller", "full": "Aller est un verbe du troisième groupe.", "why": "Aller finit en -er, mais c'est l'exception : 3e groupe ! Décorer et chanter : 1er groupe. Finir : 2e groupe.", "en": "Aller ends in -er but it's the exception: 3rd group!", "a": "ab8888289ae"}, {"id": "m5-5", "type": "infg", "house": "Maison 5", "tag": "Tout ensemble !", "rule": "r-groupes-test", "s": "C'est Oscar qui <b>choisit</b> les rubans.", "inf": "choisir", "g": 2, "full": "C'est Oscar qui choisit les rubans.", "why": "choisit → choisir. Test : nous choisissons (-issons) → 2e groupe.", "en": "It's Oscar who chooses the ribbons.", "a": "a4b7fbfcf7a"}], "printRules": "\n<h2>Les règles à retenir</h2>\n<div class=\"rbox\"><h3>1. Les mots de la même famille</h3>\n<p>Une famille de mots, ce sont des mots qui ont <b>la même partie (le radical)</b> et qui parlent de <b>la même chose</b>. On ajoute un petit morceau devant ou derrière : dé-neig-er, chocolat-ier, patin-oire.</p>\n<p><b>Exemples :</b> herbe → herbier, herboriste, herboristerie, herbivore, désherber · jardin → jardinier, jardinière, jardinerie, jardiner · neige → neiger, enneigé, déneiger.</p>\n<p><b>Attention :</b> il faut le même sens. « chocolat » et « chat » ne sont pas de la même famille.</p></div>\n<div class=\"rbox\"><h3>2. Les verbes à l'infinitif</h3>\n<p>L'infinitif est le <b>nom du verbe</b>, la forme du dictionnaire. Il n'est pas conjugué. Il finit par <b>-er</b> (décorer), <b>-ir</b> (finir, ouvrir), <b>-re</b> (prendre, lire) ou <b>-oir</b> (savoir).</p>\n<p><b>Astuce :</b> dis « Il faut… » : Ils prennent le train → Il faut <b>prendre</b> le train.</p>\n<p><b>Deux verbes qui se suivent :</b> le deuxième est à l'infinitif, et aussi après « pour » : J'aime <b>décorer</b> le sapin. Nous allons <b>prendre</b> le train pour <b>aller</b> au marché de Noël.</p>\n<p><b>Pièges :</b> nous savons → savoir (pas le savon) · il lit → lire (pas le lit) · je plante → planter (pas la plante) · il neige → neiger (pas la neige).</p></div>\n<div class=\"rbox\"><h3>3. Les phrases avec « qui »</h3>\n<p>Pour savoir qui fait l'action, on demande <b>« Qui… ? »</b> et on répond avec <b>C'est + la personne + qui + verbe + la suite</b>.</p>\n<p>Monet peint des nénuphars. → Qui peint des nénuphars ? → C'est Monet <b>qui</b> peint des nénuphars.</p>\n<p>« qui » <b>remplace le mot juste avant</b> : C'est <u>la Mère Noël</u> qui prépare les biscuits (qui = la Mère Noël).</p>\n<p>Avec plusieurs personnes : <b>Ce sont … qui</b> + verbe au pluriel : Ce sont les lutins qui emballent les cadeaux.</p></div>\n<div class=\"rbox\"><h3>4. Les trois groupes de verbes</h3>\n<p><b>1er groupe :</b> les verbes en <b>-ER</b> (décorer, planter, emballer), <b>sauf aller</b>.</p>\n<p><b>2e groupe :</b> les verbes en <b>-IR</b> qui font <b>-issons</b> avec « nous » : finir → nous finissons, grandir → nous grandissons, choisir → nous choisissons.</p>\n<p><b>3e groupe :</b> tous les autres verbes, irréguliers : les verbes en -ir sans -issons (ouvrir → nous ouvrons, offrir, venir, partir), les verbes en -re et -oir (prendre, écrire, rire, savoir), être, avoir et <b>aller</b>.</p>\n<p><b>Le test du « nous » :</b> pour un verbe en -ir, je dis « nous… ». J'entends -issons → 2e groupe ; sinon → 3e groupe.</p></div>\n"};
+const KEY="fai-agnia-noel-v1";
+let S={items:{},name:"Agnia",fin:0,md:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const SPK='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg>';
+$$(".au").forEach(b=>{b.innerHTML=SPK;b.setAttribute("aria-label","écouter")});
+const auBtn=k=>k?`<button class="au sm" data-a="${k}" aria-label="écouter">${SPK}</button>`:"";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,"");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).trim().toLowerCase().replace(/[’`´]/g,"'").replace(/\s+/g," ").replace(/\s*'\s*/g,"'").replace(/[.!?…]+$/,"").trim();
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+/* audio */
+let cur=null,curEl=null;
+function play(k,el){if(!k)return;if(cur&&curEl===el&&el&&!cur.paused){cur.pause();el.classList.remove("playing");cur=null;curEl=null;return}
+ if(cur){cur.pause();curEl&&curEl.classList.remove("playing")}
+ cur=new Audio("audio/"+k+".mp3");curEl=el;el&&el.classList.add("playing");const me=cur;
+ cur.onended=()=>{el&&el.classList.remove("playing");if(cur===me){cur=null;curEl=null}};cur.play().catch(()=>el&&el.classList.remove("playing"))}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){e.stopPropagation();e.preventDefault();play(b.dataset.a,b)}},true);
+/* sons */
+let AC=null,SFX=true;const ac=()=>{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC};
+function tone(f,t0,d,type="sine",g=.18,f2){try{const a=ac(),o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t0+d);
+ v.gain.setValueAtTime(0.0001,a.currentTime+t0);v.gain.exponentialRampToValueAtTime(g,a.currentTime+t0+.01);v.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+d);o.connect(v).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}catch(e){}}
+function sfx(n){if(!SFX)return;
+ if(n==="ok"){tone(1318,0,.14,"triangle",.12);tone(1760,.08,.22,"triangle",.12);tone(2637,.16,.25,"sine",.06)}
+ if(n==="ko"){tone(240,0,.22,"triangle",.13,170)}
+ if(n==="pop"){tone(700,0,.07,"sine",.1,1000)}
+ if(n==="win"){[784,988,1175,1568,1318,1568].forEach((f,i)=>tone(f,i*.12,.3,"triangle",.12))}}
+$("#sound").addEventListener("click",()=>{SFX=!SFX;$("#sound").textContent=SFX?"🔔":"🔕"});
+/* effets */
+function burst(el,big){if(!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const em=["⭐","✨","❄️","🌟","⭐","✨"];
+ for(let i=0;i<(big?18:11);i++){const s=document.createElement("span");s.className="fx";s.textContent=em[i%em.length];s.style.fontSize=(14+Math.random()*16)+"px";
+  const a=Math.random()*Math.PI*2,d=50+Math.random()*80;s.style.left=cx+"px";s.style.top=cy+"px";s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d-30+"px");s.style.setProperty("--r",(Math.random()*400-200)+"deg");
+  document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
+function confetti(n=80){const c=["#c8323c","#1f7a4d","#f2b632","#2d64c8","#ffffff","#7a4fd6"];for(let i=0;i<n;i++){const p=document.createElement("i");p.className="conf";p.style.left=Math.random()*100+"vw";p.style.background=c[i%6];p.style.animationDelay=Math.random()*.8+"s";p.style.animationDuration=(2.2+Math.random()*1.6)+"s";document.body.appendChild(p);setTimeout(()=>p.remove(),4600)}}
+function sleigh(){const s=document.createElement("div");s.className="sleigh";s.textContent="🦌🦌🛷🎅";document.body.appendChild(s);setTimeout(()=>s.remove(),4300)}
+/* neige + guirlande */
+(function(){const sn=$("#snow");for(let i=0;i<26;i++){const f=document.createElement("i");f.textContent=["❄","❅","•"][i%3];f.style.left=Math.random()*100+"vw";f.style.fontSize=(8+Math.random()*12)+"px";f.style.animationDuration=(9+Math.random()*12)+"s";f.style.animationDelay=(-Math.random()*20)+"s";f.style.opacity=.35+Math.random()*.5;sn.appendChild(f)}
+ const g=$("#garl");let h='<path d="M0 6 Q62 34 125 6 T250 6 T375 6 T500 6 T625 6 T750 6 T875 6 T1000 6" fill="none" stroke="#2c5e3f" stroke-width="2.5"/>';const cols=["#c8323c","#f2b632","#2d64c8","#2fa35a","#e85a9f"];
+ for(let i=0;i<24;i++){const x=21+i*41.6,t=(x%125)/125,y=6+28*4*t*(1-t);h+=`<g class="bulb" style="color:${cols[i%5]}"><rect x="${x-3}" y="${y-2}" width="6" height="6" rx="1" fill="#5b5b5b"/><ellipse cx="${x}" cy="${y+11}" rx="6" ry="9" fill="currentColor"/></g>`}g.innerHTML=h})();
+/* registre */
+const DEF={},ORDER=[];let TOTAL=0;
+const EXN={"m1a":"Mission 1 · A","m1b":"Mission 1 · B","m1c":"Mission 1 · C","m2a":"Mission 2 · A","m2b":"Mission 2 · B","m2c":"Mission 2 · C","m3a":"Mission 3 · A","m3b":"Mission 3 · B","m3c":"Mission 3 · C","m3d":"Mission 3 · D","m4a":"Mission 4 · A","m4b":"Mission 4 · B","m4c":"Mission 4 · C","m5":"Mission 5"};
+const EXT={"m1a":"Range les boules sur le bon sapin","m1b":"L'intrus du marché","m1c":"Écris le bon mot de la famille","m2a":"Les pièges rigolos de Noël","m2b":"Chasse aux infinitifs","m2c":"Retrouve l'infinitif","m3a":"Qui fait quoi ?","m3b":"« qui » remplace quel mot ?","m3c":"Construis la phrase","m3d":"Réponds avec une phrase complète","m4a":"Le test du « nous »","m4b":"Remplis les trois hottes","m4c":"Le verbe mystère","m5":"La tournée du Père Noël"};
+function reg(id,q,a,rule){DEF[id]={q:strip(q),a:strip(a),rule};ORDER.push(id);TOTAL++}
+const ex=id=>id.split("-")[0],mis=id=>id.slice(0,2);
+function answer(id,v,ok,el,warn){if(S.items[id])return false;S.items[id]={v:String(v),ok};if(warn)S.items[id].w=warn;save();
+ if(ok){sfx("ok");burst(el)}else{sfx("ko");if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),600)}}
+ score(true);review();progress(true);checkEnd();return true}
+function score(b){const n=Object.values(S.items).filter(x=>x.ok).length;$("#sc").textContent=n;$("#tot").textContent=TOTAL;if(b){const s=$("#score");s.classList.remove("bump");void s.offsetWidth;s.classList.add("bump")}
+ const a=Object.keys(S.items).length;$("#finalscore").textContent=a?`⭐ ${n} bonne${n>1?"s":""} réponse${n>1?"s":""} sur ${TOTAL}`:"";bilan()}
+function checkEnd(){if(Object.keys(S.items).length===TOTAL&&!S.fin){S.fin=1;save();setTimeout(()=>{confetti(140);sfx("win");sleigh()},700)}}
+function fb(ok,o){/* o:{full,a,why,en,yours,warn} */
+ let h=`<div class="fbx ${ok?"ok":"ko"}"><div class="row">${ok?'<span class="y">Bravo ! ✓</span>':'<span class="x">Oups ! ✗ La bonne réponse :</span>'}${o.full?`${auBtn(o.a)}<b>${o.full}</b>`:""}</div>`;
+ if(o.yours&&!ok)h+=`<div class="yours">Ta réponse : <b>${esc(o.yours)}</b></div>`;
+ if(o.warn)h+=`<div class="warn">⚠️ ${o.warn}</div>`;
+ if(o.why)h+=`<div class="why">${ok?"💡":"🤔 <b class='k'>Pourquoi ?</b>"} ${o.why}${o.en?`<span class="en">${esc(o.en)}</span>`:""}</div>`;
+ return h+"</div>"}
+/* lettres accentuées */
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ô","œ","ë","É","À"];
+function accBar(input){const d=document.createElement("div");d.className="accbar";d.innerHTML='<span class="al">Accents :</span>'+ACC.map(c=>`<button type="button" class="ak" tabindex="-1">${c}</button>`).join("");
+ d.addEventListener("mousedown",e=>{if(e.target.closest(".ak"))e.preventDefault()});
+ d.addEventListener("click",e=>{const b=e.target.closest(".ak");if(!b||input.disabled)return;const s=input.selectionStart??input.value.length,t=input.selectionEnd??s;input.value=input.value.slice(0,s)+b.textContent+input.value.slice(t);input.focus();input.setSelectionRange(s+1,s+1)});
+ return d}
+const inp=(ph,wide)=>`<input class="t${wide?" wide":""}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ph||""}">`;
+/* vérification d'un mot écrit */
+function checkWord(v,ans,soft){const n=norm(v);for(const a of ans){if(n===a)return{ok:true};}
+ for(const a of ans){if(noacc(n)===noacc(a))return{ok:true,warn:"Attention aux accents : on écrit <b>"+a+"</b>."}}
+ if(soft){for(const k in soft){if(n===k||noacc(n)===noacc(k))return{ok:true,warn:soft[k]}}}
+ return{ok:false}}
+
+/* ---------- renderers ---------- */
+function rQcm(box,it,i,o){/* o:{prompt, opts, col, after} */
+ const d=document.createElement("div");d.className="q";
+ d.innerHTML=`<div class="qs"><span class="n">${i+1}</span><div style="flex:1">${o.prompt}</div></div><div class="opts${o.col?" col":""}">${shuffle(it.o).map(x=>`<button class="opt" data-v="${esc(x)}">${x}</button>`).join("")}</div><div class="fb"></div>`;box.appendChild(d);
+ const show=r=>{d.classList.add("done");$$(".opt",d).forEach(b=>{if(b.dataset.v===it.ans)b.classList.add("ok");else if(b.dataset.v===r.v)b.classList.add("ko")});$(".fb",d).innerHTML=fb(r.ok,{full:it.full||"",a:it.a,why:(o.whyPre||"")+(it.why||""),en:it.en});o.after&&o.after(r)};
+ if(S.items[it.id])show(S.items[it.id]);
+ $$(".opt",d).forEach(b=>b.addEventListener("click",()=>{const ok=b.dataset.v===it.ans;if(answer(it.id,b.dataset.v,ok,b)){show({v:b.dataset.v,ok});it.a&&play(it.a,null)}}));return d}
+
+function rText(box,it,i,o){const d=document.createElement("div");d.className="q";
+ d.innerHTML=`<div class="qs"><span class="n">${i+1}</span><div style="flex:1">${o.prompt}</div></div><div class="fb"></div>`;box.appendChild(d);
+ const input=$("input",d);$(".qs",d).after(accBar(input));
+ const show=r=>{d.classList.add("done");input.value=r.v;input.disabled=true;$(".fb",d).innerHTML=fb(r.ok,{full:it.full,a:it.a,why:it.why,en:it.en,yours:r.v,warn:r.w})};
+ if(S.items[it.id])show(S.items[it.id]);
+ const check=()=>{const v=input.value.trim();if(!v){input.focus();return}const res=o.test?o.test(v):checkWord(v,it.ans,it.soft);
+  if(answer(it.id,v,res.ok,input,res.warn)){show({v,ok:res.ok,w:res.warn});it.a&&play(it.a,null)}};
+ $(".val",d).addEventListener("click",check);input.addEventListener("keydown",e=>{if(e.key==="Enter")check()});return d}
+
+function rSort(box,cfg,treeSvg){const pool=document.createElement("div");pool.className="pool";const bins=document.createElement("div");bins.className="bins";const log=document.createElement("div");log.className="log";
+ box.append(pool,bins,log);
+ bins.innerHTML=cfg.bins.map(b=>`<div class="bin" data-k="${b.k}">${treeSvg}<div class="bt">${b.emo} ${b.lab}</div><div class="in"></div></div>`).join("");
+ const items=cfg.items;let sel=null;
+ const place=(it,r)=>{const b=$(`.bin[data-k="${it.bin}"] .in`,bins);const t=document.createElement("span");t.className="tok "+(r.ok?"ok":"ko");t.textContent=(r.ok?"✓ ":"✗ ")+it.w;b.appendChild(t);
+  const bl=cfg.bins.find(x=>x.k===it.bin).lab;const l=document.createElement("div");l.className="lg "+(r.ok?"ok":"ko");
+  l.innerHTML=`${r.ok?"✓":"✗"} <b>${it.w}</b> → <b>${bl}</b>${r.ok?"":` <span class="yours">(tu as choisi : ${esc(r.v)})</span>`} · ${it.why}<span class="en">${esc(it.en)}</span>`;log.prepend(l)};
+ const draw=()=>{pool.innerHTML="";const left=shuffle(items.filter(it=>!S.items[it.id]));
+  if(!left.length){pool.innerHTML='<span class="f" style="color:#1b7a43;font-size:17px">✅ Tout est rangé ! · All sorted!</span>';return}
+  left.forEach(it=>{const b=document.createElement("button");b.className="orn";b.textContent=it.w;b.dataset.id=it.id;pool.appendChild(b);
+   b.addEventListener("click",()=>{$$(".orn",pool).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=it;sfx("pop");$$(".bin",bins).forEach(x=>x.classList.add("armed"))})})};
+ items.forEach(it=>{if(S.items[it.id])place(it,S.items[it.id])});draw();
+ $$(".bin",bins).forEach(bn=>bn.addEventListener("click",()=>{if(!sel){pool.classList.add("shake");setTimeout(()=>pool.classList.remove("shake"),500);return}
+  const it=sel;sel=null;$$(".bin",bins).forEach(x=>x.classList.remove("armed"));const ok=bn.dataset.k===it.bin;const lab=cfg.bins.find(x=>x.k===bn.dataset.k).lab;
+  if(answer(it.id,lab,ok,bn)){place(it,{ok,v:lab});draw()}}))}
+
+const TREE='<svg class="tree" viewBox="0 0 60 56"><path d="M30 2 L46 22 L39 22 L52 38 L42 38 L56 52 L4 52 L18 38 L8 38 L21 22 L14 22Z" fill="#2fa35a" stroke="#145c38" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="30" r="3" fill="#c8323c"/><circle cx="36" cy="40" r="3" fill="#f2b632"/><circle cx="31" cy="20" r="2.6" fill="#2d64c8"/></svg>';
+const SACK='<svg class="tree" viewBox="0 0 60 56"><path d="M18 14 Q30 20 42 14 L40 8 Q30 12 20 8Z" fill="#8a1d24"/><path d="M14 18 Q30 26 46 18 Q58 46 46 52 Q30 56 14 52 Q2 46 14 18Z" fill="#c8323c" stroke="#7a1219" stroke-width="2"/><path d="M20 20 Q30 25 40 20" stroke="#f2b632" stroke-width="3" fill="none"/><text x="30" y="44" text-anchor="middle" font-size="14">🎁</text></svg>';
+
+/* ---------- MISSION 1 ---------- */
+rSort($("#x-m1a .sortz"),D.m1a,TREE);D.m1a.items.forEach(it=>reg(it.id,"Range « "+it.w+" » sur le bon sapin",D.m1a.bins.find(b=>b.k===it.bin).lab,"r-famille"));
+(function(){const box=$("#x-m1b .qz");D.m1b.forEach((it,i)=>{reg(it.id,"L'intrus : "+it.o.join(" · "),it.ans,"r-famille-sens");rQcm(box,it,i,{prompt:"<b>Stand "+(i+1)+"</b> 🏠 Touche l'intrus.<em>Tap the odd one out.</em>"})})})();
+(function(){const box=$("#x-m1c .qz");D.m1c.forEach((it,i)=>{reg(it.id,it.bf+" ___ "+it.af+" ("+it.hint+")",it.full,"r-famille");
+ rText(box,it,i,{prompt:`${it.bf} ${inp("…")} ${it.af} <span class="hint">(${it.hint})</span> <button class="val" type="button">Valider ✓</button><span class="en">${esc(it.en)}</span>`})})})();
+/* ---------- MISSION 2 ---------- */
+(function(){const box=$("#x-m2a .qz");D.m2a.forEach((it,i)=>{reg(it.id,strip(it.s)+" → infinitif ?",it.ans,"r-inf-pieges");rQcm(box,it,i,{prompt:`<div class="ex">${auBtn(it.a)}<span>${it.s}</span></div>`})})})();
+(function(){const box=$("#x-m2b .qz");D.m2b.forEach((it,i)=>{reg(it.id,it.w.join(" ")+" → les infinitifs ?",it.ans.map(j=>it.w[j]).join(", "),"r-inf-deux");
+ const d=document.createElement("div");d.className="q";d.innerHTML=`<div class="qs"><span class="n">${i+1}</span><span class="small">Touche les infinitifs · Tap the infinitives</span></div><div class="words">${it.w.map((w,j)=>`<button class="wd" data-j="${j}">${w}</button>`).join("")}</div><div style="margin:8px 0 0 36px"><button class="val" type="button">Valider ✓</button></div><div class="fb"></div>`;box.appendChild(d);
+ const pick=new Set();
+ const show=r=>{d.classList.add("done");const chosen=(r.sel||[]);$$(".wd",d).forEach(b=>{const j=+b.dataset.j;const isA=it.ans.includes(j),isC=chosen.includes(j);b.classList.remove("on");if(isA&&isC)b.classList.add("ok");else if(isC)b.classList.add("ko");else if(isA)b.classList.add("miss")});
+  $(".fb",d).innerHTML=fb(r.ok,{full:it.full,a:it.a,why:it.why,en:it.en,yours:r.v})};
+ if(S.items[it.id])show(S.items[it.id]);
+ $$(".wd",d).forEach(b=>b.addEventListener("click",()=>{const j=+b.dataset.j;pick.has(j)?pick.delete(j):pick.add(j);b.classList.toggle("on");sfx("pop")}));
+ $(".val",d).addEventListener("click",()=>{if(!pick.size){$(".words",d).classList.add("shake");setTimeout(()=>$(".words",d).classList.remove("shake"),500);return}
+  const sel=[...pick].sort((a,b)=>a-b);const ok=sel.length===it.ans.length&&sel.every((x,k)=>x===it.ans[k]);const v=sel.map(j=>it.w[j].replace(/[.!?]/g,"").trim()).join(", ");
+  if(answer(it.id,v,ok,$(".words",d))){S.items[it.id].sel=sel;save();show({ok,v,sel});play(it.a,null)}})})})();
+(function(){const box=$("#x-m2c .qz");D.m2c.forEach((it,i)=>{reg(it.id,strip(it.s)+" → infinitif ?",it.ans[0],"r-inf");
+ rText(box,it,i,{prompt:`<div class="ex">${auBtn(it.a)}<span>${it.s}</span></div><div style="margin-top:6px">Infinitif : ${inp("…")} <button class="val" type="button">Valider ✓</button></div>`})})})();
+/* ---------- MISSION 3 ---------- */
+(function(){const box=$("#x-m3a .qz");D.m3a.forEach((it,i)=>{reg(it.id,it.s+" "+it.qq,it.ans,it.id==="m3a-1"?"r-qui":"r-qui-plur");
+ rQcm(box,it,i,{col:1,prompt:`<div>${it.s}</div><div><b class="hb">${it.qq}</b></div>`})})})();
+(function(){const box=$("#x-m3b .qz");D.m3b.forEach((it,i)=>{reg(it.id,it.c.join(" ")+" → qui = ?",it.c[it.ans],"r-qui-mot");
+ const d=document.createElement("div");d.className="q";d.innerHTML=`<div class="qs"><span class="n">${i+1}</span>${auBtn(it.a)}<span class="small">« qui » = ?</span></div><div class="words">${it.c.map((w,j)=>`<button class="wd${w==="qui"?" fixed":""}" data-j="${j}">${w==="qui"?"<b style='color:#7a4fd6'>qui</b>":w}</button>`).join("")}</div><div class="fb"></div>`;box.appendChild(d);
+ const show=r=>{d.classList.add("done");$$(".wd",d).forEach(b=>{const j=+b.dataset.j;if(j===it.ans)b.classList.add("ok");else if(r.v===it.c[j])b.classList.add("ko")});$(".fb",d).innerHTML=fb(r.ok,{full:it.full,a:it.a,why:it.why,en:it.en})};
+ if(S.items[it.id])show(S.items[it.id]);
+ $$(".wd:not(.fixed)",d).forEach(b=>b.addEventListener("click",()=>{const j=+b.dataset.j;const ok=j===it.ans;if(answer(it.id,it.c[j],ok,b)){show({v:it.c[j],ok});play(it.a,null)}}))})})();
+(function(){const box=$("#x-m3c .qz");D.m3c.forEach((it,i)=>{reg(it.id,"Construis la phrase avec : "+[...it.tiles,it.dis].sort((a,b)=>a.localeCompare(b,"fr")).join(" / "),it.full,it.id==="m3c-2"?"r-qui-plur":"r-qui");
+ const tiles=shuffle([...it.tiles,it.dis]);const d=document.createElement("div");d.className="q";
+ d.innerHTML=`<div class="qs"><span class="n">${i+1}</span><span class="small">Touche les étiquettes dans l'ordre · Tap the labels in order</span></div><div class="board"><span class="ph">…</span></div><div class="tiles">${tiles.map(t=>`<button class="tile" data-v="${esc(t)}">${t}</button>`).join("")}</div><button class="undo" type="button">↩ Effacer · Undo</button><div class="fb"></div>`;box.appendChild(d);
+ const board=$(".board",d);let picked=[];const draw=()=>{board.innerHTML=picked.length?picked.join(" "):'<span class="ph">…</span>'};
+ const show=r=>{d.classList.add("done");board.textContent=r.v;board.classList.add(r.ok?"good":"bad");$(".fb",d).innerHTML=fb(r.ok,{full:it.full,a:it.a,why:it.why,en:it.en})};
+ if(S.items[it.id])show(S.items[it.id]);
+ $(".undo",d).addEventListener("click",()=>{const t=picked.pop();if(t===undefined)return;const b=$$(".tile.used",d).filter(x=>x.dataset.v===t).pop();b&&b.classList.remove("used");draw()});
+ $$(".tile",d).forEach(b=>b.addEventListener("click",()=>{if(S.items[it.id])return;picked.push(b.dataset.v);b.classList.add("used");sfx("pop");draw();
+  if(picked.length===it.tiles.length){const ok=picked.every((t,j)=>t===it.tiles[j]);const v=picked.join(" ");setTimeout(()=>{if(answer(it.id,v,ok,board)){show({v,ok});play(it.a,null)}},250)}}))})})();
+(function(){const box=$("#x-m3d .qz");D.m3d.forEach((it,i)=>{reg(it.id,it.s+" "+it.qq,it.full,"r-qui");const re=new RegExp(it.re);
+ rText(box,it,i,{prompt:`<div>${it.s}</div><div><b class="hb">${it.qq}</b></div><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${inp("C'est …",1)}<button class="val" type="button">Valider ✓</button></div>`,
+  test:v=>{const n=norm(v);if(re.test(noacc(n)))return{ok:true,warn:(it.acc&&!n.includes(it.acc))?"Attention à l'accent : on écrit <b>"+it.acc+"</b>.":""};return{ok:false}}})})})();
+/* ---------- MISSION 4 ---------- */
+(function(){const box=$("#x-m4a .qz");const G=["","1er groupe","2e groupe","3e groupe"];D.m4a.forEach((it,i)=>{reg(it.id,"Le test du nous : "+it.v,it.ans+" → "+G[it.g],"r-groupes-test");
+ it.why=it.g===2?`On dit <b>${it.ans}</b> : on entend <b>-issons</b>. Donc <b>${it.v}</b> est du <b class="hg">2e groupe</b>.`:`On dit <b>${it.ans}</b> : pas de -issons. Donc <b>${it.v}</b> est du <b class="hb">3e groupe</b>.`;
+ it.en=it.g===2?`You hear -issons, so ${it.v} is in the 2nd group.`:`No -issons, so ${it.v} is in the 3rd group.`;
+ rQcm(box,it,i,{prompt:`<span class="chip" style="font-size:18px">${it.v}</span> <span class="small">→ nous … ?</span>`})})})();
+rSort($("#x-m4b .sortz"),D.m4b,SACK);D.m4b.items.forEach(it=>reg(it.id,"Range « "+it.w+" » dans la bonne hotte",D.m4b.bins.find(b=>b.k===it.bin).lab,it.rule));
+function rInfG(box,it,i,lab){const G=["","1er groupe","2e groupe","3e groupe"];
+ const d=document.createElement("div");d.className="q";d.innerHTML=`<div class="qs"><span class="n">${lab||i+1}</span><div style="flex:1"><div class="ex">${auBtn(it.a)}<span>${it.s}</span></div>
+  <div style="margin-top:6px">Infinitif : ${inp("…")}</div><div class="grp" style="margin-top:6px">${[1,2,3].map(g=>`<button class="gb" data-g="${g}">${G[g]}</button>`).join("")}</div>
+  <div style="margin-top:8px"><button class="val" type="button">Valider ✓</button></div></div></div><div class="fb"></div>`;box.appendChild(d);
+ const input=$("input",d);input.parentNode.after(accBar(input));let g=0;
+ $$(".gb",d).forEach(b=>b.addEventListener("click",()=>{if(S.items[it.id])return;g=+b.dataset.g;$$(".gb",d).forEach(x=>x.classList.toggle("on",x===b));sfx("pop")}));
+ const show=r=>{d.classList.add("done");input.value=r.inf||"";input.disabled=true;$$(".gb",d).forEach(b=>{const gg=+b.dataset.g;b.classList.remove("on");if(gg===it.g)b.style.cssText="background:#dff6e8;border-color:#2fa35a";else if(gg===r.g)b.style.cssText="background:#ffe5e6;border-color:#e2575c;text-decoration:line-through"});
+  $(".fb",d).innerHTML=fb(r.ok,{full:`${it.inf} · ${G[it.g]}`,a:it.a,why:it.why,en:it.en,yours:r.v,warn:r.w})};
+ if(S.items[it.id])show(S.items[it.id]);
+ $(".val",d).addEventListener("click",()=>{const v=input.value.trim();if(!v){input.focus();return}if(!g){$(".grp",d).classList.add("shake");setTimeout(()=>$(".grp",d).classList.remove("shake"),500);return}
+  const c=checkWord(v,[it.inf]);const ok=c.ok&&g===it.g;const txt=`${v} · ${G[g]}`;
+  if(answer(it.id,txt,ok,d,ok?c.warn:"")){S.items[it.id].inf=v;S.items[it.id].g=g;save();show({ok,v:txt,inf:v,g,w:ok?c.warn:""});play(it.a,null)}});return d}
+(function(){const box=$("#x-m4c .qz");const G=["","1er groupe","2e groupe","3e groupe"];D.m4c.forEach((it,i)=>{reg(it.id,strip(it.s)+" → infinitif + groupe ?",it.inf+" · "+G[it.g],it.rule);rInfG(box,it,i)})})();
+/* ---------- MISSION 5 ---------- */
+(function(){const box=$("#x-m5 .qz");const route=$("#route");const G=["","1er groupe","2e groupe","3e groupe"];
+ const HOUSE='<svg viewBox="0 0 60 56"><path class="roof" d="M4 26 L30 4 L56 26Z" fill="#6b6480"/><rect x="10" y="24" width="40" height="28" fill="#f2e6d6" stroke="#8b7a66" stroke-width="2"/><rect class="win" x="16" y="30" width="10" height="9"/><rect class="win" x="34" y="30" width="10" height="9"/><rect x="26" y="40" width="8" height="12" fill="#8a5a2b"/><path d="M4 26 L30 4 L56 26" fill="none" stroke="#fff" stroke-width="3"/></svg>';
+ route.innerHTML=D.m5.map((it,i)=>`<div class="house" id="h-${it.id}">${HOUSE}${it.house}</div>`).join("");
+ const lit=()=>D.m5.forEach(it=>{if(S.items[it.id])$("#h-"+it.id).classList.add("lit")});
+ D.m5.forEach((it,i)=>{const tag=`<span class="htag">${it.house} · ${it.tag}</span>`;
+  if(it.type==="qcm"){reg(it.id,strip(it.s),it.ans,it.rule);rQcm(box,it,i,{col:it.id==="m5-3",prompt:`${tag}<div>${it.s}</div>`,after:lit})}
+  if(it.type==="text"){reg(it.id,strip(it.s)+" "+it.lead,it.ans[0],it.rule);const d=rText(box,it,i,{prompt:`${tag}<div class="ex">${auBtn(it.a)}<span>${it.s}</span></div><div style="margin-top:6px">${it.lead} ${inp("…")} <button class="val" type="button">Valider ✓</button></div>`})}
+  if(it.type==="infg"){reg(it.id,strip(it.s)+" → infinitif + groupe ?",it.inf+" · "+G[it.g],it.rule);const d=rInfG(box,it,i);$(".qs>div",d).insertAdjacentHTML("afterbegin",tag)}});
+ lit();window.litHouses=lit})();
+
+/* ---------- progression ---------- */
+const M=D.missions;
+$("#steps").innerHTML=M.map(m=>`<a class="stp" href="#s-${m.k}" id="st-${m.k}"><span class="bb"></span>${m.k.slice(1)}. ${m.n}</a>`).join("");
+$("#plan").innerHTML=`<a class="pl" href="#s-intro"><span class="e">🎅</span><span><b>Introduction</b></span><span class="mm">≈ 4 min</span></a>`+M.map(m=>`<a class="pl" href="#s-${m.k}" id="pl-${m.k}"><span class="e">${m.emo}</span><span><b>${m.t}</b><br><span class="small">${m.n}</span></span><span class="mm">≈ ${m.min} min</span></a>`).join("");
+function mDone(k){const ids=ORDER.filter(i=>mis(i)===k);return ids.length&&ids.every(i=>S.items[i])}
+function progress(anim){let rem=Object.keys(S.items).length?0:4;
+ M.forEach(m=>{const d=mDone(m.k);$("#st-"+m.k).classList.toggle("done",!!d);$("#pl-"+m.k).classList.toggle("done",!!d);$("#d-"+m.k).classList.toggle("on",!!d);
+  const b=$("#b-"+m.k+" circle");b.setAttribute("fill",d?"url(#gb)":"url(#go)");$("#b-"+m.k).classList.toggle("lit",!!d);
+  if(!d){const ids=ORDER.filter(i=>mis(i)===m.k),done=ids.filter(i=>S.items[i]).length;rem+=m.min*(1-done/ids.length)}
+  if(d&&anim&&!S.md[m.k]){S.md[m.k]=1;save();setTimeout(()=>{confetti(70);sfx("win");if(m.k==="m4")sleigh()},500)}
+  if(d)S.md[m.k]=1});
+ const all=M.every(m=>mDone(m.k));$("#star").setAttribute("fill",all?"#f2b632":"#c9c3d6");
+ rem=Math.ceil(rem);$("#time").textContent=all?"🎉 Mission terminée !":`⏳ Il reste environ ${rem} min`;window.litHouses&&window.litHouses()}
+/* ---------- bilan ---------- */
+function bilan(){const b=$("#bilan");if(!b)return;b.innerHTML=M.map(m=>{const ids=ORDER.filter(i=>mis(i)===m.k),ok=ids.filter(i=>S.items[i]&&S.items[i].ok).length;return `<div class="bl">${m.emo} <span class="small">${m.n}</span><b>${ok} / ${ids.length}</b></div>`}).join("")}
+/* ---------- à revoir ---------- */
+function review(){const box=$("#review");const bad=ORDER.filter(id=>S.items[id]&&!S.items[id].ok);
+ if(!bad.length){box.innerHTML=`<p class="empty">${Object.keys(S.items).length?"🌟 Aucune erreur pour l'instant. Super ! · No mistakes so far. Great!":"Ici, tu verras tes erreurs quand tu feras les exercices. · Your mistakes will appear here."}</p>`;return}
+ box.innerHTML=bad.map(id=>{const d=DEF[id],r=S.items[id];return `<div class="rvw"><div class="rvx">${EXN[ex(id)]} · ${EXT[ex(id)]}</div><div>${esc(d.q)}</div><div>Ta réponse : <span class="rvy">${esc(r.v)}</span></div><div>Bonne réponse : <span class="rvg">${esc(d.a)}</span></div><a class="gorule" href="#${d.rule}" data-go="${d.rule}">📖 Revoir la règle : ${esc(D.rules[d.rule])}</a></div>`}).join("")}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){const t=document.getElementById(g.dataset.go);if(t){t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash")}$("#backrev").classList.add("on")}});
+$("#backrev").addEventListener("click",()=>{$("#s-revoir").scrollIntoView({behavior:"smooth"});$("#backrev").classList.remove("on")});
+new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$("#backrev").classList.remove("on")}),{threshold:.2}).observe($("#review"));
+/* ---------- impression ---------- */
+function buildPrint(){const n=Object.values(S.items).filter(x=>x.ok).length;const name=($("#sname").value||"Agnia").trim();
+ let h=`<div class="pa"><div class="head"><img src="../marque/logo-irene.png" alt=""><div><h1>La grande mission de Noël</h1><div>Révision · Unité 2 · Les jardiniers en herbe — ${esc(name)} · ${new Date().toLocaleDateString("fr-FR")}</div></div></div>`;
+ h+=D.printRules;
+ h+=`<h2>Mes exercices et les corrections</h2>`;
+ const exs=[...new Set(ORDER.map(ex))];
+ exs.forEach(e=>{const ids=ORDER.filter(i=>ex(i)===e);h+=`<h3>${EXN[e]} — ${EXT[e]}</h3><table><tr><th style="width:44%">Question</th><th style="width:28%">Ma réponse</th><th>Correction</th></tr>`;
+  ids.forEach(id=>{const d=DEF[id],r=S.items[id];h+=`<tr><td>${esc(d.q)}</td><td>${r?`<span class="${r.ok?"okm":"kom"}">${r.ok?"✓":"✗"} ${esc(r.v)}</span>`:"—"}</td><td>${esc(d.a)}</td></tr>`});h+=`</table>`});
+ h+=`<h2>Mon bilan</h2><p><b>Score : ${n} / ${TOTAL}</b></p><table><tr><th>Notion</th><th>Résultat</th><th>Bilan</th></tr>`;
+ M.forEach(m=>{const ids=ORDER.filter(i=>mis(i)===m.k),ok=ids.filter(i=>S.items[i]&&S.items[i].ok).length,dn=ids.filter(i=>S.items[i]).length;const p=dn?ok/ids.length:0;
+  h+=`<tr><td>${m.n}</td><td>${ok} / ${ids.length}</td><td>${!dn?"Pas encore fait":p>=.85?"Acquis ✓":p>=.6?"Presque acquis : à revoir un peu":"À revoir"}</td></tr>`});
+ h+=`</table>`;const bad=ORDER.filter(id=>S.items[id]&&!S.items[id].ok);const rs=[...new Set(bad.map(id=>DEF[id].rule))];
+ h+=rs.length?`<p><b>Règles à relire :</b> ${rs.map(r=>esc(D.rules[r])).join(" · ")}</p>`:"";
+ h+=`<div class="foot"><img src="../marque/signature-irene.png" alt="Le français avec Irène"></div></div>`;$("#printArea").innerHTML=h}
+window.addEventListener("beforeprint",buildPrint);
+$("#printbtn").addEventListener("click",()=>{buildPrint();setTimeout(()=>window.print(),300)});
+/* ---------- envoi ---------- */
+const copyTxt=(txt,done)=>{const fbk=()=>{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();done&&done()};try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,fbk);else fbk()}catch(e){fbk()}};
+(function(){const ni=$("#sname");ni.value=S.name||"Agnia";ni.addEventListener("input",()=>{S.name=ni.value;save()});
+ $("#sendbtn").addEventListener("click",()=>{const n=Object.values(S.items).filter(x=>x.ok).length,done=Object.keys(S.items).length;const bad=ORDER.filter(id=>S.items[id]&&!S.items[id].ok);
+  const name=(ni.value||"Agnia").trim();const subject=`Résultats de ${name} · La grande mission de Noël (révision Unité 2)`;
+  let body=`Bonjour Irène,\n\nVoici mes résultats pour « La grande mission de Noël » (révision Unité 2 · Les jardiniers en herbe).\n\nScore (exercices) : ${n} / ${TOTAL}\nQuestions faites : ${done} / ${TOTAL}\n\n`;
+  body+=M.map(m=>{const ids=ORDER.filter(i=>mis(i)===m.k),ok=ids.filter(i=>S.items[i]&&S.items[i].ok).length;return `- ${m.n} : ${ok} / ${ids.length}`}).join("\n")+"\n\n";
+  body+=bad.length?`À REVOIR (${bad.length}) :\n`+bad.map((id,i)=>{const d=DEF[id];return `${i+1}. [${EXN[ex(id)]}] ${d.q}\n   Ma réponse : ${S.items[id].v}\n   Bonne réponse : ${d.a}`}).join("\n")+"\n\n":"À REVOIR : aucune erreur.\n\n";
+  const warns=ORDER.filter(id=>S.items[id]&&S.items[id].ok&&S.items[id].w);
+  if(warns.length)body+=`Petites remarques (réponses comptées justes) :\n`+warns.map(id=>`- ${S.items[id].v} : ${strip(S.items[id].w)}`).join("\n")+"\n\n";
+  body+=`${name}\n\n`;
+  const rs=[...new Set(bad.map(id=>DEF[id].rule))];const nd=ORDER.length-done;
+  body+=`---\nNOTE POUR IRÈNE (points à faire revoir) :\n`+(rs.length?rs.map(r=>`• ${D.note[r]} (${bad.filter(id=>DEF[id].rule===r).length} erreur${bad.filter(id=>DEF[id].rule===r).length>1?"s":""})`).join("\n"):"• Aucune erreur : les quatre notions semblent acquises.")+(nd?`\n• ${nd} question${nd>1?"s":""} pas encore faite${nd>1?"s":""}.`:"");
+  copyTxt(body,()=>{});S.sentAt=new Date().toLocaleString("fr-FR");save();$("#sent").textContent="✅ Ta boîte mail s'ouvre… Touche « Envoyer » ! · Your email is opening… tap “Send”!";
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)},150)})})();
+const rb=$("#reset");let armed=false;rb.addEventListener("click",()=>{if(!armed){armed=true;rb.textContent="Tu es sûre ? Touche encore · Are you sure? Tap again";setTimeout(()=>{armed=false;rb.textContent="↺ Tout recommencer · Start again"},4000);return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.05});
+$$(".rv").forEach(x=>io.observe(x));
+score(false);review();progress(false);
+</script>
+</body>
+</html>
