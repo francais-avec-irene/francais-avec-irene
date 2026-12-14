@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La perspicacité · Vocabulaire, expressions et grammaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--sans:Outfit;--disp:"Cormorant Garamond";--serif:Lora;--ink:#2a2838;--muted:#6b6878;--deep:#2b2a4a;
+--a1:#7b4f9e;--a1d:#57347a;--a1l:#efe5f7;--a2:#23807f;--a2d:#155c5b;--a2l:#dcf1ef;--a3:#3e62a8;--a3d:#2a457d;--a3l:#e2e9f8;
+--a4:#c0566f;--a4d:#913a50;--a4l:#fbe4ea;--a5:#b07a24;--a5d:#7d5512;--a5l:#f8eedb;--line:#e6e1ea;--paper:#fffdfd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans),system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;background:linear-gradient(160deg,#ece3f7 0%,#e3eefa 40%,#fbe7ee 75%,#e4f4f1 100%) fixed}
+.brand{max-width:980px;margin:0 auto;padding:14px 22px 0;display:flex;justify-content:flex-start}
+.brand img{width:92px;height:92px;display:block}
+.paper{max-width:980px;margin:10px auto 40px;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(43,42,74,.16)}
+.en{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14.5px;margin-top:2px}
+.hero{position:relative;height:380px;background-size:cover;background-position:center 55%;display:flex;align-items:flex-end;padding:26px}
+.htag{position:absolute;top:20px;left:22px;background:#fff;color:var(--a1d);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.htitle{background:rgba(255,255,255,.94);border-radius:20px;padding:16px 22px;max-width:640px;box-shadow:0 8px 24px rgba(0,0,0,.18);border-left:6px solid var(--a1)}
+.hero h1{margin:0 0 4px;font-family:var(--disp);font-size:42px;line-height:1.05;color:var(--deep)}
+.hero h1 em{color:var(--a1);font-style:italic}
+.hsub{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.credit{position:absolute;right:14px;bottom:10px;color:#fff;font-size:11px;text-shadow:0 1px 3px #000;opacity:.92;max-width:60%;text-align:right}
+.rainbow{height:6px;background:linear-gradient(90deg,var(--a1),var(--a3),var(--a2),var(--a5),var(--a4))}
+.intro{padding:24px 34px 6px}
+.intro p{margin:0 0 6px;font-size:17px}
+.intro .en{margin-bottom:16px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.toc a{text-decoration:none;font-size:13px;padding:6px 13px;border-radius:30px;background:#fff;border:1.5px solid var(--line);color:var(--deep);font-weight:600}
+.toc a:hover{border-color:var(--a1)}
+.toc a.go{background:var(--a1);border-color:var(--a1);color:#fff}
+.sec{margin:28px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(43,42,74,.07)}
+.sechead{position:relative;height:220px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px}
+.sechead .credit{top:8px;bottom:auto}
+.lab{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.lab h2{margin:0;font-family:var(--disp);font-size:27px;line-height:1.1;color:var(--deep)}
+.lab p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.num{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;background:var(--a1)}
+.c2 .num{background:var(--a2)}.c3 .num{background:var(--a3)}.c4 .num{background:var(--a4)}.c5 .num{background:var(--a5)}
+.secbody{padding:22px 24px 26px}
+.lead{margin:0 0 16px;font-size:17px}
+.nest{border-radius:14px;padding:12px 16px;margin:14px 0 0;background:var(--a4l);border-left:6px solid var(--a4)}
+.nest h4{margin:0 0 4px;font-size:16px;color:var(--deep)}
+.nest p{margin:4px 0}
+.mini{font-size:11.5px;letter-spacing:.14em;font-weight:700;color:var(--a1d);margin:0 0 4px!important;text-transform:uppercase}
+.ex{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.ex p{margin:0}.ex .fr{font-family:var(--serif);font-size:16.5px}.ex .t{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.say{flex:none;border:0;background:var(--a1l);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;transition:transform .15s}
+.say:active,.say.on{transform:scale(1.15);background:var(--a2l)}
+/* cartes */
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:6px}
+.card{perspective:1100px;height:520px;cursor:pointer;outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.25,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(43,42,74,.16)}
+.front{background:#fff;display:flex;flex-direction:column;border:3px solid var(--a1l)}
+.front .ph{flex:1;background-size:cover;background-position:center;position:relative}
+.fw{padding:11px 12px 13px;text-align:center}
+.fw .w{display:block;font-family:var(--disp);font-weight:700;font-size:27px;line-height:1.1;color:var(--deep)}
+.front .cat{display:inline-block;margin-top:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;border-radius:20px;padding:2px 9px;background:var(--a1l);color:var(--a1d)}
+.turn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-weight:700;color:var(--deep);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.back{transform:rotateY(180deg);padding:13px 12px;display:flex;flex-direction:column;gap:7px;color:#fff;background:linear-gradient(150deg,var(--a1d),var(--a1));overflow:auto}
+.k2 .back{background:linear-gradient(150deg,var(--a2d),var(--a2))}.k3 .back{background:linear-gradient(150deg,var(--a3d),var(--a3))}.k4 .back{background:linear-gradient(150deg,var(--a4d),var(--a4))}.k5 .back{background:linear-gradient(150deg,var(--a5d),var(--a5))}
+.k2 .front{border-color:var(--a2l)}.k3 .front{border-color:var(--a3l)}.k4 .front{border-color:var(--a4l)}.k5 .front{border-color:var(--a5l)}
+.k2 .front .cat{background:var(--a2l);color:var(--a2d)}.k3 .front .cat{background:var(--a3l);color:var(--a3d)}.k4 .front .cat{background:var(--a4l);color:var(--a4d)}.k5 .front .cat{background:var(--a5l);color:var(--a5d)}
+.bhead{display:flex;gap:8px;align-items:center}
+.bhead .say{background:rgba(255,255,255,.9)}
+.bw{font-family:var(--disp);font-weight:700;font-size:23px;line-height:1.15}
+.entr{font-family:var(--serif);font-style:italic;font-size:15px;background:rgba(255,255,255,.18);border-radius:10px;padding:4px 10px}
+.entr b{font-style:normal;font-family:var(--sans);font-size:11px;letter-spacing:.12em;margin-right:6px;opacity:.9}
+.vex{background:rgba(255,255,255,.96);color:var(--ink);border-radius:12px;padding:7px 9px;display:flex;gap:7px;align-items:flex-start}
+.vex p{margin:0;font-family:var(--serif);font-size:14px;line-height:1.38}
+.vex p b{color:var(--a1d)}
+.vex i{display:block;font-family:var(--serif);color:var(--muted);font-size:12.5px}
+.vex .say{width:28px;height:28px;font-size:12px}
+.back .note{font-size:12.5px;background:rgba(0,0,0,.16);border-radius:10px;padding:6px 9px;line-height:1.4}
+.back .note i{display:block;opacity:.9;margin-top:3px}
+.pcap{position:absolute;left:0;right:0;bottom:0;padding:18px 9px 6px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:10.5px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+/* plus loin */
+.plus{margin-top:24px;border-radius:18px;padding:16px 16px 18px;background:linear-gradient(135deg,var(--a3l),var(--a1l))}
+.plus h3{margin:0;font-family:var(--disp);font-size:24px;color:var(--deep)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pair{background:#fff;border-radius:14px;padding:10px 12px;border:1px solid rgba(0,0,0,.05);border-top:5px solid var(--a3)}
+.pair:nth-child(2n){border-top-color:var(--a1)}.pair:nth-child(3n){border-top-color:var(--a2)}
+.pair p{margin:0}
+.pw{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pw b{font-size:16.5px;color:var(--deep)}
+.pen{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px}
+.pex{font-family:var(--serif);font-size:15px;margin:6px 0 0 36px!important}
+.pair i{display:block;font-family:var(--serif);color:var(--muted);font-size:13.5px;margin:1px 0 0 36px}
+.pair .say{width:28px;height:28px;font-size:12px}
+/* oral */
+.oral{background:linear-gradient(135deg,#f7f0fc,#fdeef2);border:2px dashed var(--a1);border-radius:18px;padding:16px 18px;margin:22px 0 0}
+.oral .olab{display:inline-flex;align-items:center;gap:6px;background:var(--a1);color:#fff;border-radius:20px;padding:3px 13px;font-size:12px;letter-spacing:.14em;font-weight:700}
+.oral ol{margin:10px 0 0;padding-left:22px}
+.oral li{margin:10px 0;font-size:16px}
+.oral li::marker{color:var(--a1);font-weight:700}
+/* temps */
+.tenses{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tense{border-radius:16px;padding:12px 14px;background:#fff;border:2px solid var(--line);border-left:7px solid var(--a1)}
+.tense.t2{border-left-color:var(--a2)}.tense.t3{border-left-color:var(--a3)}.tense.t4{border-left-color:var(--a4)}.tense.t5{border-left-color:var(--a5)}.tense.t6{border-left-color:var(--deep)}
+.tense h4{margin:0;font-family:var(--disp);font-size:21px;color:var(--deep)}
+.tense .en{font-size:13px}
+.tense .form{display:inline-block;margin:6px 0 4px;background:var(--a3l);color:var(--a3d);border-radius:20px;padding:2px 11px;font-size:13.5px;font-weight:600}
+.tense p{margin:4px 0;font-size:14.5px}
+.tense .ex{margin-top:6px}
+.accord{margin-top:12px;background:var(--a5l);border-radius:14px;padding:10px 14px;border:1.5px dashed var(--a5)}
+.accord p{margin:3px 0}
+.nest .ex{margin-top:6px}
+/* exercices */
+.wex{margin:22px 0 0;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.ext{display:flex;gap:14px;align-items:center;padding:13px 18px;color:#fff;background:linear-gradient(120deg,var(--a1d),var(--a1))}
+.x2 .ext{background:linear-gradient(120deg,var(--a2d),var(--a2))}.x3 .ext{background:linear-gradient(120deg,var(--a3d),var(--a3))}.x4 .ext{background:linear-gradient(120deg,var(--a4d),var(--a4))}.x5 .ext{background:linear-gradient(120deg,var(--a5d),var(--a5))}
+.exn{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:23px;font-weight:700}
+.ety{margin:0;font-size:11.5px;letter-spacing:.16em;opacity:.92;text-transform:uppercase}
+.ext h3{margin:0;font-size:17.5px;line-height:1.3}
+.eit{margin:0;font-family:var(--serif);font-style:italic;opacity:.94;font-size:14px}
+.exbody{padding:14px 18px 18px}
+.ttitle{font-family:var(--disp);font-size:24px;color:var(--deep);margin:0 0 6px}
+.txt p{font-family:var(--serif);font-size:17px;line-height:2.35;margin:0 0 12px}
+.gn{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--deep);color:#fff;font:700 11px/1 var(--sans);margin-right:3px;vertical-align:3px;padding:0 4px}
+.gapw{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;flex-wrap:wrap}
+.gapw input{font:inherit;font-family:var(--sans);font-size:15px;border:2px solid var(--a3l);border-radius:10px;padding:1px 7px;width:170px;background:#fff;color:var(--deep);line-height:1.6}
+.gapw input:focus{outline:none;border-color:var(--a3)}
+.gapw button.ok{border:0;background:var(--a3);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700}
+.gapw.bad input{border-color:#ec8a74;background:#fde5df}
+.gapw .h{font-size:12.5px;color:var(--a3d);font-style:italic;font-family:var(--serif);line-height:1.3;background:var(--a3l);border-radius:8px;padding:1px 7px}
+.filled{color:#13704f;font-weight:700;background:#e5f7f1;border-radius:6px;padding:0 5px}
+.txt .fb{display:block;font-size:13.5px;color:#9a3a25;line-height:1.45;font-family:var(--sans);background:#fff3ee;border-radius:10px;padding:6px 10px;margin:4px 0 6px}
+.txt .fb.warn{color:#7d5512;background:var(--a5l)}
+.fb b{font-weight:700}
+.sol{border:0;background:none;color:var(--a4d);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.acc button{border:1px solid var(--line);background:#fffafd;border-radius:8px;min-width:30px;height:30px;font-size:16px;cursor:pointer;font-family:var(--sans);color:var(--ink);padding:0 6px}
+.acc button:active{background:var(--a1l)}
+.txt .acc{display:flex;margin:4px 0 6px;line-height:1.2}
+.bank{display:flex;flex-wrap:wrap;gap:6px;background:var(--a2l);border:1.5px dashed var(--a2);border-radius:14px;padding:10px 12px;margin:0 0 14px}
+.bank button{border:0;border-radius:20px;padding:4px 12px;background:#fff;color:var(--a2d);font:inherit;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 2px 0 rgba(35,128,127,.35)}
+.bank p{margin:0 0 4px;width:100%;font-size:13.5px;color:var(--a2d)}
+.trad{display:none;margin-top:6px;background:#f6f4f8;border-radius:14px;padding:12px 16px}
+.trad.on{display:block}
+.trad h4{margin:0 0 6px;color:var(--deep);font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.trad p{font-family:var(--serif);font-style:italic;color:var(--muted);margin:0 0 8px;font-size:15px}
+.listen{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;font-size:14px;color:var(--deep)}
+.listen.on{display:flex}
+.listen .say{width:auto;border-radius:20px;padding:0 12px;font-size:14px}
+/* QCM */
+.q{padding:11px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.qt{margin:0 0 8px;font-family:var(--serif);font-size:17px;line-height:1.9}
+.qt .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--a4l);text-align:center;color:#13704f;font-weight:700;font-family:var(--sans);line-height:1.4}
+.qit{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin:-4px 0 8px}
+.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a4l);color:var(--deep);font-size:12px;font-weight:700;margin-right:6px;font-family:var(--sans);vertical-align:2px;line-height:1}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid var(--line);background:#fff;border-radius:30px;padding:6px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--deep);font-family:var(--serif)}
+.opt.good{background:#dff5ee;border-color:#2fb98f;color:#13704f;font-weight:600}
+.opt.bad{background:#fde5df;border-color:#ec8a74;color:#b4442b;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.why{display:none;margin-top:8px;font-size:14px;background:#fff3ee;border-radius:10px;padding:7px 11px;color:#7a2f1e;line-height:1.45}
+.why.on{display:block}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* SMS */
+.phone{max-width:520px;margin:0 auto;background:linear-gradient(180deg,#f3eefa,#eaf3f7);border-radius:30px;padding:16px 12px 18px;border:8px solid #2b2a4a;box-shadow:0 14px 30px rgba(43,42,74,.25)}
+.ptop{display:flex;align-items:center;gap:10px;padding:0 6px 12px;border-bottom:1px solid rgba(43,42,74,.12);margin-bottom:12px}
+.pav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a4),var(--a1));color:#fff;display:grid;place-items:center;font-weight:700}
+.ptop b{display:block;color:var(--deep)}.ptop small{color:var(--muted)}
+.msg{display:flex;flex-direction:column;margin:8px 0}
+.msg.e{align-items:flex-end}.msg.s{align-items:flex-start}
+.bub{max-width:86%;padding:9px 13px;border-radius:18px;font-size:15.5px;line-height:1.5;box-shadow:0 2px 5px rgba(0,0,0,.07)}
+.msg.s .bub{background:#fff;border-bottom-left-radius:5px}
+.msg.e .bub{background:linear-gradient(135deg,#7b4f9e,#9a6dbb);color:#fff;border-bottom-right-radius:5px}
+.bub .gap{display:inline-block;min-width:60px;border-bottom:2px dashed currentColor;text-align:center;font-weight:700}
+.msg.e .bub .gap.ok{color:#fff;background:rgba(255,255,255,.22);border-radius:6px;border:0;padding:0 5px}
+.msg.s .bub .gap.ok{color:#13704f;background:#e5f7f1;border-radius:6px;border:0;padding:0 5px}
+.smsopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;max-width:92%}
+.msg.e .smsopts{justify-content:flex-end}
+.smsopts .opt{font-size:14px;padding:5px 12px;font-family:var(--sans)}
+.msg .why{max-width:92%}
+.msg .say{width:28px;height:28px;font-size:12px;margin-top:4px}
+.sn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--a5);color:#fff;font:700 11px/1 var(--sans);margin-right:4px;vertical-align:2px}
+/* associer */
+.match{display:grid;grid-template-columns:1fr 1.4fr;gap:10px 16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.mcol.mr .mi{font-family:var(--serif)}
+.mi.sel{border-color:var(--a5);background:var(--a5l)}
+.mi.done{border-color:#2fb98f;background:#e5f7f1;cursor:default}
+.mi .tag{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#2fb98f;color:#fff;font-size:12px;text-align:center;margin-right:6px;font-style:normal}
+.mwhy{min-height:24px;margin-top:10px}
+/* réflexion */
+.optional{display:inline-block;background:var(--a5l);color:var(--a5d);border-radius:20px;padding:3px 12px;font-size:12.5px;font-weight:700;letter-spacing:.06em;margin-bottom:10px}
+.sujet{background:var(--a4l);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.sujet p{margin:0 0 6px;font-family:var(--serif);font-size:17px}
+.quote{font-family:var(--disp);font-style:italic;font-size:25px;line-height:1.3;color:var(--deep);text-align:center;margin:6px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chips span{background:var(--a3l);border-radius:20px;padding:4px 11px;font-size:13.5px;color:var(--deep)}
+.chips span i{font-family:var(--serif);color:var(--muted);font-size:12.5px}
+.prompt{background:var(--a2l);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.prompt h4,.plan h4{margin:0 0 4px;color:var(--deep)}
+.prompt ul{margin:6px 0 0;padding-left:20px}.prompt li{margin:5px 0;font-size:15px}
+.plan{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.plan>div{display:flex;gap:10px;align-items:flex-start;background:#faf7fc;border-radius:14px;padding:10px 12px}
+.plan p{margin:0;font-size:15px}.plan i{font-family:var(--serif);color:var(--muted)}
+.pn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.defi{border:2px dashed var(--a5);border-radius:14px;padding:8px 12px;background:var(--a5l);font-size:15px;margin-bottom:12px}
+.hint{font-size:12.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+textarea{width:100%;min-height:600px;border:2px solid var(--a1l);border-radius:16px;font:16px/30px var(--serif);color:var(--ink);padding:8px 14px;background:#fff repeating-linear-gradient(#fff 0 29px,var(--a1l) 29px 30px);background-attachment:local;resize:vertical}
+.prodbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+#wc{font-size:13px;color:var(--muted)}
+.btn{border:0;background:linear-gradient(120deg,var(--deep),var(--a1));color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:30px;cursor:pointer;box-shadow:0 6px 14px rgba(43,42,74,.25)}
+.btn.ghost{background:#fff;color:var(--muted);border:1.5px solid #ddd;box-shadow:none;font-weight:500;font-size:14px;margin-top:14px}
+.copyhelp{display:none;color:#13704f;font-size:14px;margin:8px 0 0}.copyhelp.on{display:block}
+.printbox{margin:28px 26px 0;padding:16px 18px;border-radius:18px;background:#fff;border:2px dashed var(--a3);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.printbox p{margin:0;font-size:14.5px;color:var(--muted);flex:1 1 220px}
+.send{margin-top:18px;padding:16px;border-radius:16px;background:var(--a1l);border:1.5px solid var(--line)}
+.send h4{margin:0 0 4px;color:var(--deep);font-size:17px}
+.send p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.send label{display:block;font-size:14px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.send input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+.send .btn{width:100%}
+.send .st{margin:10px 0 0;font-size:14px;font-weight:700}
+.send .st.ok{color:#13704f}
+#revlist a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--a2l);border:1.5px solid var(--a2);border-radius:14px;padding:9px 12px;margin-bottom:8px}
+#revlist a b{color:var(--a1d)}
+#revlist a span.ar{margin-left:auto;color:var(--a2d);font-weight:700}
+#revlist .ok{color:var(--muted);font-style:italic}
+.revsec{margin:28px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(43,42,74,.07)}
+.score{position:fixed;top:12px;right:12px;z-index:50;background:rgba(255,255,255,.97);border-radius:30px;padding:6px 14px;box-shadow:0 6px 18px rgba(43,42,74,.22);display:flex;align-items:center;gap:6px;font-weight:700;color:var(--deep)}
+.score b{font-size:19px}.score small{color:var(--muted)}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.star{position:fixed;pointer-events:none;z-index:60;font-size:17px;color:var(--a1);animation:fly 1s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg)}}
+.flash{animation:flash 1.4s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--a4)}100%{box-shadow:none}}
+.credits{font-size:11.5px;color:var(--muted);padding:14px 26px 0}.credits summary{cursor:pointer}.credits ul{padding-left:18px;margin:6px 0}.credits li{margin:2px 0}.credits a{color:var(--muted)}
+.fai-sign{text-align:center;padding:26px 16px 30px}.fai-sign img{width:100%;max-width:300px;height:auto;display:inline-block}
+@media (max-width:680px){
+ .paper{margin:6px 0 0;border-radius:0}
+ .brand{padding:10px 12px 0}.brand img{width:70px;height:70px}
+ .hero{height:300px;padding:16px}.hero h1{font-size:31px}.hsub{font-size:13.5px}.htitle{padding:12px 16px}
+ .intro{padding:18px 16px 4px}
+ .sec,.revsec,.printbox{margin:18px 10px 0}
+ .secbody{padding:16px 13px 20px}.exbody{padding:12px 12px 16px}
+ .pairs,.tenses{grid-template-columns:1fr}
+ .vcards{grid-template-columns:1fr}
+ .match{grid-template-columns:.9fr 1.1fr;gap:8px}.mi{font-size:13.5px;padding:8px 9px}
+ .lab h2{font-size:22px}.sechead{height:180px}
+ .gapw input{width:140px}.txt p{font-size:16px}
+ .phone{border-width:6px;padding:12px 8px}
+}
+@media print{
+ @page{size:A4;margin:10mm 11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html{scroll-behavior:auto}
+ body{background:#fff!important}
+ .brand,.paper,.fai-sign{zoom:.7}
+ .score,.toc,.wex,.oral,.printbox,.say,.turn,.credits,.revsec,#reflexion,.exonly,.pcap,.hero .credit,.sechead .credit,.intro .go{display:none!important}
+ .paper{box-shadow:none!important;margin:0!important;max-width:none;border-radius:0;background:#fff}
+ .hero{height:180px;padding:14px}
+ .sec{margin:14px 0 0!important;box-shadow:none;border:1.5px solid var(--line)}
+ .sechead{height:100px!important;padding:10px}
+ .nest,.ex,.card,.pair,.tense,.accord{break-inside:avoid}
+ .lab{break-after:avoid}
+ .vcards{grid-template-columns:1fr 1fr!important;gap:8px}
+ .card{height:auto!important;perspective:none}
+ .card .inner{transform:none!important;height:auto;display:flex;flex-direction:column}
+ .face{position:relative!important;inset:auto;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none!important}
+ .front{border-radius:12px 12px 0 0;border-bottom:0}.front .ph{height:90px!important;flex:none!important}
+ .back{transform:none!important;border-radius:0 0 12px 12px;padding:8px!important;overflow:visible}
+ .tenses{grid-template-columns:1fr 1fr}
+ a{color:inherit;text-decoration:none}
+}
+</style></head>
+<body>
+<div class="score" id="score">⭐ <b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+<div class="paper">
+
+<div class="hero" style="background-image:url(img/hero.jpg)">
+ <span class="htag">Vocabulaire · expressions · grammaire</span>
+ <div class="htitle"><h1>La <em>perspicacité</em>, un <em>coup de pompe</em> et des <em>dents de scie</em></h1>
+ <p class="hsub">Lire dans les autres, s'épuiser, rebondir · Reading people, running out of steam, bouncing back</p></div>
+ <span class="credit" data-credit="hero"></span>
+</div>
+<div class="rainbow"></div>
+
+<div class="intro">
+ <p>Bonjour Edina ! Voici neuf cartes pour parler de la finesse d'esprit, de la fatigue et des humeurs qui changent, puis six expressions pour aller plus loin. Retourne chaque carte, écoute les exemples et parle avec Irène avant de passer aux exercices.</p>
+ <span class="en">Hello Edina! Here are nine cards to talk about sharpness of mind, tiredness and changing moods, then six expressions to go further. Flip each card, listen to the examples and talk with Irène before moving on to the exercises.</span>
+ <nav class="toc"><a class="go" href="#s1">1 · Les mots</a><a href="#s2">2 · Les temps</a><a href="#s3">3 · En contexte</a><a href="#s4">4 · SMS</a><a href="#s5">5 · Le mot juste</a><a href="#reflexion">Réflexion</a><a href="#revoir">À revoir</a></nav>
+</div>
+
+<section class="sec c1" id="s1">
+ <div class="sechead" style="background-image:url(img/s1.jpg)"><div class="lab"><span class="num">1</span><div><h2>Les mots de la leçon</h2><p>The words of the lesson</p></div></div><span class="credit" data-credit="s1"></span></div>
+ <div class="secbody">
+  <p class="lead">Touche une carte pour la retourner.<span class="en">Tap a card to flip it.</span></p>
+  <div class="vcards">
+<div class="card k1" tabindex="0" id="r-perspicacite"><div class="inner">
+<div class="face front"><div class="ph" style="background-image:url(img/c_perspicacite.jpg);background-position:62% 40%"><span class="turn">↻</span><span class="pcap" data-credit="c_perspicacite"></span></div><div class="fw"><span class="w">la perspicacité</span><span class="cat">nom féminin</span></div></div>
+<div class="face back"><div class="bhead"><button class="say" data-say="la perspicacité" aria-label="Écouter">🔊</button><span class="bw">la perspicacité</span></div><span class="entr"><b>EN</b>insight, perceptiveness, shrewdness</span><div class="vex"><button class="say" data-say="Avec une grande perspicacité, elle a deviné ce que le patient n&#x27;osait pas dire." aria-label="Écouter">🔊</button><p>Avec une grande <b>perspicacité</b>, elle a deviné ce que le patient n&#x27;osait pas dire.<i>With great insight, she guessed what the patient didn&#x27;t dare to say.</i></p></div><div class="vex"><button class="say" data-say="Il faut une bonne dose de perspicacité pour repérer le tricheur dans ce tableau de La Tour." aria-label="Écouter">🔊</button><p>Il faut une bonne dose de <b>perspicacité</b> pour repérer le tricheur dans ce tableau de La Tour.<i>It takes a good deal of perceptiveness to spot the cheat in this painting by La Tour.</i></p></div><span class="note">Adjectif : perspicace (un esprit perspicace, une remarque perspicace). On dit : faire preuve de perspicacité. Synonymes : la clairvoyance, la finesse.<i>Adjective: perspicace (a perceptive mind, a shrewd remark). We say: faire preuve de perspicacité, to show insight.</i></span></div>
+</div></div>
+<div class="card k2" tabindex="0" id="r-rebrousse"><div class="inner">
+<div class="face front"><div class="ph" style="background-image:url(img/c_rebrousse.jpg);background-position:35% 50%"><span class="turn">↻</span><span class="pcap" data-credit="c_rebrousse"></span></div><div class="fw"><span class="w">prendre quelqu&#x27;un à rebrousse-poil</span><span class="cat">expression · familier</span></div></div>
+<div class="face back"><div class="bhead"><button class="say" data-say="prendre quelqu&#x27;un à rebrousse-poil" aria-label="Écouter">🔊</button><span class="bw">prendre quelqu&#x27;un à rebrousse-poil</span></div><span class="entr"><b>EN</b>to rub someone up the wrong way</span><div class="vex"><button class="say" data-say="Ne lui dis pas qu&#x27;il a tort devant tout le monde : tu vas le prendre à rebrousse-poil." aria-label="Écouter">🔊</button><p>Ne lui dis pas qu&#x27;il a tort devant tout le monde : tu vas <b>le prendre à rebrousse-poil</b>.<i>Don&#x27;t tell him he&#x27;s wrong in front of everyone: you&#x27;ll rub him up the wrong way.</i></p></div><div class="vex"><button class="say" data-say="Ce patient se ferme dès qu&#x27;on le prend à rebrousse-poil ; il vaut mieux l&#x27;écouter d&#x27;abord." aria-label="Écouter">🔊</button><p>Ce patient se ferme dès qu&#x27;on <b>le prend à rebrousse-poil</b> ; il vaut mieux l&#x27;écouter d&#x27;abord.<i>This patient shuts down as soon as you rub him up the wrong way; it&#x27;s better to listen to him first.</i></p></div><span class="note">Au sens propre, caresser un chat à rebrousse-poil, c&#x27;est le caresser dans le sens contraire des poils. Il déteste ça !<i>Literally, stroking a cat à rebrousse-poil means stroking it against the direction of its fur. It hates that!</i></span></div>
+</div></div>
+<div class="card k3" tabindex="0" id="r-coince-p"><div class="inner">
+<div class="face front"><div class="ph" style="background-image:url(img/c_coince_p.jpg);background-position:50% 60%"><span class="turn">↻</span><span class="pcap" data-credit="c_coince_p"></span></div><div class="fw"><span class="w">être coincé</span><span class="cat">sens propre</span></div></div>
+<div class="face back"><div class="bhead"><button class="say" data-say="être coincé" aria-label="Écouter">🔊</button><span class="bw">être coincé</span></div><span class="entr"><b>EN</b>to be stuck, trapped, jammed</span><div class="vex"><button class="say" data-say="Nous sommes restés coincés deux heures dans les bouchons avant d&#x27;arriver à Lyon." aria-label="Écouter">🔊</button><p>Nous sommes <b>restés coincés</b> deux heures dans les bouchons avant d&#x27;arriver à Lyon.<i>We were stuck in traffic jams for two hours before reaching Lyon.</i></p></div><div class="vex"><button class="say" data-say="J&#x27;ai le dos coincé depuis que j&#x27;ai porté ce carton." aria-label="Écouter">🔊</button><p>J&#x27;ai <b>le dos coincé</b> depuis que j&#x27;ai porté ce carton.<i>My back has been stiff and locked since I carried that box.</i></p></div><span class="note">Le verbe coincer veut dire bloquer : « Ma clé est coincée dans la serrure. » « La porte est coincée. »<i>The verb coincer means to jam, to block: &#x27;My key is stuck in the lock.&#x27; &#x27;The door is jammed.&#x27;</i></span></div>
+</div></div>
+<div class="card k4" tabindex="0" id="r-coince-f"><div class="inner">
+<div class="face front"><div class="ph" style="background-image:url(img/c_coince_f.jpg);background-position:50% 25%"><span class="turn">↻</span><span class="pcap" data-credit="c_coince_f"></span></div><div class="fw"><span class="w">être coincé</span><span class="cat">sens figuré · deux emplois</span></div></div>
+<div class="face back"><div class="bhead"><button class="say" data-say="être coincé" aria-label="Écouter">🔊</button><span class="bw">être coincé</span></div><span class="entr"><b>EN</b>to be stuck (in a situation); uptight, inhibited</span><div class="vex"><button class="say" data-say="Je suis coincée : si j&#x27;accepte ce poste, je dois quitter Lyon ; si je refuse, je le regretterai." aria-label="Écouter">🔊</button><p>Je <b>suis coincée</b> : si j&#x27;accepte ce poste, je dois quitter Lyon ; si je refuse, je le regretterai.<i>I&#x27;m stuck: if I accept this job, I have to leave Lyon; if I turn it down, I&#x27;ll regret it.</i></p></div><div class="vex"><button class="say" data-say="Il est un peu coincé : il n&#x27;ose jamais danser dans les soirées." aria-label="Écouter">🔊</button><p>Il <b>est un peu coincé</b> : il n&#x27;ose jamais danser dans les soirées.<i>He&#x27;s a bit uptight: he never dares to dance at parties.</i></p></div><span class="note">Se faire coincer (familier) = se faire attraper : « Le voleur s&#x27;est fait coincer à la sortie du musée. » Le contraire d&#x27;une personne coincée : décontractée, détendue.<i>Se faire coincer (informal) = to get caught: &#x27;The thief got caught at the museum exit.&#x27; The opposite of an uptight person: relaxed, laid-back.</i></span></div>
+</div></div>
+<div class="card k5" tabindex="0" id="r-denue"><div class="inner">
+<div class="face front"><div class="ph" style="background-image:url(img/c_denue.jpg);background-position:center"><span class="turn">↻</span><span class="pcap" data-credit="c_denue"></span></div><div class="fw"><span class="w">être dénué de</span><span class="cat">adjectif + de · soutenu</span></div></div>
+<div class="face back"><div class="bhead"><button class="say" data-say="être dénué de" aria-label="Écouter">🔊</button><span class="bw">être dénué de</span></div><span class="entr"><b>EN</b>devoid of, lacking in</span><div class="vex"><button class="say" data-say="Ce raisonnement est totalement dénué de logique." aria-label="Écouter">🔊</button><p>Ce raisonnement est totalement <b>dénué de</b> logique.<i>This reasoning is completely devoid of logic.</i></p></div><div class="vex"><button class="say" data-say="Sa chambre était dénuée de tout ornement : un lit, une chaise, une fenêtre." aria-label="Écouter">🔊</button><p>Sa chambre était <b>dénuée de</b> tout ornement : un lit, une chaise, une fenêtre.<i>Her room was devoid of any ornament: a bed, a chair, a window.</i></p></div><span class="note">Accord : dénué, dénuée, dénués, dénuées. Synonyme : dépourvu de. Très fréquent : dénué de sens, dénué d&#x27;intérêt, dénué de tout fondement, dénué de scrupules.<i>Agreement: dénué, dénuée, dénués, dénuées. Synonym: dépourvu de. Very common: meaningless, of no interest, totally unfounded, unscrupulous.</i></span></div>
+</div></div>
+<div class="card k1" tabindex="0" id="r-tenants"><div class="inner">
+<div class="face front"><div class="ph" style="background-image:url(img/c_tenants.jpg);background-position:65% 45%"><span class="turn">↻</span><span class="pcap" data-credit="c_tenants"></span></div><div class="fw"><span class="w">les tenants et les aboutissants</span><span class="cat">nom masculin pluriel</span></div></div>
+<div class="face back"><div class="bhead"><button class="say" data-say="les tenants et les aboutissants" aria-label="Écouter">🔊</button><span class="bw">les tenants et les aboutissants</span></div><span class="entr"><b>EN</b>the ins and outs</span><div class="vex"><button class="say" data-say="Avant de prendre une décision, je veux connaître tous les tenants et les aboutissants de cette affaire." aria-label="Écouter">🔊</button><p>Avant de prendre une décision, je veux connaître tous les <b>tenants et les aboutissants</b> de cette affaire.<i>Before making a decision, I want to know all the ins and outs of this matter.</i></p></div><div class="vex"><button class="say" data-say="Le médecin a expliqué à la famille les tenants et les aboutissants du traitement." aria-label="Écouter">🔊</button><p>Le médecin a expliqué à la famille les <b>tenants et les aboutissants</b> du traitement.<i>The doctor explained the ins and outs of the treatment to the family.</i></p></div><span class="note">Toujours au pluriel, et toujours les deux ensemble. Ne confonds pas avec les ressorts (d&#x27;une affaire, d&#x27;un personnage) : les motivations profondes, ce qui fait agir. « Les ressorts psychologiques d&#x27;un crime. »<i>Always plural, and always the two together. Don&#x27;t mix it up with les ressorts: the hidden motives, what drives someone. &#x27;The psychological mainsprings of a crime.&#x27;</i></span></div>
+</div></div>
+<div class="card k2" tabindex="0" id="r-pompe"><div class="inner">
+<div class="face front"><div class="ph" style="background-image:url(img/c_pompe.jpg);background-position:60% 85%"><span class="turn">↻</span><span class="pcap" data-credit="c_pompe"></span></div><div class="fw"><span class="w">avoir un coup de pompe</span><span class="cat">expression · familier</span></div></div>
+<div class="face back"><div class="bhead"><button class="say" data-say="avoir un coup de pompe" aria-label="Écouter">🔊</button><span class="bw">avoir un coup de pompe</span></div><span class="entr"><b>EN</b>to suddenly feel drained, to hit a wall</span><div class="vex"><button class="say" data-say="Vers seize heures, j&#x27;ai toujours un coup de pompe : il me faut un café." aria-label="Écouter">🔊</button><p>Vers seize heures, j&#x27;ai toujours <b>un coup de pompe</b> : il me faut un café.<i>Around four o&#x27;clock I always hit a wall: I need a coffee.</i></p></div><div class="vex"><button class="say" data-say="Après la garde de nuit, elle a eu un sacré coup de pompe." aria-label="Écouter">🔊</button><p>Après la garde de nuit, elle a eu <b>un sacré coup de pompe</b>.<i>After the night shift, she felt completely drained.</i></p></div><span class="note">Synonymes : un coup de barre, un coup de fatigue. Attention : être à côté de ses pompes (familier) = être distrait, pas dans son état normal (les pompes = les chaussures).<i>Synonyms: un coup de barre, un coup de fatigue. Careful: être à côté de ses pompes (informal) = to be out of sorts, not quite with it (pompes = shoes).</i></span></div>
+</div></div>
+<div class="card k3" tabindex="0" id="r-dents"><div class="inner">
+<div class="face front"><div class="ph" style="background-image:url(img/c_dents.jpg);background-position:55% 40%"><span class="turn">↻</span><span class="pcap" data-credit="c_dents"></span></div><div class="fw"><span class="w">en dents de scie</span><span class="cat">locution adverbiale · invariable</span></div></div>
+<div class="face back"><div class="bhead"><button class="say" data-say="en dents de scie" aria-label="Écouter">🔊</button><span class="bw">en dents de scie</span></div><span class="entr"><b>EN</b>up and down, erratic, fluctuating</span><div class="vex"><button class="say" data-say="Ses résultats sont en dents de scie : excellents un mois, catastrophiques le suivant." aria-label="Écouter">🔊</button><p>Ses résultats sont <b>en dents de scie</b> : excellents un mois, catastrophiques le suivant.<i>His results are up and down: excellent one month, disastrous the next.</i></p></div><div class="vex"><button class="say" data-say="Son humeur évolue en dents de scie, ce qui inquiète un peu son entourage." aria-label="Écouter">🔊</button><p>Son humeur évolue <b>en dents de scie</b>, ce qui inquiète un peu son entourage.<i>Her mood goes up and down, which worries those around her a little.</i></p></div><span class="note">Au sens propre : une ligne en zigzag, comme la crête des Aiguilles de Chamonix. Invariable : des courbes en dents de scie.<i>Literally: a zigzag line, like the ridge of the Aiguilles de Chamonix. Invariable: des courbes en dents de scie.</i></span></div>
+</div></div>
+<div class="card k4" tabindex="0" id="r-sujet"><div class="inner">
+<div class="face front"><div class="ph" style="background-image:url(img/c_sujet.jpg);background-position:center"><span class="turn">↻</span><span class="pcap" data-credit="c_sujet"></span></div><div class="fw"><span class="w">être sujet à</span><span class="cat">adjectif + à</span></div></div>
+<div class="face back"><div class="bhead"><button class="say" data-say="être sujet à" aria-label="Écouter">🔊</button><span class="bw">être sujet à</span></div><span class="entr"><b>EN</b>to be prone to, subject to</span><div class="vex"><button class="say" data-say="Ma mère est sujette aux migraines depuis l&#x27;adolescence." aria-label="Écouter">🔊</button><p>Ma mère est <b>sujette aux</b> migraines depuis l&#x27;adolescence.<i>My mother has been prone to migraines since her teens.</i></p></div><div class="vex"><button class="say" data-say="Ce patient est sujet à des crises d&#x27;angoisse quand il prend le métro." aria-label="Écouter">🔊</button><p>Ce patient est <b>sujet à</b> des crises d&#x27;angoisse quand il prend le métro.<i>This patient is prone to panic attacks when he takes the underground.</i></p></div><span class="note">Accord : sujet, sujette, sujets, sujettes. À + le = au, à + les = aux : sujet au vertige, sujette aux migraines. Expression : sujet à caution = dont il faut douter.<i>Agreement: sujet, sujette, sujets, sujettes. À + le = au, à + les = aux. Expression: sujet à caution = questionable, to be taken with caution.</i></span></div>
+</div></div>
+  </div>
+  <div class="plus"><p class="mini">Pour aller plus loin · Going further</p><h3>Six expressions de la même famille</h3><span class="en">Six related expressions, used in the exercises.</span>
+   <div class="pairs"><div class="pair" id="r-flair"><p class="pw"><button class="say" data-say="Ce commissaire a du flair : il sent tout de suite qui ment." aria-label="Écouter">🔊</button><b>avoir du flair</b> <span class="pen">to have a good nose, good instincts</span></p><p class="pex">Ce commissaire a du flair : il sent tout de suite qui ment.</p><i>This inspector has a good nose: he can tell straight away who is lying.</i></div><div class="pair" id="r-lignes"><p class="pw"><button class="say" data-say="Dans sa lettre, il faut lire entre les lignes : elle est inquiète." aria-label="Écouter">🔊</button><b>lire entre les lignes</b> <span class="pen">to read between the lines</span></p><p class="pex">Dans sa lettre, il faut lire entre les lignes : elle est inquiète.</p><i>In her letter you have to read between the lines: she&#x27;s worried.</i></div><div class="pair" id="r-rouleau"><p class="pw"><button class="say" data-say="Après six nuits de garde, j&#x27;étais au bout du rouleau." aria-label="Écouter">🔊</button><b>être au bout du rouleau</b> <span class="pen">to be at the end of one&#x27;s tether</span></p><p class="pex">Après six nuits de garde, j&#x27;étais au bout du rouleau.</p><i>After six nights on call, I was at the end of my tether.</i></div><div class="pair" id="r-hauts"><p class="pw"><button class="say" data-say="Comme tout le monde, il a des hauts et des bas." aria-label="Écouter">🔊</button><b>avoir des hauts et des bas</b> <span class="pen">to have ups and downs</span></p><p class="pex">Comme tout le monde, il a des hauts et des bas.</p><i>Like everyone, he has his ups and downs.</i></div><div class="pair" id="r-menager"><p class="pw"><button class="say" data-say="Elle est fragile en ce moment : il faut la ménager." aria-label="Écouter">🔊</button><b>ménager quelqu&#x27;un</b> <span class="pen">to handle someone with care, to spare someone</span></p><p class="pex">Elle est fragile en ce moment : il faut la ménager.</p><i>She&#x27;s fragile at the moment: you have to handle her with care.</i></div><div class="pair" id="r-caution"><p class="pw"><button class="say" data-say="Ce chiffre est sujet à caution : personne ne connaît la source." aria-label="Écouter">🔊</button><b>être sujet à caution</b> <span class="pen">to be questionable, unreliable</span></p><p class="pex">Ce chiffre est sujet à caution : personne ne connaît la source.</p><i>This figure is questionable: nobody knows the source.</i></div></div></div>
+  <div class="oral"><span class="olab">🎙 À L'ORAL</span><span class="en" style="margin-top:6px">Answer orally, using the words in bold.</span><ol><li>Raconte une situation où quelqu'un t'a impressionnée par sa <b>perspicacité</b>.<span class="en">Describe a situation in which someone impressed you with their insight.</span></li><li>Qu'est-ce qui te <b>prend à rebrousse-poil</b> chez les autres ?<span class="en">What rubs you up the wrong way in other people?</span></li><li>As-tu déjà été <b>coincée</b> quelque part, au sens propre ? Et au sens figuré, entre deux choix ?<span class="en">Have you ever been stuck somewhere, literally? And figuratively, between two choices?</span></li><li>À quelle heure as-tu en général <b>un coup de pompe</b> ? Que fais-tu pour tenir ?<span class="en">At what time do you usually hit a wall? What do you do to keep going?</span></li><li>Dans ton métier, pourquoi faut-il connaître <b>les tenants et les aboutissants</b> de la vie d'un patient ?<span class="en">In your work, why is it necessary to know the ins and outs of a patient&#x27;s life?</span></li></ol></div>
+ </div>
+</section>
+
+<section class="sec c2" id="s2">
+ <div class="sechead" style="background-image:url(img/s2.jpg)"><div class="lab"><span class="num">2</span><div><h2>Les temps difficiles</h2><p>The tricky tenses</p></div></div><span class="credit" data-credit="s2"></span></div>
+ <div class="secbody">
+  <p class="lead">Un rappel avant le texte : la forme, l'emploi, un exemple.<span class="en">A reminder before the text: the form, the use, an example.</span></p>
+  <div class="tenses"><div class="tense " id="r-pqp"><h4>Le plus-que-parfait</h4><span class="en">The pluperfect</span><span class="form">avoir / être à l&#x27;imparfait + participe passé</span><p>Une action passée, antérieure à une autre action passée.<span class="en">An action that happened before another past action.</span></p><div class="ex"><button class="say" data-say="Quand je suis arrivée au musée, l&#x27;exposition avait déjà fermé ses portes." aria-label="Écouter">🔊</button><p><span class="fr">Quand je suis arrivée au musée, l&#x27;exposition avait déjà fermé ses portes.</span><br><span class="t">When I got to the museum, the exhibition had already closed.</span></p></div></div><div class="tense t2" id="r-condpres"><h4>Le conditionnel présent</h4><span class="en">The present conditional</span><span class="form">radical du futur + terminaisons de l&#x27;imparfait</span><p>Un conseil, un souhait poli, une hypothèse.<span class="en">Advice, a polite wish, a hypothesis.</span></p><div class="ex"><button class="say" data-say="À ta place, je ne le prendrais pas à rebrousse-poil." aria-label="Écouter">🔊</button><p><span class="fr">À ta place, je ne le prendrais pas à rebrousse-poil.</span><br><span class="t">If I were you, I wouldn&#x27;t rub him up the wrong way.</span></p></div></div><div class="tense t3" id="r-condpasse"><h4>Le conditionnel passé</h4><span class="en">The past conditional</span><span class="form">avoir / être au conditionnel présent + participe passé</span><p>Un regret, un reproche, une hypothèse qui ne s&#x27;est pas réalisée.<span class="en">A regret, a reproach, a hypothesis that did not come true.</span></p><div class="ex"><button class="say" data-say="Avec un peu plus de perspicacité, nous aurions évité ce malentendu." aria-label="Écouter">🔊</button><p><span class="fr">Avec un peu plus de perspicacité, nous aurions évité ce malentendu.</span><br><span class="t">With a little more insight, we would have avoided this misunderstanding.</span></p></div></div><div class="tense t4" id="r-subjpres"><h4>Le subjonctif présent</h4><span class="en">The present subjunctive</span><span class="form">que + radical de « ils » au présent + -e, -es, -e, -ions, -iez, -ent</span><p>Après il faut que, je voudrais que, il faudrait que… Attention aux formes irrégulières : fasse, prenne, aille.<span class="en">After il faut que, je voudrais que… Watch out for irregular forms: fasse, prenne, aille.</span></p><div class="ex"><button class="say" data-say="Il faut que tu fasses une pause quand tu as un coup de pompe." aria-label="Écouter">🔊</button><p><span class="fr">Il faut que tu fasses une pause quand tu as un coup de pompe.</span><br><span class="t">You must take a break when you hit a wall.</span></p></div></div><div class="tense t5" id="r-subjpasse"><h4>Le subjonctif passé</h4><span class="en">The past subjunctive</span><span class="form">avoir / être au subjonctif présent + participe passé</span><p>Une action déjà accomplie, après bien que, un sentiment, un regret…<span class="en">A completed action, after bien que, a feeling, a regret…</span></p><div class="ex"><button class="say" data-say="Je regrette qu&#x27;il soit resté coincé dans les bouchons." aria-label="Écouter">🔊</button><p><span class="fr">Je regrette qu&#x27;il soit resté coincé dans les bouchons.</span><br><span class="t">I&#x27;m sorry he got stuck in the traffic.</span></p></div></div><div class="tense t6" id="r-futant"><h4>Le futur antérieur</h4><span class="en">The future perfect</span><span class="form">avoir / être au futur + participe passé</span><p>Une action future, terminée avant une autre action future (après quand, dès que, d&#x27;ici…).<span class="en">A future action, completed before another future action (after quand, dès que, d&#x27;ici…).</span></p><div class="ex"><button class="say" data-say="Quand tu auras compris les tenants et les aboutissants, tu pourras décider." aria-label="Écouter">🔊</button><p><span class="fr">Quand tu auras compris les tenants et les aboutissants, tu pourras décider.</span><br><span class="t">Once you have understood the ins and outs, you&#x27;ll be able to decide.</span></p></div></div></div>
+  <div class="accord" id="r-accord"><p><b>Attention aux accords !</b> Avec l'auxiliaire <b>être</b>, le participe passé s'accorde avec le sujet : <i>ils s'étaient effondrés, elle serait restée</i>.</p><span class="en">Watch the agreement! With the auxiliary être, the past participle agrees with the subject.</span></div>
+  <div class="nest" id="r-certitude"><h4>Certitude ou doute ?</h4><p>Après une certitude (<i>je suis sûre que, je sais que</i>) : <b>indicatif</b>. Après un doute (<i>je ne suis pas sûre que, je doute que</i>) : <b>subjonctif</b>.</p><span class="en">After certainty: indicative. After doubt: subjunctive.</span><div class="ex"><button class="say" data-say="Je suis sûre qu&#x27;il a compris." aria-label="Écouter">🔊</button><p><span class="fr">Je suis sûre qu&#x27;il a compris.</span><br><span class="t">I&#x27;m sure he has understood.</span></p></div><div class="ex"><button class="say" data-say="Je ne suis pas sûre qu&#x27;il ait compris." aria-label="Écouter">🔊</button><p><span class="fr">Je ne suis pas sûre qu&#x27;il ait compris.</span><br><span class="t">I&#x27;m not sure he has understood.</span></p></div></div>
+  <div class="wex x2"><div class="ext"><span class="exn">1</span><div><p class="ety">Exercice 1 · Conjuguer</p><h3>Conjugue les verbes au temps indiqué. Attention aux accords !</h3><p class="eit">Conjugate the verbs in the tense given. Watch the agreement!</p></div></div>
+   <div class="exbody"><p class="ttitle">La veille de la première</p><div class="txt" id="ex1"></div></div></div>
+ </div>
+</section>
+
+<section class="sec c3 exonly" id="s3">
+ <div class="sechead" style="background-image:url(img/s3.jpg)"><div class="lab"><span class="num">3</span><div><h2>Les mots en contexte</h2><p>The words in context</p></div></div><span class="credit" data-credit="s3"></span></div>
+ <div class="secbody">
+  <div class="wex x3"><div class="ext"><span class="exn">2</span><div><p class="ety">Exercice 2 · Vocabulaire</p><h3>Complète le texte avec les mots et expressions de la leçon. Accorde-les si nécessaire !</h3><p class="eit">Complete the text with the words and expressions of the lesson. Make them agree if necessary!</p></div></div>
+   <div class="exbody"><div class="bank" id="bank2"><p>Touche un champ, puis une expression pour l'écrire. Ensuite, corrige l'accord si besoin. Une expression ne sert pas.<span class="en">Tap a field, then an expression to write it in. Then fix the agreement if needed. One expression is not used.</span></p></div><p class="ttitle">Le nouveau chef de service</p><div class="txt" id="ex2"></div></div></div>
+ </div>
+</section>
+
+<section class="sec c4 exonly" id="s4">
+ <div class="sechead" style="background-image:url(img/s4.jpg)"><div class="lab"><span class="num">4</span><div><h2>Une soirée à l'Opéra</h2><p>A night at the Opera, by text message</p></div></div><span class="credit" data-credit="s4"></span></div>
+ <div class="secbody">
+  <div class="wex x4"><div class="ext"><span class="exn">3</span><div><p class="ety">Exercice 3 · SMS</p><h3>Edina et Sophie s'écrivent. Choisis la bonne réponse pour compléter chaque message.</h3><p class="eit">Edina and Sophie are texting. Choose the right answer to complete each message.</p></div></div>
+   <div class="exbody"><div class="phone"><div class="ptop"><span class="pav">S</span><div><b>Sophie</b><small>en ligne</small></div></div><div id="ex3"></div></div></div></div>
+ </div>
+</section>
+
+<section class="sec c5 exonly" id="s5">
+ <div class="sechead" style="background-image:url(img/s5.jpg)"><div class="lab"><span class="num">5</span><div><h2>Le mot juste</h2><p>The right word</p></div></div><span class="credit" data-credit="s5"></span></div>
+ <div class="secbody">
+  <div class="wex x5"><div class="ext"><span class="exn">4</span><div><p class="ety">Exercice 4 · Nuances</p><h3>Choisis le mot ou l'expression juste. Attention aux pièges !</h3><p class="eit">Choose the right word or expression. Watch out for traps!</p></div></div>
+   <div class="exbody" id="ex4"></div></div>
+  <div class="wex x1"><div class="ext"><span class="exn">5</span><div><p class="ety">Exercice 5 · Associer</p><h3>Touche une expression, puis la situation qui lui correspond.</h3><p class="eit">Tap an expression, then the situation that matches it.</p></div></div>
+   <div class="exbody"><div id="ex5"></div><div class="why mwhy" id="mwhy"></div></div></div>
+ </div>
+</section>
+
+<section class="sec c4" id="reflexion">
+ <div class="sechead" style="background-image:url(img/fin.jpg)"><div class="lab"><span class="num">✎</span><div><h2>Réflexion philosophique</h2><p>A philosophical reflection</p></div></div><span class="credit" data-credit="fin"></span></div>
+ <div class="secbody">
+  <span class="optional">FACULTATIF · OPTIONAL</span>
+  <p class="quote">« Il est plus aisé de connaître l&#x27;homme en général que de connaître un homme en particulier. »</p>
+  <p style="text-align:center;margin:-8px 0 14px"><button class="say" data-say="Il est plus aisé de connaître l&#x27;homme en général que de connaître un homme en particulier." aria-label="Écouter">🔊</button> <span class="hint">La Rochefoucauld, Maximes, 1665</span></p>
+  <div class="sujet"><p><b>Peut-on vraiment connaître autrui ?</b> La perspicacité permet de lire entre les lignes, de deviner ce qu'une personne ne dit pas. Mais jusqu'où ? Ne risque-t-on pas de voir chez l'autre ce que l'on projette soi-même ?</p><span class="en">Can we truly know another person? Insight lets us read between the lines and guess what someone does not say. But how far? Don't we risk seeing in others what we project ourselves?</span>
+  <p style="margin-top:10px;font-family:var(--sans);font-size:15px">D'abord, parles-en avec Irène. Ensuite, si tu en as envie, écris ton texte (environ 20 lignes).<span class="en">First, talk about it with Irène. Then, if you feel like it, write your text (about 20 lines).</span></p></div>
+  <div class="prompt"><h4>Pour trouver tes idées</h4><span class="en">To find your ideas</span><ul>
+   <li>Que veut dire La Rochefoucauld ? Pourquoi serait-il plus facile de comprendre « l'homme » que « un homme » ?<span class="en">What does La Rochefoucauld mean? Why would it be easier to understand 'mankind' than 'one person'?</span></li>
+   <li>La perspicacité est-elle un don, ou bien une compétence qui s'apprend avec l'expérience, l'écoute, la culture ?<span class="en">Is insight a gift, or a skill learnt through experience, listening and culture?</span></li>
+   <li>Montaigne écrivait que nous sommes « tous de lopins » : changeants, faits de pièces différentes. Une personne dont l'humeur évolue en dents de scie est-elle plus difficile à connaître ?<span class="en">Montaigne wrote that we are all made of patches: changing, made of different pieces. Is someone whose mood goes up and down harder to know?</span></li>
+   <li>Dans ton métier, comment évites-tu d'enfermer un patient dans une première impression ? Faut-il accepter qu'une part de l'autre nous échappe toujours ?<span class="en">In your work, how do you avoid locking a patient into a first impression? Should we accept that part of the other always escapes us?</span></li>
+  </ul></div>
+  <div class="plan"><h4>Organise ton texte</h4>
+   <div><span class="pn">1</span><p><b>Introduction</b> (3 lignes) : une situation où l'on croit avoir « tout compris » de quelqu'un, puis la question.<br><i>« Il nous arrive à tous de penser qu'un regard suffit pour cerner une personne. Mais peut-on vraiment connaître autrui ? »</i></p></div>
+   <div><span class="pn">2</span><p><b>Oui, en partie</b> (6 lignes) : la perspicacité, l'expérience, l'écoute permettent de comprendre beaucoup.<br><i>« Certes, un esprit perspicace sait lire entre les lignes… »</i></p></div>
+   <div><span class="pn">3</span><p><b>Les limites</b> (6 lignes) : les projections, les préjugés, le mystère de chacun.<br><i>« Pourtant, il serait naïf de croire que… Bien que nous ayons… »</i></p></div>
+   <div><span class="pn">4</span><p><b>Conclusion</b> (3 lignes) : ta position et une ouverture.<br><i>« En définitive, connaître quelqu'un, ce serait peut-être moins le deviner que… »</i></p></div>
+  </div>
+  <p class="mini" style="color:var(--a5d)">Mots utiles · Useful words</p>
+  <div class="chips"><span>autrui <i>others, other people</i></span><span>cerner quelqu'un <i>to figure someone out</i></span><span>une projection <i>a projection</i></span><span>un préjugé <i>a prejudice</i></span><span>la part d'ombre <i>the dark side</i></span><span>l'intuition <i>intuition</i></span><span>se méprendre sur <i>to be mistaken about</i></span><span>insaisissable <i>elusive</i></span><span>l'altérité <i>otherness</i></span><span>enfermer dans une étiquette <i>to pigeonhole</i></span></div>
+  <p class="defi"><b>Défi :</b> utilise au moins <b>cinq mots ou expressions de la leçon</b>, un <b>subjonctif passé</b> et un <b>conditionnel passé</b>.<span class="en">Challenge: use at least five words or expressions from the lesson, one past subjunctive and one past conditional.</span></p>
+  <textarea id="prod" placeholder="Écris ici ton texte…" spellcheck="false"></textarea>
+  <div class="prodbar"><span id="wc">0 mot</span><button class="btn" id="copy" type="button">Copier mon texte</button></div>
+  <p class="copyhelp" id="copyhelp">Texte copié ! Il est aussi enregistré automatiquement sur cette page.</p>
+ </div>
+</section>
+
+<div class="printbox"><p>🖨️ Tu veux garder la leçon sur papier ? Imprime seulement la partie didactique, sans les exercices. Tu peux aussi choisir « Enregistrer en PDF ».</p><button class="btn" type="button" onclick="window.print()">Imprimer la leçon</button></div>
+
+<section class="revsec" id="revoir"><div class="ext" style="background:linear-gradient(120deg,var(--deep),var(--a1))"><span class="exn">★</span><div><p class="ety">À revoir</p><h3>Les points à relire</h3><p class="eit">Tap a point to go back to the rule.</p></div></div>
+ <div class="exbody"><div id="revlist"></div>
+  <div class="send" id="send"><h4>📩 Envoyer mes résultats à Irène</h4><p>Le bouton ouvre ta messagerie avec un e-mail déjà écrit pour Irène : ton score, tes erreurs (ta réponse et la bonne réponse) et ton texte. Tu n'as plus qu'à appuyer sur « Envoyer ».<span class="en">The button opens your email app with a message already written for Irène. You just have to press "Send".</span></p>
+  <label for="sname">Ton prénom</label><input id="sname" type="text" value="Edina" autocomplete="given-name">
+  <button class="btn" id="sendbtn" type="button">Envoyer à Irène</button><p class="st" id="sendst" role="status"></p></div>
+  <button class="btn ghost" id="reset">Recommencer les exercices</button>
+ </div>
+</section>
+
+<details class="credits"><summary>Crédits photos</summary><ul id="credlist"></ul></details>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+</div>
+
+<script id="credits" type="application/json">{"hero": {"title": "Pont du Gard BLS", "artist": "Benh Lieu Song", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Pont_du_Gard_BLS.jpg", "cap": "Le pont du Gard (Gard)"}, "c_perspicacite": {"title": "Le Tricheur à l'as de carreau - Georges de La Tour - Musée du Louvre Peintures RF 1972 8", "artist": "Georges de La Tour", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Le_Tricheur_%C3%A0_l%27as_de_carreau_-_Georges_de_La_Tour_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1972_8.jpg", "cap": "Georges de La Tour, Le Tricheur à l'as de carreau, vers 1636-1638, musée du Louvre"}, "c_rebrousse": {"title": "Hissing Cat in Japan 2009-07-05 (cropped)", "artist": "Hisashi", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Hissing_Cat_in_Japan_2009-07-05_(cropped).jpg", "cap": "Photo : Hisashi"}, "c_coince_p": {"title": "Traffic jam jpg", "artist": "Mir koks", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Traffic_jam_jpg.jpg", "cap": "Photo : Mir koks"}, "c_coince_f": {"title": "Grant Wood - American Gothic - Google Art Project", "artist": "Grant Wood", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg", "cap": "Grant Wood, American Gothic, 1930, Art Institute of Chicago"}, "c_denue": {"title": "Vilhelm Hammershoi - Interieur mit Rueckenansicht einer Frau - 1903-1904 - Randers Kunstmuseum", "artist": "Vilhelm Hammershøi", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Vilhelm_Hammershoi_-_Interieur_mit_Rueckenansicht_einer_Frau_-_1903-1904_-_Randers_Kunstmuseum.jpg", "cap": "Vilhelm Hammershøi, Intérieur avec une femme de dos, 1903-1904, Randers Kunstmuseum"}, "c_tenants": {"title": "Johannes Vermeer - The Astronomer - 1668", "artist": "Johannes Vermeer", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Astronomer_-_1668.jpg", "cap": "Johannes Vermeer, L'Astronome, 1668, musée du Louvre"}, "c_pompe": {"title": "Pieter Bruegel the Elder- The Harvesters - Google Art Project", "artist": "Pieter Bruegel l'Ancien", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder-_The_Harvesters_-_Google_Art_Project.jpg", "cap": "Pieter Bruegel l'Ancien, Les Moissonneurs, 1565, Metropolitan Museum of Art"}, "c_dents": {"title": "Wide view to Aiguilles de Chamonix & Aiguille du Midi from Les Praz", "artist": "Ximonic, Simo Räsänen", "lic": "GFDL", "page": "https://commons.wikimedia.org/wiki/File:Wide_view_to_Aiguilles_de_Chamonix_%26_Aiguille_du_Midi_from_Les_Praz.JPG", "cap": "Les Aiguilles de Chamonix (Haute-Savoie)"}, "c_sujet": {"title": "Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway", "artist": "Edvard Munch", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg", "cap": "Edvard Munch, Le Cri, 1893, Galerie nationale d'Oslo"}, "s1": {"title": "Château de Chambord", "artist": "Contefosco", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chambord.jpg", "cap": "Le château de Chambord (Loir-et-Cher)"}, "s2": {"title": "Cathédrale Sainte-Cécile d'Albi", "artist": "Titanet", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Sainte-C%C3%A9cile_d%27Albi.jpg", "cap": "La cathédrale Sainte-Cécile d'Albi (Tarn)"}, "s3": {"title": "Place Stanislas Nancy", "artist": "Roa", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Place_Stanislas_Nancy.jpg", "cap": "La place Stanislas à Nancy, en décembre"}, "s4": {"title": "L'Opéra de Lille", "artist": "JackyM59", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:L%27Op%C3%A9ra_de_Lille.jpg", "cap": "L'Opéra de Lille"}, "s5": {"title": "Saint Malo Intra Muros Remparts", "artist": "Juliette Jourdan", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Saint_Malo_Intra_Muros_Remparts.jpg", "cap": "Les remparts de Saint-Malo"}, "fin": {"title": "Abbaye de Sénanque", "artist": "Guillaume 1995", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Abbaye_de_S%C3%A9nanque.jpg", "cap": "L'abbaye de Sénanque (Vaucluse)"}}</script>
+<script>const AUDIO={"Avec une grande perspicacité, elle a deviné ce que le patient n'osait pas dire.": "23555a8a06.mp3", "Il faut une bonne dose de perspicacité pour repérer le tricheur dans ce tableau de La Tour.": "1e70311044.mp3", "la perspicacité": "846a7fe38d.mp3", "Ne lui dis pas qu'il a tort devant tout le monde : tu vas le prendre à rebrousse-poil.": "72ffc5f41d.mp3", "Ce patient se ferme dès qu'on le prend à rebrousse-poil ; il vaut mieux l'écouter d'abord.": "f16661ecba.mp3", "prendre quelqu'un à rebrousse-poil": "08ad2d58d0.mp3", "Nous sommes restés coincés deux heures dans les bouchons avant d'arriver à Lyon.": "0b80f49cba.mp3", "J'ai le dos coincé depuis que j'ai porté ce carton.": "c68999b619.mp3", "être coincé": "d3a343f9be.mp3", "Je suis coincée : si j'accepte ce poste, je dois quitter Lyon ; si je refuse, je le regretterai.": "f1f077f7f3.mp3", "Il est un peu coincé : il n'ose jamais danser dans les soirées.": "61b8c60d73.mp3", "Ce raisonnement est totalement dénué de logique.": "b144557d28.mp3", "Sa chambre était dénuée de tout ornement : un lit, une chaise, une fenêtre.": "783493024f.mp3", "être dénué de": "2f0212590f.mp3", "Avant de prendre une décision, je veux connaître tous les tenants et les aboutissants de cette affaire.": "a69dc5bea2.mp3", "Le médecin a expliqué à la famille les tenants et les aboutissants du traitement.": "7e062ca911.mp3", "les tenants et les aboutissants": "9be88330a4.mp3", "Vers seize heures, j'ai toujours un coup de pompe : il me faut un café.": "c4440b46fb.mp3", "Après la garde de nuit, elle a eu un sacré coup de pompe.": "fcab26f7c1.mp3", "avoir un coup de pompe": "cba2a6defd.mp3", "Ses résultats sont en dents de scie : excellents un mois, catastrophiques le suivant.": "21ad2d06a6.mp3", "Son humeur évolue en dents de scie, ce qui inquiète un peu son entourage.": "632acd1e03.mp3", "en dents de scie": "58d376c2d8.mp3", "Ma mère est sujette aux migraines depuis l'adolescence.": "a9094380a7.mp3", "Ce patient est sujet à des crises d'angoisse quand il prend le métro.": "1514e4c297.mp3", "être sujet à": "962153786c.mp3", "Ce commissaire a du flair : il sent tout de suite qui ment.": "73ce8f8428.mp3", "Dans sa lettre, il faut lire entre les lignes : elle est inquiète.": "4c7b733218.mp3", "Après six nuits de garde, j'étais au bout du rouleau.": "1e2ff03bcb.mp3", "Comme tout le monde, il a des hauts et des bas.": "65535fd1bf.mp3", "Elle est fragile en ce moment : il faut la ménager.": "f09e5a405b.mp3", "Ce chiffre est sujet à caution : personne ne connaît la source.": "e66299f3a1.mp3", "Quand je suis arrivée au musée, l'exposition avait déjà fermé ses portes.": "a1e58e748c.mp3", "À ta place, je ne le prendrais pas à rebrousse-poil.": "949a4423da.mp3", "Avec un peu plus de perspicacité, nous aurions évité ce malentendu.": "1b9f95dc60.mp3", "Il faut que tu fasses une pause quand tu as un coup de pompe.": "b7c33f8cb3.mp3", "Je regrette qu'il soit resté coincé dans les bouchons.": "a006db3fb9.mp3", "Quand tu auras compris les tenants et les aboutissants, tu pourras décider.": "b7b4cf6328.mp3", "Je suis sûre qu'il a compris.": "00d66de22c.mp3", "Je ne suis pas sûre qu'il ait compris.": "e0c799559e.mp3", "La veille de la première, le chorégraphe de l'Opéra de Lille avait répété pendant dix heures, et ses danseurs, épuisés, s'étaient effondrés sur les bancs des coulisses. Son humeur évoluait en dents de scie : il aurait fallu qu'on le ménage, mais personne n'osait le lui dire.": "53933e89d1.mp3", "Clara, la danseuse étoile, sentait qu'il était au bout du rouleau. Avec sa perspicacité habituelle, elle avait compris que le moindre reproche le prendrait à rebrousse-poil. « Je voudrais que vous preniez une heure de repos, lui a-t-elle dit doucement. Quand vous aurez dormi un peu, tout vous semblera plus clair. »": "39c13eb8a1.mp3", "Le chorégraphe, d'abord vexé, a fini par sourire : « Si vous ne m'aviez pas arrêté, je serais resté coincé dans mes obsessions toute la nuit. » Bien qu'il ait eu un sacré coup de pompe le lendemain, il a assisté au triomphe de sa troupe. Le directeur de l'Opéra s'est réjoui que la critique ait salué ce travail ; d'ici la fin de la saison, les danseurs se seront produits dans toute l'Europe.": "2234c542c3.mp3", "Le nouveau chef de service est arrivé lundi, et il a fallu peu de temps pour comprendre qu'il valait mieux éviter de le prendre à rebrousse-poil. Ses humeurs évoluent en dents de scie : charmant le matin, glacial l'après-midi, surtout quand il a un coup de pompe vers seize heures.": "c0da0a0c61.mp3", "Pourtant, il ne manque pas de perspicacité : en quelques minutes, il saisit les tenants et les aboutissants d'un dossier compliqué. Il sait aussi lire entre les lignes : quand un patient affirme que tout va bien, il entend ce qui n'est pas dit.": "c4c9d93b9f.mp3", "Ma collègue Inès, elle, est sujette aux migraines, et en ce moment elle est au bout du rouleau : elle enchaîne les gardes depuis un mois. La semaine dernière, elle s'est retrouvée coincée entre deux urgences et un patient très agité. Quand elle a demandé de l'aide, le chef lui a répondu sur un ton dénué de toute bienveillance.": "ca6207181c.mp3", "Quant à la rumeur selon laquelle il serait déjà sur le départ, elle est sujette à caution : personne ne sait d'où elle vient.": "b7fc59291c.mp3", "Coucou Edina ! Tu es toujours partante pour Giselle à l'Opéra samedi ?": "3620359725.mp3", "Oui, j'ai hâte ! Mais je te préviens : cette semaine, j'ai un coup de pompe tous les jours vers 17 h": "892125940f.mp3", "Normal, avec tes gardes… Et ton nouveau chef, ça se passe comment ?": "a3717ec697.mp3", "Bof. Il faut que je fasse attention à tout ce que je dis.": "b88a625e96.mp3", "Hier, je lui ai fait une remarque sur le planning et je l'ai pris à rebrousse-poil": "fca5de32ba.mp3", "Ah, mince ! Il est du genre susceptible ?": "7c883b330d.mp3", "Grave. Mais il a une perspicacité incroyable : il voit tout de suite quand un patient ment.": "c1d6ce2531.mp3", "Bref, un génie un peu coincé": "dfc409fa59.mp3", "Exactement ! Bon, je t'appellerai dès que j'aurai fini ma garde samedi.": "f040b53379.mp3", "Parfait. Dommage que tu n'aies pas pu te libérer vendredi : on aurait dîné ensemble avant le ballet.": "7d342f78f7.mp3", "Je sais… Bien que j'aie demandé mon vendredi il y a un mois, le planning est toujours aussi chaotique.": "0ea04f103d.mp3", "Ton planning est vraiment dénué de toute logique !": "2d317be8cf.mp3", "À qui le dis-tu ! Bon, je file, je suis au bout du rouleau": "46504d8642.mp3", "Courage ! Et samedi, interdiction de parler boulot": "83e7c0b6d8.mp3", "Promis ! Je suis sujette aux bavardages professionnels, mais je vais faire un effort": "2897fae984.mp3", "Ce témoignage est sujet à caution : le témoin a changé trois fois de version.": "d3a0cfaa51.mp3", "Son discours, dénué de tout fondement, n'a convaincu personne.": "6cca11220b.mp3", "Il a fait preuve d'une grande perspicacité en devinant les intentions de son adversaire.": "a98c572b38.mp3", "Je n'ai pas encore tous les tenants et aboutissants du dossier : je préfère attendre avant de me prononcer.": "a04bb0e0d9.mp3", "Après une matinée de consultations, j'ai eu un coup de barre : j'ai dormi vingt minutes dans mon bureau.": "19ced44340.mp3", "Les ventes de ce roman ont évolué en dents de scie : un succès en mai, un échec en juin, un rebond en juillet.": "8e990ed694.mp3", "Le voleur s'est fait coincer à la sortie du musée.": "6dc75fd093.mp3", "Ne lui parle pas de son divorce : tu risques de le prendre à rebrousse-poil.": "30c90f344e.mp3", "Je ne suis pas certaine qu'il ait compris les tenants et les aboutissants.": "6d387b730c.mp3", "Je suis certaine qu'il a compris les tenants et les aboutissants.": "cd93175383.mp3", "avoir du flair": "3aa68e70b1.mp3", "lire entre les lignes": "f00b10cab8.mp3", "être au bout du rouleau": "e189d437c6.mp3", "avoir des hauts et des bas": "9cff1358bb.mp3", "ménager quelqu'un": "ea1cea4c15.mp3", "Il est plus aisé de connaître l'homme en général que de connaître un homme en particulier.": "f4714457a5.mp3"};</script>
+<script id="data" type="application/json">{"t1": ["La veille de la première, le chorégraphe de l'Opéra de Lille [[avait répété::r-pqp]]{répéter · plus-que-parfait} pendant dix heures, et ses danseurs, épuisés, [[s'étaient effondrés::r-pqp]]{s'effondrer · plus-que-parfait} sur les bancs des coulisses. Son humeur évoluait en dents de scie : il [[aurait fallu::r-condpasse]]{falloir · conditionnel passé} qu'on le [[ménage|ménageât::r-subjpres]]{ménager · subjonctif présent}, mais personne n'osait le lui dire.", "Clara, la danseuse étoile, sentait qu'il était au bout du rouleau. Avec sa perspicacité habituelle, elle [[avait compris::r-pqp]]{comprendre · plus-que-parfait} que le moindre reproche le prendrait à rebrousse-poil. « Je [[voudrais::r-condpres]]{vouloir · conditionnel présent} que vous [[preniez::r-subjpres]]{prendre · subjonctif présent} une heure de repos, lui a-t-elle dit doucement. Quand vous [[aurez dormi::r-futant]]{dormir · futur antérieur} un peu, tout vous semblera plus clair. »", "Le chorégraphe, d'abord vexé, a fini par sourire : « Si vous ne m'aviez pas arrêté, je [[serais resté::r-condpasse]]{rester · conditionnel passé} coincé dans mes obsessions toute la nuit. » Bien qu'il [[ait eu::r-subjpasse]]{avoir · subjonctif passé} un sacré coup de pompe le lendemain, il a assisté au triomphe de sa troupe. Le directeur de l'Opéra s'est réjoui que la critique [[ait salué::r-subjpasse]]{saluer · subjonctif passé} ce travail ; d'ici la fin de la saison, les danseurs [[se seront produits::r-futant]]{se produire · futur antérieur} dans toute l'Europe."], "t1en": ["The day before the premiere, the choreographer of the Opéra de Lille had rehearsed for ten hours, and his dancers, exhausted, had collapsed onto the benches backstage. His mood went up and down: people should have handled him with care, but nobody dared to tell him so.", "Clara, the principal dancer, sensed that he was at the end of his tether. With her usual insight, she had understood that the slightest criticism would rub him up the wrong way. 'I would like you to take an hour's rest,' she told him gently. 'Once you have slept a little, everything will seem clearer to you.'", "The choreographer, offended at first, ended up smiling: 'If you hadn't stopped me, I would have stayed stuck in my obsessions all night.' Although he felt completely drained the next day, he attended his company's triumph. The director of the Opera was delighted that the critics had praised this work; by the end of the season, the dancers will have performed all over Europe."], "w1": ["Plus-que-parfait: avoir in the imperfect (avait) + past participle répété. The rehearsal took place before the story's past moment.", "Plus-que-parfait of a pronominal verb: être in the imperfect (s'étaient) + participle agreeing with ses danseurs (masculine plural): effondrés.", "Conditionnel passé of falloir: aurait + fallu. It expresses something that should have happened but didn't.", "After il aurait fallu que, use the subjunctive. Ménager → que l'on ménage (same form as the present indicative for -er verbs, but here it is a subjunctive).", "Plus-que-parfait: avait + compris. Clara had understood this before speaking to him.", "Polite wish: conditionnel présent of vouloir, with the irregular stem voudr-: je voudrais.", "Je voudrais que + subjunctive. Prendre → que vous preniez (stem pren- for nous and vous).", "After quand, when one future action is finished before another: futur antérieur. Avoir in the future (aurez) + dormi.", "Si + plus-que-parfait → conditionnel passé. Rester takes être: je serais resté (masculine: the choreographer is speaking).", "Bien que is always followed by the subjunctive. Past action → subjonctif passé: qu'il ait + eu.", "Se réjouir que + subjunctive. The praise came before → subjonctif passé: que la critique ait salué.", "D'ici la fin de la saison: completed before a future point → futur antérieur. Pronominal verb → être: ils se seront produits (agreement with les danseurs)."], "t2": ["Le nouveau chef de service est arrivé lundi, et il a fallu peu de temps pour comprendre qu'il valait mieux éviter de le prendre [[à rebrousse-poil::r-rebrousse]]. Ses humeurs évoluent [[en dents de scie::r-dents]] : charmant le matin, glacial l'après-midi, surtout quand il a [[un coup de pompe|un coup de barre|un coup de fatigue::r-pompe]] vers seize heures.", "Pourtant, il ne manque pas de [[perspicacité|flair::r-perspicacite]] : en quelques minutes, il saisit [[les tenants et les aboutissants::r-tenants]] d'un dossier compliqué. Il sait aussi [[lire entre les lignes::r-lignes]] : quand un patient affirme que tout va bien, il entend ce qui n'est pas dit.", "Ma collègue Inès, elle, est [[sujette::r-sujet]] aux migraines, et en ce moment elle est [[au bout du rouleau::r-rouleau]] : elle enchaîne les gardes depuis un mois. La semaine dernière, elle s'est retrouvée [[coincée::r-coince-f]] entre deux urgences et un patient très agité. Quand elle a demandé de l'aide, le chef lui a répondu sur un ton [[dénué de|dépourvu de::r-denue]] toute bienveillance.", "Quant à la rumeur selon laquelle il serait déjà sur le départ, elle est [[sujette à caution::r-caution]] : personne ne sait d'où elle vient."], "t2en": ["The new head of department arrived on Monday, and it didn't take long to understand that it was better not to rub him up the wrong way. His moods go up and down: charming in the morning, icy in the afternoon, especially when he hits a wall around four o'clock.", "Yet he doesn't lack insight: in a few minutes, he grasps the ins and outs of a complicated case. He can also read between the lines: when a patient says that everything is fine, he hears what is left unsaid.", "My colleague Inès, for her part, is prone to migraines, and at the moment she is at the end of her tether: she has been working one shift after another for a month. Last week she found herself stuck between two emergencies and a very agitated patient. When she asked for help, the head of department answered her in a tone devoid of any kindness.", "As for the rumour that he is already about to leave, it is questionable: nobody knows where it comes from."], "w2": ["Prendre quelqu'un à rebrousse-poil: to rub someone up the wrong way. Here: le prendre à rebrousse-poil.", "Moods that keep going up and down evolve en dents de scie (invariable).", "Sudden tiredness at a set time of day: avoir un coup de pompe (or un coup de barre).", "Ne pas manquer de + noun: here, the quality of grasping things quickly, la perspicacité.", "Saisir les tenants et les aboutissants: to grasp the ins and outs (always plural, always the two together).", "Hearing what is not said = lire entre les lignes.", "Être sujet à → feminine for Inès: sujette (aux migraines = à + les).", "Completely exhausted after a month of shifts: être au bout du rouleau.", "Stuck between two problems, with no way out: coincée (feminine, agreeing with Inès).", "Un ton dénué de toute bienveillance: a tone devoid of any kindness (dénué agrees with ton, masculine).", "A rumour nobody can verify is sujette à caution (feminine, agreeing with la rumeur)."], "bank": [["à rebrousse-poil", "à rebrousse-poil"], ["en dents de scie", "en dents de scie"], ["un coup de pompe", "un coup de pompe"], ["la perspicacité", "perspicacité"], ["les tenants et les aboutissants", "les tenants et les aboutissants"], ["lire entre les lignes", "lire entre les lignes"], ["sujet", "sujet"], ["au bout du rouleau", "au bout du rouleau"], ["coincé", "coincé"], ["dénué de", "dénué de"], ["sujet à caution", "sujet à caution"], ["avoir du flair", "flair"]], "sms": [["s", "Coucou Edina ! Tu es toujours partante pour Giselle à l'Opéra samedi ? 🩰", null], ["e", "Oui, j'ai hâte ! Mais je te préviens : cette semaine, j'ai ___ tous les jours vers 17 h 😴", [["un coup de pompe", "un coup de pied", "un coup de main"], 0, "r-pompe", "Un coup de pompe = sudden tiredness. Un coup de pied is a kick, and un coup de main is a helping hand."]], ["s", "Normal, avec tes gardes… Et ton nouveau chef, ça se passe comment ?", null], ["e", "Bof. Il faut que je ___ attention à tout ce que je dis.", [["fasse", "fais", "ferais"], 0, "r-subjpres", "Il faut que + subjunctive. Faire is irregular: que je fasse."]], ["e", "Hier, je lui ai fait une remarque sur le planning et je l'ai pris ___ 🙈", [["à rebrousse-poil", "à contre-pied", "au pied de la lettre"], 0, "r-rebrousse", "Prendre quelqu'un à rebrousse-poil = to irritate him. Prendre à contre-pied = to wrong-foot someone; prendre au pied de la lettre = to take literally."]], ["s", "Ah, mince ! Il est du genre susceptible ?", null], ["e", "Grave. Mais il a une ___ incroyable : il voit tout de suite quand un patient ment.", [["perspicacité", "perspicace", "perplexité"], 0, "r-perspicacite", "After une … incroyable you need a noun: la perspicacité. Perspicace is the adjective; la perplexité means puzzlement."]], ["s", "Bref, un génie un peu ___ 😅", [["coincé", "coincée", "coincer"], 0, "r-coince-f", "Un génie is masculine, so the adjective is coincé (uptight). Coincer is the infinitive."]], ["e", "Exactement ! Bon, je t'appellerai dès que j'___ ma garde samedi.", [["aurai fini", "avais fini", "aurais fini"], 0, "r-futant", "Je t'appellerai dès que…: the shift will be over before the call → futur antérieur: j'aurai fini."]], ["s", "Parfait. Dommage que tu n'aies pas pu te libérer vendredi : on ___ ensemble avant le ballet.", [["aurait dîné", "avait dîné", "aura dîné"], 0, "r-condpasse", "A missed opportunity, a regret about the past → conditionnel passé: on aurait dîné."]], ["e", "Je sais… Bien que j'___ demandé mon vendredi il y a un mois, le planning est toujours aussi chaotique.", [["aie", "ai", "aurais"], 0, "r-subjpasse", "Bien que + subjunctive. Past action → subjonctif passé: que j'aie demandé (aie with an e for je)."]], ["s", "Ton planning est vraiment ___ de toute logique !", [["dénué", "dénuée", "démuni"], 0, "r-denue", "Le planning is masculine → dénué. Démuni (de) is used for people who lack resources or money."]], ["e", "À qui le dis-tu ! Bon, je file, je suis ___ 😵", [["au bout du rouleau", "au bout du compte", "au bout des doigts"], 0, "r-rouleau", "Être au bout du rouleau = to be exhausted. Au bout du compte = in the end; avoir quelque chose au bout des doigts = to know it perfectly."]], ["s", "Courage ! Et samedi, interdiction de parler boulot 😉", null], ["e", "Promis ! Je suis sujette ___ bavardages professionnels, mais je vais faire un effort 😂", [["aux", "à les", "des"], 0, "r-sujet", "Sujet à + les bavardages → à + les becomes aux."]]], "qcm": [["Ce témoignage est sujet à ___ : le témoin a changé trois fois de version.", ["caution", "précaution", "attention"], 0, "r-caution", "The fixed expression is sujet à caution = questionable. Précaution and attention don't work here.", "This testimony is questionable: the witness changed his story three times."], ["Son discours, dénué ___ fondement, n'a convaincu personne.", ["de tout", "du tout", "de toute"], 0, "r-denue", "Dénué de + tout + masculine noun (le fondement): dénué de tout fondement. Du tout means 'at all'.", "His speech, totally unfounded, convinced no one."], ["Il a fait preuve d'une grande ___ en devinant les intentions de son adversaire.", ["perspicacité", "perspicuité", "persévérance"], 0, "r-perspicacite", "Guessing someone's intentions = la perspicacité. La perspicuité (rare) is the clarity of a text; la persévérance is perseverance.", "He showed great insight in guessing his opponent's intentions."], ["Je n'ai pas encore tous les ___ du dossier : je préfère attendre avant de me prononcer.", ["tenants et aboutissants", "tenants et aboutis", "tenus et aboutissants"], 0, "r-tenants", "The fixed expression is les tenants et (les) aboutissants. The other forms don't exist.", "I don't have all the ins and outs of the case yet: I'd rather wait before giving my opinion."], ["Après une matinée de consultations, j'ai eu un coup de ___ : j'ai dormi vingt minutes dans mon bureau.", ["barre", "balai", "bâton"], 0, "r-pompe", "Un coup de barre = un coup de pompe. Un coup de balai is a clean sweep; un coup de bâton is a nasty surprise (often a big bill).", "After a morning of consultations, I hit a wall: I slept for twenty minutes in my office."], ["Les ventes de ce roman ont évolué ___ : un succès en mai, un échec en juin, un rebond en juillet.", ["en dents de scie", "à belles dents", "du bout des dents"], 0, "r-dents", "Ups and downs = en dents de scie. Croquer la vie à belles dents = to enjoy life to the full; manger du bout des dents = to pick at one's food.", "The sales of this novel went up and down: a success in May, a failure in June, a rebound in July."], ["Le voleur s'est fait ___ à la sortie du musée.", ["coincer", "coincé", "coinçant"], 0, "r-coince-f", "Se faire + infinitive: se faire coincer (to get caught). The participle never follows se faire here.", "The thief got caught at the museum exit."], ["Ne lui parle pas de son divorce : tu risques de le prendre ___.", ["à rebrousse-poil", "à la légère", "au mot"], 0, "r-rebrousse", "To upset him = le prendre à rebrousse-poil. Prendre quelque chose à la légère = not to take it seriously; prendre quelqu'un au mot = to take someone at their word.", "Don't talk to him about his divorce: you might rub him up the wrong way."], ["Je ne suis pas certaine qu'il ___ compris les tenants et les aboutissants.", ["ait", "a", "aurait"], 0, "r-certitude", "Doubt (ne pas être certain que) → subjunctive: qu'il ait compris.", "I'm not sure he has understood the ins and outs."], ["Je suis certaine qu'il ___ compris les tenants et les aboutissants.", ["a", "ait", "eût"], 0, "r-certitude", "Certainty (être certain que) → indicative: qu'il a compris.", "I'm sure he has understood the ins and outs."]], "match": [["avoir du flair", "Il devine toujours quel restaurant sera bon, sans lire les critiques.", "r-flair", "to have good instincts"], ["lire entre les lignes", "Elle dit « tout va bien », mais tu comprends qu'elle est triste.", "r-lignes", "to read between the lines"], ["être au bout du rouleau", "Après trois semaines sans vacances, il pleure pour un rien.", "r-rouleau", "to be at the end of one's tether"], ["avoir des hauts et des bas", "Certains jours, elle adore son travail ; d'autres, elle veut démissionner.", "r-hauts", "to have ups and downs"], ["ménager quelqu'un", "Tu choisis tes mots avec soin pour ne pas le blesser.", "r-menager", "to handle someone with care"], ["être coincé", "Tu dois choisir entre deux mauvaises solutions.", "r-coince-f", "to be stuck"], ["avoir un coup de pompe", "Vers quinze heures, tes paupières deviennent lourdes.", "r-pompe", "to suddenly feel drained"]], "morder": [3, 6, 0, 5, 1, 4, 2], "topic": {"r-pqp": ["Le plus-que-parfait", "auxiliaire à l'imparfait et accord du participe avec être et les verbes pronominaux"], "r-condpres": ["Le conditionnel présent", "radicaux irréguliers (voudr-, faudr-) et emploi pour un souhait poli"], "r-condpasse": ["Le conditionnel passé", "forme (aurait / serait + participe) et emploi pour un regret ou une hypothèse passée"], "r-subjpres": ["Le subjonctif présent", "déclencheurs (il faut que, vouloir que) et formes irrégulières (fasse, preniez)"], "r-subjpasse": ["Le subjonctif passé", "forme (aie / ait + participe) après bien que et se réjouir que"], "r-futant": ["Le futur antérieur", "forme et emploi après quand, dès que, d'ici…"], "r-certitude": ["Indicatif ou subjonctif (certitude / doute)", "être certain que + indicatif, ne pas être certain que + subjonctif"], "r-perspicacite": ["la perspicacité / perspicace", "nom et adjectif, faire preuve de perspicacité"], "r-rebrousse": ["prendre quelqu'un à rebrousse-poil", "sens et distinction avec à contre-pied, au pied de la lettre, à la légère"], "r-coince-p": ["être coincé (sens propre)", "emplois concrets"], "r-coince-f": ["être coincé (sens figuré) / se faire coincer", "les deux sens figurés, l'accord et se faire + infinitif"], "r-denue": ["être dénué de", "accord (dénué, dénuée) et expressions figées (dénué de tout fondement)"], "r-tenants": ["les tenants et les aboutissants", "forme figée, toujours au pluriel"], "r-pompe": ["avoir un coup de pompe / de barre", "sens et synonymes, faux amis (coup de main, coup de balai)"], "r-dents": ["en dents de scie", "sens et distinction avec à belles dents, du bout des dents"], "r-sujet": ["être sujet à", "accord (sujette) et contraction au / aux"], "r-flair": ["avoir du flair", "sens et emploi"], "r-lignes": ["lire entre les lignes", "sens et emploi"], "r-rouleau": ["être au bout du rouleau", "sens et distinction avec au bout du compte"], "r-hauts": ["avoir des hauts et des bas", "sens et emploi"], "r-menager": ["ménager quelqu'un", "sens et emploi"], "r-caution": ["être sujet à caution", "expression figée"]}}</script>
+<script>(function(){
+const KEY="edina-perspicacite-v1";
+const DATA=JSON.parse(document.getElementById("data").textContent);
+let S={items:{},prod:"",match:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* crédits */
+try{const C=JSON.parse(document.getElementById("credits").textContent);
+ $$("[data-credit]").forEach(e=>{const c=C[e.dataset.credit];if(!c)return;e.textContent=c.cap?(/^Photo/.test(c.cap)?"© "+c.artist:(c.cap+(/Public/.test(c.lic)?"":" · © "+c.artist))):"© "+c.artist;});
+ const L=$("#credlist");Object.keys(C).forEach(k=>{const c=C[k];L.insertAdjacentHTML("beforeend",`<li>${esc(c.cap&&!/^Photo/.test(c.cap)?c.cap:c.title)} · ${esc(c.artist)} · ${esc(c.lic)} · <a href="${esc(c.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></li>`);});}catch(e){}
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<6;i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=35+Math.random()*40;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+/* voix */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i,/julie/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name)&&/fr-FR/i.test(v.lang));if(v){VOICE=v;return;}}
+ VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+function akey(t){return t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();}
+function speak(t,btn){const f=AUDIO[akey(t)];
+ if(CUR){CUR.pause();}if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t));u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.92;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}
+ speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/-/g," ").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"").replace(/\s*'\s*/g,"'");
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+const SUBJ=/^(je |j'|tu |il |elle |on |nous |vous |ils |elles |les danseurs |la critique |clara |le choregraphe |le chorégraphe )/;
+/* accents */
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ô","œ","ë","ï","É","À","Ç"];
+function accBar(getEl){const d=document.createElement("div");d.className="acc";
+ ACC.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("mousedown",e=>e.preventDefault());
+  b.onclick=()=>{const el=getEl();if(!el||el.disabled)return;const s=el.selectionStart??el.value.length,en=el.selectionEnd??el.value.length;
+   el.value=el.value.slice(0,s)+c+el.value.slice(en);el.focus();try{el.setSelectionRange(s+1,s+1);}catch(e){}el.dispatchEvent(new Event("input"));};d.appendChild(b);});
+ return d;}
+
+/* texte à trous : [[réponse|variante::règle]]{indice} */
+function textEx(box,paras,tr,whys,prefix,exn,bankEl){
+ const RX=/\[\[(.+?)::([^\]]+)\]\](?:\{([^}]*)\})?/g;let n=0,active=null;const gaps=[];
+ const bar=accBar(()=>active);bar.style.display="none";
+ paras.forEach((p,pi)=>{const el=document.createElement("p");let last=0,h="";
+  for(const m of p.matchAll(RX)){const id=prefix+n;const ans=m[1].split("|"),rule=m[2],hint=m[3]||"";
+   const before=p.slice(0,m.index).replace(RX,(a,b)=>b.split("|")[0]).split(/[.!?«»:;]/).pop().trim().split(" ").slice(-5).join(" ");
+   const after=p.slice(m.index+m[0].length).replace(RX,(a,b)=>b.split("|")[0]).split(/[,.;:!?«»]/)[0].trim().split(" ").slice(0,4).join(" ");
+   reg(id,rule,"« "+(before?before+" ":"")+"___"+(after?" "+after:"")+" »"+(hint?" ("+hint+")":""),ans[0],exn,n+1);
+   gaps.push({id,ans,hint,why:whys[n]||""});
+   h+=esc(p.slice(last,m.index))+`<span class="gn">${n+1}</span><span class="gapw" data-g="${n}"></span>`;last=m.index+m[0].length;n++;}
+  h+=esc(p.slice(last));el.innerHTML=h;box.appendChild(el);});
+ const trad=document.createElement("div");trad.className="trad";trad.innerHTML="<h4>English translation</h4>"+tr.map(t=>`<p>${esc(t)}</p>`).join("");
+ const lis=document.createElement("div");lis.className="listen";lis.innerHTML="<b>Écoute le texte complet :</b> "+paras.map((p,i)=>sayBtn(p.replace(RX,(a,b)=>b.split("|")[0])).replace("🔊","🔊 "+(i+1))).join(" ");
+ box.appendChild(lis);box.appendChild(trad);
+ function allDone(){if(gaps.every(g=>S.items[g.id]&&S.items[g.id].ok)){trad.classList.add("on");lis.classList.add("on");}}
+ gaps.forEach((g,k)=>{const sp=$(`.gapw[data-g="${k}"]`,box);const x=it(g.id);
+  const fill=()=>{sp.outerHTML=`<span class="filled">${esc(g.ans[0])}</span>`;};
+  if(x.ok){fill();return;}
+  sp.innerHTML=`<input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="réponse ${k+1}"><button class="ok" type="button">✓</button>${g.hint?`<span class="h">${esc(g.hint)}</span>`:""}`;
+  const inp=$("input",sp);
+  inp.addEventListener("focus",()=>{active=inp;sp.after(bar);bar.style.display="flex";});
+  const clearFb=()=>{$$(`.fb[data-g="${k}"]`,box).forEach(f=>f.remove());};
+  const win=(warn)=>{const r=sp.getBoundingClientRect();const ghost=document.createElement("span");ghost.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(ghost);
+     bar.style.display="none";document.body.appendChild(bar);const anchor=document.createElement("span");sp.before(anchor);fill();good(g.id,ghost);setTimeout(()=>ghost.remove(),50);
+     if(warn){const w=document.createElement("span");w.className="fb warn";w.dataset.g=k;w.textContent=warn;const f=anchor.nextSibling;(f||anchor).after(w);}
+     anchor.remove();allDone();};
+  const check=()=>{const raw=norm(inp.value);if(!raw)return;clearFb();
+   const A=g.ans.map(norm);
+   if(A.includes(raw)){win();return;}
+   const stripped=raw.replace(SUBJ,"");
+   if(stripped!==raw&&A.includes(stripped)){win("Juste ! Attention : le sujet était déjà écrit dans la phrase, il ne fallait pas le réécrire.");return;}
+   if(A.some(a=>noacc(a)===noacc(raw)||noacc(a)===noacc(stripped))){const fb=document.createElement("span");fb.className="fb warn";fb.dataset.g=k;fb.textContent="Presque ! Vérifie les accents.";sp.after(fb);return;}
+   sp.classList.add("bad");bad(g.id,sp,inp.value);
+   const fb=document.createElement("span");fb.className="fb";fb.dataset.g=k;fb.innerHTML=`<b>Pas tout à fait.</b> ${esc(g.why)} <button class="sol" type="button">voir la réponse</button>`;sp.after(fb);
+   $(".sol",fb).onclick=()=>{fb.remove();inp.value=g.ans[0];check();};};
+  $("button.ok",sp).onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+  inp.addEventListener("input",()=>sp.classList.remove("bad"));});
+ if(bankEl){DATA.bank.forEach(w=>{const b=document.createElement("button");b.type="button";b.textContent=w[0];b.addEventListener("mousedown",e=>e.preventDefault());
+  b.onclick=()=>{if(!active||!document.body.contains(active))return;active.value=w[1];active.focus();active.dispatchEvent(new Event("input"));};bankEl.appendChild(b);});}
+ allDone();
+}
+/* SMS */
+function smsEx(box,list,prefix,exn){let n=0;
+ list.forEach((m,i)=>{const [who,t,g]=m;const d=document.createElement("div");d.className="msg "+who;
+  if(!g){d.innerHTML=`<div class="bub">${esc(t)}</div>`;box.appendChild(d);return;}
+  const [opts,ans,rule,why]=g;const id=prefix+n;const num=++n;const full=t.replace("___",opts[ans]);
+  reg(id,rule,"« "+t+" »",opts[ans],exn,num);
+  d.innerHTML=`<div class="bub"><span class="sn">${num}</span>${esc(t).replace("___",'<span class="gap">&nbsp;?&nbsp;</span>')}</div><div class="smsopts"></div><div class="why"></div>`;
+  const o=$(".smsopts",d),w=$(".why",d),x=it(id);x.t=x.t||[];
+  const finish=()=>{const gp=$(".gap",d);gp.textContent=opts[ans];gp.classList.add("ok");o.innerHTML="";w.classList.remove("on");if(!$(".say",d))d.insertAdjacentHTML("beforeend",sayBtn(full));};
+  opts.map((_,j)=>(j+num*2)%opts.length).forEach(k=>{const op=opts[k];const b=document.createElement("button");b.className="opt";b.type="button";b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   b.onclick=()=>{if(k===ans){finish();good(id,d);speak(full);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);w.innerHTML="<b>Why?</b> "+esc(why);w.classList.add("on");bad(id,b,op);}};
+   o.appendChild(b);});
+  if(x.ok)finish();else if(x.t.length){w.innerHTML="<b>Why?</b> "+esc(why);w.classList.add("on");}
+  box.appendChild(d);});
+}
+/* QCM */
+function qcm(box,list,prefix,exn){
+ list.forEach((q,i)=>{const [txt,opts,ans,rule,why,en]=q;const id=prefix+i;const full=txt.replace("___",opts[ans]);
+  reg(id,rule,"« "+txt+" »",opts[ans],exn,i+1);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(txt).replace("___",'<span class="gap">&nbsp;</span>')}</p><span class="qit" style="display:none">${esc(en)}</span><div class="opts"></div><div class="why"></div>`;
+  const o=$(".opts",d),w=$(".why",d),x=it(id);x.t=x.t||[];
+  const finish=()=>{$(".gap",d).textContent=opts[ans];$(".qit",d).style.display="block";w.classList.remove("on");if(!$(".say",o))o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.map((_,j)=>(j+i*2+1)%opts.length).forEach(k=>{const op=opts[k];const b=document.createElement("button");b.className="opt";b.type="button";b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);w.innerHTML="<b>Why?</b> "+esc(why);w.classList.add("on");bad(id,b,op);}};
+   o.appendChild(b);});
+  if(x.ok)finish();else if(x.t.length){w.innerHTML="<b>Why?</b> "+esc(why);w.classList.add("on");}
+  box.appendChild(d);});
+}
+/* associer */
+function matchEx(box,L,order,prefix,exn){
+ L.forEach((p,i)=>reg(prefix+i,p[2],"« "+p[0]+" » → quelle situation ?",p[1],exn,i+1));
+ box.innerHTML='<div class="match"><div class="mcol ml"></div><div class="mcol mr"></div></div>';
+ const ml=$(".ml",box),mr=$(".mr",box),mw=$("#mwhy");let sel=null;S.match[prefix]=S.match[prefix]||[];
+ L.forEach((p,i)=>{const b=document.createElement("button");b.className="mi";b.type="button";b.dataset.i=i;b.innerHTML=`<b>${esc(p[0])}</b>`;
+  b.onclick=()=>{if(b.classList.contains("done"))return;$$(".mi",ml).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i;speak(p[0]);};ml.appendChild(b);});
+ order.forEach(i=>{const b=document.createElement("button");b.className="mi";b.type="button";b.dataset.i=i;b.textContent=L[i][1];
+  b.onclick=()=>{if(sel===null||b.classList.contains("done"))return;const l=$(`.mi[data-i="${sel}"]`,ml);
+   if(sel===i){done(i);good(prefix+i,b);mw.classList.remove("on");}
+   else{bad(prefix+sel,l,L[i][1]);b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+    mw.innerHTML=`<b>Why?</b> « ${esc(L[sel][0])} » means <i>${esc(L[sel][3])}</i>: it doesn't describe this situation. This one goes with « ${esc(L[i][0])} » (${esc(L[i][3])}).`;mw.classList.add("on");}};
+  mr.appendChild(b);});
+ function done(i){if(S.match[prefix].indexOf(i)<0){S.match[prefix].push(i);save();}
+  [$(`.mi[data-i="${i}"]`,ml),$(`.mi[data-i="${i}"]`,mr)].forEach(b=>{b.classList.remove("sel");b.classList.add("done");if(!b.querySelector(".tag"))b.insertAdjacentHTML("afterbegin",`<span class="tag">✓</span>`);});sel=null;}
+ S.match[prefix].forEach(i=>done(i));
+}
+/* production */
+function production(title,head){const ta=$("#prod"),wc=$("#wc");ta.value=S.prod||"";
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot");return n;};count();
+ let t;ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(()=>{S.prod=ta.value;save();},150);});
+ window.addEventListener("pagehide",()=>{S.prod=ta.value;save();});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){S.prod=ta.value;save();}});
+ ta.addEventListener("blur",()=>{S.prod=ta.value;save();});
+ ta.parentNode.insertBefore(accBar(()=>ta),ta.nextSibling);
+ $("#copy").onclick=()=>{S.prod=ta.value;save();
+  const txt=`${head}\n${title}\n\n${ta.value.trim()}\n\n(${count()} mots)`;
+  const ok=()=>{const h=$("#copyhelp");h.classList.add("on");setTimeout(()=>h.classList.remove("on"),5000);};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();ok();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fallback);else fallback();};}
+/* à revoir */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const T=DATA.topic[r];if(T)return T[0];const t=document.getElementById(r);if(!t)return r;const h=t.querySelector("h4")||t.querySelector(".bw")||t.querySelector("b");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · phrase ${r.num} : ${esc(r.label)}<br><b>${esc(r.answer)}</b> · <small>${esc(ruleTitle(r.rule))}</small></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();let t=document.getElementById(a.dataset.r);if(!t)return;
+  if(t.classList.contains("card")&&!t.classList.contains("flip"))t.classList.add("flip");
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+function resetBtn(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuie encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ const p=S.prod;S={items:{},prod:p,match:{}};save();location.reload();};}
+function rapport(name){const ids=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ return ids.map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse écrite)";
+  return "• Exercice "+r.ex+" · phrase "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});}
+function noteIrene(){const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length)return "Aucune erreur dans les exercices : la prochaine séance peut être consacrée à l'oral et à la réflexion philosophique.";
+ const cnt={},where={};w.forEach(id=>{const t=REG[id].rule;cnt[t]=(cnt[t]||0)+1;(where[t]=where[t]||[]).push("ex. "+REG[id].ex+" · phrase "+REG[id].num);});
+ const keys=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+ const gram=keys.filter(k=>/^r-(pqp|cond|subj|futant|certitude)/.test(k)),voc=keys.filter(k=>gram.indexOf(k)<0);
+ const line=k=>{const T=DATA.topic[k]||[ruleTitle(k),"sens et emploi"];return "• "+T[0]+" ("+cnt[k]+(cnt[k]>1?" erreurs":" erreur")+" : "+where[k].join(", ")+") → revoir : "+T[1]+".";};
+ let s="";if(gram.length)s+="Grammaire et conjugaison :\n"+gram.map(line).join("\n");
+ if(voc.length)s+=(s?"\n\n":"")+"Vocabulaire et expressions :\n"+voc.map(line).join("\n");
+ s+="\n\nPriorité pour la prochaine séance : "+DATA.topic[keys[0]]?.[0]+(keys[1]?" et "+(DATA.topic[keys[1]]||[keys[1]])[0]:"")+", à faire réutiliser à l'oral dans des phrases personnelles.";
+ return s;}
+function sender(lesson,subjectDate,prodTitle){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Tu peux les renvoyer si tu as refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Edina";const lines=rapport(name);
+  const prod=(($("#prod")&&$("#prod").value)||S.prod||"").trim();const nw=prod?(prod.match(/[\wÀ-ÿ'’-]+/g)||[]).length:0;
+  let body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : "+lesson+"\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir 🎉");
+  body+="\n\n=== PRODUCTION ÉCRITE · "+prodTitle+" ===\n"+(prod?("("+nw+" mots)\n\n"+prod):"(pas encore écrite)");
+  body+="\n\n=== NOTE POUR IRÈNE : POINTS À FAIRE REVOIR ===\n"+noteIrene()+"\n\n"+name;
+  const subject="Résultats de "+name+" · "+subjectDate;
+  const copied=()=>{st.className="st ok";st.textContent="Ta messagerie s'ouvre avec le message déjà écrit : appuie sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, colle-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};}
+
+textEx($("#ex1"),DATA.t1,DATA.t1en,DATA.w1,"c",1);
+textEx($("#ex2"),DATA.t2,DATA.t2en,DATA.w2,"v",2,$("#bank2"));
+smsEx($("#ex3"),DATA.sms,"m",3);
+qcm($("#ex4"),DATA.qcm,"q",4);
+matchEx($("#ex5"),DATA.match,DATA.morder,"a",5);
+production("Peut-on vraiment connaître autrui ?","Edina · Réflexion philosophique · La perspicacité");
+resetBtn();
+sender("Edina · La perspicacité (vocabulaire, expressions et grammaire)","La perspicacité","Peut-on vraiment connaître autrui ?");
+upd();
+})();</script>
+</body></html>
