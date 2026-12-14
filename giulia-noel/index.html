@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un Noël en trois temps · Giulia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--poudre:#f6dfe3;--champ:#f8ebe1;--bord:#7d1f3e;--cerise:#c8314f;--sapin:#1e4f3b;--neige:#fffdfb;--or:#c49a45;--or2:#e7c983;--arg:#b9bdc7;--ink:#3b2430;--soft:#8a6574;--r:20px;
+--shadow:0 10px 30px rgba(125,31,62,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:70px}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.55;
+background:linear-gradient(180deg,#fbe9ec 0%,#f8ebe1 30%,#f3e4ee 60%,#eaf1ec 85%,#fbe9ec 100%);background-attachment:fixed;min-height:100vh}
+h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif;margin:0;color:var(--bord);line-height:1.2}
+.it{color:#8d6b7a;font-style:italic;font-size:.92em;margin:.1em 0 .6em}
+body.noit .it{display:none!important}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,.hero,.top,footer{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 0;max-width:1100px;margin:0 auto}
+.logo{width:86px;height:86px;object-fit:contain}
+.score{position:fixed;top:12px;right:14px;z-index:30;background:linear-gradient(135deg,#fff,#fbeef1);border:2px solid var(--or2);border-radius:40px;padding:6px 14px;display:flex;gap:6px;align-items:center;box-shadow:var(--shadow);font-weight:800;color:var(--bord)}
+.score b{font-size:1.3em}.score small{color:var(--soft)}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25)}}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,250,248,.88);backdrop-filter:blur(8px);border-bottom:1px solid #f0d6dc;display:flex;align-items:center;gap:10px;padding:6px 150px 6px 14px}
+.pbar{position:absolute;left:0;right:0;bottom:-1px;height:4px;background:#f3dde2}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cerise),var(--or),var(--sapin));transition:width .6s}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips a{white-space:nowrap;text-decoration:none;color:var(--bord);font-weight:700;font-size:.82em;padding:5px 11px;border-radius:20px;border:1px solid #efd0d8;background:#fff}
+.chips a.on{background:var(--bord);color:#fff;border-color:var(--bord)}
+.pct{font-weight:800;color:var(--sapin);font-size:.85em;white-space:nowrap}
+.btn{font:inherit;font-weight:800;border:0;border-radius:30px;padding:10px 20px;cursor:pointer;background:var(--bord);color:#fff;box-shadow:0 4px 14px rgba(125,31,62,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.tiny{padding:6px 14px;font-size:.8em;background:#fff;color:var(--bord);border:1px solid #efd0d8;box-shadow:none}
+.btn.soft{background:#fff;color:var(--bord);border:1px solid #ecc9d2;box-shadow:none;font-size:.85em;padding:7px 14px}
+.btn.gold{background:linear-gradient(135deg,var(--or),#d9b467);color:#fff}
+.btn.ghost{background:transparent;color:var(--soft);border:1px dashed var(--soft);box-shadow:none;font-size:.85em}
+.say{border:0;background:#fff3f5;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;vertical-align:middle;box-shadow:0 1px 4px rgba(125,31,62,.18);margin-left:4px;flex:none}
+.say.on{background:var(--or2);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+
+/* HERO */
+.hero{max-width:1100px;margin:14px auto 0;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;background:linear-gradient(135deg,#7d1f3e,#5b1530 60%,#1e4f3b);box-shadow:var(--shadow);min-height:430px;position:relative}
+.hphoto{overflow:hidden;position:relative}
+.hphoto img{width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-2%)}}
+.htext{padding:56px 40px 34px;color:#fff;position:relative}
+.htext .tag{display:inline-block;font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--or2);border:1px solid rgba(231,201,131,.5);padding:5px 12px;border-radius:20px}
+.hero h1{color:#fff;font-size:3em;margin:.35em 0 .05em}.hero h1 em{color:var(--or2);font-style:italic}
+.hero .hit{color:#f3c9d4;font-style:italic;margin:0 0 1em;font-family:"Playfair Display",serif}
+.hero .lead{font-size:1.04em}.hero .it{color:#f1c6d1}
+.hero .dur{position:absolute;bottom:16px;right:20px}
+.dur{font-size:.75em;font-weight:800;color:var(--sapin);background:#eaf4ee;border-radius:20px;padding:3px 10px}
+.garland{position:absolute;top:0;left:0;right:0;height:38px;z-index:3;display:flex;justify-content:space-between;padding:0 10px;
+background:radial-gradient(ellipse 60% 26px at 50% 0,transparent 92%,rgba(30,79,59,.9) 93% 97%,transparent 98%) repeat-x;background-size:8% 30px}
+.garland i{width:11px;height:17px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:14px;animation:tw 2.4s infinite;animation-delay:var(--d);position:relative}
+.garland i:nth-child(5n+1){background:var(--cerise);color:var(--cerise)}.garland i:nth-child(5n+2){background:var(--or2);color:var(--or2)}.garland i:nth-child(5n+3){background:#fff;color:#fff}.garland i:nth-child(5n+4){background:#f4a6b8;color:#f4a6b8}.garland i:nth-child(5n){background:#9fd9b7;color:#9fd9b7}
+.garland i:nth-child(odd){margin-top:20px}
+@keyframes tw{0%,100%{opacity:1;box-shadow:0 0 12px 3px currentColor}50%{opacity:.35;box-shadow:none}}
+.sparkles{position:absolute;inset:0;pointer-events:none}
+.sparkles i{position:absolute;width:6px;height:6px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spk 2s infinite;animation-delay:var(--d)}
+@keyframes spk{0%,100%{transform:scale(.3);opacity:0}50%{transform:scale(1.6);opacity:1}}
+
+main{max-width:1100px;margin:0 auto;padding:10px 16px 40px}
+.block{background:rgba(255,253,251,.9);border-radius:var(--r);padding:26px 26px 22px;margin:22px 0;box-shadow:var(--shadow);border:1px solid #f3dfe4}
+.bt{font-size:1.5em}.cons{font-weight:700;margin:.6em 0 .1em}.cons.small,.small{font-size:.9em}
+.mission{margin-top:46px}
+.banner{position:relative;height:300px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+.banner img{width:100%;height:100%;object-fit:cover;transition:transform 8s}
+.banner:hover img{transform:scale(1.05)}
+.bchip{position:absolute;left:18px;bottom:18px;background:rgba(255,250,248,.92);backdrop-filter:blur(6px);border-radius:18px;padding:12px 20px 10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:85%}
+.bchip h2{font-size:1.75em}.bnum{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display";font-weight:700;font-size:1.4em;color:#fff;background:var(--cerise);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--or2)}
+.bit{margin:0;width:100%;padding-left:58px;font-style:italic;color:var(--soft);margin-top:-6px}
+body.noit .bit{display:none}
+.banner .dur{position:absolute;top:14px;right:14px;background:#fff}
+.mintro{padding:16px 6px 0;font-size:1.05em}.mintro p{margin:0}
+.m1 .bnum{background:var(--sapin)}.m2 .bnum{background:var(--cerise)}.m3 .bnum{background:var(--or)}.m4 .bnum{background:#c4708a}.m5 .bnum{background:var(--bord)}.bilan .bnum{background:linear-gradient(135deg,var(--or),var(--cerise))}
+
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.cards.three{grid-template-columns:repeat(3,1fr)}.cards.six{grid-template-columns:repeat(3,1fr)}
+.card{perspective:1000px;height:290px;cursor:pointer;position:relative;outline:none}
+.card .face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.4,.2,.2,1);overflow:hidden;box-shadow:0 6px 18px rgba(125,31,62,.15)}
+.card .front{background:#fff;display:flex;flex-direction:column}
+.card .front img{width:100%;height:205px;object-fit:cover}
+.card .fw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;text-align:center}
+.card .fw b{font-family:"Playfair Display";font-size:1.18em;color:var(--bord)}.card .fw small{color:var(--soft)}
+.card .fw{flex-direction:row;flex-wrap:wrap}
+.cards.three .card .fw{flex-direction:column}
+.turn{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;color:var(--bord);font-weight:800}
+.card .back{transform:rotateY(180deg);background:linear-gradient(160deg,#fff,#fbeef1 70%,#f8ebe1);padding:18px;display:flex;flex-direction:column;gap:6px;border:2px solid var(--or2)}
+.card.flip .front{transform:rotateY(-180deg)}.card.flip .back{transform:rotateY(0)}
+.card .tr{font-family:"Playfair Display";font-size:1.25em;color:var(--sapin);margin:0;font-style:italic}
+.card .exs p{margin:0;font-weight:700}.card .note{margin-top:auto;font-size:.82em;background:#f6efe2;border-radius:10px;padding:6px 9px;color:#6b5330}
+
+/* grammaire */
+.gram{background:linear-gradient(160deg,rgba(255,253,251,.95),rgba(251,238,241,.95))}
+.ghead{display:flex;gap:12px;align-items:center;margin-bottom:8px}.gico{width:42px;height:42px;border-radius:12px;background:var(--bord);color:var(--or2);display:grid;place-items:center;font-size:1.3em}
+.g2,.g3{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.gcard{background:#fff;border-radius:16px;padding:18px;border:1px solid #f0d6dc;border-top:5px solid var(--cerise);margin-top:14px;scroll-margin-top:90px}
+.g2 .gcard,.g3 .gcard{margin-top:0}
+.gcard h3{font-size:1.18em}
+.gcard.wide{border-top-color:var(--sapin)}.gcard.alert{border-top-color:var(--or);background:#fffaf0}
+.gcard.alert .big{font-size:1.35em;font-family:"Playfair Display";color:var(--bord);margin:.4em 0}
+.conj{display:flex;gap:14px;align-items:flex-start;margin:10px 0;flex-wrap:wrap}
+.cv{background:var(--bord);color:#fff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:6px;font-weight:800}
+.conj ul{list-style:none;margin:0;padding:0;columns:2;column-gap:18px;flex:1;min-width:220px}.conj li{padding:2px 0;font-weight:600}
+.ends{background:#f8ebe1;border-radius:10px;padding:6px 10px;display:inline-block}
+.exl{font-weight:700;color:var(--sapin);margin:.5em 0 0}
+.tip{margin-top:14px;background:#eef6f1;border-left:5px solid var(--sapin);border-radius:12px;padding:10px 14px}.tip .it{display:block;margin-top:4px}
+.irr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.iv{background:#fdf6f7;border:1px solid #f0d6dc;border-radius:14px;padding:8px 12px}
+.iv summary{cursor:pointer;font-weight:800;color:var(--bord);font-family:"Playfair Display";font-size:1.15em;list-style:none}
+.iv summary::before{content:"✦ ";color:var(--or)}
+.iv[open]{background:#fff;box-shadow:0 4px 14px rgba(125,31,62,.12)}
+.forms{font-weight:600;margin:.4em 0}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.formula span{background:var(--bord);color:#fff;border-radius:30px;padding:6px 16px;font-weight:800}.formula i{color:var(--soft)}.formula b{font-size:1.4em;color:var(--or)}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.pills span{background:#fff;border:1px solid #e9c6cf;color:var(--bord);border-radius:20px;padding:4px 12px;font-weight:700;font-size:.88em}
+.pills.etre span{background:#fbeef1}
+.pt{border-collapse:separate;border-spacing:0 6px;width:100%}.pt td,.pt th{padding:6px 10px;background:#fdf6f7}.pt td:first-child{border-radius:10px 0 0 10px;font-weight:800;color:var(--bord)}.pt td:last-child{border-radius:0 10px 10px 0}
+.pt b{color:var(--cerise)}.pt th{background:none;color:var(--soft);text-align:left;font-size:.85em}
+.minis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.mini{font:inherit;border:1px solid #ecc9d2;background:#fff;border-radius:12px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.mini span{font-weight:700;color:var(--soft);font-size:.85em}.mini b{color:var(--cerise);font-size:1.1em;opacity:0;transform:scale(.6);transition:.3s}
+.mini.show b{opacity:1;transform:none}
+.pl{padding-left:18px}.pl li{margin:3px 0;font-weight:600}
+.exlist{list-style:none;padding:0}.exlist li{margin:8px 0;font-weight:700}.exlist .it{display:block;font-weight:400}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}.cmp>div{border-radius:14px;padding:14px}.cmp .c1{background:#fbeef1}.cmp .c2{background:#eef6f1}.cmp b{font-family:"Playfair Display";font-size:1.15em;color:var(--bord)}
+
+/* exercices */
+.exo{border-left:6px solid var(--cerise)}
+.m1 .exo{border-left-color:var(--sapin)}.m3 .exo{border-left-color:var(--or)}.m4 .exo{border-left-color:#c4708a}.bilan .exo{border-left-color:var(--bord)}
+.exh{display:flex;gap:14px;align-items:center;margin-bottom:6px}.exh small{letter-spacing:.14em;color:var(--soft);font-weight:800;font-size:.7em}
+.exn{width:46px;height:46px;flex:none;border-radius:14px;background:linear-gradient(135deg,var(--bord),var(--cerise));color:#fff;display:grid;place-items:center;font-family:"Playfair Display";font-size:1.4em;font-weight:700}
+.ext{font-size:1.2em}
+.q{padding:14px 0;border-bottom:1px dashed #efd3da}.q:last-child{border-bottom:0}
+.qt{margin:0 0 8px;font-weight:700;font-size:1.05em}
+.qn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fbeef1;color:var(--bord);font-size:.8em;margin-right:8px}
+.gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--or);color:var(--sapin);text-align:center;padding:0 4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{font:inherit;font-weight:700;border:2px solid #ecc9d2;background:#fff;color:var(--ink);border-radius:30px;padding:7px 16px;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--cerise);transform:translateY(-1px)}
+.opt.good{background:#e5f3ea;border-color:#3c8a5e;color:#1e4f3b}.opt.bad{background:#fdecef;border-color:#e3a3b1;color:#a0435a;opacity:.75}
+.opt:disabled{cursor:default}
+.why{display:none;background:#fff6e8;border-left:4px solid var(--or);border-radius:10px;padding:8px 12px;margin:8px 0 0;font-size:.92em}.why.on{display:block}
+.warn{display:none;background:#eef3fb;border-left:4px solid #6c8cc7;border-radius:10px;padding:6px 12px;margin:8px 0 0;font-size:.9em}.warn.on{display:block}
+.qit{color:#8d6b7a;font-style:italic;font-size:.9em;margin-top:6px}
+body.noit .qit{display:none!important}
+.pres{color:var(--soft);font-weight:600;margin:0 0 4px}.pres::before{content:"Aujourd'hui : ";color:var(--or);font-weight:800}
+.tin{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tin input{font:inherit;font-weight:700;border:2px solid #ecc9d2;border-radius:12px;padding:7px 12px;min-width:190px;color:var(--sapin);outline:none}
+.tin input:focus{border-color:var(--cerise)}
+.tin input.okk{border-color:#3c8a5e;background:#e5f3ea}.tin input.ko{border-color:#e3a3b1;background:#fdecef}
+.inf{background:#f8ebe1;border-radius:20px;padding:3px 10px;font-weight:700;color:#6b5330;font-size:.85em}
+.chk{padding:7px 16px;font-size:.9em}
+.sol{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font:inherit;font-size:.85em;display:none}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.acc button{font:inherit;font-weight:700;border:1px solid #ecd5db;background:#fffafb;border-radius:8px;min-width:30px;height:30px;cursor:pointer;color:var(--bord);font-size:.9em}
+.acc button:hover{background:#fbeef1}
+.imgqs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+.iq{background:#fff;border:1px solid #f0d6dc;border-radius:16px;overflow:hidden}
+.iq img{width:100%;height:210px;object-fit:cover;display:block}
+.iq .opts{flex-direction:column;align-items:stretch;padding:12px}.iq .opt{border-radius:12px;text-align:left;font-size:.92em}
+.iq .why,.iq .qit{margin:0 12px 12px}
+.sortqs .sq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-bottom:1px dashed #efd3da}
+.sq .st{flex:1;min-width:240px;font-weight:700}
+.sq .opts .opt{padding:6px 12px;font-size:.88em}
+.sq .why,.sq .qit{width:100%;margin:0}
+
+/* oral */
+.oral{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start;background:linear-gradient(160deg,#fff,#f4f1fb)}
+.oral.seq{display:block}
+.oimg img{width:100%;border-radius:16px;max-height:420px;object-fit:cover;box-shadow:var(--shadow)}
+.otag{display:inline-block;background:var(--sapin);color:#fff;border-radius:20px;padding:3px 12px;font-size:.75em;font-weight:800;letter-spacing:.08em;margin-bottom:8px}
+.prompts{padding-left:0;list-style:none}.prompts li{margin:6px 0;padding:8px 12px;background:#fff;border-radius:12px;border:1px solid #ece4f3;font-weight:700}
+.model{background:#fff;border:1px dashed var(--or);border-radius:12px;padding:8px 12px;font-weight:700;color:var(--sapin)}
+.tri3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}
+.tri3 figure{margin:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.tri3 img{width:100%;height:190px;object-fit:cover;display:block}.tri3 figcaption{padding:8px 12px;font-weight:800;color:var(--bord)}.tri3 small{display:block;color:var(--soft);font-weight:600}
+.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.t3>div{background:#fff;border-radius:14px;padding:10px 12px;border-top:4px solid var(--cerise)}
+.t3>div:nth-child(2){border-top-color:var(--sapin)}.t3>div:nth-child(3){border-top-color:var(--or)}
+.t3 b{font-family:"Playfair Display";color:var(--bord);display:block}.t3 small{color:var(--soft);font-weight:700}.t3 p{margin:.3em 0 0;font-style:italic}
+.story{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px}
+.simg{display:grid;gap:12px}.simg img{width:100%;height:220px;object-fit:cover;border-radius:16px}
+.sl{padding-left:22px}.sl li{margin:8px 0}.sl p{margin:0;font-weight:600}.sl b{color:var(--cerise)}
+.convs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.conv{background:#fff;border:1px solid #f0d6dc;border-radius:16px;padding:14px}
+.cq{display:flex;gap:10px}.mic{width:36px;height:36px;flex:none;border-radius:50%;background:#fbeef1;display:grid;place-items:center}
+.cq .q{margin:0;font-weight:800;color:var(--bord);font-size:1.05em}
+.cbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cex,.crel{margin:10px 0 0;padding:10px 12px 10px 28px;border-radius:12px}.cex{background:#f6efe2}.crel{background:#eef6f1}
+.cex li,.crel li{margin:4px 0;font-weight:600}.crel .it{display:block;margin:0;font-weight:400}
+.hid{display:none}
+.write textarea{width:100%;font:inherit;border:2px solid #ecc9d2;border-radius:14px;padding:12px;margin-top:10px;background:#fffdfb;color:var(--ink);resize:vertical}
+.wc{text-align:right;color:var(--soft);font-size:.85em;margin:4px 0 0}
+
+/* tenue */
+.ochoices{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.och label{display:block;font-weight:800;color:var(--soft);font-size:.8em;letter-spacing:.06em;margin-bottom:4px}
+.och select{width:100%;font:inherit;font-weight:700;border:2px solid #ecc9d2;border-radius:12px;padding:8px;background:#fff;color:var(--bord)}
+.osent{margin-top:16px;display:grid;gap:10px}
+.osent div{background:#fff;border-radius:14px;padding:12px 16px;border-left:5px solid var(--cerise);font-weight:700;font-size:1.05em}
+.osent div:nth-child(2){border-left-color:var(--sapin)}.osent div:nth-child(3){border-left-color:var(--or)}
+.osent small{display:block;color:var(--soft);font-weight:800;font-size:.72em;letter-spacing:.1em}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin:0 2px;border:1px solid rgba(0,0,0,.15)}
+
+/* bilan */
+.wheel{text-align:center;background:linear-gradient(160deg,#fff,#fbeef1)}
+.wcard{max-width:520px;margin:16px auto;min-height:150px;border-radius:20px;background:linear-gradient(135deg,var(--bord),#5b1530);color:#fff;display:grid;place-items:center;padding:20px;box-shadow:var(--shadow);border:3px solid var(--or2)}
+.wcard.spin{animation:spin .6s}@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.wcard .wt{display:inline-block;background:var(--or2);color:var(--bord);border-radius:20px;padding:2px 12px;font-weight:800;font-size:.8em}
+.wcard .wq{font-family:"Playfair Display";font-size:1.35em;margin:.4em 0 .2em}.wcard .it{color:#f3c9d4}
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.rc{border-radius:18px;padding:16px;color:var(--ink);background:#fff;border-top:6px solid}
+.rc h4{font-size:1.2em}.r-p{border-color:var(--sapin)}.r-pc{border-color:var(--cerise)}.r-f{border-color:var(--or)}
+.rf{background:#f8ebe1;border-radius:10px;padding:6px 10px;font-weight:800;color:var(--bord)}
+.kw{font-size:.85em;color:var(--soft);font-style:italic}
+.errl{display:grid;gap:10px;margin-top:10px}
+.err{background:#fff;border-radius:14px;padding:10px 14px;border:1px solid #f0d6dc}
+.err p{margin:0}.err .no{color:#9a7d88}.err .no span{color:#9a7d88}.err .yes{color:var(--sapin);font-weight:800;margin-top:2px}
+.printbox{text-align:center}
+.revlist{display:grid;gap:8px;margin:10px 0}
+.revlist a{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid #f0d6dc;border-left:5px solid var(--cerise);border-radius:12px;padding:8px 12px;text-decoration:none;color:var(--ink)}
+.revlist .ar{color:var(--cerise);font-weight:800}.revlist .ok{color:var(--sapin);font-weight:700}
+.flash{animation:flash 1.6s}@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 6px var(--or2)}}
+.send{text-align:center}.nm{display:block;margin:10px 0;font-weight:700}.nm input{font:inherit;border:2px solid #ecc9d2;border-radius:10px;padding:5px 10px}
+.st{margin-top:10px;font-weight:700}.st.ok{color:var(--sapin)}
+.fai-sign{text-align:center;padding:10px 0 40px}.fai-sign img{width:240px;max-width:70%}
+
+/* effets */
+.fx{position:fixed;pointer-events:none;z-index:60;font-size:18px;animation:fx 1.3s ease-out forwards}
+@keyframes fx{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(var(--rot));opacity:0}}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+@media(max-width:820px){
+ body{font-size:16px}
+ .hero{grid-template-columns:1fr;margin:10px}.hphoto{height:240px}.htext{padding:30px 22px 44px}.hero h1{font-size:2.2em}
+ .cards,.cards.six{grid-template-columns:1fr 1fr}.cards.three{grid-template-columns:1fr}
+ .g2,.g3,.oral,.story,.convs,.imgqs,.cmp,.r3,.t3,.tri3{grid-template-columns:1fr}
+ .ochoices{grid-template-columns:1fr 1fr}.minis{grid-template-columns:repeat(3,1fr)}
+ .banner{height:220px}.bchip h2{font-size:1.3em}.block{padding:20px 16px}
+ .nav{padding-right:120px}.logo{width:66px;height:66px}
+}
+@media print{
+ #snow,.nav,.score,.exo,.write,.wheel,.printbox,.revoir,.send,.cbtns,.say,.turn,.garland,.sparkles,#ittog,.outfit,.acc,.dur{display:none!important}
+ body{background:#fff}.hero{grid-template-columns:1fr 1fr;min-height:0;box-shadow:none}
+ body{font-size:12px}.block,.banner{box-shadow:none}.gcard,.conv,.err,.rc{break-inside:avoid}.banner{height:110px;break-after:avoid}.block{padding:12px;margin:10px 0}.mission{margin-top:14px}.oimg img{max-height:150px}.oral,.story{grid-template-columns:.5fr 1.5fr}.simg img{height:110px}.tri3 img{height:100px}.cards,.cards.six,.cards.three{grid-template-columns:repeat(4,1fr)}.hero{min-height:0}.hphoto{max-height:220px}.htext{padding:24px}.hero h1{font-size:2em}
+ .card{height:auto;perspective:none;break-inside:avoid}.card .face{position:static;transform:none!important;backface-visibility:visible;box-shadow:none;border:1px solid #eee}
+ .card .front img{height:80px}.card .back{border:1px solid #eee}
+ .cex,.crel{display:block!important}.iv{break-inside:avoid}.iv:not([open]) .forms{display:block}
+ .mini b{opacity:1;transform:none}
+}
+</style></head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="score" id="score" title="Score"><span>⭐</span><b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<nav class="nav" id="nav"><div class="pbar"><i id="pfill"></i></div><div class="chips">
+<a href="#intro" data-s="intro">Bienvenue</a><a href="#m1" data-s="m1">1 · Village</a><a href="#m2" data-s="m2">2 · Danse</a><a href="#m3" data-s="m3">3 · Fête</a><a href="#m4" data-s="m4">4 · Boutique</a><a href="#m5" data-s="m5">5 · Spectacle</a><a href="#bilan" data-s="bilan">Bilan</a>
+</div><span class="pct" id="pct">0 %</span></nav>
+<header class="top"><img class="logo" src="../marque/logo-irene.png" alt="Logo"><button class="btn tiny" id="ittog" type="button">Masquer l'italien</button></header>
+
+<section class="hero" id="intro">
+<div class="garland" aria-hidden="true"><i style="--d:0.00s"></i><i style="--d:0.37s"></i><i style="--d:0.74s"></i><i style="--d:1.11s"></i><i style="--d:1.48s"></i><i style="--d:1.85s"></i><i style="--d:2.22s"></i><i style="--d:0.19s"></i><i style="--d:0.56s"></i><i style="--d:0.93s"></i><i style="--d:1.30s"></i><i style="--d:1.67s"></i><i style="--d:2.04s"></i><i style="--d:0.01s"></i><i style="--d:0.38s"></i><i style="--d:0.75s"></i><i style="--d:1.12s"></i><i style="--d:1.49s"></i><i style="--d:1.86s"></i><i style="--d:2.23s"></i><i style="--d:0.20s"></i><i style="--d:0.57s"></i><i style="--d:0.94s"></i><i style="--d:1.31s"></i><i style="--d:1.68s"></i><i style="--d:2.05s"></i></div>
+<div class="hphoto"><img src="img/chaussons_fourrure.jpg" alt=""></div>
+<div class="htext"><span class="tag">✦ Révision · présent · passé composé · futur ✦</span>
+<h1>Un Noël <em>en trois temps</em></h1><p class="hit">Un Natale in tre tempi</p>
+<p class="lead">Bienvenue, Giulia ! Aujourd'hui, tu traverses un Noël magique en cinq missions : un village enneigé, une salle de danse, une fête, une boutique et une grande scène. À chaque mission, tu utilises un temps différent et tu gagnes des étoiles.</p>
+<p class="it">Benvenuta, Giulia! Oggi attraversi un Natale magico in cinque missioni: un villaggio innevato, una sala da ballo, una festa, una boutique e un grande palco. In ogni missione usi un tempo diverso e guadagni delle stelle.</p>
+<span class="dur">≈ 3 min</span></div>
+<div class="sparkles" aria-hidden="true"><i style="left:0%;top:0%;--d:0.00s"></i><i style="left:37%;top:53%;--d:0.29s"></i><i style="left:74%;top:6%;--d:0.58s"></i><i style="left:11%;top:59%;--d:0.87s"></i><i style="left:48%;top:12%;--d:1.16s"></i><i style="left:85%;top:65%;--d:1.45s"></i><i style="left:22%;top:18%;--d:1.74s"></i><i style="left:59%;top:71%;--d:0.03s"></i><i style="left:96%;top:24%;--d:0.32s"></i><i style="left:33%;top:77%;--d:0.61s"></i><i style="left:70%;top:30%;--d:0.90s"></i><i style="left:7%;top:83%;--d:1.19s"></i><i style="left:44%;top:36%;--d:1.48s"></i><i style="left:81%;top:89%;--d:1.77s"></i><i style="left:18%;top:42%;--d:0.06s"></i><i style="left:55%;top:95%;--d:0.35s"></i></div>
+</section>
+<main>
+<section class="block" id="trois"><h3 class="bt">Les trois temps de Giulia</h3><p class="it">I tre tempi di Giulia</p>
+<p class="cons">Retourne chaque carte, écoute la phrase et répète-la.</p><p class="it">Gira ogni carta, ascolta la frase e ripetila.</p>
+<div class="cards three">
+<div class="card" tabindex="0" role="button"><div class="face front"><img src="img/ballet1.jpg" alt=""><div class="fw"><b>Aujourd'hui</b><small>le présent</small></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">le présent</p><div class="exs"><p>Je danse tous les mercredis. <button class="say" type="button" data-say="Je danse tous les mercredis." aria-label="Écouter">🔊</button></p><p class="it">Ballo tutti i mercoledì.</p></div><p class="note">Une habitude, une action de maintenant.<br><i>Un'abitudine, un'azione di adesso.</i></p></div></div>
+<div class="card" tabindex="0" role="button"><div class="face front"><img src="img/k_pointes.jpg" alt=""><div class="fw"><b>Hier</b><small>le passé composé</small></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">le passé composé</p><div class="exs"><p>Hier, j'ai répété une chorégraphie. <button class="say" type="button" data-say="Hier, j&#x27;ai répété une chorégraphie." aria-label="Écouter">🔊</button></p><p class="it">Ieri ho provato una coreografia.</p></div><p class="note">Une action terminée dans le passé.<br><i>Un'azione conclusa nel passato.</i></p></div></div>
+<div class="card" tabindex="0" role="button"><div class="face front"><img src="img/k_scene.jpg" alt=""><div class="fw"><b>Demain</b><small>le futur</small></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">le futur</p><div class="exs"><p>Demain, je vais présenter mon spectacle. <button class="say" type="button" data-say="Demain, je vais présenter mon spectacle." aria-label="Écouter">🔊</button></p><p class="it">Domani presenterò il mio spettacolo.</p></div><p class="note">Un projet, une action qui va arriver.<br><i>Un progetto, un'azione che succederà.</i></p></div></div>
+</div></section>
+<section class="mission m1" id="m1">
+<header class="banner"><img src="img/chalet.jpg" alt="" loading="lazy"><div class="bchip"><span class="bnum">1</span><h2>Le village de Noël</h2><p class="bit">Il villaggio di Natale</p></div><span class="dur">≈ 9 min</span></header>
+<div class="mintro"><p>Mission 1 : découvre les décorations de Noël et décris le village au présent.</p><p class="it">Missione 1: scopri le decorazioni di Natale e descrivi il villaggio al presente.</p></div>
+<div class="block"><h3 class="bt" id="r-village">Le vocabulaire du village</h3><p class="it">Il lessico del villaggio</p>
+<p class="cons">Touche une carte pour la retourner. Écoute le mot et la phrase.</p><p class="it">Tocca una carta per girarla. Ascolta la parola e la frase.</p>
+<div class="cards ">
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/sapin.jpg" alt="" loading="lazy"><div class="fw"><b>le sapin</b><button class="say" type="button" data-say="le sapin" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">l'albero di Natale</p><div class="exs"><p>Le sapin brille dans le salon. <button class="say" type="button" data-say="Le sapin brille dans le salon." aria-label="Écouter">🔊</button></p><p class="it">L'albero brilla in salotto.</p></div><p class="note">Décorer le sapin = fare l'albero.</p></div></div>
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/boules.jpg" alt="" loading="lazy"><div class="fw"><b>la boule</b><button class="say" type="button" data-say="la boule" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">la pallina</p><div class="exs"><p>Je choisis une boule dorée. <button class="say" type="button" data-say="Je choisis une boule dorée." aria-label="Écouter">🔊</button></p><p class="it">Scelgo una pallina dorata.</p></div><p class="note">Au pluriel : les boules de Noël.</p></div></div>
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/guirlande.jpg" alt="" loading="lazy"><div class="fw"><b>la guirlande lumineuse</b><button class="say" type="button" data-say="la guirlande lumineuse" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">le lucine</p><div class="exs"><p>Les guirlandes lumineuses scintillent. <button class="say" type="button" data-say="Les guirlandes lumineuses scintillent." aria-label="Écouter">🔊</button></p><p class="it">Le lucine scintillano.</p></div><p class="note">Scintiller = brillare a intermittenza.</p></div></div>
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/or_boites.jpg" alt="" loading="lazy"><div class="fw"><b>le cadeau</b><button class="say" type="button" data-say="le cadeau" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">il regalo</p><div class="exs"><p>Nous emballons les cadeaux avec un ruban doré. <button class="say" type="button" data-say="Nous emballons les cadeaux avec un ruban doré." aria-label="Écouter">🔊</button></p><p class="it">Incartiamo i regali con un nastro dorato.</p></div><p class="note">Emballer = incartare · le ruban = il nastro. Pluriel : des cadeaux (-x).</p></div></div>
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/etoile.jpg" alt="" loading="lazy"><div class="fw"><b>l'étoile</b><button class="say" type="button" data-say="l&#x27;étoile" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">la stella</p><div class="exs"><p>On met l'étoile en haut du sapin. <button class="say" type="button" data-say="On met l&#x27;étoile en haut du sapin." aria-label="Écouter">🔊</button></p><p class="it">Si mette la stella in cima all'albero.</p></div><p class="note">Briller comme une étoile = brillare come una stella.</p></div></div>
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/stand.jpg" alt="" loading="lazy"><div class="fw"><b>le chalet</b><button class="say" type="button" data-say="le chalet" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">la casetta di legno</p><div class="exs"><p>Au marché de Noël, on achète des décorations dans les chalets. <button class="say" type="button" data-say="Au marché de Noël, on achète des décorations dans les chalets." aria-label="Écouter">🔊</button></p><p class="it">Al mercatino di Natale si comprano decorazioni nelle casette.</p></div><p class="note">Le marché de Noël = il mercatino di Natale.</p></div></div>
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/vitrine3.jpg" alt="" loading="lazy"><div class="fw"><b>la vitrine</b><button class="say" type="button" data-say="la vitrine" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">la vetrina</p><div class="exs"><p>La vitrine brille de mille lumières. <button class="say" type="button" data-say="La vitrine brille de mille lumières." aria-label="Écouter">🔊</button></p><p class="it">La vetrina brilla di mille luci.</p></div><p class="note">Faire du lèche-vitrines = guardare le vetrine (senza comprare).</p></div></div>
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/parc.jpg" alt="" loading="lazy"><div class="fw"><b>la neige</b><button class="say" type="button" data-say="la neige" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">la neve</p><div class="exs"><p>Il neige : les flocons tombent doucement. <button class="say" type="button" data-say="Il neige : les flocons tombent doucement." aria-label="Écouter">🔊</button></p><p class="it">Nevica: i fiocchi cadono piano.</p></div><p class="note">Un flocon de neige = un fiocco di neve · il neige = nevica.</p></div></div>
+</div></div>
+<div class="block gram"><div class="ghead"><span class="gico">✦</span><div><h3 class="bt">Grammaire : le présent</h3><p class="it">Grammatica: il presente</p></div></div>
+<p>On utilise le présent pour une habitude, une action en cours ou une vérité générale.</p><p class="it">Si usa il presente per un'abitudine, un'azione in corso o una verità generale.</p>
+<div class="g3">
+<div class="gcard" id="g-pres-er"><h3>1er groupe : les verbes en -ER</h3><p class="it">1° gruppo: i verbi in -ER</p>
+<div class="conj"><div class="cv"><span>danser</span><button class="say" type="button" data-say="je danse, tu danses, il danse, nous dansons, vous dansez, ilss dansent." aria-label="Écouter">🔊</button></div><ul><li>je danse</li><li>tu danses</li><li>il / elle danse</li><li>nous dansons</li><li>vous dansez</li><li>ils / elles dansent</li></ul></div>
+<p class="ends">Terminaisons : <b>-e, -es, -e, -ons, -ez, -ent</b></p>
+<p class="exl">Je danse tous les mercredis. <button class="say" type="button" data-say="Je danse tous les mercredis." aria-label="Écouter">🔊</button></p><p class="it">Ballo tutti i mercoledì.</p></div>
+<div class="gcard" id="g-pres-ir"><h3>2e groupe : les verbes en -IR</h3><p class="it">2° gruppo: i verbi in -IR</p>
+<div class="conj"><div class="cv"><span>finir</span><button class="say" type="button" data-say="je finis, tu finis, il finit, nous finissons, vous finissez, ilss finissent." aria-label="Écouter">🔊</button></div><ul><li>je finis</li><li>tu finis</li><li>il / elle finit</li><li>nous finissons</li><li>vous finissez</li><li>ils / elles finissent</li></ul></div>
+<p class="ends">Terminaisons : <b>-is, -is, -it, -issons, -issez, -issent</b></p>
+<p class="exl">Je choisis une boule argentée. <button class="say" type="button" data-say="Je choisis une boule argentée." aria-label="Écouter">🔊</button></p><p class="it">Scelgo una pallina argentata.</p></div>
+</div>
+<div class="tip"><b>Astuce</b> Avec -ER, les terminaisons -e, -es et -ent ne se prononcent pas : je danse, tu danses, elles dansent ont le même son.<span class="it">Con -ER, le terminazioni -e, -es e -ent non si pronunciano: je danse, tu danses, elles dansent hanno lo stesso suono.</span></div>
+<div class="gcard wide" id="g-pres-irr"><h3>3e groupe : les verbes irréguliers fréquents</h3><p class="it">3° gruppo: i verbi irregolari frequenti</p>
+<p class="cons">Touche un verbe pour voir sa conjugaison.</p><p class="it">Tocca un verbo per vedere la sua coniugazione.</p>
+<div class="irr">
+<details class="iv"><summary>être</summary><p class="forms">je suis, tu es, il est, nous sommes, vous êtes, ils sont <button class="say" type="button" data-say="je suis, tu es, il est, nous sommes, vous êtes, ils sont." aria-label="Écouter">🔊</button></p><p class="exl">Je suis prête pour la fête. <button class="say" type="button" data-say="Je suis prête pour la fête." aria-label="Écouter">🔊</button></p><p class="it">Sono pronta per la festa.</p></details>
+<details class="iv"><summary>avoir</summary><p class="forms">j'ai, tu as, il a, nous avons, vous avez, ils ont <button class="say" type="button" data-say="j&#x27;ai, tu as, il a, nous avons, vous avez, ils ont." aria-label="Écouter">🔊</button></p><p class="exl">J'ai un tutu rose. <button class="say" type="button" data-say="J&#x27;ai un tutu rose." aria-label="Écouter">🔊</button></p><p class="it">Ho un tutù rosa.</p></details>
+<details class="iv"><summary>aller</summary><p class="forms">je vais, tu vas, il va, nous allons, vous allez, ils vont <button class="say" type="button" data-say="je vais, tu vas, il va, nous allons, vous allez, ils vont." aria-label="Écouter">🔊</button></p><p class="exl">Nous allons au marché de Noël. <button class="say" type="button" data-say="Nous allons au marché de Noël." aria-label="Écouter">🔊</button></p><p class="it">Andiamo al mercatino di Natale.</p></details>
+<details class="iv"><summary>faire</summary><p class="forms">je fais, tu fais, il fait, nous faisons, vous faites, ils font <button class="say" type="button" data-say="je fais, tu fais, il fait, nous faisons, vous faites, ils font." aria-label="Écouter">🔊</button></p><p class="exl">Elle fait un bonhomme de neige. <button class="say" type="button" data-say="Elle fait un bonhomme de neige." aria-label="Écouter">🔊</button></p><p class="it">Fa un pupazzo di neve.</p></details>
+<details class="iv"><summary>prendre</summary><p class="forms">je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent <button class="say" type="button" data-say="je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent." aria-label="Écouter">🔊</button></p><p class="exl">Tu prends des photos du sapin. <button class="say" type="button" data-say="Tu prends des photos du sapin." aria-label="Écouter">🔊</button></p><p class="it">Fai delle foto all'albero.</p></details>
+<details class="iv"><summary>venir</summary><p class="forms">je viens, tu viens, il vient, nous venons, vous venez, ils viennent <button class="say" type="button" data-say="je viens, tu viens, il vient, nous venons, vous venez, ils viennent." aria-label="Écouter">🔊</button></p><p class="exl">Mes cousins viennent pour Noël. <button class="say" type="button" data-say="Mes cousins viennent pour Noël." aria-label="Écouter">🔊</button></p><p class="it">I miei cugini vengono per Natale.</p></details>
+<details class="iv"><summary>pouvoir</summary><p class="forms">je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent <button class="say" type="button" data-say="je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent." aria-label="Écouter">🔊</button></p><p class="exl">Vous pouvez décorer la vitrine. <button class="say" type="button" data-say="Vous pouvez décorer la vitrine." aria-label="Écouter">🔊</button></p><p class="it">Potete decorare la vetrina.</p></details>
+</div></div></div>
+<div class="block exo"><div class="exh"><span class="exn">1</span><div><small>EXERCICE · CHOIX</small><h3 class="ext">Choisis la bonne conjugaison.</h3><p class="it">Scegli la coniugazione giusta.</p></div></div><div id="ex1" class="qs"></div></div>
+<div class="block oral"><div class="oimg"><img src="img/vitrine1.jpg" alt=""></div><div class="otext">
+<span class="otag">🎤 Expression orale</span><h3 class="bt">Décris la vitrine</h3><p class="it">Descrivi la vetrina</p>
+<p class="cons">Regarde la photo et décris-la au présent. Fais au moins quatre phrases.</p><p class="it">Guarda la foto e descrivila al presente. Fai almeno quattro frasi.</p>
+<ul class="prompts"><li>Qui est-ce ? Qu'est-ce qu'elle porte ? <button class="say" type="button" data-say="Qui est-ce ? Qu&#x27;est-ce qu&#x27;elle porte ?" aria-label="Écouter">🔊</button></li><li>Qu'est-ce qu'elle regarde ? <button class="say" type="button" data-say="Qu&#x27;est-ce qu&#x27;elle regarde ?" aria-label="Écouter">🔊</button></li><li>Qu'est-ce qu'il y a dans la vitrine ? <button class="say" type="button" data-say="Qu&#x27;est-ce qu&#x27;il y a dans la vitrine ?" aria-label="Écouter">🔊</button></li><li>Quel temps fait-il, à ton avis ? <button class="say" type="button" data-say="Quel temps fait-il, à ton avis ?" aria-label="Écouter">🔊</button></li></ul>
+<div class="pills"><span>regarder</span><span>briller</span><span>un sapin blanc</span><span>des lumières</span><span>un manteau</span><span>il fait froid</span><span>elle a l'air rêveuse</span></div>
+</div></div>
+<div class="block exo"><div class="exh"><span class="exn">2</span><div><small>EXERCICE · À COMPLÉTER</small><h3 class="ext">Écris le verbe au présent.</h3><p class="it">Scrivi il verbo al presente.</p></div></div>
+<p class="cons small">Le sujet est déjà dans la phrase : écris seulement le verbe.</p><p class="it">Il soggetto è già nella frase: scrivi solo il verbo.</p><div id="ex2" class="qs"></div></div>
+<div class="block exo"><div class="exh"><span class="exn">3</span><div><small>EXERCICE · IMAGES</small><h3 class="ext">Associe chaque photo à la bonne phrase.</h3><p class="it">Abbina ogni foto alla frase giusta.</p></div></div><div id="ex3" class="imgqs"></div></div>
+<div class="block"><h3 class="bt">Parlons de toi !</h3><p class="it">Parliamo di te!</p>
+<p class="cons">Réponds à voix haute avec des phrases complètes.</p><p class="it">Rispondi a voce con frasi complete.</p><div class="convs">
+<div class="conv"><div class="cq"><span class="mic">🎤</span><div><p class="q">Que fais-tu habituellement pendant les vacances de Noël ? <button class="say" type="button" data-say="Que fais-tu habituellement pendant les vacances de Noël ?" aria-label="Écouter">🔊</button></p><p class="it">Che cosa fai di solito durante le vacanze di Natale?</p></div></div>
+<div class="cbtns"><button class="btn soft" type="button" data-tog="ex">💡 Idées de réponses</button><button class="btn soft" type="button" data-tog="rel">➕ Pour aller plus loin</button></div>
+<ul class="cex hid"><li>Je dors un peu plus le matin. <button class="say" type="button" data-say="Je dors un peu plus le matin." aria-label="Écouter">🔊</button></li><li>Je vois mes cousins et je joue avec eux. <button class="say" type="button" data-say="Je vois mes cousins et je joue avec eux." aria-label="Écouter">🔊</button></li><li>Je danse moins, mais je fais du piano. <button class="say" type="button" data-say="Je danse moins, mais je fais du piano." aria-label="Écouter">🔊</button></li></ul><ul class="crel hid"><li>Avec qui passes-tu les fêtes ? <button class="say" type="button" data-say="Avec qui passes-tu les fêtes ?" aria-label="Écouter">🔊</button><span class="it">Con chi passi le feste?</span></li><li>Qu'est-ce que tu manges le soir du réveillon ? <button class="say" type="button" data-say="Qu&#x27;est-ce que tu manges le soir du réveillon ?" aria-label="Écouter">🔊</button><span class="it">Che cosa mangi la sera della vigilia?</span></li></ul></div>
+<div class="conv"><div class="cq"><span class="mic">🎤</span><div><p class="q">Comment décores-tu ton sapin ? <button class="say" type="button" data-say="Comment décores-tu ton sapin ?" aria-label="Écouter">🔊</button></p><p class="it">Come decori il tuo albero?</p></div></div>
+<div class="cbtns"><button class="btn soft" type="button" data-tog="ex">💡 Idées de réponses</button><button class="btn soft" type="button" data-tog="rel">➕ Pour aller plus loin</button></div>
+<ul class="cex hid"><li>Je mets des boules dorées et une étoile en haut. <button class="say" type="button" data-say="Je mets des boules dorées et une étoile en haut." aria-label="Écouter">🔊</button></li><li>Ma sœur et moi, nous accrochons les guirlandes. <button class="say" type="button" data-say="Ma sœur et moi, nous accrochons les guirlandes." aria-label="Écouter">🔊</button></li><li>Nous choisissons toujours des couleurs différentes. <button class="say" type="button" data-say="Nous choisissons toujours des couleurs différentes." aria-label="Écouter">🔊</button></li></ul><ul class="crel hid"><li>Quelle est ta décoration préférée ? <button class="say" type="button" data-say="Quelle est ta décoration préférée ?" aria-label="Écouter">🔊</button><span class="it">Qual è la tua decorazione preferita?</span></li><li>Qui met l'étoile en haut du sapin ? <button class="say" type="button" data-say="Qui met l&#x27;étoile en haut du sapin ?" aria-label="Écouter">🔊</button><span class="it">Chi mette la stella in cima all'albero?</span></li></ul></div>
+</div></div>
+<div class="block write"><h3 class="bt">À toi : construis tes phrases</h3><p class="it">Tocca a te: costruisci le tue frasi</p>
+<p class="cons">Écris trois phrases au présent sur ton Noël. Utilise au moins deux verbes de la liste.</p><p class="it">Scrivi tre frasi al presente sul tuo Natale. Usa almeno due verbi della lista.</p>
+<div class="pills"><span>décorer</span><span>choisir</span><span>faire</span><span>aller</span><span>prendre</span><span>venir</span></div>
+<textarea id="prod1" rows="5" placeholder="Pour Noël, je…"></textarea><p class="wc" id="wc1">0 mot</p></div>
+</section>
+<section class="mission m2" id="m2">
+<header class="banner"><img src="img/k_scene2.jpg" alt="" loading="lazy"><div class="bchip"><span class="bnum">2</span><h2>Le spectacle de danse</h2><p class="bit">Lo spettacolo di danza</p></div><span class="dur">≈ 9 min</span></header>
+<div class="mintro"><p>Mission 2 : entre dans la salle de répétition et raconte ce qui s'est passé au passé composé.</p><p class="it">Missione 2: entra nella sala prove e racconta che cosa è successo al passato prossimo.</p></div>
+<div class="block story"><div class="simg"><img src="img/k_rougetutu.jpg" alt=""><img src="img/k_loge.jpg" alt=""></div><div class="stext">
+<h3 class="bt">Hier, à la répétition</h3><p class="it">Ieri, alle prove</p>
+<p class="cons">Lis et écoute le récit. Les verbes en gras sont au passé composé.</p><p class="it">Leggi e ascolta il racconto. I verbi in grassetto sono al passato prossimo.</p>
+<ol class="sl"><li><p>Hier, Giulia <b>est arrivée</b> à la salle de danse à quatre heures. <button class="say" type="button" data-say="Hier, Giulia est arrivée à la salle de danse à quatre heures." aria-label="Écouter">🔊</button></p><p class="it">Ieri Giulia è arrivata alla sala da ballo alle quattro.</p></li><li><p>Elle <b>a mis</b> son justaucorps et ses chaussons. <button class="say" type="button" data-say="Elle a mis son justaucorps et ses chaussons." aria-label="Écouter">🔊</button></p><p class="it">Ha messo il body e le scarpette.</p></li><li><p>Les danseuses <b>se sont échauffées</b> ensemble. <button class="say" type="button" data-say="Les danseuses se sont échauffées ensemble." aria-label="Écouter">🔊</button></p><p class="it">Le ballerine si sono riscaldate insieme.</p></li><li><p>Puis, elles <b>ont répété</b> la chorégraphie du spectacle de Noël. <button class="say" type="button" data-say="Puis, elles ont répété la chorégraphie du spectacle de Noël." aria-label="Écouter">🔊</button></p><p class="it">Poi hanno provato la coreografia dello spettacolo di Natale.</p></li><li><p>Giulia <b>a fait</b> une erreur, mais elle <b>a recommencé</b> avec le sourire. <button class="say" type="button" data-say="Giulia a fait une erreur, mais elle a recommencé avec le sourire." aria-label="Écouter">🔊</button></p><p class="it">Giulia ha fatto un errore, ma ha ricominciato con il sorriso.</p></li><li><p>À la fin, la professeure <b>a applaudi</b>. <button class="say" type="button" data-say="À la fin, la professeure a applaudi." aria-label="Écouter">🔊</button></p><p class="it">Alla fine l'insegnante ha applaudito.</p></li></ol></div></div>
+<div class="block gram"><div class="ghead"><span class="gico">✦</span><div><h3 class="bt">Grammaire : le passé composé</h3><p class="it">Grammatica: il passato prossimo</p></div></div>
+<div class="gcard wide" id="g-pc-form"><h3>La formation</h3><p class="it">La formazione</p>
+<div class="formula"><span>avoir / être</span><i>au présent</i><b>+</b><span>participe passé</span></div>
+<p>Comme en italien : « ho ballato » = j'ai dansé, « sono arrivata » = je suis arrivée.</p><p class="it">Come in italiano: « ho ballato » = j'ai dansé, « sono arrivata » = je suis arrivée.</p></div>
+<div class="g2"><div class="gcard" id="g-pc-aux"><h3>Avoir ou être ?</h3><p class="it">Avere o essere?</p>
+<p>La plupart des verbes se conjuguent avec avoir.</p><p class="it">La maggior parte dei verbi si coniuga con avoir.</p>
+<p>Avec être : les verbes de mouvement et de changement d'état…</p><p class="it">Con être: i verbi di movimento e di cambiamento di stato…</p>
+<div class="pills etre"><span>aller</span><span>venir</span><span>arriver</span><span>partir</span><span>entrer</span><span>sortir</span><span>monter</span><span>descendre</span><span>tomber</span><span>rester</span><span>naître</span><span>mourir</span><span>devenir</span><span>retourner</span></div>
+<p>… et tous les verbes pronominaux : se préparer, s'habiller, s'échauffer.</p><p class="it">… e tutti i verbi pronominali: se préparer, s'habiller, s'échauffer.</p></div>
+<div class="gcard alert" id="g-pc-etre"><h3>Attention au verbe être !</h3><p class="it">Attenzione al verbo essere!</p>
+<p class="big">sono stata = <b>j'ai été</b></p>
+<p>En français, être se conjugue avec avoir au passé composé.</p><p class="it">In francese, être si coniuga con avoir al passato prossimo.</p>
+<p class="exl">Hier, j'ai été très courageuse. <button class="say" type="button" data-say="Hier, j&#x27;ai été très courageuse." aria-label="Écouter">🔊</button></p><p class="it">Ieri sono stata molto coraggiosa.</p></div></div></div>
+<div class="block exo"><div class="exh"><span class="exn">4</span><div><small>EXERCICE · CHOIX</small><h3 class="ext">Avoir ou être ? Choisis le bon auxiliaire.</h3><p class="it">Avere o essere? Scegli l'ausiliare giusto.</p></div></div><div id="ex4" class="qs"></div></div>
+<div class="block oral seq"><span class="otag">🎤 Expression orale</span><h3 class="bt">Raconte la répétition en images</h3><p class="it">Racconta le prove per immagini</p>
+<p class="cons">Regarde les trois photos et raconte au passé composé. Commence par « D'abord », puis « Ensuite », puis « Enfin ».</p><p class="it">Guarda le tre foto e racconta al passato prossimo. Comincia con « D'abord » (prima), poi « Ensuite » (poi), poi « Enfin » (infine).</p>
+<div class="tri3"><figure><img src="img/k_loge.jpg" alt=""><figcaption>1 · D'abord… <small>se préparer, se coiffer</small></figcaption></figure><figure><img src="img/k_pointes.jpg" alt=""><figcaption>2 · Ensuite… <small>mettre ses pointes, s'échauffer</small></figcaption></figure><figure><img src="img/k_enfants.jpg" alt=""><figcaption>3 · Enfin… <small>regarder, attendre, applaudir</small></figcaption></figure></div>
+<p class="model">Exemple : D'abord, la danseuse s'est préparée dans la loge. <button class="say" type="button" data-say="D&#x27;abord, la danseuse s&#x27;est préparée dans la loge." aria-label="Écouter">🔊</button></p><p class="it">Esempio: Prima la ballerina si è preparata in camerino.</p></div>
+<div class="block gram"><div class="g2"><div class="gcard" id="g-pc-part"><h3>Les participes réguliers</h3><p class="it">I participi regolari</p>
+<table class="pt"><tr><td>-er → <b>-é</b></td><td>danser → dansé · décorer → décoré</td></tr><tr><td>-ir → <b>-i</b></td><td>finir → fini · choisir → choisi</td></tr><tr><td>-re → <b>-u</b></td><td>attendre → attendu · entendre → entendu</td></tr></table></div>
+<div class="gcard" id="g-pc-irr"><h3>Les participes irréguliers</h3><p class="it">I participi irregolari</p>
+<p class="cons small">Touche une carte pour voir le participe.</p><p class="it">Tocca una carta per vedere il participio.</p>
+<div class="minis"><button class="mini" type="button" data-p="été"><span>être</span><b>été</b></button><button class="mini" type="button" data-p="eu"><span>avoir</span><b>eu</b></button><button class="mini" type="button" data-p="fait"><span>faire</span><b>fait</b></button><button class="mini" type="button" data-p="pris"><span>prendre</span><b>pris</b></button><button class="mini" type="button" data-p="mis"><span>mettre</span><b>mis</b></button><button class="mini" type="button" data-p="pu"><span>pouvoir</span><b>pu</b></button><button class="mini" type="button" data-p="vu"><span>voir</span><b>vu</b></button><button class="mini" type="button" data-p="venu"><span>venir</span><b>venu</b></button><button class="mini" type="button" data-p="dit"><span>dire</span><b>dit</b></button><button class="mini" type="button" data-p="écrit"><span>écrire</span><b>écrit</b></button></div></div></div>
+<div class="g2"><div class="gcard" id="g-pc-accord"><h3>L'accord avec être</h3><p class="it">L'accordo con être</p>
+<p>Avec être, le participe s'accorde avec le sujet, comme un adjectif. Comme en italien !</p><p class="it">Con être, il participio si accorda con il soggetto, come un aggettivo. Come in italiano!</p>
+<table class="pt acc"><tr><td>il</td><td>est arrivé</td></tr><tr><td>elle</td><td>est arrivé<b>e</b></td></tr><tr><td>ils</td><td>sont arrivé<b>s</b></td></tr><tr><td>elles</td><td>sont arrivé<b>es</b></td></tr></table>
+<p class="exl">Giulia dit : « Je suis allée au spectacle. » <button class="say" type="button" data-say="Je suis allée au spectacle." aria-label="Écouter">🔊</button></p><p class="it">Giulia dice: « Sono andata allo spettacolo. »</p>
+<p class="small">Avec avoir, pas d'accord avec le sujet : elles ont dansé.</p><p class="it">Con avoir, nessun accordo con il soggetto: elles ont dansé.</p></div>
+<div class="gcard" id="g-pc-pron"><h3>Les verbes pronominaux</h3><p class="it">I verbi pronominali</p>
+<p>Toujours avec être, et toujours avec l'accord.</p><p class="it">Sempre con être, e sempre con l'accordo.</p>
+<ul class="pl"><li>se préparer → je me suis préparée</li><li>s'habiller → elle s'est habillée</li><li>s'échauffer → nous nous sommes échauffées</li><li>se reposer → ils se sont reposés</li></ul>
+<p class="exl">Je me suis maquillée dans la loge. <button class="say" type="button" data-say="Je me suis maquillée dans la loge." aria-label="Écouter">🔊</button></p><p class="it">Mi sono truccata in camerino.</p></div></div></div>
+<div class="block exo"><div class="exh"><span class="exn">5</span><div><small>EXERCICE · TRANSFORMATION</small><h3 class="ext">Transforme au passé composé.</h3><p class="it">Trasforma al passato prossimo.</p></div></div>
+<p class="cons small">Lis la phrase au présent, puis écris le verbe au passé composé (auxiliaire + participe).</p><p class="it">Leggi la frase al presente, poi scrivi il verbo al passato prossimo (ausiliare + participio).</p><div id="ex5" class="qs"></div></div>
+<div class="block exo"><div class="exh"><span class="exn">6</span><div><small>EXERCICE · ACCORD</small><h3 class="ext">Choisis le participe bien accordé.</h3><p class="it">Scegli il participio accordato bene.</p></div></div><div id="ex6" class="qs"></div></div>
+<div class="block"><h3 class="bt">Parlons de toi !</h3><p class="it">Parliamo di te!</p>
+<p class="cons">Réponds au passé composé. Prends ton temps.</p><p class="it">Rispondi al passato prossimo. Prenditi il tuo tempo.</p><div class="convs">
+<div class="conv"><div class="cq"><span class="mic">🎤</span><div><p class="q">As-tu déjà participé à un spectacle de danse ? <button class="say" type="button" data-say="As-tu déjà participé à un spectacle de danse ?" aria-label="Écouter">🔊</button></p><p class="it">Hai già partecipato a uno spettacolo di danza?</p></div></div>
+<div class="cbtns"><button class="btn soft" type="button" data-tog="ex">💡 Idées de réponses</button><button class="btn soft" type="button" data-tog="rel">➕ Pour aller plus loin</button></div>
+<ul class="cex hid"><li>Oui, j'ai dansé dans un spectacle à la fin de l'année. <button class="say" type="button" data-say="Oui, j&#x27;ai dansé dans un spectacle à la fin de l&#x27;année." aria-label="Écouter">🔊</button></li><li>Oui, j'ai porté un costume magnifique. <button class="say" type="button" data-say="Oui, j&#x27;ai porté un costume magnifique." aria-label="Écouter">🔊</button></li><li>Non, pas encore, mais j'ai vu un ballet au théâtre. <button class="say" type="button" data-say="Non, pas encore, mais j&#x27;ai vu un ballet au théâtre." aria-label="Écouter">🔊</button></li></ul><ul class="crel hid"><li>Qu'est-ce que tu as ressenti sur scène ? <button class="say" type="button" data-say="Qu&#x27;est-ce que tu as ressenti sur scène ?" aria-label="Écouter">🔊</button><span class="it">Che cosa hai provato sul palco?</span></li><li>Qui est venu te voir ? <button class="say" type="button" data-say="Qui est venu te voir ?" aria-label="Écouter">🔊</button><span class="it">Chi è venuto a vederti?</span></li></ul></div>
+<div class="conv"><div class="cq"><span class="mic">🎤</span><div><p class="q">Qu'as-tu fait pendant ta dernière répétition ? <button class="say" type="button" data-say="Qu&#x27;as-tu fait pendant ta dernière répétition ?" aria-label="Écouter">🔊</button></p><p class="it">Che cosa hai fatto durante la tua ultima prova?</p></div></div>
+<div class="cbtns"><button class="btn soft" type="button" data-tog="ex">💡 Idées de réponses</button><button class="btn soft" type="button" data-tog="rel">➕ Pour aller plus loin</button></div>
+<ul class="cex hid"><li>Je me suis échauffée, puis j'ai répété une chorégraphie. <button class="say" type="button" data-say="Je me suis échauffée, puis j&#x27;ai répété une chorégraphie." aria-label="Écouter">🔊</button></li><li>J'ai appris un nouveau pas. <button class="say" type="button" data-say="J&#x27;ai appris un nouveau pas." aria-label="Écouter">🔊</button></li><li>Nous avons travaillé les sauts. <button class="say" type="button" data-say="Nous avons travaillé les sauts." aria-label="Écouter">🔊</button></li></ul><ul class="crel hid"><li>Est-ce que c'était difficile ? <button class="say" type="button" data-say="Est-ce que c&#x27;était difficile ?" aria-label="Écouter">🔊</button><span class="it">Era difficile?</span></li><li>Qu'est-ce que ta professeure a dit ? <button class="say" type="button" data-say="Qu&#x27;est-ce que ta professeure a dit ?" aria-label="Écouter">🔊</button><span class="it">Che cosa ha detto la tua insegnante?</span></li></ul></div>
+<div class="conv"><div class="cq"><span class="mic">🎤</span><div><p class="q">Qu'as-tu fait le week-end dernier ? <button class="say" type="button" data-say="Qu&#x27;as-tu fait le week-end dernier ?" aria-label="Écouter">🔊</button></p><p class="it">Che cosa hai fatto lo scorso fine settimana?</p></div></div>
+<div class="cbtns"><button class="btn soft" type="button" data-tog="ex">💡 Idées de réponses</button><button class="btn soft" type="button" data-tog="rel">➕ Pour aller plus loin</button></div>
+<ul class="cex hid"><li>Samedi, je suis allée au cinéma. <button class="say" type="button" data-say="Samedi, je suis allée au cinéma." aria-label="Écouter">🔊</button></li><li>J'ai joué avec mon chat. <button class="say" type="button" data-say="J&#x27;ai joué avec mon chat." aria-label="Écouter">🔊</button></li><li>Dimanche, nous avons mangé des pâtes chez ma grand-mère. <button class="say" type="button" data-say="Dimanche, nous avons mangé des pâtes chez ma grand-mère." aria-label="Écouter">🔊</button></li></ul><ul class="crel hid"><li>Avec qui es-tu sortie ? <button class="say" type="button" data-say="Avec qui es-tu sortie ?" aria-label="Écouter">🔊</button><span class="it">Con chi sei uscita?</span></li><li>Qu'est-ce que tu as préféré ? <button class="say" type="button" data-say="Qu&#x27;est-ce que tu as préféré ?" aria-label="Écouter">🔊</button><span class="it">Che cosa ti è piaciuto di più?</span></li></ul></div>
+</div></div>
+</section>
+<section class="mission m3" id="m3">
+<header class="banner"><img src="img/cadeaux_sapin.jpg" alt="" loading="lazy"><div class="bchip"><span class="bnum">3</span><h2>La fête de Noël</h2><p class="bit">La festa di Natale</p></div><span class="dur">≈ 9 min</span></header>
+<div class="mintro"><p>Mission 3 : prépare la fête et imagine ce qui va se passer, au futur.</p><p class="it">Missione 3: prepara la festa e immagina che cosa succederà, al futuro.</p></div>
+<div class="block gram"><div class="ghead"><span class="gico">✦</span><div><h3 class="bt">Grammaire : le futur proche</h3><p class="it">Grammatica: il futuro prossimo</p></div></div>
+<div class="gcard wide" id="g-fp"><div class="formula"><span>aller</span><i>au présent</i><b>+</b><span>infinitif</span></div>
+<p>Pour une action proche ou déjà décidée.</p><p class="it">Per un'azione vicina o già decisa.</p>
+<ul class="exlist"><li>Je vais danser. <button class="say" type="button" data-say="Je vais danser." aria-label="Écouter">🔊</button><span class="it">Ballerò. / Sto per ballare.</span></li><li>Nous allons décorer le sapin. <button class="say" type="button" data-say="Nous allons décorer le sapin." aria-label="Écouter">🔊</button><span class="it">Decoreremo l'albero.</span></li><li>Elle va préparer son spectacle. <button class="say" type="button" data-say="Elle va préparer son spectacle." aria-label="Écouter">🔊</button><span class="it">Preparerà il suo spettacolo.</span></li></ul>
+<div class="tip"><b>Attention</b> Pas de préposition : je vais danser (jamais « je vais à danser »).<span class="it">Nessuna preposizione: je vais danser (mai « je vais à danser »).</span></div></div></div>
+<div class="block exo"><div class="exh"><span class="exn">7</span><div><small>EXERCICE · À COMPLÉTER</small><h3 class="ext">Écris le verbe au futur proche.</h3><p class="it">Scrivi il verbo al futuro prossimo.</p></div></div>
+<p class="cons small">Écris aller au présent + l'infinitif.</p><p class="it">Scrivi aller al presente + l'infinito.</p><div id="ex7" class="qs"></div></div>
+<div class="block oral" id="r-fete"><div class="oimg"><img src="img/table.jpg" alt=""></div><div class="otext">
+<span class="otag">🎤 Expression orale</span><h3 class="bt">Imagine les préparatifs</h3><p class="it">Immagina i preparativi</p>
+<p class="cons">C'est le 24 décembre. Ce soir, la famille fête Noël. Qu'est-ce que tout le monde va faire ? Imagine au moins quatre préparatifs au futur proche.</p><p class="it">È il 24 dicembre. Stasera la famiglia festeggia il Natale. Che cosa farà ognuno? Immagina almeno quattro preparativi al futuro prossimo.</p>
+<div class="pills"><span>mettre la table</span><span>allumer les bougies</span><span>cuisiner</span><span>emballer les cadeaux</span><span>inviter les cousins</span><span>chanter</span><span>ouvrir les cadeaux</span></div>
+<p class="model">Exemple : Papa va allumer les bougies. <button class="say" type="button" data-say="Papa va allumer les bougies." aria-label="Écouter">🔊</button></p><p class="it">Esempio: Papà accenderà le candele.</p></div></div>
+<div class="block gram"><div class="ghead"><span class="gico">✦</span><div><h3 class="bt">Grammaire : le futur simple</h3><p class="it">Grammatica: il futuro semplice</p></div></div>
+<div class="g2"><div class="gcard" id="g-fs"><h3>La formation</h3><p class="it">La formazione</p>
+<div class="formula"><span>infinitif</span><b>+</b><span>-ai, -as, -a, -ons, -ez, -ont</span></div>
+<div class="conj"><div class="cv"><span>danser</span><button class="say" type="button" data-say="je danserai, tu danseras, il dansera, nous danserons, vous danserez, ils danseront." aria-label="Écouter">🔊</button></div><ul><li>je danserai</li><li>tu danseras</li><li>il / elle dansera</li><li>nous danserons</li><li>vous danserez</li><li>ils / elles danseront</li></ul></div>
+<p class="small">Verbes en -re : on enlève le e final. Prendre → je prendrai.</p><p class="it">Verbi in -re: si toglie la e finale. Prendre → je prendrai.</p>
+<div class="tip"><b>Astuce</b> Les terminaisons ressemblent au verbe avoir au présent : j'ai, tu as, il a, nous (av)ons, vous (av)ez, ils ont !<span class="it">Le terminazioni assomigliano al verbo avoir al presente!</span></div></div>
+<div class="gcard" id="g-fs-irr"><h3>Les irréguliers fréquents</h3><p class="it">Gli irregolari frequenti</p>
+<table class="pt"><tr><td>être</td><td>je <b>ser</b>ai</td></tr><tr><td>avoir</td><td>j'<b>aur</b>ai</td></tr><tr><td>aller</td><td>j'<b>ir</b>ai</td></tr><tr><td>faire</td><td>je <b>fer</b>ai</td></tr><tr><td>venir</td><td>je <b>viendr</b>ai</td></tr><tr><td>pouvoir</td><td>je <b>pourr</b>ai</td></tr></table>
+<ul class="exlist"><li>Demain, nous décorerons le sapin. <button class="say" type="button" data-say="Demain, nous décorerons le sapin." aria-label="Écouter">🔊</button><span class="it">Domani decoreremo l'albero.</span></li><li>Je danserai pendant le spectacle. <button class="say" type="button" data-say="Je danserai pendant le spectacle." aria-label="Écouter">🔊</button><span class="it">Ballerò durante lo spettacolo.</span></li><li>Giulia préparera ses cadeaux. <button class="say" type="button" data-say="Giulia préparera ses cadeaux." aria-label="Écouter">🔊</button><span class="it">Giulia preparerà i suoi regali.</span></li></ul></div></div></div>
+<div class="block exo"><div class="exh"><span class="exn">8</span><div><small>EXERCICE · À COMPLÉTER</small><h3 class="ext">Écris le verbe au futur simple.</h3><p class="it">Scrivi il verbo al futuro semplice.</p></div></div><div id="ex8" class="qs"></div></div>
+<div class="block gram"><div class="gcard wide" id="g-fut-diff"><h3>Futur proche ou futur simple ?</h3><p class="it">Futuro prossimo o futuro semplice?</p>
+<div class="cmp"><div class="c1"><b>Futur proche</b><p>C'est tout près, c'est sûr, on le voit déjà.</p><p class="it">È vicinissimo, è sicuro, lo vediamo già.</p><p class="exl">Regarde, il va neiger ! <button class="say" type="button" data-say="Regarde, il va neiger !" aria-label="Écouter">🔊</button></p></div>
+<div class="c2"><b>Futur simple</b><p>C'est plus loin : un projet, un rêve, une promesse.</p><p class="it">È più lontano: un progetto, un sogno, una promessa.</p><p class="exl">Un jour, je serai danseuse étoile. <button class="say" type="button" data-say="Un jour, je serai danseuse étoile." aria-label="Écouter">🔊</button></p></div></div>
+<p class="small">Souvent, les deux sont possibles. À l'oral, les Français utilisent beaucoup le futur proche.</p><p class="it">Spesso sono possibili tutti e due. Nel parlato i francesi usano molto il futuro prossimo.</p></div></div>
+<div class="block exo"><div class="exh"><span class="exn">9</span><div><small>EXERCICE · CHOIX</small><h3 class="ext">Futur proche ou futur simple ? Choisis la forme la plus naturelle.</h3><p class="it">Futuro prossimo o futuro semplice? Scegli la forma più naturale.</p></div></div><div id="ex9" class="qs"></div></div>
+<div class="block"><h3 class="bt">Parlons de toi !</h3><p class="it">Parliamo di te!</p><div class="convs">
+<div class="conv"><div class="cq"><span class="mic">🎤</span><div><p class="q">Que vas-tu faire pendant les prochaines vacances ? <button class="say" type="button" data-say="Que vas-tu faire pendant les prochaines vacances ?" aria-label="Écouter">🔊</button></p><p class="it">Che cosa farai durante le prossime vacanze?</p></div></div>
+<div class="cbtns"><button class="btn soft" type="button" data-tog="ex">💡 Idées de réponses</button><button class="btn soft" type="button" data-tog="rel">➕ Pour aller plus loin</button></div>
+<ul class="cex hid"><li>Je vais aller à la montagne. <button class="say" type="button" data-say="Je vais aller à la montagne." aria-label="Écouter">🔊</button></li><li>Je vais lire un roman et regarder des films. <button class="say" type="button" data-say="Je vais lire un roman et regarder des films." aria-label="Écouter">🔊</button></li><li>Nous allons faire un gâteau avec maman. <button class="say" type="button" data-say="Nous allons faire un gâteau avec maman." aria-label="Écouter">🔊</button></li></ul><ul class="crel hid"><li>Qu'est-ce que tu vas offrir à ta famille ? <button class="say" type="button" data-say="Qu&#x27;est-ce que tu vas offrir à ta famille ?" aria-label="Écouter">🔊</button><span class="it">Che cosa regalerai alla tua famiglia?</span></li><li>Tu vas danser pendant les vacances ? <button class="say" type="button" data-say="Tu vas danser pendant les vacances ?" aria-label="Écouter">🔊</button><span class="it">Ballerai durante le vacanze?</span></li></ul></div>
+</div></div>
+</section>
+<section class="mission m4" id="m4">
+<header class="banner"><img src="img/sequins.jpg" alt="" loading="lazy"><div class="bchip"><span class="bnum">4</span><h2>La boutique de Noël</h2><p class="bit">La boutique di Natale</p></div><span class="dur">≈ 3 min</span></header>
+<div class="mintro"><p>Mission 4 : entre dans la boutique, choisis une tenue de fête et décris-la avec des adjectifs.</p><p class="it">Missione 4: entra nella boutique, scegli un vestito da festa e descrivilo con gli aggettivi.</p></div>
+<div class="block" id="r-boutique"><h3 class="bt">Les vêtements de fête et de danse</h3><p class="it">I vestiti da festa e da danza</p>
+<p class="cons">Retourne les cartes et écoute.</p><p class="it">Gira le carte e ascolta.</p><div class="cards six">
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/robe_rose.jpg" alt="" loading="lazy"><div class="fw"><b>une robe de soirée</b><button class="say" type="button" data-say="une robe de soirée" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">un abito da sera</p><div class="exs"><p>Pour le réveillon, elle porte une robe de soirée rose. <button class="say" type="button" data-say="Pour le réveillon, elle porte une robe de soirée rose." aria-label="Écouter">🔊</button></p><p class="it">Per la vigilia indossa un abito da sera rosa.</p></div><p class="note">Le réveillon = la cena della vigilia.</p></div></div>
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/sequins.jpg" alt="" loading="lazy"><div class="fw"><b>des paillettes</b><button class="say" type="button" data-say="des paillettes" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">le paillettes</p><div class="exs"><p>Ces robes à paillettes brillent sous la lumière. <button class="say" type="button" data-say="Ces robes à paillettes brillent sous la lumière." aria-label="Écouter">🔊</button></p><p class="it">Questi vestiti di paillettes brillano sotto la luce.</p></div><p class="note">Une robe à paillettes = un vestito di paillettes.</p></div></div>
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/pulls.jpg" alt="" loading="lazy"><div class="fw"><b>un pull</b><button class="say" type="button" data-say="un pull" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">un maglione</p><div class="exs"><p>Ce pull en laine est doux et chaud. <button class="say" type="button" data-say="Ce pull en laine est doux et chaud." aria-label="Écouter">🔊</button></p><p class="it">Questo maglione di lana è morbido e caldo.</p></div><p class="note">En laine = di lana.</p></div></div>
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/k_bleu.jpg" alt="" loading="lazy"><div class="fw"><b>un tutu</b><button class="say" type="button" data-say="un tutu" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">un tutù</p><div class="exs"><p>La danseuse porte un tutu bleu ciel. <button class="say" type="button" data-say="La danseuse porte un tutu bleu ciel." aria-label="Écouter">🔊</button></p><p class="it">La ballerina indossa un tutù azzurro.</p></div><p class="note">Bleu ciel = azzurro (invariabile).</p></div></div>
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/chaussons_or.jpg" alt="" loading="lazy"><div class="fw"><b>des pointes</b><button class="say" type="button" data-say="des pointes" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">le scarpette da punta</p><div class="exs"><p>Elle noue les rubans de ses pointes. <button class="say" type="button" data-say="Elle noue les rubans de ses pointes." aria-label="Écouter">🔊</button></p><p class="it">Lega i nastri delle sue scarpette da punta.</p></div><p class="note">Des chaussons de danse = le mezze punte.</p></div></div>
+<div class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+<div class="face front"><img src="img/ballet2.jpg" alt="" loading="lazy"><div class="fw"><b>un justaucorps</b><button class="say" type="button" data-say="un justaucorps" aria-label="Écouter">🔊</button></div><span class="turn">↻</span></div>
+<div class="face back"><p class="tr">un body da danza</p><div class="exs"><p>Pour la répétition, je mets mon justaucorps. <button class="say" type="button" data-say="Pour la répétition, je mets mon justaucorps." aria-label="Écouter">🔊</button></p><p class="it">Per le prove metto il mio body.</p></div><p class="note">Se dit aussi : un body.</p></div></div>
+</div></div>
+<div class="block gram"><div class="gcard wide" id="g-adj"><h3>L'accord des adjectifs</h3><p class="it">L'accordo degli aggettivi</p>
+<p>L'adjectif s'accorde avec le nom : féminin + e, pluriel + s.</p><p class="it">L'aggettivo si accorda con il nome: femminile + e, plurale + s.</p>
+<table class="pt adj"><tr><th></th><th>masculin</th><th>féminin</th></tr>
+<tr><td>régulier</td><td>un pull doré</td><td>une robe doré<b>e</b></td></tr>
+<tr><td>déjà en -e</td><td>un tutu rose</td><td>une jupe rose</td></tr>
+<tr><td>spéciaux</td><td>blanc · long · beau</td><td>blan<b>che</b> · long<b>ue</b> · be<b>lle</b></td></tr>
+<tr><td>invariables</td><td colspan="2">bordeaux · marron · orange · bleu ciel</td></tr></table>
+<p>La couleur se place après le nom : une robe rose. Beau, joli, petit et grand se placent avant : une jolie robe.</p><p class="it">Il colore va dopo il nome: une robe rose. Beau, joli, petit e grand vanno prima: une jolie robe.</p></div></div>
+<div class="block exo"><div class="exh"><span class="exn">10</span><div><small>EXERCICE · ACCORD</small><h3 class="ext">Choisis l'adjectif bien accordé.</h3><p class="it">Scegli l'aggettivo accordato bene.</p></div></div><div id="ex10" class="qs"></div></div>
+<div class="block outfit"><h3 class="bt">Crée ta tenue de soirée</h3><p class="it">Crea il tuo vestito da sera</p>
+<p class="cons">Choisis chaque élément. La phrase s'écrit toute seule, avec les bons accords. Puis dis-la à voix haute aux trois temps.</p><p class="it">Scegli ogni elemento. La frase si scrive da sola, con gli accordi giusti. Poi dilla a voce nei tre tempi.</p>
+<div class="ochoices" id="ochoices"></div><div class="osent" id="osent"></div></div>
+<div class="block"><h3 class="bt">Parlons de toi !</h3><p class="it">Parliamo di te!</p><div class="convs">
+<div class="conv"><div class="cq"><span class="mic">🎤</span><div><p class="q">Quelle tenue choisirais-tu pour une soirée de Noël ? <button class="say" type="button" data-say="Quelle tenue choisirais-tu pour une soirée de Noël ?" aria-label="Écouter">🔊</button></p><p class="it">Quale vestito sceglieresti per una serata di Natale?</p></div></div>
+<div class="cbtns"><button class="btn soft" type="button" data-tog="ex">💡 Idées de réponses</button><button class="btn soft" type="button" data-tog="rel">➕ Pour aller plus loin</button></div>
+<ul class="cex hid"><li>Je choisirais une robe bordeaux avec des chaussures dorées. <button class="say" type="button" data-say="Je choisirais une robe bordeaux avec des chaussures dorées." aria-label="Écouter">🔊</button></li><li>Je porterais un pull blanc et une jupe rose. <button class="say" type="button" data-say="Je porterais un pull blanc et une jupe rose." aria-label="Écouter">🔊</button></li><li>J'aimerais une robe à paillettes argentées. <button class="say" type="button" data-say="J&#x27;aimerais une robe à paillettes argentées." aria-label="Écouter">🔊</button></li></ul><ul class="crel hid"><li>Quelle est ta couleur préférée pour Noël ? <button class="say" type="button" data-say="Quelle est ta couleur préférée pour Noël ?" aria-label="Écouter">🔊</button><span class="it">Qual è il tuo colore preferito per Natale?</span></li><li>Tu préfères être élégante ou confortable ? <button class="say" type="button" data-say="Tu préfères être élégante ou confortable ?" aria-label="Écouter">🔊</button><span class="it">Preferisci essere elegante o comoda?</span></li></ul></div>
+</div></div>
+</section>
+<section class="mission m5" id="m5">
+<header class="banner"><img src="img/k_scene.jpg" alt="" loading="lazy"><div class="bchip"><span class="bnum">5</span><h2>Le grand spectacle</h2><p class="bit">Il grande spettacolo</p></div><span class="dur">≈ 4 min</span></header>
+<div class="mintro"><p>Mission 5 : c'est le soir du spectacle ! Utilise les trois temps ensemble.</p><p class="it">Missione 5: è la sera dello spettacolo! Usa i tre tempi insieme.</p></div>
+<div class="block exo"><div class="exh"><span class="exn">11</span><div><small>EXERCICE · TRI</small><h3 class="ext">Hier, aujourd'hui ou demain ? Classe chaque phrase.</h3><p class="it">Ieri, oggi o domani? Classifica ogni frase.</p></div></div><div id="ex11" class="sortqs"></div></div>
+<div class="block oral"><div class="oimg"><img src="img/k_rue.jpg" alt=""></div><div class="otext">
+<span class="otag">🎤 Expression orale</span><h3 class="bt">Raconte le spectacle en trois temps</h3><p class="it">Racconta lo spettacolo in tre tempi</p>
+<p class="cons">Tu es une de ces danseuses. Raconte ta journée.</p><p class="it">Sei una di queste ballerine. Racconta la tua giornata.</p>
+<div class="t3"><div><b>Ce matin…</b><small>passé composé</small><p>Je me suis réveillée tôt, j'ai…</p></div><div><b>Maintenant…</b><small>présent</small><p>J'attends derrière le rideau, je…</p></div><div><b>Ce soir, après…</b><small>futur</small><p>Je vais saluer le public, je…</p></div></div>
+</div></div>
+<div class="block"><h3 class="bt">Parlons de toi !</h3><p class="it">Parliamo di te!</p><div class="convs">
+<div class="conv"><div class="cq"><span class="mic">🎤</span><div><p class="q">Comment imagines-tu ton prochain spectacle ? <button class="say" type="button" data-say="Comment imagines-tu ton prochain spectacle ?" aria-label="Écouter">🔊</button></p><p class="it">Come immagini il tuo prossimo spettacolo?</p></div></div>
+<div class="cbtns"><button class="btn soft" type="button" data-tog="ex">💡 Idées de réponses</button><button class="btn soft" type="button" data-tog="rel">➕ Pour aller plus loin</button></div>
+<ul class="cex hid"><li>Je porterai un tutu blanc et des pointes roses. <button class="say" type="button" data-say="Je porterai un tutu blanc et des pointes roses." aria-label="Écouter">🔊</button></li><li>Nous danserons sur une musique de Tchaïkovski. <button class="say" type="button" data-say="Nous danserons sur une musique de Tchaïkovski." aria-label="Écouter">🔊</button></li><li>Ma famille viendra me voir et applaudira. <button class="say" type="button" data-say="Ma famille viendra me voir et applaudira." aria-label="Écouter">🔊</button></li></ul><ul class="crel hid"><li>Quel costume aimerais-tu porter ? <button class="say" type="button" data-say="Quel costume aimerais-tu porter ?" aria-label="Écouter">🔊</button><span class="it">Quale costume ti piacerebbe indossare?</span></li><li>Sur quelle musique vas-tu danser ? <button class="say" type="button" data-say="Sur quelle musique vas-tu danser ?" aria-label="Écouter">🔊</button><span class="it">Su quale musica ballerai?</span></li></ul></div>
+</div></div>
+<div class="block write"><h3 class="bt">Mon spectacle en trois temps</h3><p class="it">Il mio spettacolo in tre tempi</p>
+<p class="cons">Écris cinq ou six phrases : ce que tu as fait avant le spectacle, ce que tu fais maintenant, ce que tu feras après.</p><p class="it">Scrivi cinque o sei frasi: che cosa hai fatto prima dello spettacolo, che cosa fai adesso, che cosa farai dopo.</p>
+<textarea id="prod2" rows="7" placeholder="Ce matin, je me suis réveillée…"></textarea><p class="wc" id="wc2">0 mot</p></div>
+</section>
+<section class="mission bilan" id="bilan">
+<header class="banner"><img src="img/chaussons2.jpg" alt="" loading="lazy"><div class="bchip"><span class="bnum">✦</span><h2>Le bilan</h2><p class="bit">Il bilancio</p></div><span class="dur">≈ 3 min</span></header>
+<div class="mintro"><p>Dernière étape : un petit quiz, un jeu oral et la fiche à garder.</p><p class="it">Ultima tappa: un piccolo quiz, un gioco orale e la scheda da conservare.</p></div>
+<div class="block exo"><div class="exh"><span class="exn">12</span><div><small>EXERCICE · QUIZ FINAL</small><h3 class="ext">Le grand quiz des trois temps</h3><p class="it">Il grande quiz dei tre tempi</p></div></div><div id="quiz" class="qs"></div></div>
+<div class="block wheel"><h3 class="bt">La roue des trois temps</h3><p class="it">La ruota dei tre tempi</p>
+<p class="cons">Touche le bouton : une carte apparaît. Réponds à voix haute avec le bon temps.</p><p class="it">Tocca il pulsante: appare una carta. Rispondi a voce con il tempo giusto.</p>
+<div class="wcard" id="wcard"><p class="wq">✦</p></div><button class="btn gold" type="button" id="wbtn">Tire une carte</button></div>
+<div class="block recap didac"><h3 class="bt">Ma fiche récapitulative</h3><p class="it">La mia scheda riassuntiva</p>
+<div class="r3"><div class="rc r-p"><h4>Le présent</h4><p class="rf">-e, -es, -e, -ons, -ez, -ent<br>-is, -is, -it, -issons…</p><p>Je danse tous les mercredis.</p><p class="kw">tous les jours · maintenant · d'habitude</p></div>
+<div class="rc r-pc"><h4>Le passé composé</h4><p class="rf">avoir / être + participe</p><p>Hier, j'ai répété. Je suis allée au théâtre.</p><p class="kw">hier · le week-end dernier · l'année dernière</p></div>
+<div class="rc r-f"><h4>Le futur</h4><p class="rf">aller + infinitif<br>infinitif + -ai, -as, -a…</p><p>Je vais danser. Je danserai.</p><p class="kw">demain · ce soir · bientôt · un jour</p></div></div></div>
+<div class="block errs didac"><h3 class="bt">Quelques erreurs fréquentes à éviter</h3><p class="it">Alcuni errori frequenti da evitare</p><div class="errl">
+<div class="err"><p class="no">✗ On ne dit pas : <span>J'ai allé au spectacle.</span></p><p class="yes">✓ On dit : <b>Je suis allée au spectacle.</b> <button class="say" type="button" data-say="Je suis allée au spectacle." aria-label="Écouter">🔊</button></p><p class="it">Aller usa être, e Giulia è una ragazza: allée.</p></div>
+<div class="err"><p class="no">✗ On ne dit pas : <span>Je suis été malade.</span></p><p class="yes">✓ On dit : <b>J'ai été malade.</b> <button class="say" type="button" data-say="J&#x27;ai été malade." aria-label="Écouter">🔊</button></p><p class="it">« Sono stata » = j'ai été.</p></div>
+<div class="err"><p class="no">✗ On ne dit pas : <span>Je vais à danser.</span></p><p class="yes">✓ On dit : <b>Je vais danser.</b> <button class="say" type="button" data-say="Je vais danser." aria-label="Écouter">🔊</button></p><p class="it">Futur proche: nessuna preposizione.</p></div>
+<div class="err"><p class="no">✗ On ne dit pas : <span>Elle a prendu le train.</span></p><p class="yes">✓ On dit : <b>Elle a pris le train.</b> <button class="say" type="button" data-say="Elle a pris le train." aria-label="Écouter">🔊</button></p><p class="it">Il participio di prendre è pris.</p></div>
+<div class="err"><p class="no">✗ On ne dit pas : <span>Demain, je serais à la fête.</span></p><p class="yes">✓ On dit : <b>Demain, je serai à la fête.</b> <button class="say" type="button" data-say="Demain, je serai à la fête." aria-label="Écouter">🔊</button></p><p class="it">Futuro: -ai. Con -ais è il condizionale.</p></div>
+</div></div>
+<div class="block printbox"><p>Tu veux garder la leçon sur papier ? Imprime seulement la partie didactique, sans les exercices. Tu peux aussi choisir « Enregistrer en PDF ».</p><p class="it">Vuoi conservare la lezione su carta? Stampa solo la parte didattica, senza gli esercizi. Puoi anche scegliere « Salva come PDF ».</p><button class="btn" type="button" id="printbtn">🖨️ Imprimer la leçon</button></div>
+<div class="block revoir" id="revoir"><h3 class="bt">À revoir</h3><p class="it">Da ripassare</p>
+<p class="cons small">Ici apparaissent les points où tu t'es trompée. Touche un point pour remonter à la règle.</p><p class="it">Qui compaiono i punti in cui hai sbagliato. Tocca un punto per tornare alla regola.</p>
+<div id="revlist" class="revlist"></div><button class="btn ghost" type="button" id="reset">Recommencer les exercices</button></div>
+<div class="block send"><h3 class="bt">Envoie tes résultats à Irène</h3><p class="it">Invia i tuoi risultati a Irène</p>
+<label class="nm">Ton prénom : <input id="sname" value="Giulia"></label>
+<button class="btn gold" type="button" id="sendbtn">✉️ Envoyer mes résultats à Irène</button><p class="st" id="sendst"></p></div>
+</section></main>
+<footer class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></footer>
+<script>const AUDIO={"Après le spectacle, nous fêterons Noël ensemble.": "0d9d932a7d.mp3", "As-tu déjà participé à un spectacle de danse ?": "f9d6e87bfa.mp3", "Attention, tu vas tomber !": "9fcdc00f6c.mp3", "Au marché de Noël, on achète des décorations dans les chalets.": "3838912636.mp3", "Avec qui es-tu sortie ?": "0aef4723ab.mp3", "Avec qui passes-tu les fêtes ?": "72ad8f5c60.mp3", "Ce pull en laine est doux et chaud.": "b6b0d7425f.mp3", "Ce soir, nous allons décorer le sapin.": "c536ca7659.mp3", "Ces robes à paillettes brillent sous la lumière.": "fed66158f8.mp3", "Comment décores-tu ton sapin ?": "6787c30187.mp3", "Comment imagines-tu ton prochain spectacle ?": "90857da912.mp3", "D'abord, la danseuse s'est préparée dans la loge.": "16df12cd9a.mp3", "Dans dix ans, nous habiterons à Paris.": "9011381add.mp3", "Dans la vitrine, de petites maisons brillent sous la neige.": "6b65867b4e.mp3", "Demain, je serai à la fête.": "562f3a929f.mp3", "Demain, je vais présenter mon spectacle.": "991a6a00cb.mp3", "Demain, nous décorerons le sapin.": "0d5e3ce24b.mp3", "Dimanche, nous avons mangé des pâtes chez ma grand-mère.": "3dc34a506c.mp3", "Décris ta chambre en ce moment : qu'est-ce qu'il y a ?": "e0fb339e79.mp3", "Décris une journée normale pour toi, du matin au soir.": "4f110df0da.mp3", "Dépêche-toi, le spectacle va commencer dans deux minutes !": "e406f071f2.mp3", "Elle a mis son justaucorps et ses chaussons.": "2aca8e7e1a.mp3", "Elle a pris le train.": "7aa0ba2ba4.mp3", "Elle est arrivée à la fête à huit heures.": "bf63986d85.mp3", "Elle est très élégante avec sa robe bordeaux.": "7fc21b55a9.mp3", "Elle est venue au théâtre.": "589c0da40d.mp3", "Elle fait un bonhomme de neige.": "c4b7f8147b.mp3", "Elle met une écharpe longue et douce.": "637376be3f.mp3", "Elle noue les rubans de ses pointes.": "49b636d00f.mp3", "Elle porte une belle jupe en velours.": "45d119f0c3.mp3", "Elle prend une photo de la scène.": "ba61c59333.mp3", "Elle va préparer son spectacle avec ses amies.": "f31bd280d4.mp3", "Elle va préparer son spectacle.": "ec39ee4c74.mp3", "Elles se sont habillées pour la fête.": "429e8b1ffe.mp3", "Est-ce que c'était difficile ?": "9ad000e11a.mp3", "Giulia a fait une erreur, mais elle a recommencé avec le sourire.": "1d2280020c.mp3", "Giulia choisit une robe dorée.": "f3b73264da.mp3", "Giulia danse dans la salle de danse.": "a451de3c4f.mp3", "Giulia et Alice sont allées chez leur grand-mère.": "2361df15f1.mp3", "Giulia préparera ses cadeaux.": "5c33c0e4fa.mp3", "Giulia s'est maquillée dans la loge.": "ab3e757c9a.mp3", "Giulia va au marché de Noël.": "0ba898cf6f.mp3", "Hier, Giulia est arrivée en retard à la répétition.": "375dfdad8d.mp3", "Hier, Giulia est arrivée à la salle de danse à quatre heures.": "6f0ec89773.mp3", "Hier, elle a pris une photo de la scène.": "403063ae64.mp3", "Hier, j'ai répété une chorégraphie.": "588dd88288.mp3", "Hier, j'ai été très courageuse.": "77f3b29bb3.mp3", "Hier, j'ai été très fatiguée.": "6d7ab7785c.mp3", "Hier, les danseuses sont arrivées au théâtre.": "49a9211f72.mp3", "Hier, nous avons préparé les cadeaux.": "2de7e7a9eb.mp3", "Hier, tu as fait une pirouette.": "25e766a38d.mp3", "Hier, vous avez choisi une musique.": "a2f0d8ed08.mp3", "Il neige : les flocons tombent doucement.": "cb7cad5078.mp3", "Ils ont des cadeaux pour toute la famille.": "e3af700e7a.mp3", "Ils vont décorer le sapin.": "4aa4815bee.mp3", "Imagine-toi dans dix ans : où habiteras-tu ?": "d80d57c45e.mp3", "J'ai appris un nouveau pas.": "8f142be3c5.mp3", "J'ai joué avec mon chat.": "52fc9f6a01.mp3", "J'ai un tutu rose.": "bd23e5e6b8.mp3", "J'ai été malade.": "e07fa79b2d.mp3", "J'aimerais une robe à paillettes argentées.": "d9e1f75e8b.mp3", "Je choisirais une robe bordeaux avec des chaussures dorées.": "1603b5b12d.mp3", "Je choisis une boule argentée.": "00dfd615e5.mp3", "Je choisis une boule dorée.": "b547445c01.mp3", "Je danse moins, mais je fais du piano.": "eb87eea44a.mp3", "Je danse tous les mercredis.": "e8b0d90a03.mp3", "Je danserai pendant le spectacle.": "cc7a379a00.mp3", "Je dors un peu plus le matin.": "02e82f6248.mp3", "Je finis mes devoirs avant la danse.": "c2dfcb4cf9.mp3", "Je me suis maquillée dans la loge.": "5f56a68e4b.mp3", "Je me suis échauffée, puis j'ai répété une chorégraphie.": "fe2fb7369e.mp3", "Je mets des boules dorées et une étoile en haut.": "0e164f8f78.mp3", "Je porterai un tutu blanc et des pointes roses.": "87add3a452.mp3", "Je porterais un pull blanc et une jupe rose.": "01c5f83584.mp3", "Je suis allée au spectacle avec maman.": "d0de8119e7.mp3", "Je suis allée au spectacle.": "57c31c43bf.mp3", "Je suis prête pour la fête.": "65c33d96bc.mp3", "Je vais aller à la montagne.": "aab35bbc07.mp3", "Je vais danser.": "2cb43b6739.mp3", "Je vais emballer les cadeaux maintenant.": "77da09af18.mp3", "Je vais lire un roman et regarder des films.": "a3c88f42ad.mp3", "Je vois mes cousins et je joue avec eux.": "932190f3a7.mp3", "La danseuse porte un tutu bleu ciel.": "ec0a2dd855.mp3", "La table de Noël est prête : les bougies brillent.": "46da5a6860.mp3", "La vitrine brille de mille lumières.": "559c82664e.mp3", "Le 25 décembre, nous serons chez nos grands-parents.": "4bfe49c2c5.mp3", "Le public a applaudi très fort.": "03cdfd2467.mp3", "Le sapin brille dans le salon.": "935914ec51.mp3", "Le soir, les guirlandes brillent dans la rue.": "332c9d831e.mp3", "Les danseuses arrivent au théâtre.": "00e0ebe339.mp3", "Les danseuses attendent derrière le rideau.": "3c1e9aea4a.mp3", "Les danseuses ont des tutus roses.": "3b8c1d0442.mp3", "Les danseuses ont répété leur chorégraphie.": "73d4ec985e.mp3", "Les danseuses prennent le train pour Milan.": "3f04045cb9.mp3", "Les danseuses se sont échauffées ensemble.": "d8b7eda7b4.mp3", "Les garçons sont sortis du théâtre très tard.": "8cf16cc853.mp3", "Les guirlandes lumineuses scintillent dans la nuit.": "304de78e5e.mp3", "Les guirlandes lumineuses scintillent.": "7d8d06317c.mp3", "Les guirlandes sont blanches.": "7ff6cd7aca.mp3", "Les lumières de la scène s'allument.": "6240c365d2.mp3", "Ma famille viendra me voir et applaudira.": "f95c1bd527.mp3", "Ma sœur et moi, nous accrochons les guirlandes.": "c697be055e.mp3", "Mes cousines vont arriver dans une heure.": "e15671af2d.mp3", "Mes cousins viennent pour Noël.": "ebdad77c5f.mp3", "Mes grands-parents viennent à la maison pour Noël.": "29024a5e58.mp3", "Non, pas encore, mais j'ai vu un ballet au théâtre.": "18dc0a9aab.mp3", "Nous allons au marché de Noël.": "2dc5636a8b.mp3", "Nous allons décorer le sapin.": "dbbd6d6704.mp3", "Nous allons faire un gâteau avec maman.": "d7df4a6d4b.mp3", "Nous allons saluer à la fin.": "22c6ffb228.mp3", "Nous avons décoré le sapin dimanche.": "5e813d6b44.mp3", "Nous avons travaillé les sauts.": "1ca2846eae.mp3", "Nous choisissons toujours des couleurs différentes.": "3d5120ab1d.mp3", "Nous danserons sur une musique de Tchaïkovski.": "6415f89e49.mp3", "Nous décorons le sapin ensemble.": "6d2bfd2b25.mp3", "Nous emballons les cadeaux avec un ruban doré.": "98a68a3cb6.mp3", "Nous faisons un gâteau pour la fête.": "c73df1af85.mp3", "Nous finissons la chorégraphie.": "c038a2187b.mp3", "Nous préparons les cadeaux.": "da047fd704.mp3", "Nous, les danseuses, nous nous sommes échauffées ensemble.": "c72dd3a736.mp3", "On met l'étoile en haut du sapin.": "135b6d164f.mp3", "Oui, j'ai dansé dans un spectacle à la fin de l'année.": "4e57843762.mp3", "Oui, j'ai porté un costume magnifique.": "070fb8427e.mp3", "Papa va allumer les bougies.": "608440097d.mp3", "Pendant les vacances, ils iront à la montagne.": "5128c0de7e.mp3", "Pour la répétition, je mets mon justaucorps.": "13375affe5.mp3", "Pour le réveillon, elle porte une robe de soirée rose.": "c9d961910c.mp3", "Puis, elles ont répété la chorégraphie du spectacle de Noël.": "a60db599e9.mp3", "Qu'as-tu fait le week-end dernier ?": "8bdf7ad544.mp3", "Qu'as-tu fait pendant ta dernière répétition ?": "9cac7bfe7e.mp3", "Qu'est-ce qu'elle regarde ?": "801d920a88.mp3", "Qu'est-ce qu'il y a dans la vitrine ?": "6960e4de7c.mp3", "Qu'est-ce que ta famille fait pour préparer Noël ?": "310ffd1553.mp3", "Qu'est-ce que ta professeure a dit ?": "1cfb1bb52d.mp3", "Qu'est-ce que tu as fait après l'école cette semaine ?": "251f0c0387.mp3", "Qu'est-ce que tu as préféré ?": "b0596ac8ea.mp3", "Qu'est-ce que tu as ressenti sur scène ?": "d4351745b8.mp3", "Qu'est-ce que tu manges le soir du réveillon ?": "c7bdc6f202.mp3", "Qu'est-ce que tu portes aujourd'hui ? Décris tes vêtements.": "feb2f2fc02.mp3", "Qu'est-ce que tu vas faire le 25 décembre ?": "dd82239127.mp3", "Qu'est-ce que tu vas offrir à ta famille ?": "a997275f86.mp3", "Que fais-tu habituellement pendant les vacances de Noël ?": "f120a0b791.mp3", "Que vas-tu faire pendant les prochaines vacances ?": "92a7d54464.mp3", "Quel cadeau vas-tu offrir à ta sœur ?": "75539e0c9e.mp3", "Quel costume aimerais-tu porter ?": "467e7e3182.mp3", "Quel temps ? « Un jour, je danserai à Paris. »": "dbcc7bdeab.mp3", "Quel temps fait-il, à ton avis ?": "1d69b81bf6.mp3", "Quelle est ta couleur préférée pour Noël ?": "9a8fd4aaf4.mp3", "Quelle est ta décoration préférée ?": "48d5b9016c.mp3", "Quelle sera ta prochaine chorégraphie ?": "3b86869b30.mp3", "Quelle tenue choisirais-tu pour une soirée de Noël ?": "66623dd9cf.mp3", "Qui est venu te voir ?": "04d1180053.mp3", "Qui est-ce ? Qu'est-ce qu'elle porte ?": "d30e4ba9c2.mp3", "Qui met l'étoile en haut du sapin ?": "7c2f69e7f5.mp3", "Raconte ce que tu as mangé hier soir.": "9347b4c812.mp3", "Raconte ton dernier cours de danse en trois phrases.": "c5517e1d9e.mp3", "Raconte un beau moment de ta dernière fête de Noël.": "f04518d61f.mp3", "Regarde le ciel tout gris : il va neiger !": "9a22734b13.mp3", "Regarde, il va neiger !": "bc62f99296.mp3", "Samedi dernier, Giulia est allée au marché de Noël.": "a2d70227d1.mp3", "Samedi, je suis allée au cinéma.": "d55cd7ce13.mp3", "Sur quelle musique vas-tu danser ?": "d4dd70ec2f.mp3", "Tu as pris des photos.": "251fa03845.mp3", "Tu as été très courageuse sur scène !": "e1d28fb2df.mp3", "Tu auras une belle robe pour la soirée.": "c027159a27.mp3", "Tu choisis une boule argentée ou une boule dorée ?": "53412a2228.mp3", "Tu fais une pirouette.": "1136a42f35.mp3", "Tu prends des photos du sapin.": "1abe4f2d28.mp3", "Tu préfères être élégante ou confortable ?": "df3bd221fb.mp3", "Tu vas au marché de Noël avec Alice ?": "98dfa5f979.mp3", "Tu vas danser pendant les vacances ?": "7c2b30e4a8.mp3", "Un jour, je danserai à Paris.": "d5df8d496a.mp3", "Un jour, je serai danseuse étoile.": "d147c4831d.mp3", "Un jour, je serai danseuse.": "4b759cc9ba.mp3", "Un jour, quand je serai grande, je deviendrai danseuse étoile.": "a4f91282e5.mp3", "Une jeune danseuse met ses pointes.": "87a2eba3ab.mp3", "Vous choisissez une musique.": "a26ad81ca5.mp3", "Vous ferez un gâteau au chocolat.": "1f49f6e621.mp3", "Vous pouvez décorer la vitrine.": "b9692c0f1c.mp3", "Vous pouvez venir au spectacle ?": "e9c7a31c1f.mp3", "Vous venez à la fête ?": "54e9b0d49d.mp3", "des paillettes": "9294673650.mp3", "des pointes": "e92a651068.mp3", "j'ai, tu as, il a, nous avons, vous avez, ils ont.": "7d2c013d63.mp3", "je danse, tu danses, il danse, nous dansons, vous dansez, ilss dansent.": "c7b89f308f.mp3", "je danserai, tu danseras, il dansera, nous danserons, vous danserez, ils danseront.": "b77cde5da7.mp3", "je fais, tu fais, il fait, nous faisons, vous faites, ils font.": "8b6586048d.mp3", "je finis, tu finis, il finit, nous finissons, vous finissez, ilss finissent.": "e819fc24c4.mp3", "je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent.": "bb4a4d3b31.mp3", "je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent.": "06452b67e7.mp3", "je suis, tu es, il est, nous sommes, vous êtes, ils sont.": "9a4800c9a7.mp3", "je vais, tu vas, il va, nous allons, vous allez, ils vont.": "5608d93c80.mp3", "je viens, tu viens, il vient, nous venons, vous venez, ils viennent.": "c0ddc14a40.mp3", "l'étoile": "2e1315cf4a.mp3", "la boule": "bf9f546041.mp3", "la guirlande lumineuse": "f86d02a869.mp3", "la neige": "3cbdc67094.mp3", "la vitrine": "471da1d129.mp3", "le cadeau": "2ac968c5a9.mp3", "le chalet": "9e410350b0.mp3", "le sapin": "922fe9509f.mp3", "un justaucorps": "33bdc5d58a.mp3", "un pull": "ccafebbf8e.mp3", "un tutu": "30af77d167.mp3", "une robe de soirée": "5594e68962.mp3", "À la fin, la professeure a applaudi.": "5de490ae46.mp3"};</script>
+<script>const DATA={"ex1": [["Giulia ___ dans la salle de danse.", ["danse", "danses", "dansent"], 0, "g-pres-er", "Giulia balla nella sala da ballo.", "Con il/elle (qui: Giulia) la terminazione è -e: elle danse.", "Giulia danse dans la salle de danse."], ["Nous ___ le sapin ensemble.", ["décorez", "décorons", "décorent"], 1, "g-pres-er", "Decoriamo l'albero insieme.", "Con nous la terminazione è sempre -ons: nous décorons.", "Nous décorons le sapin ensemble."], ["Tu ___ une boule argentée ou une boule dorée ?", ["choisit", "choisis", "choisissez"], 1, "g-pres-ir", "Scegli una pallina argentata o una pallina dorata?", "Choisir è del 2° gruppo: tu choisis, con la -s.", "Tu choisis une boule argentée ou une boule dorée ?"], ["Les danseuses ___ le train pour Milan.", ["prend", "prenent", "prennent"], 2, "g-pres-irr", "Le ballerine prendono il treno per Milano.", "Prendre: ils/elles prennent, con due n.", "Les danseuses prennent le train pour Milan."], ["Vous ___ venir au spectacle ?", ["pouvez", "peuvez", "pouvons"], 0, "g-pres-irr", "Potete venire allo spettacolo?", "Pouvoir: vous pouvez. La forma « peuvez » non esiste.", "Vous pouvez venir au spectacle ?"], ["Mes grands-parents ___ à la maison pour Noël.", ["vient", "venons", "viennent"], 2, "g-pres-irr", "I miei nonni vengono a casa per Natale.", "Venir: ils/elles viennent (come prennent, con due n).", "Mes grands-parents viennent à la maison pour Noël."]], "ex4": [["Hier, Giulia ___ arrivée en retard à la répétition.", ["a", "est"], 1, "g-pc-aux", "Ieri Giulia è arrivata in ritardo alle prove.", "Arriver si coniuga con être (come in italiano: è arrivata).", "Hier, Giulia est arrivée en retard à la répétition."], ["Les danseuses ___ répété leur chorégraphie.", ["ont", "sont"], 0, "g-pc-aux", "Le ballerine hanno provato la loro coreografia.", "Répéter si coniuga con avoir: elles ont répété.", "Les danseuses ont répété leur chorégraphie."], ["Je ___ allée au spectacle avec maman.", ["ai", "suis"], 1, "g-pc-aux", "Sono andata allo spettacolo con la mamma.", "Aller si coniuga sempre con être: je suis allée.", "Je suis allée au spectacle avec maman."], ["Nous ___ décoré le sapin dimanche.", ["avons", "sommes"], 0, "g-pc-aux", "Abbiamo decorato l'albero domenica.", "Décorer si coniuga con avoir: nous avons décoré.", "Nous avons décoré le sapin dimanche."], ["Tu ___ été très courageuse sur scène !", ["as", "es"], 0, "g-pc-etre", "Sei stata molto coraggiosa sul palco!", "Attenzione: « sei stata » si dice « tu as été ». Il verbo être al passé composé usa avoir!", "Tu as été très courageuse sur scène !"], ["Elles se ___ habillées pour la fête.", ["ont", "sont"], 1, "g-pc-pron", "Si sono vestite per la festa.", "I verbi pronominali (s'habiller) usano sempre être: elles se sont habillées.", "Elles se sont habillées pour la fête."]], "ex6": [["Elle est ___ à la fête à huit heures.", ["arrivé", "arrivée", "arrivés"], 1, "g-pc-accord", "È arrivata alla festa alle otto.", "Con être il participio si accorda: elle → arrivée (+e).", "Elle est arrivée à la fête à huit heures."], ["Les garçons sont ___ du théâtre très tard.", ["sortis", "sorti", "sorties"], 0, "g-pc-accord", "I ragazzi sono usciti dal teatro molto tardi.", "Les garçons = maschile plurale → sortis (+s).", "Les garçons sont sortis du théâtre très tard."], ["Giulia et Alice sont ___ chez leur grand-mère.", ["allés", "allées", "allé"], 1, "g-pc-accord", "Giulia e Alice sono andate dalla nonna.", "Due ragazze = femminile plurale → allées (+es).", "Giulia et Alice sont allées chez leur grand-mère."], ["Nous, les danseuses, nous nous sommes ___ ensemble.", ["échauffé", "échauffés", "échauffées"], 2, "g-pc-pron", "Noi ballerine ci siamo riscaldate insieme.", "Verbo pronominale con être: nous (le danseuses, femminile plurale) → échauffées.", "Nous, les danseuses, nous nous sommes échauffées ensemble."]], "ex9": [["Dépêche-toi, le spectacle ___ dans deux minutes !", ["va commencer", "commencera"], 0, "g-fut-diff", "Sbrigati, lo spettacolo comincia tra due minuti!", "Fra due minuti = subito, molto vicino: si usa il futur proche.", "Dépêche-toi, le spectacle va commencer dans deux minutes !"], ["Un jour, quand je serai grande, je ___ danseuse étoile.", ["vais devenir", "deviendrai"], 1, "g-fut-diff", "Un giorno, quando sarò grande, diventerò prima ballerina.", "Un sogno lontano, dopo « quand je serai »: si usa il futur simple.", "Un jour, quand je serai grande, je deviendrai danseuse étoile."], ["Regarde le ciel tout gris : il ___ !", ["va neiger", "neigera"], 0, "g-fut-diff", "Guarda il cielo tutto grigio: sta per nevicare!", "Lo vediamo adesso, succede tra poco: futur proche.", "Regarde le ciel tout gris : il va neiger !"], ["Dans dix ans, nous ___ à Paris.", ["allons habiter", "habiterons"], 1, "g-fut-diff", "Fra dieci anni abiteremo a Parigi.", "Un progetto lontano nel tempo: futur simple.", "Dans dix ans, nous habiterons à Paris."]], "ex10": [["Giulia choisit une robe ___.", ["doré", "dorée", "dorés"], 1, "g-adj", "Giulia sceglie un vestito dorato.", "Une robe è femminile: doré → dorée (+e).", "Giulia choisit une robe dorée."], ["Les guirlandes sont ___.", ["blancs", "blanche", "blanches"], 2, "g-adj", "Le ghirlande sono bianche.", "Blanc al femminile diventa blanche; al plurale blanches.", "Les guirlandes sont blanches."], ["Elle porte une ___ jupe en velours.", ["beau", "belle", "belles"], 1, "g-adj", "Indossa una bella gonna di velluto.", "Beau al femminile diventa belle, e si mette prima del nome.", "Elle porte une belle jupe en velours."], ["Les danseuses ont des tutus ___.", ["roses", "rose", "rosés"], 0, "g-adj", "Le ballerine hanno dei tutù rosa.", "Rose si accorda al plurale: des tutus roses.", "Les danseuses ont des tutus roses."], ["Elle met une écharpe ___ et douce.", ["long", "longs", "longue"], 2, "g-adj", "Mette una sciarpa lunga e morbida.", "Une écharpe è femminile: long → longue.", "Elle met une écharpe longue et douce."]], "quiz": [["Présent : nous ___ la chorégraphie. (finir)", ["finons", "finissons", "finisons"], 1, "g-pres-ir", "Finiamo la coreografia.", "Finir: nous finissons, con -iss-.", "Nous finissons la chorégraphie."], ["Passé composé : elle ___ au théâtre. (venir)", ["a venu", "est venu", "est venue"], 2, "g-pc-accord", "È venuta a teatro.", "Venir usa être e si accorda: elle est venue.", "Elle est venue au théâtre."], ["Futur simple : un jour, je ___ danseuse. (être)", ["serai", "serais", "suis"], 0, "g-fs-irr", "Un giorno sarò ballerina.", "Je serai (futuro) con -ai. « Je serais » con -ais è il condizionale (sarei).", "Un jour, je serai danseuse."], ["Futur proche : ils ___ le sapin. (décorer)", ["vont décoré", "vont décorer", "allons décorer"], 1, "g-fp", "Stanno per decorare l'albero.", "Ils → vont + infinito in -er: ils vont décorer.", "Ils vont décorer le sapin."], ["Passé composé : tu ___ des photos. (prendre)", ["as prendu", "es pris", "as pris"], 2, "g-pc-irr", "Hai fatto delle foto.", "Prendre usa avoir e il participio è pris.", "Tu as pris des photos."], ["Présent : vous ___ à la fête ? (venir)", ["venez", "viennez", "venons"], 0, "g-pres-irr", "Venite alla festa?", "Venir: vous venez (la doppia n solo con ils viennent).", "Vous venez à la fête ?"], ["Quel temps ? « Un jour, je danserai à Paris. »", ["le présent", "le passé composé", "le futur simple"], 2, "g-fs", "Un giorno ballerò a Parigi.", "Danserai = danser + ai: è il futur simple.", "Un jour, je danserai à Paris."], ["Passé composé : hier, j'___ très fatiguée. (être)", ["ai été", "suis été", "ai étée"], 0, "g-pc-etre", "Ieri sono stata molto stanca.", "Être al passé composé usa avoir: j'ai été. Il participio été non cambia mai.", "Hier, j'ai été très fatiguée."]], "ex2": [["Le soir, les guirlandes ___ dans la rue.", ["brillent"], "g-pres-er", "La sera le lucine brillano nella via.", "Con ils/elles (les guirlandes) la terminazione è -ent: elles brillent.", "Le soir, les guirlandes brillent dans la rue.", "briller", ""], ["Je ___ mes devoirs avant la danse.", ["finis"], "g-pres-ir", "Finisco i compiti prima della danza.", "Finir, 2° gruppo: je finis, con la -s.", "Je finis mes devoirs avant la danse.", "finir", ""], ["Nous ___ un gâteau pour la fête.", ["faisons"], "g-pres-irr", "Facciamo una torta per la festa.", "Faire è irregolare: nous faisons.", "Nous faisons un gâteau pour la fête.", "faire", ""], ["Tu ___ au marché de Noël avec Alice ?", ["vas"], "g-pres-irr", "Vai al mercatino di Natale con Alice?", "Aller è irregolare: tu vas.", "Tu vas au marché de Noël avec Alice ?", "aller", ""], ["Elle ___ très élégante avec sa robe bordeaux.", ["est"], "g-pres-irr", "È molto elegante con il suo vestito bordeaux.", "Être: il/elle est.", "Elle est très élégante avec sa robe bordeaux.", "être", ""], ["Ils ___ des cadeaux pour toute la famille.", ["ont"], "g-pres-irr", "Hanno dei regali per tutta la famiglia.", "Avoir: ils/elles ont.", "Ils ont des cadeaux pour toute la famille.", "avoir", ""]], "ex7": [["Ce soir, nous ___ le sapin.", ["allons décorer"], "g-fp", "Stasera decoreremo l'albero.", "Futur proche = aller al presente + infinito: nous allons décorer.", "Ce soir, nous allons décorer le sapin.", "décorer", ""], ["Attention, tu ___ !", ["vas tomber"], "g-fp", "Attenzione, stai per cadere!", "Tu → vas + infinito: tu vas tomber.", "Attention, tu vas tomber !", "tomber", ""], ["Mes cousines ___ dans une heure.", ["vont arriver"], "g-fp", "Le mie cugine arriveranno tra un'ora.", "Ils/elles → vont + infinito: elles vont arriver.", "Mes cousines vont arriver dans une heure.", "arriver", ""], ["Je ___ les cadeaux maintenant.", ["vais emballer"], "g-fp", "Adesso incarto i regali.", "Je → vais + infinito (senza preposizione): je vais emballer.", "Je vais emballer les cadeaux maintenant.", "emballer", ""], ["Elle ___ son spectacle avec ses amies.", ["va préparer"], "g-fp", "Preparerà il suo spettacolo con le sue amiche.", "Elle → va + infinito: elle va préparer. L'infinito resta in -er, non -é.", "Elle va préparer son spectacle avec ses amies.", "préparer", ""]], "ex8": [["Demain, nous ___ le sapin.", ["décorerons"], "g-fs", "Domani decoreremo l'albero.", "Futur simple = infinito + terminazione: décorer + ons → nous décorerons.", "Demain, nous décorerons le sapin.", "décorer", ""], ["Je ___ pendant le spectacle.", ["danserai"], "g-fs", "Ballerò durante lo spettacolo.", "Danser + ai → je danserai.", "Je danserai pendant le spectacle.", "danser", ""], ["Giulia ___ ses cadeaux.", ["préparera"], "g-fs", "Giulia preparerà i suoi regali.", "Préparer + a → elle préparera.", "Giulia préparera ses cadeaux.", "préparer", ""], ["Le 25 décembre, nous ___ chez nos grands-parents.", ["serons"], "g-fs-irr", "Il 25 dicembre saremo dai nonni.", "Être è irregolare al futuro: radice ser- → nous serons.", "Le 25 décembre, nous serons chez nos grands-parents.", "être", ""], ["Tu ___ une belle robe pour la soirée.", ["auras"], "g-fs-irr", "Avrai un bel vestito per la serata.", "Avoir è irregolare: radice aur- → tu auras.", "Tu auras une belle robe pour la soirée.", "avoir", ""], ["Pendant les vacances, ils ___ à la montagne.", ["iront"], "g-fs-irr", "Durante le vacanze andranno in montagna.", "Aller è irregolare: radice ir- → ils iront.", "Pendant les vacances, ils iront à la montagne.", "aller", ""], ["Vous ___ un gâteau au chocolat.", ["ferez"], "g-fs-irr", "Farete una torta al cioccolato.", "Faire è irregolare: radice fer- → vous ferez.", "Vous ferez un gâteau au chocolat.", "faire", ""]], "ex5": [["Hier, nous ___ les cadeaux.", ["avons préparé"], "g-pc-part", "Ieri abbiamo preparato i regali.", "Préparer → avoir + participio in -é: nous avons préparé.", "Hier, nous avons préparé les cadeaux.", "", "Nous préparons les cadeaux."], ["Hier, elle ___ une photo de la scène.", ["a pris"], "g-pc-irr", "Ieri ha fatto una foto del palco.", "Il participio di prendre è irregolare: pris. Elle a pris.", "Hier, elle a pris une photo de la scène.", "", "Elle prend une photo de la scène."], ["Hier, les danseuses ___ au théâtre.", ["sont arrivées"], "g-pc-accord", "Ieri le ballerine sono arrivate a teatro.", "Arriver usa être e il participio si accorda: les danseuses (femminile plurale) sont arrivées.", "Hier, les danseuses sont arrivées au théâtre.", "", "Les danseuses arrivent au théâtre."], ["Hier, tu ___ une pirouette.", ["as fait"], "g-pc-irr", "Ieri hai fatto una piroetta.", "Faire → participio irregolare fait: tu as fait.", "Hier, tu as fait une pirouette.", "", "Tu fais une pirouette."], ["Samedi dernier, Giulia ___ au marché de Noël.", ["est allée"], "g-pc-accord", "Sabato scorso Giulia è andata al mercatino di Natale.", "Aller usa être e si accorda con Giulia (femminile): elle est allée.", "Samedi dernier, Giulia est allée au marché de Noël.", "", "Giulia va au marché de Noël."], ["Hier, vous ___ une musique.", ["avez choisi"], "g-pc-part", "Ieri avete scelto una musica.", "Choisir (2° gruppo) → participio in -i: vous avez choisi.", "Hier, vous avez choisi une musique.", "", "Vous choisissez une musique."]], "ex3": {"opts": ["Dans la vitrine, de petites maisons brillent sous la neige.", "Une jeune danseuse met ses pointes.", "Les guirlandes lumineuses scintillent dans la nuit.", "La table de Noël est prête : les bougies brillent."], "items": [["vitrine2", 0, "r-village", "Nella vetrina, delle casette brillano sotto la neve.", "Guarda bene: è una vetrina con un piccolo villaggio innevato."], ["k_bleu", 1, "r-boutique", "Una giovane ballerina mette le scarpette da punta.", "Nella foto la ragazza in tutù si allaccia le scarpette: « elle met ses pointes »."], ["guirlande", 2, "r-village", "Le lucine scintillano nella notte.", "Ci sono tante piccole luci colorate nella notte: sono « des guirlandes lumineuses »."], ["table", 3, "r-fete", "La tavola di Natale è pronta: le candele brillano.", "Si vede una tavola apparecchiata con le candele accese davanti all'albero."]]}, "ex11": [["Les lumières de la scène s'allument.", 1, "g-pres-er", "Le luci del palco si accendono.", "S'allument è al presente: succede adesso."], ["Le public a applaudi très fort.", 0, "g-pc-form", "Il pubblico ha applaudito fortissimo.", "A applaudi = avoir + participio: passé composé."], ["Nous allons saluer à la fin.", 2, "g-fp", "Faremo l'inchino alla fine.", "Allons saluer = aller + infinito: futur proche."], ["Giulia s'est maquillée dans la loge.", 0, "g-pc-pron", "Giulia si è truccata in camerino.", "S'est maquillée = être + participio: passé composé."], ["Les danseuses attendent derrière le rideau.", 1, "g-pres-er", "Le ballerine aspettano dietro il sipario.", "Attendent è al presente: adesso aspettano."], ["Après le spectacle, nous fêterons Noël ensemble.", 2, "g-fs", "Dopo lo spettacolo festeggeremo il Natale insieme.", "Fêterons = infinito + -ons: futur simple."]], "wheel": [[0, "Hier", "Raconte ce que tu as mangé hier soir.", "Racconta che cosa hai mangiato ieri sera."], [0, "Hier", "Raconte un beau moment de ta dernière fête de Noël.", "Racconta un bel momento della tua ultima festa di Natale."], [0, "Hier", "Qu'est-ce que tu as fait après l'école cette semaine ?", "Che cosa hai fatto dopo la scuola questa settimana?"], [0, "Hier", "Raconte ton dernier cours de danse en trois phrases.", "Racconta la tua ultima lezione di danza in tre frasi."], [1, "Aujourd'hui", "Décris ta chambre en ce moment : qu'est-ce qu'il y a ?", "Descrivi la tua camera in questo momento: che cosa c'è?"], [1, "Aujourd'hui", "Qu'est-ce que tu portes aujourd'hui ? Décris tes vêtements.", "Che cosa indossi oggi? Descrivi i tuoi vestiti."], [1, "Aujourd'hui", "Décris une journée normale pour toi, du matin au soir.", "Descrivi una tua giornata normale, dalla mattina alla sera."], [1, "Aujourd'hui", "Qu'est-ce que ta famille fait pour préparer Noël ?", "Che cosa fa la tua famiglia per preparare il Natale?"], [2, "Demain", "Qu'est-ce que tu vas faire le 25 décembre ?", "Che cosa farai il 25 dicembre?"], [2, "Demain", "Imagine-toi dans dix ans : où habiteras-tu ?", "Immaginati fra dieci anni: dove abiterai?"], [2, "Demain", "Quel cadeau vas-tu offrir à ta sœur ?", "Che regalo farai a tua sorella?"], [2, "Demain", "Quelle sera ta prochaine chorégraphie ?", "Quale sarà la tua prossima coreografia?"]]};const ADVICE={"g-pres-er": "présent des verbes en -ER : revoir les terminaisons muettes -e, -es, -ent et nous -ons / vous -ez (faire conjuguer danser, décorer, briller à l'oral).", "g-pres-ir": "présent du 2e groupe (finir, choisir) : -is, -is, -it et surtout le -iss- au pluriel (nous finissons, ils choisissent).", "g-pres-irr": "présent des irréguliers (être, avoir, aller, faire, prendre, venir, pouvoir) : lui faire réciter les formes, en insistant sur ils prennent / ils viennent / vous pouvez.", "g-pc-form": "formation du passé composé : auxiliaire au présent + participe passé.", "g-pc-aux": "choix de l'auxiliaire : revoir la liste des verbes avec être (aller, arriver, venir, partir, sortir, rester…) et lui faire raconter sa journée d'hier.", "g-pc-etre": "piège italien « sono stata » = « j'ai été » : être se conjugue avec avoir au passé composé.", "g-pc-part": "participes passés réguliers (-é, -i, -u) : quelques transformations orales présent → passé composé.", "g-pc-irr": "participes irréguliers (fait, pris, mis, eu, été, pu, vu, venu) : petit jeu de questions-réponses rapides.", "g-pc-accord": "accord du participe avec être : lui faire dire des phrases sur elle-même (je suis allée, je suis arrivée) et sur des groupes (ils sont sortis, elles sont venues).", "g-pc-pron": "verbes pronominaux au passé composé (je me suis préparée, nous nous sommes échauffées) : auxiliaire être + accord.", "g-fp": "futur proche : aller au présent + infinitif, sans préposition (je vais danser, pas « je vais à danser »).", "g-fs": "futur simple régulier : infinitif + -ai, -as, -a, -ons, -ez, -ont (faire remarquer le lien avec avoir au présent).", "g-fs-irr": "futurs irréguliers serai / aurai / irai / ferai, et différence futur -ai / conditionnel -ais.", "g-fut-diff": "différence futur proche / futur simple : action immédiate et visible ↔ projet lointain, rêve.", "g-adj": "accord des adjectifs de couleur et de description (dorée, blanches, belle, longue, roses).", "r-village": "vocabulaire du village de Noël (vitrine, guirlandes, neige) : relire les cartes et décrire une photo.", "r-boutique": "vocabulaire de la danse et des tenues (pointes, tutu, justaucorps).", "r-fete": "vocabulaire de la fête (table, bougies, cadeaux)."};</script>
+<script>(function(){
+const KEY="giulia-noel-v1";
+let S={items:{},prod:{},sentAt:"",noit:false,outfit:null};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+S.items=S.items||{};S.prod=S.prod||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const frs=s=>esc(s).replace(/ ([?!:;»])/g," $1").replace(/« /g,"« ");
+
+/* ---------- registre et score ---------- */
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function done(){return Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok)).length;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;
+ const p=Math.round(100*done()/Math.max(1,Object.keys(REG).length));$("#pfill").style.width=p+"%";$("#pct").textContent=p+" %";
+ if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+const FX=["★","✦","♥","✧","♡","★"],FXC=["#e7c983","#c8314f","#f4a6b8","#c49a45","#ffffff","#7d1f3e"];
+function celebrate(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<12;i++){const s=document.createElement("span");s.className="fx";s.textContent=FX[i%FX.length];s.style.color=FXC[i%FXC.length];
+  s.style.textShadow="0 0 6px rgba(231,201,131,.8)";
+  const a=Math.random()*Math.PI*2,d=45+Math.random()*60;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d-20+"px");s.style.setProperty("--rot",(Math.random()*120-60)+"deg");
+  s.style.fontSize=(14+Math.random()*12)+"px";s.style.animationDelay=(i*35)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1700);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)celebrate(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+
+/* ---------- voix ---------- */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i,/julie/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name)&&/fr-FR/i.test(v.lang))||vs.find(v=>p.test(v.name));if(v){VOICE=v;return;}}
+ VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+function akey(t){return t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();}
+function speak(t,btn){const f=AUDIO[akey(t)];
+ if(CUR){CUR.pause();}if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t));u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.92;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" type="button" data-say="${esc(akey(t))}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();e.preventDefault();speak(b.dataset.say,b);return;}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("flip");return;}
+ const t=e.target.closest("[data-tog]");if(t){const conv=t.closest(".conv");const ul=conv.querySelector(t.dataset.tog==="ex"?".cex":".crel");ul.classList.toggle("hid");return;}
+ const m=e.target.closest(".mini");if(m){m.classList.toggle("show");if(m.classList.contains("show"))speak(m.dataset.p);}
+},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+
+/* ---------- italien ---------- */
+const itb=$("#ittog");
+function applyIt(){document.body.classList.toggle("noit",!!S.noit);itb.textContent=S.noit?"Afficher l'italien":"Masquer l'italien";}
+itb.onclick=()=>{S.noit=!S.noit;save();applyIt();};applyIt();
+
+/* ---------- accents ---------- */
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ï","ô","œ","ë","É","À","Ç"];
+function accBar(el){const d=document.createElement("div");d.className="acc";
+ ACC.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("mousedown",e=>e.preventDefault());
+  b.onclick=()=>{if(!el||el.disabled)return;const s=el.selectionStart??el.value.length,en=el.selectionEnd??el.value.length;
+   el.value=el.value.slice(0,s)+c+el.value.slice(en);el.focus();try{el.setSelectionRange(s+1,s+1);}catch(e){}el.dispatchEvent(new Event("input"));};d.appendChild(b);});
+ return d;}
+
+const norm=s=>s.toLowerCase().replace(/[’`´]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"").trim();
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+const gapHTML=t=>frs(t).replace("___",'<span class="gap">&nbsp;</span>');
+
+/* ---------- QCM : [texte, options, index, règle, italien, pourquoi, phrase complète] ---------- */
+function qcm(box,list,prefix,exn){
+ list.forEach((q,i)=>{const [txt,opts,ans,r,itl,why,full]=q;const id=prefix+i;
+  reg(id,r,txt,opts[ans],exn,i+1);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${gapHTML(txt)}</p><div class="opts"></div><p class="qit" style="display:none">${frs(itl)}</p><p class="why"><b>Perché?</b> ${frs(why)}</p>`;
+  const o=$(".opts",d),w=$(".why",d),ti=$(".qit",d);const x=it(id);x.t=x.t||[];
+  if(x.wrong)w.classList.add("on");
+  const finish=()=>{const g=$(".gap",d);if(g)g.textContent=opts[ans];ti.style.display="block";if(!$(".say",o))o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}
+    else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);w.classList.add("on");}};
+   o.appendChild(b);});
+  if(x.ok)finish();
+  box.appendChild(d);});
+}
+
+/* ---------- saisie : [texte, réponses, règle, italien, pourquoi, phrase complète, infinitif, phrase au présent] ---------- */
+function check(v,answers){const V=norm(v);if(!V)return null;
+ for(const a of answers){const A=norm(a);
+  if(V===A)return{ok:true};
+  if(noacc(V)===noacc(A))return{ok:true,warn:"Attention aux accents : on écrit « "+a+" ». · Attenzione agli accenti."};
+  const ends=[" "+A,"'"+A];
+  for(const e of ends){if((V.endsWith(e)||noacc(V).endsWith(noacc(e)))&&V.length-e.length<=22)return{ok:true,warn:"Attention : le sujet était déjà écrit, tu peux écrire seulement le verbe. · Attenzione: il soggetto era già scritto."};}
+ }
+ return{ok:false};}
+function typed(box,list,prefix,exn){
+ list.forEach((q,i)=>{const [txt,answers,r,itl,why,full,inf,pres]=q;const id=prefix+i;
+  reg(id,r,(pres?pres+" → ":"")+txt+(inf?" ("+inf+")":""),answers[0],exn,i+1);
+  const x=it(id);x.n=x.n||0;
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`${pres?`<p class="pres">${frs(pres)} ${sayBtn(pres)}</p>`:""}<p class="qt"><span class="qn">${i+1}</span>${gapHTML(txt)}</p>
+  <div class="tin"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse">${inf?`<span class="inf">${esc(inf)}</span>`:""}<button class="btn chk" type="button">Vérifier</button><button class="sol" type="button">Voir la solution</button></div>
+  <p class="warn"></p><p class="qit" style="display:none">${frs(itl)}</p><p class="why"><b>Perché?</b> ${frs(why)}</p>`;
+  const inp=$("input",d),bt=$(".chk",d),sol=$(".sol",d),w=$(".why",d),wa=$(".warn",d),ti=$(".qit",d);
+  $(".tin",d).after(accBar(inp));
+  const finish=(val)=>{inp.value=val;inp.disabled=true;inp.classList.add("okk");bt.style.display="none";sol.style.display="none";
+   const g=$(".gap",d);if(g)g.textContent=answers[0];ti.style.display="block";if(!$(".tin .say",d))bt.insertAdjacentHTML("afterend",sayBtn(full));$(".acc",d).style.display="none";};
+  if(x.wrong)w.classList.add("on");if(x.n>=2&&!x.ok)sol.style.display="inline";
+  if(x.warn){wa.textContent=x.warn;wa.classList.add("on");}
+  if(x.ok)finish(x.v||answers[0]);
+  const go=()=>{const v=inp.value;const res=check(v,answers);if(res===null){inp.focus();return;}
+   if(res.ok){x.v=v.trim();if(res.warn){x.warn=res.warn;wa.textContent=res.warn;wa.classList.add("on");}finish(x.v);good(id,inp);speak(full);}
+   else{x.n++;inp.classList.add("ko");setTimeout(()=>inp.classList.remove("ko"),900);bad(id,inp,v);w.classList.add("on");if(x.n>=2)sol.style.display="inline";save();}};
+  bt.onclick=go;inp.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+  sol.onclick=()=>{x.ok=true;x.v=answers[0];save();finish(answers[0]);upd();speak(full);};
+  box.appendChild(d);});
+}
+
+/* ---------- images ---------- */
+function imgEx(box,data,exn){const opts=data.opts;
+ data.items.forEach((q,i)=>{const [img,ans,r,itl,why]=q;const id="i"+i;
+  reg(id,r,"Photo n° "+(i+1),opts[ans],exn,i+1);const x=it(id);x.t=x.t||[];
+  const d=document.createElement("div");d.className="iq";
+  d.innerHTML=`<img src="img/${img}.jpg" alt="" loading="lazy"><div class="opts"></div><p class="qit" style="display:none">${frs(itl)}</p><p class="why"><b>Perché?</b> ${frs(why)}</p>`;
+  const o=$(".opts",d),w=$(".why",d),ti=$(".qit",d);if(x.wrong)w.classList.add("on");
+  const finish=()=>{ti.style.display="block";$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.type="button";b.className="opt";b.innerHTML=frs(op);
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(op);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);w.classList.add("on");}};
+   o.appendChild(b);});
+  if(x.ok)finish();box.appendChild(d);});
+}
+
+/* ---------- tri ---------- */
+const CATS=["Hier · passé composé","Aujourd'hui · présent","Demain · futur"];
+function sortEx(box,list,exn){
+ list.forEach((q,i)=>{const [s,cat,r,itl,why]=q;const id="s"+i;
+  reg(id,r,s,CATS[cat],exn,i+1);const x=it(id);x.t=x.t||[];
+  const d=document.createElement("div");d.className="sq";
+  d.innerHTML=`<span class="qn">${i+1}</span><span class="st">${frs(s)} ${sayBtn(s)}</span><div class="opts"></div><p class="qit" style="display:none">${frs(itl)}</p><p class="why"><b>Perché?</b> ${frs(why)}</p>`;
+  const o=$(".opts",d),w=$(".why",d),ti=$(".qit",d);if(x.wrong)w.classList.add("on");
+  const finish=()=>{ti.style.display="block";$$(".opt",o).forEach(b=>b.disabled=true);};
+  CATS.forEach((c,k)=>{const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=["⏪ Hier","⏺ Aujourd'hui","⏩ Demain"][k];b.title=c;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}if(x.ok&&k===cat)b.classList.add("good");
+   b.onclick=()=>{if(k===cat){b.classList.add("good");finish();good(id,b);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,c);w.classList.add("on");}};
+   o.appendChild(b);});
+  if(x.ok)finish();box.appendChild(d);});
+}
+
+qcm($("#ex1"),DATA.ex1,"a",1);
+typed($("#ex2"),DATA.ex2,"b",2);
+imgEx($("#ex3"),DATA.ex3,3);
+qcm($("#ex4"),DATA.ex4,"d",4);
+typed($("#ex5"),DATA.ex5,"e",5);
+qcm($("#ex6"),DATA.ex6,"f",6);
+typed($("#ex7"),DATA.ex7,"g",7);
+typed($("#ex8"),DATA.ex8,"h",8);
+qcm($("#ex9"),DATA.ex9,"j",9);
+qcm($("#ex10"),DATA.ex10,"k",10);
+sortEx($("#ex11"),DATA.ex11,11);
+qcm($("#quiz"),DATA.quiz,"q",12);
+
+/* ---------- productions ---------- */
+function prod(id,wcid){const ta=$("#"+id),wc=$("#"+wcid);ta.value=S.prod[id]||"";ta.after(accBar(ta));
+ const count=()=>{const n=(ta.value.trim().match(/[\wÀ-ÿœ'’-]+/g)||[]).length;wc.textContent=n+(n>1?" mots":" mot");};count();
+ let t;ta.addEventListener("input",()=>{count();clearTimeout(t);t=setTimeout(()=>{S.prod[id]=ta.value;save();},200);});
+ const flush=()=>{S.prod[id]=ta.value;save();};ta.addEventListener("blur",flush);window.addEventListener("pagehide",flush);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();});}
+prod("prod1","wc1");prod("prod2","wc2");
+
+/* ---------- tenue de soirée ---------- */
+const COLS={rose:["rose","rose","roses","roses","#f4a6b8"],bordeaux:["bordeaux","bordeaux","bordeaux","bordeaux","#7d1f3e"],doré:["doré","dorée","dorés","dorées","#d6b25e"],argenté:["argenté","argentée","argentés","argentées","#c9ccd4"],blanc:["blanc","blanche","blancs","blanches","#ffffff"],rouge:["rouge","rouge","rouges","rouges","#c8314f"],noir:["noir","noire","noirs","noires","#222"],"vert sapin":["vert sapin","vert sapin","vert sapin","vert sapin","#1e4f3b"]};
+const ITEMS={haut:[["une robe","f",0],["une jupe","f",0],["un pull","m",0],["un tutu","m",0]],pieds:[["des ballerines","f",1],["des bottines","f",1],["des escarpins","m",1]]};
+const O=S.outfit||{h:0,hc:"bordeaux",p:0,pc:"doré"};
+function agree(c,g,pl){const a=COLS[c];return a[(pl?2:0)+(g==="f"?1:0)];}
+function sel(lbl,key,opts){return `<div class="och"><label>${lbl}</label><select data-k="${key}">${opts.map(([v,t])=>`<option value="${esc(v)}"${String(O[key])===String(v)?" selected":""}>${esc(t)}</option>`).join("")}</select></div>`;}
+const colOpts=Object.keys(COLS).map(c=>[c,c]);
+$("#ochoices").innerHTML=sel("VÊTEMENT","h",ITEMS.haut.map((x,i)=>[i,x[0]]))+sel("COULEUR","hc",colOpts)+sel("CHAUSSURES","p",ITEMS.pieds.map((x,i)=>[i,x[0]]))+sel("COULEUR","pc",colOpts);
+function outfit(){const h=ITEMS.haut[O.h],p=ITEMS.pieds[O.p];const a1=agree(O.hc,h[1],0),a2=agree(O.pc,p[1],1);
+ const sw=c=>`<span class="swatch" style="background:${COLS[c][4]}"></span>`;
+ const g=`${h[0]} ${a1} et ${p[0]} ${a2}`;
+ $("#osent").innerHTML=`<div><small>AUJOURD'HUI · PRÉSENT</small>Pour la soirée de Noël, je porte ${frs(g)}. ${sw(O.hc)}${sw(O.pc)}</div><div><small>HIER · PASSÉ COMPOSÉ</small>Hier soir, j'ai porté ${frs(g)}.</div><div><small>DEMAIN · FUTUR</small>Demain, je porterai ${frs(g)}.</div>`;}
+$$("#ochoices select").forEach(s=>s.onchange=()=>{const k=s.dataset.k;O[k]=(k==="h"||k==="p")?+s.value:s.value;S.outfit=O;save();outfit();});
+outfit();
+
+/* ---------- roue ---------- */
+let lastW=-1;
+$("#wbtn").onclick=()=>{let i;do{i=Math.floor(Math.random()*DATA.wheel.length);}while(i===lastW&&DATA.wheel.length>1);lastW=i;
+ const [c,when,q,qi]=DATA.wheel[i];const w=$("#wcard");w.classList.remove("spin");void w.offsetWidth;w.classList.add("spin");
+ setTimeout(()=>{w.innerHTML=`<div><span class="wt">${esc(when)}</span><p class="wq">${frs(q)} ${sayBtn(q)}</p><p class="it">${frs(qi)}</p></div>`;},250);};
+
+/* ---------- participes : impression ---------- */
+window.addEventListener("beforeprint",()=>{$$("details.iv").forEach(d=>d.open=true);$$(".card").forEach(c=>c.classList.remove("flip"));});
+$("#printbtn").onclick=()=>{$$("details.iv").forEach(d=>d.open=true);window.print();};
+
+/* ---------- à revoir ---------- */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);if(!t)return r;if(/^H\d$/.test(t.tagName))return t.textContent.trim();const h=t.querySelector("h3")||t.querySelector("h2");return h?h.textContent.trim():r;}
+function exName(n){return n===12?"Quiz final":"Exercice "+n;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici. <i class="it">Per ora niente da ripassare.</i></p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>${exName(r.ex)} · ${frs(r.label)}<br><b>${frs(r.answer)}</b> · <small>${esc(ruleTitle(r.rule))}</small></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.r);if(!t)return;
+  const det=t.closest("details");if(det)det.open=true;
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+(function(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuie encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ S.items={};S.sentAt="";save();location.reload();};})();
+
+/* ---------- envoi ---------- */
+function rapport(name){return ordered().filter(id=>S.items[id]&&S.items[id].wrong).map(id=>{const r=REG[id],x=S.items[id];
+ const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse)";
+ return "• "+exName(r.ex)+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});}
+function noteIrene(){const w=Object.keys(REG).filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length)return "=== NOTE POUR IRÈNE ===\nAucune erreur dans les exercices : les trois temps sont bien en place. Tu peux passer directement à l'oral (roue des trois temps, récit du spectacle).";
+ const by={};w.forEach(id=>{const r=REG[id].rule;by[r]=(by[r]||0)+1;});
+ const rules=Object.keys(by).sort((a,b)=>by[b]-by[a]);
+ return "=== NOTE POUR IRÈNE · points à faire réviser ===\n"+rules.map(r=>"• "+(ADVICE[r]||ruleTitle(r))+(by[r]>1?" ("+by[r]+" erreurs)":"")).join("\n");}
+(function(){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Tu peux les renvoyer si tu as refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length;const name=(nm.value||"").trim()||"Giulia";const lines=rapport(name);
+  const p1=(($("#prod1").value)||"").trim(),p2=(($("#prod2").value)||"").trim();
+  const cnt=t=>t?(t.match(/[\wÀ-ÿœ'’-]+/g)||[]).length:0;
+  let body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : Un Noël en trois temps (présent, passé composé, futur)\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions terminées : "+done()+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir ✨");
+  body+="\n\n=== MES PHRASES AU PRÉSENT (mission 1) ===\n"+(p1?"("+cnt(p1)+" mots)\n"+p1:"(pas encore écrites)");
+  body+="\n\n=== MON SPECTACLE EN TROIS TEMPS (mission 5) ===\n"+(p2?"("+cnt(p2)+" mots)\n"+p2:"(pas encore écrit)");
+  body+="\n\n"+name+"\n\n"+noteIrene();
+  const subject="Résultats de "+name+" · Un Noël en trois temps";
+  const copied=()=>{st.className="st ok";st.textContent="Ta messagerie s'ouvre avec le message déjà écrit : appuie sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, colle-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};})();
+
+/* ---------- navigation ---------- */
+const secs=["intro","m1","m2","m3","m4","m5","bilan"].map(id=>document.getElementById(id));
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){$$(".chips a").forEach(a=>a.classList.toggle("on",a.dataset.s===e.target.id));const a=$(`.chips a[data-s="${e.target.id}"]`),ch=$(".chips");if(a&&ch)ch.scrollTo({left:a.offsetLeft-ch.clientWidth/2+a.clientWidth/2,behavior:"smooth"});}});},{rootMargin:"-45% 0px -50% 0px"});secs.forEach(s=>s&&io.observe(s));}
+
+/* ---------- neige ---------- */
+(function(){const c=$("#snow");if(!c||!c.getContext)return;const x=c.getContext("2d");let W,H,F=[];
+ const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function rs(){W=c.width=innerWidth;H=c.height=innerHeight;const n=Math.min(70,Math.round(W*H/22000));F=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.2,s:.25+Math.random()*.7,w:Math.random()*6.28,o:.45+Math.random()*.5}));}
+ rs();addEventListener("resize",rs);
+ function draw(){x.clearRect(0,0,W,H);for(const f of F){f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.35;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}
+  x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle="rgba(255,255,255,"+f.o+")";x.shadowColor="rgba(196,154,69,.55)";x.shadowBlur=6;x.fill();}
+  if(!reduce)requestAnimationFrame(draw);}
+ draw();})();
+
+upd();
+})();
+</script>
+</body></html>
