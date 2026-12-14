@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>À, de… ou rien ? Les constructions verbales · Noël</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#1f4a3b;--pine2:#2f6a55;--pinel:#e3eee7;--wine:#7d2433;--winel:#f5e2e5;--gold:#a9812f;--goldl:#f4ead2;--night:#26354d;--icel:#e3ecf4;--ink:#2a2830;--muted:#6c6672;--cream:#fffaf2;--line:#e6dccb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Jost,system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:linear-gradient(170deg,#f4ecdf 0%,#f3e3e6 40%,#e5eee8 75%,#e6ecf4 100%);background-attachment:fixed}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+button{font-family:inherit;cursor:pointer}
+b,strong{font-weight:600}
+.it{font-style:italic;color:#6f6570;font-size:.93em}
+/* barre de progression */
+#prog{position:fixed;top:0;left:0;right:0;height:30px;z-index:40;background:rgba(255,250,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center}
+#prog .bar{position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--pine),var(--gold),var(--wine));transition:width .25s}
+#prog .lab{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pine);margin-left:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+.score{position:fixed;top:38px;right:12px;z-index:41;background:var(--pine);color:#fff;border-radius:30px;padding:6px 14px;font-size:15px;box-shadow:0 4px 14px rgba(31,74,59,.3);display:flex;gap:6px;align-items:baseline}
+.score b{font-size:19px}.score small{opacity:.85}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.brand{padding:42px 18px 0;max-width:980px;margin:0 auto}
+.brand img{height:74px;display:block}
+.paper{max-width:980px;margin:10px auto 40px;padding:0 12px}
+/* hero */
+.hero{position:relative;border-radius:26px;overflow:hidden;min-height:400px;background:#233 center/cover no-repeat;display:flex;align-items:flex-end;box-shadow:0 14px 40px rgba(60,40,30,.18)}
+.hero .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero .snow i{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite;font-style:normal;text-shadow:0 0 4px rgba(0,0,0,.25)}
+@keyframes fall{to{transform:translateY(440px) rotate(160deg)}}
+.htitle{position:relative;margin:18px;background:rgba(255,250,242,.93);border-radius:20px;padding:18px 22px 16px;max-width:640px;border-left:6px solid var(--wine)}
+.htag{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);font-weight:600;margin-bottom:6px}
+.hero h1{font-size:44px;color:var(--pine)}
+.hero h1 em{color:var(--wine);font-style:italic}
+.hsub{margin:6px 0 0;font-size:16px}
+.ribbon{display:inline-flex;gap:8px;align-items:center;margin-top:10px;background:var(--goldl);color:#6d5216;border-radius:20px;padding:4px 12px;font-size:14px;font-weight:500}
+.credit{position:absolute;right:12px;top:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:10px}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:18px 0 6px}
+.plan a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:10px 12px;transition:transform .15s,box-shadow .15s}
+.plan a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.plan .n{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:14px}
+.plan .tt{font-size:14.5px;line-height:1.25}.plan .tt small{display:block;color:var(--muted)}
+.plan a.done{border-color:var(--pine2)}
+.plan a.done .n::after{content:"✓"}
+.plan a.done .n span{display:none}
+/* sections */
+.sec{margin-top:34px;scroll-margin-top:44px}
+.shead{position:relative;height:230px;border-radius:24px 24px 0 0;background:#334 center/cover no-repeat;display:flex;align-items:flex-end}
+.shead .tbox{margin:14px;background:rgba(255,250,242,.94);border-radius:16px;padding:10px 16px;display:flex;gap:12px;align-items:center;max-width:92%}
+.snum{font-family:"Cormorant Garamond",serif;font-size:38px;font-weight:700;line-height:1}
+.shead h2{font-size:29px}
+.shead .it{margin:2px 0 0;font-size:14.5px}
+.time{position:absolute;top:12px;right:12px;background:rgba(255,250,242,.94);border-radius:20px;padding:3px 11px;font-size:13.5px;font-weight:500}
+.sbody{background:var(--cream);border-radius:0 0 24px 24px;padding:22px 22px 26px;border:1px solid var(--line);border-top:0;box-shadow:0 10px 30px rgba(60,40,30,.07)}
+.c1 .snum,.c1 .time{color:var(--pine)}.c2 .snum,.c2 .time{color:var(--wine)}.c3 .snum,.c3 .time{color:var(--gold)}.c4 .snum,.c4 .time{color:var(--night)}
+.lead{font-size:17.5px;margin:0 0 4px}
+.lead+.it{display:block;margin-bottom:14px}
+h3{font-size:24px;color:var(--pine);margin:22px 0 8px}
+h3 .it{font-family:Jost,sans-serif;font-size:14px;font-weight:400;margin-left:6px}
+.pill{display:inline-block;border-radius:20px;padding:2px 11px;font-size:14px;font-weight:600;margin:2px 3px 2px 0}
+.p-pine{background:var(--pinel);color:var(--pine);border:1px solid #c5dccf}
+.p-wine{background:var(--winel);color:var(--wine);border:1px solid #ebc6cc}
+.p-gold{background:var(--goldl);color:#7a5a16;border:1px solid #e4d1a2}
+.p-night{background:var(--icel);color:var(--night);border:1px solid #c8d6e6}
+.formula{display:inline-block;font-weight:600;background:#fff;border:2px solid var(--gold);color:#6d5216;border-radius:30px;padding:4px 16px;margin:6px 0}
+/* exemples */
+.exm{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);margin:7px 0}
+.exm .t{flex:1}
+.exm .f{display:block}
+.exm .f b{color:var(--wine)}
+.exm .i{display:block;font-style:italic;color:#7a6f78;font-size:15px}
+.say{flex:0 0 auto;border:0;background:var(--pinel);color:var(--pine);width:34px;height:34px;border-radius:50%;font-size:15px;display:inline-grid;place-items:center;vertical-align:middle;transition:transform .15s}
+.say:hover{transform:scale(1.08)}.say.on{background:var(--pine);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(31,74,59,.15)}}
+/* encadrés */
+.box{border-radius:16px;padding:14px 16px;margin:14px 0;border:1px solid}
+.box p{margin:0 0 6px}.box p:last-child{margin-bottom:0}
+.box .bt{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:6px;display:block}
+.b-cmp{background:var(--icel);border-color:#c8d6e6}.b-cmp .bt{color:var(--night)}
+.b-tip{background:var(--goldl);border-color:#e4d1a2}.b-tip .bt{color:#7a5a16}
+.b-key{background:var(--winel);border-color:#ebc6cc}.b-key .bt{color:var(--wine)}
+.inner{background:#fff;border-left:4px solid var(--wine);border-radius:10px;padding:9px 12px;margin:9px 0}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.cmp2>div{background:#fff;border-radius:12px;padding:9px 12px;border:1px solid var(--line)}
+.lg{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.08em;border-radius:6px;padding:1px 7px;margin-right:6px;color:#fff}
+.lg.fr{background:var(--night)}.lg.itl{background:var(--pine2)}
+table.ct{border-collapse:separate;border-spacing:0;width:100%;margin:10px 0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.ct th,.ct td{padding:9px 12px;text-align:left;border-bottom:1px solid #f0e8da;font-size:16px}
+.ct th{background:var(--goldl);color:#6d5216;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.ct tr:last-child td{border-bottom:0}
+.ct td.big{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;color:var(--wine)}
+/* cartes à découvrir */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin:12px 0}
+.rc{position:relative;border-radius:18px;padding:14px 16px 14px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:transform .2s,box-shadow .2s;min-height:132px}
+.rc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.07)}
+.rc .lt{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;position:absolute;right:14px;top:6px;opacity:.25}
+.rc .k{font-weight:600;font-size:17px;margin-bottom:2px}
+.rc .k .it{display:block;font-weight:400;font-size:14px}
+.rc .tap{display:inline-block;margin-top:8px;font-size:13px;color:var(--muted);border:1px dashed #ccbfa8;border-radius:20px;padding:2px 10px}
+.rc .back{display:none;margin-top:8px;animation:fade .35s}
+.rc.open .back{display:block}.rc.open .tap{display:none}
+.rc.t1{border-top:5px solid var(--pine)}.rc.t2{border-top:5px solid var(--wine)}.rc.t3{border-top:5px solid var(--gold)}.rc.t4{border-top:5px solid var(--night)}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+/* cartes à retourner */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0}
+.card{perspective:1000px;height:262px;cursor:pointer;outline:none}
+.card .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card .fa,.card .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:16px;overflow:auto}
+.card .fa{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(160deg,#fff,var(--goldl));border:1px solid #e4d1a2}
+.card.de .fa{background:linear-gradient(160deg,#fff,var(--winel));border-color:#ebc6cc}
+.card .fa .orn{font-size:22px;color:var(--gold)}
+.card .fa .vb{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;color:var(--pine);line-height:1.05;margin:6px 0}
+.card .fa .vb .p{color:var(--wine)}
+.card .fa small{color:var(--muted);font-size:13px}
+.card .bk{transform:rotateY(180deg);background:#fff;border:1px solid var(--line);font-size:15.5px}
+.card .bk .f{font-weight:500}
+.card .bk .i{font-style:italic;color:#7a6f78;display:block;margin:2px 0 6px}
+.card .bk .nt{display:block;background:var(--icel);border-radius:10px;padding:7px 10px;font-size:14px}
+.card .bk .nt.diff{background:var(--winel)}
+.card .bk .row{display:flex;gap:8px;align-items:flex-start}
+/* oral */
+.oral{border-radius:20px;background:linear-gradient(160deg,var(--pinel),#f1f6f2);border:1px solid #c5dccf;padding:16px 18px;margin:16px 0}
+.oral .ot{display:flex;gap:10px;align-items:center;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pine);font-weight:600;margin-bottom:8px}
+.oral .ot .mic{width:30px;height:30px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-size:14px}
+.oq{background:#fff;border-radius:14px;padding:11px 14px;margin:8px 0;border:1px solid #d7e6dc}
+.oq .oqt{font-weight:500;font-size:17px}
+.oq .qi{display:block;font-style:italic;color:#7a6f78;font-size:14.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rb{border:1px solid var(--pine2);background:#fff;color:var(--pine);border-radius:20px;padding:5px 13px;font-size:14px}
+.rb.w{border-color:var(--wine);color:var(--wine)}
+.rb:hover{background:var(--pinel)}
+.rv{display:none;margin-top:8px;padding:9px 12px;border-radius:12px;background:var(--goldl);animation:fade .3s;font-size:15.5px}
+.rv.rel{background:var(--icel)}
+.rv.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+/* photos oral */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:12px 0}
+.pcard{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.pcard img{width:100%;height:190px;object-fit:cover;display:block}
+.pcard .pb{padding:12px 14px}
+/* exercices */
+.ex{margin:20px 0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.exh{padding:12px 16px;color:#fff;display:flex;gap:12px;align-items:center}
+.exh .en{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:700;line-height:1}
+.exh .ek{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.exh .ec{font-weight:600;font-size:16.5px;line-height:1.3}
+.exh .ec .it{color:#fff;opacity:.85;font-weight:400;display:block;font-size:14px}
+.exb{padding:12px 16px 16px}
+.q{padding:11px 0;border-bottom:1px dashed #e6dccb}
+.q:last-child{border-bottom:0}
+.qt{margin:0;font-size:17px}
+.qn{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--goldl);color:#6d5216;font-size:13px;font-weight:600;margin-right:8px}
+.gap{display:inline-block;min-width:58px;border-bottom:2px solid var(--gold);text-align:center;color:var(--wine);font-weight:600}
+.hint{color:var(--muted);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.opt{border:1.5px solid #d6c9b2;background:#fffdf8;border-radius:22px;padding:6px 16px;font-size:16px;transition:all .15s;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--gold);background:var(--goldl)}
+.opt.good{background:var(--pine);border-color:var(--pine);color:#fff}
+.opt.bad{background:var(--winel);border-color:#e3b3bb;color:#a4495a;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.why{display:none;margin-top:8px;font-size:15px;background:var(--winel);border-radius:10px;padding:8px 11px;color:#5e2430}
+.why.on{display:block;animation:fade .3s}
+.after{display:none;margin-top:8px;font-size:15.5px;background:var(--pinel);border-radius:12px;padding:9px 12px}
+.after.on{display:block;animation:fade .35s}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+/* pareil / différent */
+.pd .vs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:17px}
+.pd .vs span.x{color:var(--muted)}
+/* COD COI */
+.grp{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:0 2px}
+.grp .gw{border-bottom:2px dotted var(--gold);padding:0 2px;font-weight:500}
+.grp .gb{display:flex;gap:4px;margin-top:4px}
+.grp .gb .opt{padding:2px 9px;font-size:13px}
+.grp.ok .gw{border-bottom:2px solid var(--pine);color:var(--pine)}
+.grp .tagr{font-size:12px;font-weight:600;color:#fff;border-radius:8px;padding:0 7px;margin-top:4px}
+.cod{background:var(--night)}.coi{background:var(--wine)}
+/* mise en situation */
+.stage{background:linear-gradient(160deg,#fffdf8,var(--goldl));border:1px solid #e4d1a2;border-radius:20px;padding:18px}
+.stage .cnt{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7a5a16;font-weight:600}
+.stage .sq{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:700;color:var(--pine);margin:6px 0 2px;line-height:1.15}
+.dots{display:flex;gap:6px;margin:10px 0}
+.dots i{width:10px;height:10px;border-radius:50%;background:#e4d1a2}
+.dots i.on{background:var(--wine)}
+.nav2{display:flex;justify-content:space-between;margin-top:12px}
+.nb{border:0;background:var(--pine);color:#fff;border-radius:22px;padding:8px 18px;font-size:15px}
+.nb:disabled{opacity:.35}
+/* bilan */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:10px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:36px;color:var(--pine);line-height:1}
+.stat small{color:var(--muted)}
+.recap{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.recap div{background:#fff;border-radius:12px;padding:10px 12px;border-left:5px solid var(--gold)}
+.recap div:nth-child(3n+2){border-color:var(--wine)}.recap div:nth-child(3n){border-color:var(--pine)}
+.self{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.self button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;font-size:16px;color:var(--ink)}
+.self button .ck{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-size:13px;color:#fff}
+.self button.on{border-color:var(--pine2);background:var(--pinel)}
+.self button.on .ck{background:var(--pine);border-color:var(--pine)}
+.printbox,.sendbox{margin:18px 0;padding:14px 16px;border-radius:18px;background:#fff;border:2px dashed var(--gold);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.printbox p{margin:0;flex:1 1 230px;color:var(--muted);font-size:15px}
+.pbtn{border:0;background:var(--wine);color:#fff;border-radius:22px;padding:9px 18px;font-size:15.5px}
+#revlist a{display:flex;justify-content:space-between;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #ebc6cc;border-radius:12px;padding:9px 12px;margin:7px 0;font-size:15px}
+#revlist a .ar{color:var(--wine);font-size:20px}
+#revlist .ok{color:var(--pine2)}
+.sendbox{flex-direction:column;align-items:stretch;border-color:var(--pine2)}
+.sendbox label{font-size:15px}
+.sendbox input{font:inherit;padding:8px 12px;border-radius:12px;border:1px solid #cdbfa8;width:100%;max-width:340px;background:#fffdf8}
+.accbar{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.accbar button{border:1px solid #dccfb8;background:#fffaf2;border-radius:8px;min-width:30px;height:30px;font-size:15px;color:var(--ink)}
+.st{font-size:14.5px;color:var(--muted)}.st.ok{color:var(--pine)}
+.small{border:1px solid #cdbfa8;background:#fff;border-radius:18px;padding:5px 12px;font-size:13.5px;color:var(--muted)}
+.flash{animation:flash 1.6s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px rgba(169,129,47,.6)}}
+.star{position:fixed;z-index:60;pointer-events:none;color:var(--gold);font-size:16px;animation:star 1.1s ease-out forwards}
+@keyframes star{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+.fai-sign{text-align:center;margin:30px 0 40px}.fai-sign img{height:62px}
+footer.cred{max-width:980px;margin:0 auto;padding:0 18px 20px;font-size:12px;color:var(--muted)}
+@media (max-width:640px){body{font-size:16px}.hero{min-height:360px}.hero h1{font-size:33px}.shead{height:190px}.shead h2{font-size:24px}.sbody{padding:16px 14px 20px}.cmp2{grid-template-columns:1fr}.brand img{height:58px}.card{height:280px}}
+@media (prefers-reduced-motion:reduce){.hero .snow{display:none}*{animation:none!important;transition:none!important}}
+@media print{
+ @page{size:A4;margin:12mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff!important;font-size:12.5pt}
+ #prog,.score,.ex,.oral,.noprint,#s8,.pgrid,.hint,.printbox,.sendbox,.self,.snow,.say,.tap,.btns,#final-sec,#bilan-dyn,.plan{display:none!important}
+ .hero{min-height:220px;box-shadow:none}.shead{height:120px}
+ .sec{break-inside:auto;margin-top:16px}.box,.exm,.rc,.recap div{break-inside:avoid}
+ .rc .back{display:block!important}
+ .card{height:auto!important;perspective:none;break-inside:avoid}
+ .card .in{transform:none!important;height:auto}
+ .card .fa,.card .bk{position:static;transform:none!important;backface-visibility:visible;overflow:visible}
+ .card .fa{padding:6px 10px;border-radius:12px 12px 0 0}.card .fa .orn,.card .fa small{display:none}.card .fa .vb{font-size:20px;margin:0}
+ .card .bk{border-radius:0 0 12px 12px}
+}
+</style>
+</head>
+<body>
+<div id="prog"><span class="lab" id="proglab">Ouverture</span><span class="bar" id="progbar"></span></div>
+<div class="score" id="score" title="Bonnes réponses du premier coup (exercices)"><span>★</span><b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+<main class="paper">
+
+<header class="hero" style="background-image:url(img/table.jpg)">
+ <div class="snow" id="snow"></div>
+ <div class="htitle">
+  <span class="htag">Grammaire · Leçon de Noël</span>
+  <h1>À, de… <em>ou rien du tout ?</em></h1>
+  <p class="hsub">Les constructions verbales : un verbe, un complément, un infinitif</p>
+  <p class="hsub it">A, di… o niente? Le costruzioni verbali: un verbo, un complemento, un infinito</p>
+  <span class="ribbon">✦ Une séance · 50 minutes · priorité à l'oral</span>
+ </div>
+</header>
+
+<nav class="plan" id="plan">
+ <a href="#s1"><span class="n" style="background:var(--wine)"><span>1</span></span><span class="tt">Ouverture<small>4 min · oral</small></span></a>
+ <a href="#s2"><span class="n" style="background:var(--pine)"><span>2</span></span><span class="tt">Sept constructions<small>6 min</small></span></a>
+ <a href="#s3"><span class="n" style="background:var(--gold)"><span>3</span></span><span class="tt">Au, aux, du, des<small>4 min</small></span></a>
+ <a href="#s4"><span class="n" style="background:var(--night)"><span>4</span></span><span class="tt">À ou de devant un nom<small>6 min</small></span></a>
+ <a href="#s5"><span class="n" style="background:var(--wine)"><span>5</span></span><span class="tt">Verbe + infinitif<small>8 min</small></span></a>
+ <a href="#s6"><span class="n" style="background:var(--pine)"><span>6</span></span><span class="tt">Français / italien<small>7 min</small></span></a>
+ <a href="#s7"><span class="n" style="background:var(--gold)"><span>7</span></span><span class="tt">Deux compléments<small>7 min</small></span></a>
+ <a href="#s8"><span class="n" style="background:var(--night)"><span>8</span></span><span class="tt">Le grand soir<small>7 min · oral</small></span></a>
+ <a href="#s9"><span class="n" style="background:var(--wine)"><span>9</span></span><span class="tt">Bilan<small>1 min</small></span></a>
+</nav>
+
+<!-- 1 OUVERTURE -->
+<section class="sec c2" id="s1" data-lab="1 · Ouverture">
+ <div class="shead" style="background-image:url(img/champs.jpg)"><div class="tbox"><span class="snum">01</span><div><h2>Ouverture : parlons de Noël</h2><p class="it">Apertura: parliamo del Natale</p></div></div><span class="time">4 min</span></div>
+ <div class="sbody">
+  <p class="lead">Trois photos, trois questions. Répondez librement, à voix haute, puis découvrez la relance et un exemple de réponse.</p>
+  <span class="it">Tre foto, tre domande. Risponda liberamente, ad alta voce, poi scopra la domanda di rilancio e un esempio di risposta.</span>
+  <div class="pgrid" id="warm"></div>
+  <div class="box b-key"><span class="bt">Vous avez remarqué ?</span>
+   <p>Dans les réponses, chaque verbe impose sa construction : <span class="pill p-pine">aimer + infinitif</span> <span class="pill p-wine">avoir envie de</span> <span class="pill p-wine">s'occuper de</span> <span class="pill p-gold">aider à</span> <span class="pill p-gold">penser à</span> <span class="pill p-night">téléphoner à</span></p>
+   <p>Ce n'est pas la logique qui choisit la préposition : c'est le verbe. C'est tout le sujet de la leçon.</p>
+   <p class="it">Ogni verbo impone la propria costruzione. Non è la logica a scegliere la preposizione: è il verbo. È proprio l'argomento della lezione.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 2 SEPT CONSTRUCTIONS -->
+<section class="sec c1" id="s2" data-lab="2 · Sept constructions">
+ <div class="shead" style="background-image:url(img/sapin.jpg);background-position:center 30%"><div class="tbox"><span class="snum">02</span><div><h2>Sept façons de construire un verbe</h2><p class="it">Sette modi di costruire un verbo</p></div></div><span class="time">6 min</span></div>
+ <div class="sbody" id="r-constr">
+  <p class="lead">Après un verbe, le complément peut arriver <b>directement</b> ou être introduit par une <b>préposition</b>. Il faut donc apprendre chaque verbe avec sa construction, comme on apprend le genre d'un nom.</p>
+  <span class="it">Dopo un verbo, il complemento può seguire direttamente oppure essere introdotto da una preposizione. Ogni verbo va quindi imparato con la sua costruzione, come si impara il genere di un sostantivo.</span>
+  <p class="hint">Touchez chaque carte pour découvrir l'exemple. · <i>Tocchi ogni carta per scoprire l'esempio.</i></p>
+  <div class="rgrid">
+   <div class="rc t1"><span class="lt">A</span><div class="k">verbe + COD<span class="it">senza preposizione</span></div><span class="tap">découvrir</span>
+    <div class="back"><div class="exm"><span class="t"><span class="f">J'achète <b>un sapin</b>.</span><span class="i">Compro un albero di Natale.</span></span></div><p class="hint">Le COD répond à « quoi ? » ou « qui ? » sans préposition. Pronoms : <b>le, la, les</b> → Je <b>l'</b>achète.</p></div></div>
+   <div class="rc t2"><span class="lt">B</span><div class="k">verbe + à + COI<span class="it">complemento introdotto da à</span></div><span class="tap">découvrir</span>
+    <div class="back"><div class="exm"><span class="t"><span class="f">Je téléphone <b>à mes parents</b>.</span><span class="i">Telefono ai miei genitori.</span></span></div><p class="hint">Pour une personne, pronoms <b>lui, leur</b> → Je <b>leur</b> téléphone.</p></div></div>
+   <div class="rc t2"><span class="lt">C</span><div class="k">verbe + de + complément<span class="it">complemento introdotto da de</span></div><span class="tap">découvrir</span>
+    <div class="back"><div class="exm"><span class="t"><span class="f">Je m'occupe <b>du dîner</b>.</span><span class="i">Mi occupo della cena.</span></span></div><p class="hint">Pour une chose, pronom <b>en</b> → Je m'<b>en</b> occupe.</p></div></div>
+   <div class="rc t3"><span class="lt">D</span><div class="k">verbe + infinitif<span class="it">infinito senza preposizione</span></div><span class="tap">découvrir</span>
+    <div class="back"><div class="exm"><span class="t"><span class="f">Nous voulons <b>décorer</b> le sapin.</span><span class="i">Vogliamo decorare l'albero.</span></span></div></div></div>
+   <div class="rc t3"><span class="lt">E</span><div class="k">verbe + à + infinitif</div><span class="tap">découvrir</span>
+    <div class="back"><div class="exm"><span class="t"><span class="f">Je commence <b>à emballer</b> les cadeaux.</span><span class="i">Comincio a incartare i regali.</span></span></div></div></div>
+   <div class="rc t3"><span class="lt">F</span><div class="k">verbe + de + infinitif</div><span class="tap">découvrir</span>
+    <div class="back"><div class="exm"><span class="t"><span class="f">J'ai décidé <b>d'inviter</b> nos voisins.</span><span class="i">Ho deciso di invitare i nostri vicini.</span></span></div><p class="hint">Devant une voyelle ou un h muet : <b>de → d'</b>.</p></div></div>
+   <div class="rc t4"><span class="lt">G</span><div class="k">verbe + personne + préposition + infinitif<span class="it">verbo + persona + preposizione + infinito</span></div><span class="tap">découvrir</span>
+    <div class="back"><div class="exm"><span class="t"><span class="f">J'aide <b>mon fils</b> <b>à porter</b> le sapin.</span><span class="i">Aiuto mio figlio a portare l'albero.</span></span></div><div class="exm"><span class="t"><span class="f">Je demande <b>à mon fils</b> <b>de choisir</b> le vin.</span><span class="i">Chiedo a mio figlio di scegliere il vino.</span></span></div><p class="hint">La personne est COD (<b>je l'aide</b>) ou COI (<b>je lui demande</b>) : nous y reviendrons à l'étape 7.</p></div></div>
+  </div>
+  <div class="oral"><div class="ot"><span class="mic">🎙</span>À vous · A Lei</div>
+   <div class="oq"><span class="oqt">Pour chaque lettre, de A à G, dites une phrase sur vos préparatifs de Noël.</span><span class="qi">Per ogni lettera, dalla A alla G, dica una frase sui Suoi preparativi di Natale.</span>
+    <div class="btns"><button class="rb" data-rv="i1">Des idées de verbes</button></div>
+    <div class="rv" id="i1"><b>A</b> acheter, préparer · <b>B</b> parler à, répondre à · <b>C</b> s'occuper de, avoir besoin de · <b>D</b> vouloir, aller · <b>E</b> commencer à, réussir à · <b>F</b> décider de, oublier de · <b>G</b> aider qqn à, demander à qqn de</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 CONTRACTIONS -->
+<section class="sec c3" id="s3" data-lab="3 · Au, aux, du, des">
+ <div class="shead" style="background-image:url(img/buche.jpg)"><div class="tbox"><span class="snum">03</span><div><h2>Au, aux, du, des : les contractions</h2><p class="it">Le preposizioni articolate</p></div></div><span class="time">4 min</span></div>
+ <div class="sbody" id="r-contr">
+  <p class="lead">Quand <b>à</b> ou <b>de</b> rencontre l'article <b>le</b> ou <b>les</b>, les deux mots fusionnent. Cette contraction est <b>obligatoire</b>.</p>
+  <span class="it">Quando à o de incontrano l'articolo le o les, le due parole si fondono. Questa contrazione è obbligatoria.</span>
+  <table class="ct"><tr><th>Rencontre</th><th>Contraction</th><th>Exemple</th></tr>
+   <tr><td>à + le</td><td class="big">au</td><td><span class="exm" style="margin:0"><span class="t"><span class="f">Je pense <b>au</b> cadeau de ma sœur.</span><span class="i">Penso al regalo di mia sorella.</span></span></span></td></tr>
+   <tr><td>à + les</td><td class="big">aux</td><td><span class="exm" style="margin:0"><span class="t"><span class="f">Je téléphone <b>aux</b> amis de Sonia.</span><span class="i">Telefono agli amici di Sonia.</span></span></span></td></tr>
+   <tr><td>de + le</td><td class="big">du</td><td><span class="exm" style="margin:0"><span class="t"><span class="f">Je m'occupe <b>du</b> repas.</span><span class="i">Mi occupo del pranzo.</span></span></span></td></tr>
+   <tr><td>de + les</td><td class="big">des</td><td><span class="exm" style="margin:0"><span class="t"><span class="f">Elle se souvient <b>des</b> Noëls de son enfance.</span><span class="i">Si ricorda dei Natali della sua infanzia.</span></span></span></td></tr>
+  </table>
+  <div class="box b-cmp"><span class="bt">Français / italien</span>
+   <p>Comme en italien (<i>al, ai, del, dei</i>), la contraction est obligatoire. Mais l'italien contracte avec tous les articles (<i>alla, all', della, dell'</i>) ; le français, <b>seulement avec le et les</b>.</p>
+   <p class="it">Come in italiano (al, ai, del, dei), la contrazione è obbligatoria. Ma l'italiano la fa con tutti gli articoli (alla, all', della, dell'); il francese solo con le e les.</p>
+   <div class="cmp2"><div><span class="lg fr">FR</span><b>à la</b> cuisine · <b>à l'</b>hôtel · <b>de la</b> fête · <b>de l'</b>apéritif</div><div><span class="lg itl">IT</span><b>alla</b> cucina · <b>all'</b>albergo · <b>della</b> festa · <b>dell'</b>aperitivo</div></div>
+  </div>
+  <div class="box b-tip"><span class="bt">Deux précisions</span>
+   <div class="inner"><b>Pas de contraction devant un pronom COD</b> : le et les sont alors des pronoms, pas des articles.<div class="exm"><span class="t"><span class="f">Le sapin ? Je commence <b>à le</b> décorer. J'ai oublié <b>de les</b> inviter.</span><span class="i">L'albero? Comincio a decorarlo. Ho dimenticato di invitarli.</span></span></div></div>
+   <div class="inner"><b>de + des</b> (article indéfini) et <b>de + du</b> (partitif) se réduisent à <b>de</b> :<div class="exm"><span class="t"><span class="f">J'ai besoin <b>de</b> bougies. J'ai envie <b>de</b> champagne.</span><span class="i">Ho bisogno di candele. Ho voglia di champagne.</span></span></div></div>
+  </div>
+  <div class="ex" id="ex1"><div class="exh" style="background:linear-gradient(90deg,var(--gold),#c49a45)"><span class="en">1</span><div><div class="ek">Exercice · contractions</div><div class="ec">Choisissez la forme correcte.<span class="it">Scelga la forma corretta.</span></div></div></div><div class="exb"></div></div>
+ </div>
+</section>
+
+<!-- 4 À OU DE DEVANT UN NOM -->
+<section class="sec c4" id="s4" data-lab="4 · À ou de devant un nom">
+ <div class="shead" style="background-image:url(img/cadeau.jpg)"><div class="tbox"><span class="snum">04</span><div><h2>À ou de devant un nom</h2><p class="it">À o de davanti a un nome</p></div></div><span class="time">6 min</span></div>
+ <div class="sbody">
+  <p class="lead">Ces verbes se construisent avec un <b>complément d'objet indirect</b> : le complément est relié au verbe par <b>à</b> ou par <b>de</b>. Retournez chaque carte : exemple, traduction et comparaison avec l'italien.</p>
+  <span class="it">Questi verbi reggono un complemento indiretto, collegato al verbo da à o da de. Giri ogni carta: esempio, traduzione e confronto con l'italiano.</span>
+  <h3 id="r-a-nom">Verbes + à <span class="it">verbi + à</span></h3>
+  <div class="fgrid" id="fa"></div>
+  <h3 id="r-de-nom">Verbes + de <span class="it">verbi + de</span></h3>
+  <div class="fgrid" id="fd"></div>
+  <div class="box b-cmp"><span class="bt">Le bilan de la comparaison</span>
+   <p>La plupart de ces verbes ont <b>la même préposition</b> en italien. Les vrais pièges sont rares : <b>s'intéresser à</b> (l'italien préfère souvent <i>interessarsi di</i>), <b>se rappeler</b> qqch (direct en langue soignée), et des différences de verbe plutôt que de préposition (<b>s'adresser à</b> = <i>rivolgersi a</i>).</p>
+   <p class="it">Quasi tutti questi verbi hanno la stessa preposizione in italiano. Le vere trappole sono rare: s'intéresser à (l'italiano preferisce spesso interessarsi di), se rappeler qualcosa (costruzione diretta nella lingua curata) e differenze di verbo più che di preposizione (s'adresser à = rivolgersi a).</p>
+  </div>
+  <div class="oral" id="oral4"></div>
+ </div>
+</section>
+
+<!-- 5 VERBE + INFINITIF -->
+<section class="sec c2" id="s5" data-lab="5 · Verbe + infinitif">
+ <div class="shead" style="background-image:url(img/lafayette.jpg);background-position:center 35%"><div class="tbox"><span class="snum">05</span><div><h2>Verbe + infinitif : rien, à ou de ?</h2><p class="it">Verbo + infinito: niente, à o de?</p></div></div><span class="time">8 min</span></div>
+ <div class="sbody">
+  <p class="lead">Devant un infinitif, il existe trois possibilités. Aucune règle de sens ne permet de les deviner à coup sûr : on les mémorise par familles.</p>
+  <span class="it">Davanti a un infinito ci sono tre possibilità. Nessuna regola di significato permette di indovinarle con certezza: si memorizzano per famiglie.</span>
+  <div class="rgrid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+   <div class="rc t3 open" id="r-inf0" style="cursor:default"><span class="lt">Ø</span><div class="k">sans préposition<span class="it">volonté, préférence, opinion, mouvement · volontà, preferenza, opinione, movimento</span></div>
+    <div class="back"><div class="chips"><span class="pill p-gold">vouloir</span><span class="pill p-gold">pouvoir</span><span class="pill p-gold">devoir</span><span class="pill p-gold">aimer</span><span class="pill p-gold">détester</span><span class="pill p-gold">préférer</span><span class="pill p-gold">espérer</span><span class="pill p-gold">penser</span><span class="pill p-gold">aller</span><span class="pill p-gold">venir</span></div>
+     <div class="exm"><span class="t"><span class="f">Je veux <b>préparer</b> le repas.</span><span class="i">Voglio preparare il pranzo.</span></span></div>
+     <div class="exm"><span class="t"><span class="f">Nous allons <b>décorer</b> le sapin.</span><span class="i">Andiamo a decorare l'albero. / Decoreremo l'albero.</span></span></div>
+     <div class="exm"><span class="t"><span class="f">Elle préfère <b>offrir</b> des livres.</span><span class="i">Preferisce regalare libri.</span></span></div>
+     <div class="exm"><span class="t"><span class="f">Ils espèrent <b>passer</b> Noël en famille.</span><span class="i">Sperano di passare il Natale in famiglia.</span></span></div></div></div>
+   <div class="rc t1 open" id="r-infa" style="cursor:default"><span class="lt">à</span><div class="k">à + infinitif<span class="it">effort, début, apprentissage · sforzo, inizio, apprendimento</span></div>
+    <div class="back"><div class="chips"><span class="pill p-pine">arriver à</span><span class="pill p-pine">réussir à</span><span class="pill p-pine">apprendre à</span><span class="pill p-pine">commencer à</span><span class="pill p-pine">continuer à</span><span class="pill p-pine">s'amuser à</span><span class="pill p-pine">se mettre à</span><span class="pill p-pine">aider qqn à</span><span class="pill p-pine">encourager qqn à</span></div>
+     <div class="exm"><span class="t"><span class="f">J'arrive <b>à emballer</b> tous les cadeaux.</span><span class="i">Riesco a incartare tutti i regali.</span></span></div>
+     <div class="exm"><span class="t"><span class="f">Elle apprend <b>à préparer</b> une bûche de Noël.</span><span class="i">Impara a preparare un tronchetto di Natale.</span></span></div>
+     <div class="exm"><span class="t"><span class="f">J'encourage <b>mon frère</b> <b>à participer</b> aux préparatifs.</span><span class="i">Incoraggio mio fratello a partecipare ai preparativi.</span></span></div>
+     <p class="hint">Ici, <b>mon frère</b> est le COD d'encourager : Je <b>l'</b>encourage à participer.</p></div></div>
+   <div class="rc t2 open" id="r-infde" style="cursor:default"><span class="lt">de</span><div class="k">de + infinitif<span class="it">décision, oubli, refus, promesse · decisione, dimenticanza, rifiuto, promessa</span></div>
+    <div class="back"><div class="chips"><span class="pill p-wine">accepter de</span><span class="pill p-wine">décider de</span><span class="pill p-wine">essayer de</span><span class="pill p-wine">oublier de</span><span class="pill p-wine">refuser de</span><span class="pill p-wine">promettre de</span><span class="pill p-wine">éviter de</span><span class="pill p-wine">choisir de</span><span class="pill p-wine">avoir envie de</span><span class="pill p-wine">avoir besoin de</span></div>
+     <div class="exm"><span class="t"><span class="f">J'ai décidé <b>d'acheter</b> un cadeau original.</span><span class="i">Ho deciso di comprare un regalo originale.</span></span></div>
+     <div class="exm"><span class="t"><span class="f">Il refuse <b>de décorer</b> le sapin.</span><span class="i">Si rifiuta di decorare l'albero.</span></span></div>
+     <div class="exm"><span class="t"><span class="f">Nous avons oublié <b>d'inviter</b> nos voisins.</span><span class="i">Ci siamo dimenticati di invitare i nostri vicini.</span></span></div>
+     <div class="exm"><span class="t"><span class="f">Elle essaie <b>de préparer</b> le repas à l'avance.</span><span class="i">Cerca di preparare il pranzo in anticipo.</span></span></div></div></div>
+  </div>
+  <div class="box b-tip"><span class="bt">« de » devant un nom, « de » devant un infinitif</span>
+   <p>Avec <b>avoir besoin, avoir envie, se souvenir</b>…, on trouve <b>de</b> devant un nom comme devant un infinitif. Devant un nom, <b>de</b> se contracte avec l'article ; devant un infinitif, jamais.</p>
+   <p class="it">Con avoir besoin, avoir envie, se souvenir… si trova de sia davanti a un nome sia davanti a un infinito. Davanti a un nome, de si contrae con l'articolo; davanti a un infinito, mai.</p>
+   <div class="cmp2"><div><span class="pill p-wine">+ nom</span><div class="exm"><span class="t"><span class="f">J'ai besoin <b>du</b> grand plat.</span><span class="i">Ho bisogno del piatto grande.</span></span></div></div><div><span class="pill p-wine">+ infinitif</span><div class="exm"><span class="t"><span class="f">J'ai besoin <b>de</b> préparer le grand plat.</span><span class="i">Ho bisogno di preparare il piatto grande.</span></span></div></div></div>
+   <div class="inner"><b>Nuance</b> : <b>continuer à</b> et <b>continuer de</b> sont tous deux corrects, sans différence de sens. <b>Commencer de</b> existe aussi, mais il est littéraire : à l'oral, dites <b>commencer à</b>.<span class="it" style="display:block">Continuer à e continuer de sono entrambi corretti, senza differenza di significato. Commencer de esiste, ma è letterario: all'orale si dice commencer à.</span></div>
+  </div>
+  <div class="ex" id="ex2"><div class="exh" style="background:linear-gradient(90deg,var(--wine),#a03a4b)"><span class="en">2</span><div><div class="ek">Exercice · rien, à ou de ?</div><div class="ec">Choisissez la construction : Ø (rien), à ou de.<span class="it">Scelga la costruzione: Ø (niente), à o de.</span></div></div></div><div class="exb"></div></div>
+  <div class="oral" id="oral5"></div>
+ </div>
+</section>
+
+<!-- 6 FR / IT -->
+<section class="sec c1" id="s6" data-lab="6 · Français / italien">
+ <div class="shead" style="background-image:url(img/vin.jpg)"><div class="tbox"><span class="snum">06</span><div><h2>Français, italien : pareil ou différent ?</h2><p class="it">Francese, italiano: uguale o diverso?</p></div></div><span class="time">7 min</span></div>
+ <div class="sbody">
+  <p class="lead">Les deux langues se ressemblent beaucoup… mais pas toujours. Pour chaque paire, décidez : la construction est-elle <b>la même</b> ou <b>différente</b> ? L'explication s'affiche après votre réponse.</p>
+  <span class="it">Le due lingue si somigliano molto… ma non sempre. Per ogni coppia decida: la costruzione è uguale o diversa? La spiegazione compare dopo la risposta.</span>
+  <div class="ex" id="ex3"><div class="exh" style="background:linear-gradient(90deg,var(--pine),var(--pine2))"><span class="en">3</span><div><div class="ek">Exercice · comparaison</div><div class="ec">Pareil ou différent ?<span class="it">Uguale o diverso?</span></div></div></div><div class="exb"></div></div>
+  <div class="oral"><div class="ot"><span class="mic">🎙</span>Expliquez · Spieghi</div>
+   <div class="oq"><span class="oqt">Un ami italien dit : « J'espère de venir » et « J'essaie à cuisiner ». Expliquez-lui, en français, ses deux erreurs.</span><span class="qi">Un amico italiano dice «J'espère de venir» e «J'essaie à cuisiner». Gli spieghi in francese i due errori.</span>
+    <div class="btns"><button class="rb" data-rv="e6">Une explication possible</button></div>
+    <div class="rv" id="e6"><span class="exm" style="background:none;border:0;padding:0"><span class="t"><span class="f">En français, espérer est suivi directement de l'infinitif : on dit « j'espère venir ». Et essayer se construit avec de : « j'essaie de cuisiner ». C'est l'inverse de l'italien, qui dit « sperare di » et « provare a ».</span></span></span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 DEUX COMPLEMENTS -->
+<section class="sec c3" id="s7" data-lab="7 · Deux compléments">
+ <div class="shead" style="background-image:url(img/paquet.jpg)"><div class="tbox"><span class="snum">07</span><div><h2>Deux compléments : quelque chose à quelqu'un</h2><p class="it">Due complementi: qualcosa a qualcuno</p></div></div><span class="time">7 min</span></div>
+ <div class="sbody">
+  <h3 id="r-2c" style="margin-top:0">Verbe + COD + à + COI <span class="it">verbo + oggetto diretto + a + oggetto indiretto</span></h3>
+  <p>Les verbes de don et de communication ont souvent deux compléments : la <b>chose</b> (COD, sans préposition) et la <b>personne</b> qui la reçoit (COI, introduit par à).</p>
+  <p class="it">I verbi del dare e del comunicare hanno spesso due complementi: la cosa (oggetto diretto) e la persona che la riceve (complemento di termine, introdotto da à).</p>
+  <div class="chips"><span class="pill p-gold">acheter</span><span class="pill p-gold">offrir</span><span class="pill p-gold">donner</span><span class="pill p-gold">envoyer</span><span class="pill p-gold">montrer</span><span class="pill p-gold">prêter</span><span class="formula">qqch (COD) + à qqn (COI)</span></div>
+  <div class="exm"><span class="t"><span class="f">J'offre <b>un livre</b> à <b>ma sœur</b>. → Je <b>le lui</b> offre.</span><span class="i">Regalo un libro a mia sorella. → Glielo regalo.</span></span></div>
+  <div class="exm"><span class="t"><span class="f">Nous envoyons <b>une carte</b> à <b>nos amis</b>. → Nous <b>la leur</b> envoyons.</span><span class="i">Mandiamo un biglietto ai nostri amici. → Glielo mandiamo.</span></span></div>
+  <div class="box b-cmp"><span class="bt">Français / italien</span><p>Même structure en italien : <i>regalare qualcosa a qualcuno</i>. Une nuance : <b>acheter qqch à qqn</b> peut désigner le destinataire (<i>Il achète un cadeau à son père</i> = pour son père) ou le vendeur (<i>J'achète mon sapin à un producteur du Jura</i> = auprès de lui, <i>da un produttore</i>). C'est le contexte qui tranche.</p><p class="it">Stessa struttura in italiano. Una sfumatura: acheter qqch à qqn può indicare il destinatario (per suo padre) o il venditore (da un produttore del Giura). Decide il contesto.</p></div>
+  <div class="ex" id="ex4"><div class="exh" style="background:linear-gradient(90deg,var(--night),#3c5070)"><span class="en">4</span><div><div class="ek">Exercice · fonctions</div><div class="ec">COD ou COI ? Touchez la bonne étiquette sous chaque groupe.<span class="it">Oggetto diretto o indiretto? Tocchi l'etichetta giusta sotto ogni gruppo.</span></div></div></div><div class="exb"></div></div>
+
+  <h3 id="r-pers">Une personne, puis un infinitif <span class="it">una persona, poi un infinito</span></h3>
+  <p>Avec ces verbes, la personne peut être <b>COD</b> ou <b>COI</b>. Le test le plus sûr : remplacez-la par un pronom. <b>le, la, les</b> → COD ; <b>lui, leur</b> → COI.</p>
+  <p class="it">Con questi verbi la persona può essere oggetto diretto o indiretto. Il test più sicuro: la sostituisca con un pronome. le, la, les → diretto; lui, leur → indiretto.</p>
+  <div class="cmp2">
+   <div><span class="pill p-night">verbe + COD + de + infinitif</span><div class="chips"><span class="pill p-gold">féliciter</span><span class="pill p-gold">remercier</span><span class="pill p-gold">accuser</span><span class="pill p-gold">empêcher</span></div>
+    <div class="exm"><span class="t"><span class="f">Je félicite <b>mes enfants</b> d'avoir préparé le repas. → Je <b>les</b> félicite.</span><span class="i">Mi congratulo con i miei figli per aver preparato il pranzo.</span></span></div>
+    <div class="exm"><span class="t"><span class="f">Il remercie <b>sa mère</b> de l'avoir aidé. → Il <b>la</b> remercie.</span><span class="i">Ringrazia sua madre di averlo aiutato.</span></span></div></div>
+   <div><span class="pill p-wine">verbe + à + COI + de + infinitif</span><div class="chips"><span class="pill p-gold">conseiller</span><span class="pill p-gold">demander</span><span class="pill p-gold">dire</span><span class="pill p-gold">promettre</span><span class="pill p-gold">proposer</span></div>
+    <div class="exm"><span class="t"><span class="f">Je conseille <b>à mon frère</b> de préparer une liste de cadeaux. → Je <b>lui</b> conseille.</span><span class="i">Consiglio a mio fratello di preparare una lista di regali.</span></span></div>
+    <div class="exm"><span class="t"><span class="f">Elle demande <b>à son fils</b> de décorer le sapin. → Elle <b>lui</b> demande.</span><span class="i">Chiede a suo figlio di decorare l'albero.</span></span></div></div>
+  </div>
+  <p class="hint">Rappel : avec <b>aider, encourager, inviter</b>, la personne est COD et l'infinitif est introduit par <b>à</b> : J'invite mes amis à dîner → Je <b>les</b> invite à dîner.</p>
+  <div class="box b-cmp"><span class="bt">Français / italien</span>
+   <p><b>conseiller, demander, dire, promettre, proposer</b> : même construction en italien (<i>consigliare a qualcuno di</i>…). <b>remercier</b> et <b>accuser</b> aussi (<i>ringraziare, accusare qualcuno di</i>). Mais attention à <b>empêcher qqn de</b> : la personne est <b>COD</b> en français, mais <b>COI</b> en italien (<i>impedire a qualcuno di</i>). Et <b>féliciter qqn</b> correspond à <i>congratularsi con qualcuno</i>.</p>
+   <p class="it">Consigliare, chiedere, dire, promettere, proporre: stessa costruzione. Anche ringraziare e accusare. Ma attenzione a empêcher qqn de: la persona è oggetto diretto in francese (la neige les empêche) e complemento di termine in italiano (la neve impedisce loro). E féliciter qqn corrisponde a congratularsi con qualcuno.</p>
+  </div>
+  <div class="box b-tip" id="r-infpasse"><span class="bt">L'infinitif passé</span>
+   <p><b>avoir</b> ou <b>être</b> à l'infinitif + <b>participe passé</b>. Il exprime une action <b>antérieure</b> à celle du verbe principal. Avec être, le participe s'accorde avec le sujet.</p>
+   <p class="it">Avere o essere all'infinito + participio passato: esprime un'azione anteriore. Con être il participio si accorda con il soggetto. In italiano è identico: di aver preparato, di essere venuti.</p>
+   <div class="exm"><span class="t"><span class="f">Merci <b>d'être venus</b> ! Je vous remercie <b>d'avoir apporté</b> le champagne.</span><span class="i">Grazie di essere venuti! Vi ringrazio di aver portato lo champagne.</span></span></div>
+   <div class="inner">Devant un nom, on dit <b>remercier pour</b> ou <b>remercier de</b> (plus soutenu) : merci <b>pour</b> le cadeau / merci <b>du</b> cadeau. Devant un infinitif, la construction recommandée est <b>de</b> : merci <b>d'</b>être venu.<span class="it" style="display:block">Davanti a un nome: remercier pour o de (più formale). Davanti a un infinito si raccomanda de.</span></div>
+  </div>
+  <div class="ex" id="ex5"><div class="exh" style="background:linear-gradient(90deg,var(--gold),var(--wine))"><span class="en">5</span><div><div class="ek">Exercice · la bonne phrase</div><div class="ec">Une seule phrase est correcte. Laquelle ?<span class="it">Una sola frase è corretta. Quale?</span></div></div></div><div class="exb"></div></div>
+ </div>
+</section>
+
+<!-- 8 MISE EN SITUATION -->
+<section class="sec c4" id="s8" data-lab="8 · Le grand soir">
+ <div class="shead" style="background-image:url(img/bougie.jpg);background-position:center 60%"><div class="tbox"><span class="snum">08</span><div><h2>Le grand soir : c'est vous qui organisez Noël</h2><p class="it">La grande sera: è Lei che organizza il Natale</p></div></div><span class="time">7 min</span></div>
+ <div class="sbody" id="final-sec">
+  <p class="lead">Huit situations, une par une. Répondez à voix haute en utilisant les constructions proposées, puis écoutez la relance et comparez avec la piste de réponse.</p>
+  <span class="it">Otto situazioni, una alla volta. Risponda ad alta voce usando le costruzioni proposte, poi ascolti il rilancio e confronti con la traccia di risposta.</span>
+  <div class="stage" id="stage"></div>
+ </div>
+</section>
+
+<!-- 9 BILAN -->
+<section class="sec c1" id="s9" data-lab="9 · Bilan">
+ <div class="shead" style="height:auto;min-height:110px;background:linear-gradient(120deg,var(--pine),#2c5d4b 55%,var(--wine))"><div class="tbox"><span class="snum">09</span><div><h2>Bilan</h2><p class="it">Bilancio</p></div></div><span class="time">1 min</span></div>
+ <div class="sbody">
+  <div id="bilan-dyn">
+   <div class="sgrid"><div class="stat"><b id="b-sc">0</b><small>bonnes réponses du premier coup</small></div><div class="stat"><b id="b-done">0</b><small>questions faites</small></div><div class="stat"><b id="b-rev">0</b><small>points à revoir</small></div></div>
+   <h3>Je sais… <span class="it">So…</span></h3>
+   <div class="self" id="self"></div>
+  </div>
+  <h3>À retenir <span class="it">Da ricordare</span></h3>
+  <div class="recap">
+   <div><b>Ø + infinitif</b><br>vouloir, aimer, préférer, espérer, penser, aller faire</div>
+   <div><b>à + infinitif</b><br>commencer, réussir, arriver, apprendre à faire</div>
+   <div><b>de + infinitif</b><br>décider, essayer, oublier, refuser, éviter de faire</div>
+   <div><b>qqch à qqn</b><br>offrir, envoyer, donner, prêter, montrer</div>
+   <div><b>qqn (COD) de / à</b><br>féliciter, remercier, empêcher qqn de · aider, encourager qqn à</div>
+   <div><b>à qqn (COI) de</b><br>conseiller, demander, dire, promettre, proposer à qqn de</div>
+   <div><b>au, aux, du, des</b><br>seulement avec le et les · jamais devant un infinitif ni un pronom</div>
+   <div><b>Pièges pour un italophone</b><br>espérer faire, aller faire, essayer de, empêcher qqn de, jouer du piano</div>
+  </div>
+  <div class="printbox"><p>Imprimer la leçon, sans les exercices ni les activités orales.<br><i>Stampare la lezione, senza esercizi né attività orali.</i></p><button class="pbtn" id="printbtn">🖨 Imprimer la leçon</button></div>
+  <div class="noprint">
+   <h3 id="rev">À revoir <span class="it">Da ripassare</span></h3>
+   <p class="hint">Chaque point renvoie à la règle dans la leçon. · <i>Ogni punto rimanda alla regola nella lezione.</i></p>
+   <div id="revlist"></div>
+   <div class="sendbox">
+    <b>Envoyer mes résultats à Irène</b>
+    <label for="sname">Votre prénom · <i>Il Suo nome</i></label>
+    <input id="sname" autocomplete="off">
+    <div class="accbar" data-for="sname"></div>
+    <div><button class="pbtn" id="sendbtn" style="background:var(--pine)">✉ Envoyer à Irène</button></div>
+    <p class="st" id="sendst"></p>
+    <div><button class="small" id="reset">Recommencer les exercices</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+<footer class="cred">Photos : Unsplash (Dwi Agus Prasetiyo, Kari Shea, Natalia Arkusha, Jessica Fadel, Genet Schneider), Pexels, Wikimedia Commons.</footer>
+<script>const AUDIO={"Au marché de Noël, je parle aux artisans.": "6588d026ee.mp3", "Toute la famille participe aux préparatifs.": "182921c1b8.mp3", "Ce soir, je pense à mes amis de Madrid.": "8a08a8c51c.mp3", "Je réponds aux vœux de mes clients.": "4c9d115603.mp3", "Le 25, je téléphone à ma sœur.": "a0f5698438.mp3", "Je m'intéresse aux traditions de Noël en Provence.": "0e85297eb9.mp3", "Pour les huîtres, adressez-vous au poissonnier.": "f1adaca904.mp3", "Faites attention aux bougies !": "922d2ec876.mp3", "Je m'occupe du vin et des desserts.": "87d51f2d12.mp3", "Je me souviens des Noëls de mon enfance.": "4514f81560.mp3", "Nous avons besoin d'un grand sapin.": "c51d4880c8.mp3", "Je profite des vacances pour lire.": "58ad5457e5.mp3", "À table, nous parlons des vacances.": "6398005f91.mp3", "Je me sers d'un ruban doré pour les paquets.": "19b3783867.mp3", "Tu as pensé au cadeau de Paul ?": "7474780c29.mp3", "Je m'occupe du problème des invitations.": "fd2346a0ea.mp3", "Elle se souvient des enfants de sa voisine.": "3233c425c5.mp3", "Je téléphone aux amis de Sonia.": "cef563d6f2.mp3", "Nous parlons de la décoration du salon.": "914c15ef27.mp3", "Ils profitent de l' hiver pour skier.": "b3e72c6317.mp3", "Il s'adresse au vendeur du marché.": "c1987f9de7.mp3", "J'ai besoin de bougies pour la table.": "d77e10a744.mp3", "Cette année, nous espérons passer Noël à Paris.": "0775860e45.mp3", "J'ai enfin réussi à trouver le cadeau idéal.": "2e41a68daa.mp3", "N'oublie pas d'acheter du pain pour le réveillon.": "69d6b6761b.mp3", "Les enfants se sont amusés à décorer le sapin.": "2063a25c08.mp3", "Il a promis de venir avant minuit.": "5b37080369.mp3", "Nous allons réserver une table au restaurant.": "fac31279e5.mp3", "Elle a accepté de chanter pendant le dîner.": "7c247f89aa.mp3", "Je préfère offrir des livres.": "493856e6b3.mp3", "Mon père a appris à préparer le foie gras.": "ab9fd3cfe5.mp3", "Évitez d'arriver en retard : le dîner commence à vingt heures.": "46348a4b82.mp3", "J'aide ma mère à mettre la table.": "d3e1444da4.mp3", "Nous avons décidé de rester à Florence pour les fêtes.": "3918d5534e.mp3", "J'essaie de faire une bûche cette année.": "b00eb273d7.mp3", "On commence à servir le dîner, et on commence par les huîtres.": "542e2aa174.mp3", "Je pense acheter les cadeaux samedi. Et pense à acheter du pain !": "3db0662d90.mp3", "J'espère revoir mes amis à Noël.": "77f83418ca.mp3", "Ce soir, nous allons voir les illuminations.": "49a0d6cf50.mp3", "Je m'occupe des invitations.": "c487ee6ab1.mp3", "Le 24, nous assistons au concert de Noël à la cathédrale.": "7377af30c0.mp3", "La neige empêche nos invités de partir.": "b0da84ac93.mp3", "Je félicite le chef pour son dîner.": "e71aa3b150.mp3", "Après le dîner, mon fils joue du piano et nous jouons aux cartes.": "93035e8668.mp3", "J'offre un livre à ma sœur.": "bdbb59ade2.mp3", "Nous envoyons une carte à nos amis.": "f66939b094.mp3", "Il achète un cadeau à son père.": "79df55f96e.mp3", "Je prête mon appareil photo à mon fils pour le réveillon.": "0cae08c946.mp3", "Je lui ai conseillé de réserver.": "a74a86d911.mp3", "La neige les empêche de partir.": "ce60773f3d.mp3", "Je les remercie d'être venus.": "4dade65297.mp3", "Elle a demandé à son mari de choisir le vin.": "7ddd1d237e.mp3", "Nous l'avons félicité pour son discours.": "0d1de6de55.mp3", "J'aide ma mère à préparer le dîner.": "71562332ed.mp3", "Je m'occupe du plat principal, je demande à mon fils de choisir le vin et j'aide ma sœur à préparer le dessert.": "c1858d00dd.mp3", "J'ai décidé d'offrir un beau livre d'art à ma fille. Et je pense à acheter des chocolats pour les voisins.": "ef91016c75.mp3", "Je vais téléphoner à mes amis de Madrid et je leur promets de venir les voir au printemps.": "0a942febd1.mp3", "Je lui conseille d'offrir une expérience plutôt qu'un objet : un concert, par exemple. Et d'éviter les cadeaux trop chers.": "5f1ae6078b.mp3", "Je leur propose d'aller voir les illuminations, puis de jouer aux cartes. Mon fils, lui, joue du piano.": "ac42721936.mp3", "La neige les empêche d'arriver à l'heure, mais ils réussissent à prendre le dernier train. Je vais les chercher à la gare.": "0af0925431.mp3", "Je vous remercie d'être venus malgré la neige ! Et je félicite ma sœur pour sa bûche : elle était délicieuse.": "3de0041768.mp3", "J'espère passer Noël à Paris et j'ai envie d'emmener toute la famille au musée d'Orsay.": "3768a71e76.mp3", "Oui, j'aime beaucoup me promener dans les marchés de Noël. J'ai envie d'acheter des bougies et du pain d'épices, et cette année j'ai besoin d'une belle nappe.": "09e4d572a7.mp3", "En général, je m'occupe du vin et j'aide à mettre la table. Je n'ai jamais essayé de faire une bûche : je préfère l'acheter chez le pâtissier.": "685875c88b.mp3", "Oui, je pense toujours à envoyer une carte à mes clients. Le 25, je téléphone d'abord à toute la famille.": "fb10fd9dd5.mp3", "J'achète un sapin.": "3477523421.mp3", "Je téléphone à mes parents.": "1ddd97dcb3.mp3", "Je m'occupe du dîner.": "e626736ce3.mp3", "Nous voulons décorer le sapin.": "0489728a6d.mp3", "Je commence à emballer les cadeaux.": "9c21004935.mp3", "J'ai décidé d'inviter nos voisins.": "0da3da2647.mp3", "J'aide mon fils à porter le sapin.": "c7b77b1f6b.mp3", "Je demande à mon fils de choisir le vin.": "f4ec66cb3d.mp3", "Je pense au cadeau de ma sœur.": "2cde1da763.mp3", "Je m'occupe du repas.": "4c3a34273c.mp3", "Elle se souvient des Noëls de son enfance.": "f0cc9f107d.mp3", "Le sapin ? Je commence à le décorer. J'ai oublié de les inviter.": "2dea2bac4f.mp3", "J'ai besoin de bougies. J'ai envie de champagne.": "d0c412ad57.mp3", "Je téléphone à mes amis de Paris et j'écris une carte à mes clients les plus fidèles.": "4ce97ffa1e.mp3", "Nous parlons des voyages de l'année, des livres que nous avons lus… mais jamais de politique !": "9eec950797.mp3", "J'ai besoin d'une belle table, de bon vin et de musique. C'est moi qui m'en occupe.": "cba75ab95f.mp3", "Je me souviens d'un Noël à Florence, sous la neige : la ville était silencieuse et magnifique.": "d6b1629e79.mp3", "Je m'intéresse à la peinture impressionniste. Je profite des vacances pour visiter des expositions.": "c8f6d672bd.mp3", "Je veux préparer le repas.": "fd5323fa65.mp3", "Nous allons décorer le sapin.": "dbbd6d6704.mp3", "Elle préfère offrir des livres.": "ef7adcd627.mp3", "Ils espèrent passer Noël en famille.": "8f9d554e18.mp3", "J'arrive à emballer tous les cadeaux.": "a8cd9d89a4.mp3", "Elle apprend à préparer une bûche de Noël.": "ae258f7924.mp3", "J'encourage mon frère à participer aux préparatifs.": "fc546da1ea.mp3", "J'ai décidé d'acheter un cadeau original.": "249e055f88.mp3", "Il refuse de décorer le sapin.": "5268215c8a.mp3", "Nous avons oublié d'inviter nos voisins.": "101ee095e3.mp3", "Elle essaie de préparer le repas à l'avance.": "3d0d03dad3.mp3", "J'ai besoin du grand plat.": "002365961d.mp3", "J'ai besoin de préparer le grand plat.": "e547faa506.mp3", "Je veux lire, je veux dormir un peu plus et je veux aller au musée.": "c18a1bf1e3.mp3", "J'ai décidé d'offrir des livres et d'inviter des amis le 26.": "15df1e4ebc.mp3", "Je n'arrive jamais à envoyer mes cartes de vœux à temps !": "502abf6661.mp3", "L'année dernière, j'ai oublié d'acheter le champagne.": "cc946e76a6.mp3", "En français, espérer est suivi directement de l'infinitif : on dit « j'espère venir ». Et essayer se construit avec de : « j'essaie de cuisiner ». C'est l'inverse de l'italien, qui dit « sperare di » et « provare a ».": "adfc3582bb.mp3", "J'offre un livre à ma sœur. → Je le lui offre.": "c524b5e057.mp3", "Nous envoyons une carte à nos amis. → Nous la leur envoyons.": "7fcacb0d75.mp3", "Je félicite mes enfants d'avoir préparé le repas. → Je les félicite.": "a501b9fe17.mp3", "Il remercie sa mère de l'avoir aidé. → Il la remercie.": "e66ed2a75b.mp3", "Je conseille à mon frère de préparer une liste de cadeaux. → Je lui conseille.": "fdf984a22c.mp3", "Elle demande à son fils de décorer le sapin. → Elle lui demande.": "1bd3a9fee5.mp3", "Merci d'être venus ! Je vous remercie d'avoir apporté le champagne.": "cf63d059f1.mp3"};</script>
+<script>
+const KEY="noel-constructions-verbales-v1";
+let S={items:{},self:{},stage:0,sentAt:""};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,"");
+
+/* ---------- DONNÉES ---------- */
+const WARM=[
+ {img:"marche.jpg",q:"Vous aimez flâner dans les marchés de Noël ? Qu'est-ce que vous avez envie d'y acheter ?",qi:"Le piace girare per i mercatini di Natale? Che cosa ha voglia di comprarci?",rel:"Et cette année, vous avez besoin de quelque chose de précis ?",reli:"E quest'anno ha bisogno di qualcosa in particolare?",m:"Oui, j'aime beaucoup me promener dans les marchés de Noël. J'ai envie d'acheter des bougies et du pain d'épices, et cette année j'ai besoin d'une belle nappe."},
+ {img:"diner.jpg",q:"Chez vous, qui s'occupe du repas de Noël ?",qi:"A casa Sua, chi si occupa del pranzo di Natale?",rel:"Et vous, vous aidez à préparer ? Vous avez déjà essayé de faire une bûche ?",reli:"E Lei aiuta a preparare? Ha già provato a fare un tronchetto?",m:"En général, je m'occupe du vin et j'aide à mettre la table. Je n'ai jamais essayé de faire une bûche : je préfère l'acheter chez le pâtissier."},
+ {img:"lettre.jpg",q:"Vous pensez à envoyer des cartes de vœux à vos amis et à vos clients ?",qi:"Si ricorda di mandare biglietti di auguri ai Suoi amici e ai Suoi clienti?",rel:"Et le 25 décembre, à qui téléphonez-vous en premier ?",reli:"E il 25 dicembre, a chi telefona per primo?",m:"Oui, je pense toujours à envoyer une carte à mes clients. Le 25, je téléphone d'abord à toute la famille."}
+];
+const FA=[
+ ["parler <span class='p'>à</span> qqn","COI","Au marché de Noël, je parle <b>aux</b> artisans.","Al mercatino di Natale parlo con gli artigiani.","Comme <i>parlare a</i>, mais l'italien dit plus souvent <i>parlare con</i>. En français : parler à ou parler avec.",0],
+ ["participer <span class='p'>à</span> qqch","COI","Toute la famille participe <b>aux</b> préparatifs.","Tutta la famiglia partecipa ai preparativi.","Identique : <i>partecipare a</i>.",0],
+ ["penser <span class='p'>à</span> qqn / qqch","COI","Ce soir, je pense <b>à</b> mes amis de Madrid.","Stasera penso ai miei amici di Madrid.","Identique devant un nom : <i>pensare a</i>. Pronoms : je pense <b>à lui</b> (personne), j'<b>y</b> pense (chose), jamais « je lui pense ».",0],
+ ["répondre <span class='p'>à</span> qqn / qqch","COI","Je réponds <b>aux</b> vœux de mes clients.","Rispondo agli auguri dei miei clienti.","Identique : <i>rispondere a</i>. Pronom : je <b>leur</b> réponds.",0],
+ ["téléphoner <span class='p'>à</span> qqn","COI","Le 25, je téléphone <b>à</b> ma sœur.","Il 25 telefono a mia sorella.","Identique : <i>telefonare a</i>. Synonyme direct : <b>appeler qqn</b>, comme <i>chiamare qualcuno</i>.",0],
+ ["s'intéresser <span class='p'>à</span> qqch","COI","Je m'intéresse <b>aux</b> traditions de Noël en Provence.","Mi interesso alle tradizioni natalizie in Provenza.","Vraie différence : l'italien dit souvent <i>interessarsi di</i> (<i>di arte</i>). En français, seulement <b>à</b> : s'intéresser à l'art.",1],
+ ["s'adresser <span class='p'>à</span> qqn","COI","Pour les huîtres, adressez-vous <b>au</b> poissonnier.","Per le ostriche, si rivolga al pescivendolo.","Même préposition, autre verbe : <i>rivolgersi a</i>.",0],
+ ["faire attention <span class='p'>à</span> qqch","COI","Faites attention <b>aux</b> bougies !","Attenzione alle candele!","Identique : <i>fare attenzione a</i>.",0]
+];
+const FD=[
+ ["s'occuper <span class='p'>de</span> qqch / qqn","COI","Je m'occupe <b>du</b> vin et <b>des</b> desserts.","Mi occupo del vino e dei dolci.","Identique : <i>occuparsi di</i>. Pronom : je m'<b>en</b> occupe.",0],
+ ["se souvenir <span class='p'>de</span> qqch / qqn","COI","Je me souviens <b>des</b> Noëls de mon enfance.","Mi ricordo dei Natali della mia infanzia.","Identique : <i>ricordarsi di</i>. Mais <b>se rappeler</b> est direct en langue soignée : je me rappelle ce Noël.",1],
+ ["avoir besoin <span class='p'>de</span> qqch","COI","Nous avons besoin <b>d'</b>un grand sapin.","Abbiamo bisogno di un grande albero.","Identique : <i>aver bisogno di</i>.",0],
+ ["profiter <span class='p'>de</span> qqch","COI","Je profite <b>des</b> vacances pour lire.","Approfitto delle vacanze per leggere.","Même préposition : <i>approfittare di</i>. Et <b>profiter de la vie</b> = <i>godersi la vita</i>.",0],
+ ["parler <span class='p'>de</span> qqch","COI","À table, nous parlons <b>des</b> vacances.","A tavola parliamo delle vacanze.","Identique : <i>parlare di</i>. Avec deux compléments : je parle <b>de</b> mon voyage <b>à</b> ma fille.",0],
+ ["se servir <span class='p'>de</span> qqch","COI","Je me sers <b>d'</b>un ruban doré pour les paquets.","Uso un nastro dorato per i pacchetti.","<i>servirsi di</i> : même construction. À distinguer de <b>servir qqch</b> : servir le champagne.",0]
+];
+const ORAL4=[
+ ["À qui téléphonez-vous le jour de Noël ?","A chi telefona il giorno di Natale?","Et à qui écrivez-vous une carte ?","Je téléphone à mes amis de Paris et j'écris une carte à mes clients les plus fidèles."],
+ ["De quoi parlez-vous à table, pendant le réveillon ?","Di che cosa parlate a tavola, durante il cenone?","Vous parlez aussi de politique, ou c'est interdit ?","Nous parlons des voyages de l'année, des livres que nous avons lus… mais jamais de politique !"],
+ ["De quoi avez-vous besoin pour un réveillon réussi ?","Di che cosa ha bisogno per un cenone riuscito?","Et qui s'en occupe ?","J'ai besoin d'une belle table, de bon vin et de musique. C'est moi qui m'en occupe."],
+ ["De quel Noël vous souvenez-vous le mieux ?","Di quale Natale si ricorda meglio?","Pourquoi celui-là ?","Je me souviens d'un Noël à Florence, sous la neige : la ville était silencieuse et magnifique."],
+ ["À quoi vous intéressez-vous en ce moment ?","A che cosa si interessa in questo periodo?","Vous en profitez pendant les vacances ?","Je m'intéresse à la peinture impressionniste. Je profite des vacances pour visiter des expositions."]
+];
+const ORAL5=[
+ ["Dites trois choses que vous voulez faire pendant les vacances.","Dica tre cose che vuole fare durante le vacanze.","Je veux lire, je veux dormir un peu plus et je veux aller au musée."],
+ ["Dites deux choses que vous avez décidé de faire cette année pour Noël.","Dica due cose che ha deciso di fare quest'anno per Natale.","J'ai décidé d'offrir des livres et d'inviter des amis le 26."],
+ ["Dites une chose que vous n'arrivez jamais à faire à temps.","Dica una cosa che non riesce mai a fare in tempo.","Je n'arrive jamais à envoyer mes cartes de vœux à temps !"],
+ ["Dites une chose que vous avez oublié de faire l'année dernière.","Dica una cosa che si è dimenticato di fare l'anno scorso.","L'année dernière, j'ai oublié d'acheter le champagne."]
+];
+const EX1=[
+ ["Tu as pensé ___ cadeau de Paul ?","à + le",["au","à la","aux"],0,"Hai pensato al regalo di Paul?","à + le diventa sempre au: «à le» non esiste."],
+ ["Je m'occupe ___ problème des invitations.","de + le",["de le","du","des"],1,"Mi occupo del problema degli inviti.","de + le diventa obbligatoriamente du."],
+ ["Elle se souvient ___ enfants de sa voisine.","de + les",["de les","du","des"],2,"Si ricorda dei figli della sua vicina.","de + les diventa obbligatoriamente des."],
+ ["Je téléphone ___ amis de Sonia.","à + les",["à les","aux","au"],1,"Telefono agli amici di Sonia.","à + les diventa obbligatoriamente aux."],
+ ["Nous parlons ___ décoration du salon.","de + la",["de la","du","de le"],0,"Parliamo della decorazione del salotto.","Con l'articolo femminile la non c'è contrazione: de la resta de la."],
+ ["Ils profitent ___ hiver pour skier.","de + l'",["du","de l'","de le"],1,"Approfittano dell'inverno per sciare.","Davanti a vocale l'articolo è l': niente contrazione, si scrive de l'."],
+ ["Il s'adresse ___ vendeur du marché.","à + le",["à le","au","à l'"],1,"Si rivolge al venditore del mercatino.","à + le diventa au; vendeur comincia per consonante, quindi niente l'."],
+ ["J'ai besoin ___ bougies pour la table.","de + des",["de des","des","de"],2,"Ho bisogno di candele per la tavola.","de + des (articolo indeterminativo) si riduce a de: j'ai besoin de bougies."]
+];
+const EX2=[
+ ["Cette année, nous espérons ___ passer Noël à Paris.","Cette année, nous espérons passer Noël à Paris.",0,"Quest'anno speriamo di passare il Natale a Parigi.","In italiano si dice «sperare di», ma in francese espérer regge l'infinito senza preposizione."],
+ ["J'ai enfin réussi ___ trouver le cadeau idéal.","J'ai enfin réussi à trouver le cadeau idéal.",1,"Sono finalmente riuscito a trovare il regalo ideale.","réussir à, come «riuscire a»."],
+ ["N'oublie pas ___ acheter du pain pour le réveillon.","N'oublie pas d'acheter du pain pour le réveillon.",2,"Non dimenticare di comprare il pane per il cenone.","oublier de (+ elisione: d'acheter), come «dimenticare di»."],
+ ["Les enfants se sont amusés ___ décorer le sapin.","Les enfants se sont amusés à décorer le sapin.",1,"I bambini si sono divertiti a decorare l'albero.","s'amuser à, come «divertirsi a»."],
+ ["Il a promis ___ venir avant minuit.","Il a promis de venir avant minuit.",2,"Ha promesso di venire prima di mezzanotte.","promettre de, come «promettere di»."],
+ ["Nous allons ___ réserver une table au restaurant.","Nous allons réserver une table au restaurant.",0,"Prenoteremo un tavolo al ristorante.","aller + infinito senza preposizione (in italiano «andare a fare»)."],
+ ["Elle a accepté ___ chanter pendant le dîner.","Elle a accepté de chanter pendant le dîner.",2,"Ha accettato di cantare durante la cena.","accepter de, come «accettare di»."],
+ ["Je préfère ___ offrir des livres.","Je préfère offrir des livres.",0,"Preferisco regalare libri.","préférer + infinito senza preposizione, come «preferire»."],
+ ["Mon père a appris ___ préparer le foie gras.","Mon père a appris à préparer le foie gras.",1,"Mio padre ha imparato a preparare il foie gras.","apprendre à, come «imparare a»."],
+ ["Évitez ___ arriver en retard : le dîner commence à vingt heures.","Évitez d'arriver en retard : le dîner commence à vingt heures.",2,"Eviti di arrivare in ritardo: la cena comincia alle venti.","éviter de (d'arriver), come «evitare di»."]
+];
+/* [fr, it, pareil?1:0, explication FR, it, exemple FR, exemple IT] */
+const EX3=[
+ ["aider qqn <b>à</b> faire","aiutare qualcuno <b>a</b> fare",1,"Même construction : la personne est COD dans les deux langues (je <b>l'</b>aide / <i>lo aiuto</i>).","Stessa costruzione, la persona è oggetto diretto in entrambe le lingue.","J'aide ma mère à mettre la table.","Aiuto mia madre ad apparecchiare la tavola."],
+ ["décider <b>de</b> faire","decidere <b>di</b> fare",1,"Même préposition, même sens.","Stessa preposizione, stesso significato.","Nous avons décidé de rester à Florence pour les fêtes.","Abbiamo deciso di restare a Firenze per le feste."],
+ ["essayer <b>de</b> faire","provare <b>a</b> fare",0,"Vraie différence : <b>essayer de</b>, mais <i>provare a</i>. L'équivalent exact de <i>tentare di</i> est <b>tenter de</b>.","Vera differenza: essayer de, ma provare a. Tentare di = tenter de.","J'essaie de faire une bûche cette année.","Quest'anno provo a fare un tronchetto."],
+ ["commencer <b>à</b> faire","cominciare <b>a</b> fare",1,"Même construction. Attention en revanche à <b>commencer par</b> = <i>cominciare con / da</i> : on commence par les huîtres.","Stessa costruzione. Attenzione invece a commencer par = cominciare con / da.","On commence à servir le dîner, et on commence par les huîtres.","Si comincia a servire la cena, e si comincia con le ostriche."],
+ ["penser faire<br><small>(= avoir l'intention de)</small>","pensare <b>di</b> fare",0,"Pour une intention, le français n'a <b>pas de préposition</b> : je pense acheter… = <i>penso di comprare</i>. Avec <b>à</b>, le sens change : <b>pense à acheter</b> du pain = <i>ricordati di comprare</i>.","Per un'intenzione il francese non usa preposizioni. Con à il senso cambia: pense à acheter = ricordati di comprare.","Je pense acheter les cadeaux samedi. Et pense à acheter du pain !","Penso di comprare i regali sabato. E ricordati di comprare il pane!"],
+ ["espérer faire","sperare <b>di</b> fare",0,"Vraie différence : <b>espérer</b> est suivi directement de l'infinitif. Même chose pour <b>croire, penser, affirmer</b> : je crois avoir raison = <i>credo di avere ragione</i>.","Vera differenza: espérer regge l'infinito senza preposizione, come croire, penser, affirmer.","J'espère revoir mes amis à Noël.","Spero di rivedere i miei amici a Natale."],
+ ["aller faire","andare <b>a</b> fare",0,"Vraie différence : après les verbes de mouvement (<b>aller, venir, monter, descendre</b>), l'infinitif suit directement. <b>Aller + infinitif</b> sert aussi à exprimer le futur proche.","Vera differenza: dopo i verbi di movimento l'infinito segue direttamente. Aller + infinito esprime anche il futuro prossimo.","Ce soir, nous allons voir les illuminations.","Stasera andiamo a vedere le luminarie."],
+ ["s'occuper <b>de</b> qqch","occuparsi <b>di</b> qualcosa",1,"Même construction et même sens.","Stessa costruzione e stesso significato.","Je m'occupe des invitations.","Mi occupo degli inviti."],
+ ["assister <b>à</b> un événement","assistere <b>a</b> un evento",1,"Même construction et même sens : <b>assister à</b> = être présent. Dans les deux langues, <b>assister qqn</b> (sans préposition) signifie aider. Le faux ami, c'est l'anglais <i>to assist</i>.","Stessa costruzione e stesso significato: assister à = essere presente; assister qqn = aiutare, come in italiano.","Le 24, nous assistons au concert de Noël à la cathédrale.","Il 24 assistiamo al concerto di Natale in cattedrale."],
+ ["empêcher <b>qqn</b> de faire","impedire <b>a qualcuno</b> di fare",0,"La personne est <b>COD</b> en français (la neige <b>les</b> empêche) et COI en italien (<i>la neve impedisce loro</i>).","La persona è oggetto diretto in francese e complemento di termine in italiano.","La neige empêche nos invités de partir.","La neve impedisce ai nostri ospiti di partire."],
+ ["féliciter <b>qqn</b> de / pour qqch","congratularsi <b>con</b> qualcuno per",0,"En français, la personne est <b>COD</b> : je <b>le</b> félicite. L'italien emploie un verbe pronominal avec <i>con</i>.","In francese la persona è oggetto diretto; l'italiano usa un verbo pronominale con «con».","Je félicite le chef pour son dîner.","Mi congratulo con lo chef per la cena."],
+ ["jouer <b>du</b> piano","suonare il pianoforte",0,"<b>jouer de</b> + instrument, <b>jouer à</b> + jeu ou sport. L'italien utilise deux verbes différents : <i>suonare</i> et <i>giocare a</i>.","Jouer de + strumento, jouer à + gioco o sport: in italiano suonare e giocare a.","Après le dîner, mon fils joue du piano et nous jouons aux cartes.","Dopo cena mio figlio suona il pianoforte e noi giochiamo a carte."]
+];
+/* groupes COD / COI */
+const EX4=[
+ ["J'offre ",["un livre","COD"]," ",["à ma sœur","COI"],"."],
+ ["Nous envoyons ",["une carte","COD"]," ",["à nos amis","COI"],"."],
+ ["Il achète ",["un cadeau","COD"]," ",["à son père","COI"],"."],
+ ["Je prête ",["mon appareil photo","COD"]," ",["à mon fils","COI"]," pour le réveillon."]
+];
+const EX4W={COD:"È l'oggetto diretto: nessuna preposizione davanti (risponde a «che cosa?»). Pronome: le, la, les.",COI:"È introdotto da à: è il complemento di termine (risponde a «a chi?»). Pronome: lui, leur."};
+const EX5=[
+ [["Je lui ai conseillé de réserver.","Je l'ai conseillé de réserver."],0,"conseiller à qqn de: la persona è complemento indiretto, quindi lui."],
+ [["La neige leur empêche de partir.","La neige les empêche de partir."],1,"empêcher qqn de: in francese la persona è oggetto diretto, quindi les (in italiano invece «impedisce loro»)."],
+ [["Je les remercie d'être venus.","Je leur remercie d'être venus."],0,"remercier qqn: oggetto diretto, quindi les (come «li ringrazio»)."],
+ [["Elle a demandé à son mari de choisir le vin.","Elle a demandé son mari de choisir le vin."],0,"demander à qqn de faire: ci vuole à davanti alla persona."],
+ [["Nous lui avons félicité pour son discours.","Nous l'avons félicité pour son discours."],1,"féliciter qqn: oggetto diretto, quindi l' (in italiano «ci siamo congratulati con lui»)."],
+ [["J'aide à ma mère de préparer le dîner.","J'aide ma mère à préparer le dîner."],1,"aider qqn à faire: la persona è oggetto diretto e l'infinito è introdotto da à."]
+];
+const STAGE=[
+ {t:"Le repas",q:"Qui s'occupe de quoi ? Répartissez les tâches entre vos proches.",qi:"Chi si occupa di che cosa? Distribuisca i compiti tra i Suoi cari.",c:["s'occuper de","demander à qqn de","aider qqn à"],r:"Et si quelqu'un refuse de vous aider ?",m:"Je m'occupe du plat principal, je demande à mon fils de choisir le vin et j'aide ma sœur à préparer le dessert."},
+ {t:"Les cadeaux",q:"Qu'avez-vous décidé d'offrir, et à qui ?",qi:"Che cosa ha deciso di regalare, e a chi?",c:["décider de","offrir qqch à qqn","penser à"],r:"Vous avez pensé à tout le monde ? Vous n'avez oublié personne ?",m:"J'ai décidé d'offrir un beau livre d'art à ma fille. Et je pense à acheter des chocolats pour les voisins."},
+ {t:"Les proches",q:"À qui allez-vous téléphoner le 25 ? Que leur promettez-vous ?",qi:"A chi telefonerà il 25? Che cosa promette loro?",c:["téléphoner à","promettre à qqn de"],r:"Et quand allez-vous les voir ?",m:"Je vais téléphoner à mes amis de Madrid et je leur promets de venir les voir au printemps."},
+ {t:"Un conseil",q:"Une amie ne sait pas quoi offrir à son mari. Que lui conseillez-vous ?",qi:"Un'amica non sa che cosa regalare a suo marito. Che cosa le consiglia?",c:["conseiller à qqn de","essayer de","éviter de"],r:"Et si elle a un petit budget ?",m:"Je lui conseille d'offrir une expérience plutôt qu'un objet : un concert, par exemple. Et d'éviter les cadeaux trop chers."},
+ {t:"La soirée",q:"Que proposez-vous à vos invités après le dîner ?",qi:"Che cosa propone ai Suoi ospiti dopo cena?",c:["proposer à qqn de","jouer à / jouer de","aller + infinitif"],r:"Et si personne n'a envie de sortir ?",m:"Je leur propose d'aller voir les illuminations, puis de jouer aux cartes. Mon fils, lui, joue du piano."},
+ {t:"Un imprévu",q:"Il neige : le train de vos invités est bloqué. Que se passe-t-il ?",qi:"Nevica: il treno dei Suoi ospiti è bloccato. Che cosa succede?",c:["empêcher qqn de","réussir à","arriver à"],r:"Comment les aidez-vous ?",m:"La neige les empêche d'arriver à l'heure, mais ils réussissent à prendre le dernier train. Je vais les chercher à la gare."},
+ {t:"Les remerciements",q:"La soirée se termine. Comment remerciez-vous vos invités ?",qi:"La serata finisce. Come ringrazia i Suoi ospiti?",c:["remercier qqn de + infinitif passé","féliciter qqn pour"],r:"Et qui félicitez-vous pour le dessert ?",m:"Je vous remercie d'être venus malgré la neige ! Et je félicite ma sœur pour sa bûche : elle était délicieuse."},
+ {t:"L'année prochaine",q:"Qu'est-ce que vous espérez faire l'année prochaine ?",qi:"Che cosa spera di fare l'anno prossimo?",c:["espérer + infinitif","avoir envie de","se souvenir de"],r:"De quoi aimeriez-vous vous souvenir de cette année ?",m:"J'espère passer Noël à Paris et j'ai envie d'emmener toute la famille au musée d'Orsay."}
+];
+const SELF=["reconnaître un COD et un COI","utiliser au, aux, du, des sans erreur","choisir entre rien, à et de devant un infinitif","éviter les pièges de l'italien (espérer, essayer, aller, empêcher)","construire une phrase avec une personne et un infinitif","parler de mes préparatifs de Noël avec spontanéité"];
+const TOPIC={"r-contr":["Contractions à/de + le/les (au, aux, du, des)","reprendre le tableau, puis 5 phrases orales sur les préparatifs avec au, aux, du, des"],
+ "r-inf":["Verbe + infinitif : Ø, à ou de","revoir les trois familles et faire réciter 5 verbes de chaque colonne en phrases"],
+ "r-cmp":["Différences français / italien","insister sur les vrais pièges : espérer/aller + infinitif, essayer de, empêcher qqn de, jouer de"],
+ "r-2c":["COD et COI avec les verbes à deux compléments","test du pronom : le/la/les ou lui/leur"],
+ "r-pers":["Personne + infinitif (féliciter qqn de, conseiller à qqn de)","refaire le test du pronom et 4 phrases orales"]};
+
+/* ---------- MOTEUR ---------- */
+const REG={};
+function reg(id,rule,label,answer,ex,num,topic){REG[id]={rule,label,answer,ex,num,topic};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();bilan();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<6;i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=30+Math.random()*35;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");s.style.animationDelay=(i*45)+"ms";
+  document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=String(given||"").trim();if(g&&!x.g.includes(g)&&x.g.length<5)x.g.push(g);
+ x.wrong=true;save();upd();if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+
+/* audio */
+let CUR=null,VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ VOICE=vs.find(v=>/denise|vivienne|eloise/i.test(v.name))||vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+const akey=t=>strip(t).replace(/\s+/g," ").trim();
+const SAY=new Set();
+function speak(t,btn){const k=akey(t),f=(typeof AUDIO!=="undefined")&&AUDIO[k];
+ if(CUR)CUR.pause();if("speechSynthesis" in window)speechSynthesis.cancel();$$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}CUR.play().catch(()=>btn&&btn.classList.remove("on"));return;}
+ if(!("speechSynthesis" in window))return;const u=new SpeechSynthesisUtterance(k);u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.92;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}speechSynthesis.speak(u);}
+function sayBtn(t){const k=akey(t);SAY.add(k);return `<button class="say" data-say="${esc(k)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const rb=e.target.closest("[data-rv]");if(rb){const t=document.getElementById(rb.dataset.rv);if(t)t.classList.toggle("on");return;}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("flip");return;}
+ const rc=e.target.closest(".rc");if(rc&&!rc.id)rc.classList.add("open");},true);
+
+/* exemples statiques : bouton audio */
+function decorate(root){$$(".exm",root).forEach(ex=>{if(ex.querySelector(".say"))return;const f=ex.querySelector(".f");if(!f)return;ex.insertAdjacentHTML("beforeend",sayBtn(f.innerHTML));});}
+
+/* QCM générique */
+let RVN=0;
+function qcm(box,list,prefix,exn,make){list.forEach((q,i)=>{const id=prefix+i,d=document.createElement("div");d.className="q";d.id="q-"+id;
+ const o=make(q,i);if(o.say)SAY.add(akey(o.say));reg(id,o.rule,o.label,o.answer,exn,i+1,o.topic);
+ d.innerHTML=o.head+`<div class="opts"></div><div class="why"></div><div class="after"></div>`;
+ const ops=$(".opts",d),why=$(".why",d),aft=$(".after",d),x=it(id);x.t=x.t||[];
+ const finish=()=>{if(o.fill){const g=$(".gap",d);if(g)g.innerHTML=o.fill;}$$(".opt",ops).forEach(b=>b.disabled=true);why.classList.remove("on");
+  aft.innerHTML=o.after;aft.classList.add("on");decorate(aft);};
+ o.opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=op;
+  if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}if(x.ok&&k===o.ans)b.classList.add("good");
+  b.onclick=()=>{if(k===o.ans){b.classList.add("good");finish();good(id,b);if(o.say)speak(o.say);}
+   else{b.classList.add("bad");b.disabled=true;x.t.push(k);why.innerHTML="<b>Perché?</b> "+o.why;why.classList.add("on");bad(id,b,strip(op));}};ops.appendChild(b);});
+ if(x.ok)finish();else if(x.t.length){why.innerHTML="<b>Perché?</b> "+o.why;why.classList.add("on");}
+ box.appendChild(d);});}
+
+/* ---------- RENDU ---------- */
+function oralQ(q,qi,rel,m,id,reli){return `<div class="oq"><span class="oqt">${q}</span><span class="qi">${qi}</span>
+ <div class="btns"><button class="rb" data-rv="rl${id}">Relance</button><button class="rb w" data-rv="md${id}">Exemple de réponse</button></div>
+ <div class="rv rel" id="rl${id}">${rel}${reli?`<span class="it" style="display:block">${reli}</span>`:""}</div>
+ <div class="rv" id="md${id}"><div class="exm" style="margin:0;background:none;border:0;padding:0"><span class="t"><span class="f">${m}</span></span></div></div></div>`;}
+function build(){
+ $("#warm").innerHTML=WARM.map((w,i)=>`<div class="pcard"><img src="img/${w.img}" alt=""><div class="pb">${oralQ(w.q,w.qi,w.rel,w.m,"w"+i,w.reli).replace('class="oq"','class="oq" style="border:0;padding:0;margin:0"')}</div></div>`).join("");
+ const flip=(L,cls)=>L.map(v=>`<div class="card ${cls}" tabindex="0"><div class="in"><div class="fa"><span class="orn">✦</span><div class="vb">${v[0]}</div><small>retourner · girare</small></div>
+  <div class="bk"><div class="row"><span style="flex:1"><span class="f">${v[2]}</span><span class="i">${v[3]}</span></span>${sayBtn(v[2])}</div><span class="nt ${v[5]?"diff":""}">${v[5]?"<b>≠</b> ":"<b>=</b> "}${v[4]}</span></div></div></div>`).join("");
+ $("#fa").innerHTML=flip(FA,"");$("#fd").innerHTML=flip(FD,"de");
+ $("#oral4").innerHTML=`<div class="ot"><span class="mic">🎙</span>Questions en rafale · Domande a raffica</div>`+ORAL4.map((q,i)=>oralQ(q[0],q[1],q[2],q[3],"o4"+i)).join("");
+ $("#oral5").innerHTML=`<div class="ot"><span class="mic">🎙</span>À vous · A Lei</div>`+ORAL5.map((q,i)=>`<div class="oq"><span class="oqt">${q[0]}</span><span class="qi">${q[1]}</span><div class="btns"><button class="rb w" data-rv="o5${i}">Exemple de réponse</button></div><div class="rv" id="o5${i}"><div class="exm" style="margin:0;background:none;border:0;padding:0"><span class="t"><span class="f">${q[2]}</span></span></div></div></div>`).join("");
+
+ qcm($("#ex1 .exb"),EX1,"c",1,(q)=>{const full=q[0].replace("___",q[2][q[3]]).replace("à le","au");return{rule:"r-contr",topic:"r-contr",label:q[0],answer:q[2][q[3]],
+  head:`<p class="qt"><span class="qn"></span>${esc(q[0]).replace("___",'<span class="gap">&nbsp;</span>')} <span class="hint">(${q[1]})</span></p>`,opts:q[2],ans:q[3],fill:q[2][q[3]],why:q[5],say:full,
+  after:`<div class="exm" style="margin:0"><span class="t"><span class="f">${full}</span><span class="i">${q[4]}</span></span></div>`};});
+ const L2=["Ø","à","de / d'"];
+ qcm($("#ex2 .exb"),EX2,"i",2,(q)=>({rule:q[2]===0?"r-inf0":q[2]===1?"r-infa":"r-infde",topic:"r-inf",label:q[0],answer:q[1],
+  head:`<p class="qt"><span class="qn"></span>${esc(q[0]).replace("___",'<span class="gap">&nbsp;</span>')}</p>`,opts:L2,ans:q[2],fill:["Ø","à","de"][q[2]],why:q[4],say:q[1],
+  after:`<div class="exm" style="margin:0"><span class="t"><span class="f">${q[1]}</span><span class="i">${q[3]}</span></span></div>`}));
+ qcm($("#ex3 .exb"),EX3,"p",3,(q,i)=>({rule:"q-p"+i,topic:"r-cmp",label:strip(q[0])+" / "+strip(q[1]),answer:q[2]?"Pareil":"Différent",
+  head:`<div class="pd"><div class="vs"><span class="qn"></span><span class="lg fr">FR</span><span>${q[0]}</span><span class="x">·</span><span class="lg itl">IT</span><span>${q[1]}</span></div></div>`,
+  opts:["Pareil","Différent"],ans:q[2]?0:1,why:q[2]?"La costruzione è la stessa nelle due lingue: guardi la spiegazione qui sotto dopo aver risposto.":"Qui c'è una vera differenza tra le due lingue: guardi la spiegazione qui sotto dopo aver risposto.",say:q[5],
+  after:`<p style="margin:0 0 4px">${q[3]}</p><span class="it" style="display:block;margin-bottom:6px">${q[4]}</span><div class="exm" style="margin:0"><span class="t"><span class="f">${q[5]}</span><span class="i">${q[6]}</span></span></div>`}));
+ /* ex4 */
+ const b4=$("#ex4 .exb");let n4=0;
+ EX4.forEach((s,i)=>{const d=document.createElement("div");d.className="q";const full=s.map(p=>Array.isArray(p)?p[0]:p).join("");
+  d.innerHTML=`<p class="qt" style="line-height:2.3"><span class="qn">${i+1}</span></p><div class="why"></div>`;const p=$("p",d),why=$(".why",d);
+  s.forEach(part=>{if(!Array.isArray(part)){p.insertAdjacentText("beforeend",part);return;}
+   const id="g"+(n4++);reg(id,"r-2c",`« ${full} » : ${part[0]}`,part[1],4,n4,"r-2c");const x=it(id);x.t=x.t||[];
+   const g=document.createElement("span");g.className="grp";g.innerHTML=`<span class="gw">${esc(part[0])}</span><span class="gb"></span>`;const gb=$(".gb",g);
+   const done=()=>{g.classList.add("ok");gb.innerHTML=`<span class="tagr ${part[1].toLowerCase()}">${part[1]}</span>`;};
+   ["COD","COI"].forEach(k=>{const b=document.createElement("button");b.className="opt";b.textContent=k;if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+    b.onclick=()=>{if(k===part[1]){done();good(id,g);why.classList.remove("on");if($$(".grp.ok",d).length===2){d.insertAdjacentHTML("beforeend",`<div class="after on"><div class="exm" style="margin:0"><span class="t"><span class="f">${full}</span></span></div></div>`);decorate(d);}}
+     else{b.classList.add("bad");b.disabled=true;x.t.push(k);why.innerHTML="<b>Perché?</b> «"+esc(part[0])+"» : "+EX4W[part[1]];why.classList.add("on");bad(id,b,k);}};gb.appendChild(b);});
+   if(x.ok)done();p.appendChild(g);});
+  if($$(".grp.ok",d).length===2){d.insertAdjacentHTML("beforeend",`<div class="after on"><div class="exm" style="margin:0"><span class="t"><span class="f">${full}</span></span></div></div>`);}
+  SAY.add(akey(full));b4.appendChild(d);});
+ qcm($("#ex5 .exb"),EX5,"f",5,(q)=>({rule:"r-pers",topic:"r-pers",label:"La bonne phrase : « "+q[0][q[1]]+" »",answer:q[0][q[1]],head:`<p class="qt" style="margin-bottom:2px"><span class="qn"></span>Quelle phrase est correcte ?</p>`,
+  opts:q[0],ans:q[1],why:q[2],say:q[0][q[1]],after:`<div class="exm" style="margin:0"><span class="t"><span class="f">${q[0][q[1]]}</span></span></div>`}));
+ $$(".q").forEach(q=>{const n=q.querySelector(".qn");if(n&&!n.textContent){const sib=[...q.parentNode.children].filter(c=>c.classList.contains("q"));n.textContent=sib.indexOf(q)+1;}});
+ /* stage */
+ STAGE.forEach(s=>SAY.add(akey(s.m)));renderStage();
+ $("#self").innerHTML=SELF.map((t,i)=>`<button data-s="${i}" class="${S.self[i]?"on":""}"><span class="ck">✓</span>${t}</button>`).join("");
+ $$("#self button").forEach(b=>b.onclick=()=>{const i=b.dataset.s;S.self[i]=!S.self[i];b.classList.toggle("on",!!S.self[i]);save();});
+ decorate(document);
+}
+function renderStage(){const i=Math.min(S.stage||0,STAGE.length-1),s=STAGE[i],st=$("#stage");
+ st.innerHTML=`<div class="cnt">Situation ${i+1} / ${STAGE.length} · ${s.t}</div><div class="dots">${STAGE.map((x,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>
+ <div class="sq">${s.q}</div><span class="it">${s.qi}</span><div class="chips" style="margin-top:8px">${s.c.map(c=>`<span class="pill p-wine">${c}</span>`).join("")}</div>
+ <div class="btns"><button class="rb" data-rv="sr">Relance</button><button class="rb w" data-rv="sm">Piste de réponse</button></div>
+ <div class="rv rel" id="sr">${s.r}</div><div class="rv" id="sm"><div class="exm" style="margin:0;background:none;border:0;padding:0"><span class="t"><span class="f">${s.m}</span></span></div></div>
+ <div class="nav2"><button class="nb" id="sprev" ${i===0?"disabled":""}>← Précédente</button><button class="nb" id="snext" ${i===STAGE.length-1?"disabled":""}>Suivante →</button></div>`;
+ decorate(st);$("#sprev").onclick=()=>{S.stage=i-1;save();renderStage();};$("#snext").onclick=()=>{S.stage=i+1;save();renderStage();};}
+
+/* à revoir, bilan, envoi */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);if(!t)return r;const sec=t.closest(".sec");const h=sec&&sec.querySelector("h2");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Rien à revoir pour l\'instant. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · ${esc(r.label)}<br><b>${esc(r.answer)}</b></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();let t=document.getElementById(a.dataset.r);if(!t)return;
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+function bilan(){const ids=Object.keys(REG);$("#b-sc").textContent=score()+" / "+ids.length;
+ $("#b-done").textContent=ids.filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length+" / "+ids.length;
+ $("#b-rev").textContent=ids.filter(id=>S.items[id]&&S.items[id].wrong).length;
+ const done=new Set();ids.forEach(id=>{if(S.items[id]&&S.items[id].ok)done.add(REG[id].ex);});}
+function noteIrene(){const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);if(!w.length)return "Aucune erreur dans les exercices : on peut consacrer la prochaine séance à l'oral libre et aux constructions plus rares.";
+ const cnt={};w.forEach(id=>{const t=REG[id].topic;cnt[t]=(cnt[t]||0)+1;});
+ const list=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(t=>"• "+TOPIC[t][0]+" ("+cnt[t]+(cnt[t]>1?" erreurs":" erreur")+") : "+TOPIC[t][1]+".");
+ const pieges=w.filter(id=>REG[id].ex===3).map(id=>REG[id].label);
+ return list.join("\n")+(pieges.length?"\nPaires français/italien à reprendre : "+pieges.join(" ; ")+".":"");}
+function sender(){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Vous pouvez les renvoyer si vous avez refait des exercices.";}
+ b.onclick=()=>{const ids=ordered(),tot=ids.length,name=(nm.value||"").trim()||"L'élève";
+  const done=ids.filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const lines=ids.filter(id=>S.items[id]&&S.items[id].wrong).map(id=>{const r=REG[id],x=S.items[id];
+   return "• Exercice "+r.ex+", n° "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+((x.g&&x.g.length)?x.g.join("  /  "):"(aucune)")+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});
+  const selfOk=SELF.filter((t,i)=>S.self[i]);
+  let body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : À, de… ou rien ? Les constructions verbales (Noël)\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir.")+
+   "\n\n=== AUTO-ÉVALUATION ===\n"+(selfOk.length?selfOk.map(t=>"✓ Je sais "+t).join("\n"):"(non remplie)")+
+   "\n\n=== NOTE POUR IRÈNE : POINTS À FAIRE REVOIR ===\n"+noteIrene()+"\n\n"+name;
+  const subject="Résultats de "+name+" · Constructions verbales (Noël)";
+  const d=new Date();S.sentAt=d.toLocaleDateString("fr-FR")+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  const ok=()=>{st.className="st ok";st.textContent="Votre messagerie s'ouvre avec le message déjà écrit : appuyez sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, collez-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fb=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();ok();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(ok,fb);else fb();
+  location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);};
+ $("#reset").onclick=function(){if(!this.dataset.a){this.dataset.a=1;this.textContent="Appuyez encore pour confirmer";setTimeout(()=>{delete this.dataset.a;this.textContent="Recommencer les exercices";},4000);return;}
+  S.items={};S.stage=0;save();location.reload();};}
+function accents(){$$(".accbar").forEach(bar=>{const inp=document.getElementById(bar.dataset.for);"é è ê ë à â ç ù û î ï ô œ É À Ç".split(" ").forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;
+ b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+c+inp.value.slice(e);inp.focus();inp.setSelectionRange(s+1,s+1);};bar.appendChild(b);});});}
+/* progression */
+function progress(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight;$("#progbar").style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+"%";
+ let cur=$$(".sec")[0];$$(".sec").forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s;});
+ if(cur){$("#proglab").textContent="Étape "+cur.dataset.lab;const n=+cur.id.slice(1);$$("#plan a").forEach((a,k)=>a.classList.toggle("done",k+1<n));}}
+function snow(){const z=$("#snow");for(let i=0;i<22;i++){const f=document.createElement("i");f.textContent=i%3?"❄":"✦";f.style.left=Math.random()*100+"%";f.style.fontSize=(8+Math.random()*10)+"px";
+ f.style.animationDuration=(9+Math.random()*10)+"s";f.style.animationDelay=(-Math.random()*15)+"s";f.style.opacity=.45+Math.random()*.4;z.appendChild(f);}}
+window.__ALLSAY=()=>[...SAY];
+build();snow();accents();sender();upd();progress();addEventListener("scroll",progress,{passive:true});
+$("#printbtn").onclick=()=>{$$(".card").forEach(c=>c.classList.remove("flip"));window.print();};
+</script>
+</body>
+</html>
