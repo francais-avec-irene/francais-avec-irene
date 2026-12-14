@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mario · Autrefois, le nouvel an…</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>:root{--sans:Outfit;--disp:Outfit;--serif:Lora;--ink:#2b2a36;--muted:#6c6878;--deep:#2c2440;--a1:#8e3b62;--a1d:#6a2848;--a1l:#f6e1ea;--a2:#b07a1c;--a2d:#85590c;--a2l:#f8ecd2;--a3:#34558b;--a3d:#233d68;--a3l:#e1e8f5;--a4:#4d7c5f;--a4d:#355a43;--a4l:#e1efe5;--line:#ebe3e8;--paper:#fffdfa;--bg:linear-gradient(160deg,#f7e3ec 0%,#fbf3dc 50%,#e2eaf7 100%)}
+
+.printbox{margin:28px 26px 0;padding:16px 18px;border-radius:18px;background:#fff;border:2px dashed var(--a1);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.printbox p{margin:0;font-size:14.5px;color:var(--muted);flex:1 1 220px}
+@media print{
+ @page{size:A4;margin:10mm 11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html{scroll-behavior:auto}
+ body{background:#fff!important}
+ .brand,.paper,.fai-sign{zoom:.68}
+ .score,.toc,.exzone,.printbox,.say,.play,.turn,.tap,.credits,#carte,.tabs,.daynav,.dayex,.recinfo,.intro .tip,.intro .who3,.hero .credit,.sechead .credit,.dayhead .credit,.ccr,.pcap{display:none!important}
+ .brand{padding:0}.brand img{width:70px;height:70px}
+ .paper{box-shadow:none!important;margin:0!important;max-width:none;border-radius:0;background:#fff}
+ .hero{height:170px;padding:14px}.hero h1{font-size:32px}
+ .intro{padding:10px 8px 0}
+ .sec{margin:14px 0 0!important;box-shadow:none;border:1.5px solid var(--line);border-radius:16px}
+ .sechead,.dayhead{height:90px!important;padding:10px}
+ .dayhead{margin:16px 0 0!important;box-shadow:none!important}
+ .lab{padding:6px 12px 6px 6px}.num,.dnum{width:38px;height:38px}
+ .secbody{padding:12px 12px}
+ .lead{margin:0 0 10px}
+ .box{break-inside:auto;padding:12px 14px;margin:0 0 12px}
+ .box h3,.lab,.dayhead,h2,h3,h4{break-after:avoid}
+ .ex,.card,.step,.two>div,.three>div,.pair,.spell>div,.qq>div,.step,.irr div,.conjt div,.formula,.tip{break-inside:avoid}
+ .exs{gap:5px}.ex{padding:5px 10px;box-shadow:none}
+ .cards{grid-template-columns:1fr 1fr 1fr!important;gap:8px}
+ .card{height:auto!important;perspective:none}
+ .card .inner{transform:none!important;height:auto;display:flex;flex-direction:column}
+ .face{position:relative!important;inset:auto;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none!important}
+ .front{border-radius:12px 12px 0 0;border-bottom:0}.front .ph{height:95px!important;flex:none!important}.fw{display:none!important}
+ .back{transform:none!important;border-radius:0 0 12px 12px;padding:8px!important;gap:4px!important;background:#fff!important;color:var(--ink)!important;border:2px solid var(--a1l);border-top:0}
+ .back .cat{background:var(--a1l)}.back .note{background:var(--a2l)!important;color:var(--ink)}.back .bw{color:var(--deep)}.back .bex{border:1px solid var(--line)}
+ .day{display:block!important;animation:none!important;opacity:1!important}
+ .daybody{margin:0!important;padding:8px 0 0!important}
+ .mood{margin:0 0 4px}
+ .timeline{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;padding-left:0!important;margin-top:6px}
+ .timeline:before,.step:before{display:none}
+ .step{margin:0!important}
+ .when{margin-bottom:3px}
+ .pcard{height:auto!important;perspective:none}
+ .pcard .inner{transform:none!important;height:auto}
+ .pf{position:relative!important;height:105px!important;inset:auto;box-shadow:none!important;border-radius:12px 12px 0 0}
+ .pf .cap{padding:20px 12px 8px}.pf h3{font-size:18px}.pf p{display:none}
+ .pb{position:relative!important;inset:auto;transform:none!important;overflow:visible;border-radius:0 0 12px 12px;box-shadow:none!important;padding:10px 12px!important;gap:5px!important}
+ .pb h4{display:none}
+ .fai-sign{padding:10px 0 0;break-before:avoid}.fai-sign img{max-width:220px}
+ a{color:inherit;text-decoration:none}
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans),system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;background:var(--bg) fixed}
+.brand{max-width:980px;margin:0 auto;padding:14px 22px 0;display:flex;justify-content:flex-start}
+.brand img{width:92px;height:92px;display:block}
+.paper{max-width:980px;margin:10px auto 40px;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(20,60,70,.16)}
+b.k{color:var(--a1d);font-weight:700}
+.hero{position:relative;height:340px;background-size:cover;background-position:center 55%;display:flex;align-items:flex-end;padding:26px}
+.htag{position:absolute;top:20px;left:22px;background:#fff;color:var(--deep);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.htitle{background:rgba(255,255,255,.93);border-radius:20px;padding:16px 22px;max-width:600px;box-shadow:0 8px 24px rgba(0,0,0,.15);border-left:6px solid var(--a1)}
+.hdate{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--a2d);font-weight:700}
+.hero h1{margin:2px 0 4px;font-family:var(--disp);font-size:38px;line-height:1.12;color:var(--deep);font-weight:700}
+.hsub{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.credit{position:absolute;right:14px;bottom:10px;color:#fff;font-size:11px;text-shadow:0 1px 3px #000;opacity:.9}
+.rainbow{height:6px;background:linear-gradient(90deg,var(--a1),var(--a3),var(--a2),var(--a4),var(--a1))}
+.intro{padding:22px 34px 6px}
+.intro p{margin:0 0 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{text-decoration:none;font-size:13px;padding:6px 13px;border-radius:30px;background:#fff;border:1.5px solid var(--line);color:var(--deep);font-weight:600}
+.toc a.go{background:var(--a1);border-color:var(--a1);color:#fff}
+.sec{margin:26px 26px 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(20,60,70,.07)}
+.sechead{position:relative;height:200px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px}
+.sechead .credit{top:8px;bottom:auto}
+.lab{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.lab h2{margin:0;font-family:var(--disp);font-size:21px;line-height:1.2;color:var(--deep)}
+.lab p{margin:0;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:var(--a1)}
+.c2 .num{background:var(--a2)}.c3 .num{background:var(--a3)}.c4 .num{background:var(--a4)}
+.secbody{padding:22px 24px 26px}
+.lead{margin:0 0 16px;font-size:16.5px}
+.box{border-radius:18px;padding:16px 18px;margin:0 0 18px;border:2px solid var(--a1l);background:#fcfffe}
+.c2 .box{border-color:var(--a2l);background:#fffdf6}.c3 .box{border-color:var(--a3l);background:#fbfdff}.c4 .box{border-color:var(--a4l);background:#fffbfa}
+.box h3{margin:0 0 10px;font-size:17.5px;color:var(--deep);font-family:var(--disp)}
+.box ul{margin:0 0 10px;padding-left:20px}
+.box.nest{background:var(--a3l);border:0;border-left:6px solid var(--a3)}
+.box.gold{background:linear-gradient(135deg,var(--a2l),#fff);border:2px solid var(--a2)}
+.two,.three{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px}
+.three{grid-template-columns:repeat(3,1fr)}
+.two>div,.three>div{background:#fff;border-radius:14px;padding:12px 14px;border:1.5px solid var(--line)}
+.two p,.three p{margin:2px 0}
+.mini{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--a1d);margin:0 0 4px!important;text-transform:uppercase}
+.c2 .mini{color:var(--a2d)}.c3 .mini{color:var(--a3d)}.c4 .mini{color:var(--a4d)}
+i.t,.two i,.three i{font-family:var(--serif);color:var(--muted)}
+.tip{background:var(--a2l);border-radius:12px;padding:9px 13px;margin:10px 0 0;font-size:14.5px}
+.formula{background:#fff;border:1.5px dashed var(--a1);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+.formula span{display:inline-block;background:var(--a1);color:#fff;border-radius:20px;padding:0 10px;font-weight:700;margin:1px 0}
+.formula span.y{background:var(--a2)}.formula span.b{background:var(--a3)}.formula span.p{background:var(--a4)}
+.exs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ex{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+.ex p{margin:0}.ex .fr{font-family:var(--serif);font-size:16.5px}.ex .it,.bex .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.ex .it b.k,.bex .it b.k{color:inherit}
+.say{flex:none;border:0;background:var(--a1l);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;transition:transform .15s}
+.say:active,.say.on{transform:scale(1.15);background:var(--a2l)}
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:6px}
+.card{perspective:1100px;height:320px;cursor:pointer;outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.25,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(20,60,70,.16)}
+.front{background:#fff;display:flex;flex-direction:column;border:3px solid var(--a1l)}
+.front .ph{flex:1;background-size:cover;background-position:center;position:relative}
+.fw{padding:11px 12px 13px;text-align:center}
+.fw .w{display:block;font-weight:700;font-size:18px;line-height:1.25;color:var(--deep)}
+.fw .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.turn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-weight:700;color:var(--deep);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.back{transform:rotateY(180deg);padding:15px 14px;display:flex;flex-direction:column;gap:6px;color:#fff;background:linear-gradient(150deg,var(--a1d),var(--a1))}
+.k2 .back{background:linear-gradient(150deg,var(--a2d),var(--a2))}.k3 .back{background:linear-gradient(150deg,var(--a3d),var(--a3))}.k4 .back{background:linear-gradient(150deg,var(--a4d),var(--a4))}
+.k2 .front{border-color:var(--a2l)}.k3 .front{border-color:var(--a3l)}.k4 .front{border-color:var(--a4l)}
+.bw{font-weight:700;font-size:18.5px;line-height:1.2}
+.cat{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.25);border-radius:20px;padding:1px 9px;font-size:11.5px;letter-spacing:.05em}
+.tr{font-family:var(--serif);font-style:italic;font-size:15px;opacity:.97}
+.bex{display:flex;gap:8px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:12px;padding:8px 9px;margin-top:2px}
+.bex p{margin:0}.bex .fr{font-family:var(--serif);font-size:14.5px}.bex .it{font-size:13px}
+.bex .say{width:30px;height:30px;font-size:13px}
+.note{margin:auto 0 0;font-size:12.5px;background:rgba(0,0,0,.15);border-radius:10px;padding:6px 9px;line-height:1.4}
+.pcap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 5px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:10.5px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+/* exercices */
+.exzone{margin-top:34px;padding:10px 0 30px;background:linear-gradient(180deg,var(--a1l),rgba(255,255,255,0))}
+.exintro{text-align:center;padding:18px 20px 0}
+.exintro h2{margin:0;font-size:30px;color:var(--deep);font-family:var(--disp)}
+.exintro p{margin:4px 0 0;color:var(--muted)}
+.exo{margin:24px 26px 0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 18px rgba(20,60,70,.08)}
+.exhead{display:flex;flex-direction:column;color:#fff}
+.exph{height:130px;background-size:cover;background-position:center}
+.ext{display:flex;gap:14px;align-items:center;padding:14px 20px;background:linear-gradient(120deg,var(--a1d),var(--a1))}
+.x2 .ext{background:linear-gradient(120deg,var(--a2d),var(--a2))}.x3 .ext{background:linear-gradient(120deg,var(--a3d),var(--a3))}.x4 .ext{background:linear-gradient(120deg,var(--a4d),var(--a4))}.x5 .ext{background:linear-gradient(120deg,var(--deep),var(--a3d))}
+.exn{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:24px;font-weight:700}
+.ety{margin:0;font-size:11.5px;letter-spacing:.16em;opacity:.92;text-transform:uppercase}
+.exhead h3{margin:0;font-size:18px;line-height:1.3}
+.eit{margin:0;font-family:var(--serif);font-style:italic;opacity:.94;font-size:14px}
+.exbody{padding:18px 20px 22px}
+.q{padding:12px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.qt{margin:0 0 8px;font-family:var(--serif);font-size:17px}
+.qt .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--a1l);text-align:center;color:var(--a1d);font-weight:700;font-family:var(--sans)}
+.qit{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin:-4px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid var(--line);background:#fff;border-radius:30px;padding:6px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--deep)}
+.opt.long{border-radius:14px;text-align:left;font-family:var(--serif);font-size:15.5px;width:100%}
+.opt.good{background:#dff5ee;border-color:#2fb98f;color:#13704f;font-weight:600}
+.opt.bad{background:#fde5df;border-color:#ec8a74;color:#b4442b;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a1l);color:var(--deep);font-size:12px;font-weight:700;margin-right:6px;font-family:var(--sans);vertical-align:2px}
+.match{display:grid;grid-template-columns:1fr 1.3fr;gap:10px 16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.mi.sel{border-color:var(--a3);background:var(--a3l)}
+.mi.done{border-color:#2fb98f;background:#e5f7f1;cursor:default}
+.mi .tag{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#2fb98f;color:#fff;font-size:12px;text-align:center;margin-right:6px}
+.blank{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.blank input,.tin{font:inherit;font-size:15px;border:2px solid var(--a1l);border-radius:10px;padding:2px 7px;width:130px;background:#fff;color:var(--deep)}
+.blank button,.tok{border:0;background:var(--a1);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700}
+.blank.bad input,.tin.bad{border-color:#ec8a74;background:#fde5df}
+.tin.good{border-color:#2fb98f;background:#e5f7f1;color:#13704f;font-weight:600}
+.hint{font-size:12.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.msgfb{font-size:12.5px;color:#b4442b;display:block}
+.sol{border:0;background:none;color:var(--a4d);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+.filled{color:#13704f;font-weight:700;background:#e5f7f1;border-radius:6px;padding:0 5px}
+.ord{padding:12px 0;border-bottom:1px dashed var(--line)}
+.line{min-height:46px;border:2px dashed var(--a1l);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;background:#fbfffe}
+.line.good{border:2px solid #2fb98f;background:#e5f7f1}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer;background:var(--a2l);color:var(--deep);font-weight:600;box-shadow:0 2px 0 var(--a2)}
+.line .tile{background:#fff;box-shadow:0 2px 0 var(--line)}
+.tile.used{visibility:hidden}
+.small{font-size:13px;border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline}
+.items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.item{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 13px;font:inherit;font-size:15px;cursor:pointer}
+.item.sel{border-color:var(--a3);background:var(--a3l);transform:translateY(-2px)}
+.item.done{display:none}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{border:0;border-radius:18px 18px 12px 12px;padding:14px 8px 12px;color:#fff;cursor:pointer;font:inherit;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bin b{font-size:17px;line-height:1.2}.bin small{font-size:12.5px;opacity:.95}
+.bin .lid{width:70%;height:8px;border-radius:6px;background:rgba(0,0,0,.18);margin-bottom:8px}
+.bin .in{font-size:13px;margin-top:6px;line-height:1.35}
+.tri-msg{min-height:26px;margin-top:12px;font-family:var(--serif);font-style:italic;color:var(--deep);text-align:center}
+.sujet{background:var(--a3l);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.sujet p{margin:0 0 6px}.sujet .it{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips span{background:var(--a1l);border-radius:20px;padding:4px 11px;font-size:13.5px;color:var(--deep)}
+.prompt{background:var(--a2l);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.prompt ul{margin:6px 0 0;padding-left:20px}.prompt li{margin:3px 0;font-size:14.5px}
+.plan{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.plan>div{display:flex;gap:10px;align-items:flex-start;background:#f7fbfb;border-radius:14px;padding:10px 12px}
+.plan p{margin:0;font-size:14.5px}.plan i{font-family:var(--serif);color:var(--muted)}
+.pn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.defi{border:2px dashed var(--a2);border-radius:14px;padding:8px 12px;background:var(--a2l);font-size:14.5px}
+textarea{width:100%;min-height:610px;border:2px solid var(--a1l);border-radius:16px;font:16px/30px var(--serif);color:var(--ink);padding:8px 14px;background:#fff repeating-linear-gradient(#fff 0 29px,var(--a1l) 29px 30px);background-attachment:local;resize:vertical}
+.prodbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+#wc{font-size:13px;color:var(--muted)}
+.btn{border:0;background:linear-gradient(120deg,var(--a1d),var(--a1));color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:30px;cursor:pointer;box-shadow:0 6px 14px rgba(19,79,82,.25)}
+.btn.ghost{background:#fff;color:var(--muted);border:1.5px solid #ddd;box-shadow:none;font-weight:500;font-size:14px;margin-top:14px}
+.copyhelp{display:none;color:#13704f;font-size:14px;margin:8px 0 0}.copyhelp.on{display:block}
+.send{margin-top:18px;padding:16px;border-radius:16px;background:var(--a1l);border:1.5px solid var(--line)}
+.send h4{margin:0 0 4px;color:var(--deep);font-size:17px}
+.send p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.send label{display:block;font-size:14px;font-weight:700;color:var(--deep);margin-bottom:4px}
+.send input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+.send .btn{width:100%}
+.send .st{margin:10px 0 0;font-size:14px;font-weight:700}
+.send .st.ok{color:#13704f}.send .st.ko{color:#b3261e}
+#revlist a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--a2l);border:1.5px solid var(--a2);border-radius:14px;padding:9px 12px;margin-bottom:8px}
+#revlist a b{color:var(--a4d)}
+#revlist a span.ar{margin-left:auto;color:var(--a4d);font-weight:700}
+#revlist .ok{color:var(--muted);font-style:italic}
+.score{position:fixed;top:12px;right:12px;z-index:50;background:rgba(255,255,255,.97);border-radius:30px;padding:6px 14px;box-shadow:0 6px 18px rgba(20,60,70,.22);display:flex;align-items:center;gap:6px;font-weight:700;color:var(--deep)}
+.score b{font-size:19px}.score small{color:var(--muted)}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.star{position:fixed;pointer-events:none;z-index:60;font-size:18px;color:#f2b628;animation:fly 1s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg)}}
+.flash{animation:flash 1.4s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--a2)}100%{box-shadow:none}}
+.credits{font-size:11.5px;color:var(--muted);padding:8px 26px}.credits summary{cursor:pointer}.credits ul{padding-left:18px;margin:6px 0}.credits li{margin:2px 0}.credits a{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fai-sign{text-align:center;padding:26px 16px 30px}.fai-sign img{width:100%;max-width:300px;height:auto;display:inline-block}
+@media (max-width:680px){
+ .paper{margin:6px 0 0;border-radius:0}
+ .brand{padding:10px 12px 0}.brand img{width:70px;height:70px}
+ .hero{height:270px;padding:16px}.hero h1{font-size:26px}.hsub{font-size:13px}.htitle{padding:12px 16px}
+ .intro{padding:18px 16px 4px}
+ .sec,.exo{margin:18px 10px 0}
+ .secbody{padding:16px 13px 20px}.exbody{padding:14px 13px 18px}
+ .two,.three{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr;gap:10px}
+ .card{height:330px}
+ .fw .w{font-size:15.5px}.bw{font-size:15.5px}.back{padding:11px 10px}
+ .match{grid-template-columns:.9fr 1.1fr;gap:8px}.mi{font-size:13.5px;padding:8px 9px}
+ .lab h2{font-size:18px}
+}
+@media (max-width:480px){.cards{grid-template-columns:1fr}.card{height:300px}.fw .w{font-size:18px}.bw{font-size:18px}.back{padding:15px 14px}}
+
+/* lettres accentuées */
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px;padding:5px 6px;background:var(--a3l);border-radius:12px}
+.acc .al{font-size:11.5px;color:var(--a3d);font-weight:700;align-self:center;margin-right:4px}
+.ak{border:0;background:#fff;color:var(--deep);min-width:27px;height:28px;border-radius:8px;font:600 16px var(--serif);cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.12);padding:0 6px}
+.ak:active{background:var(--a2l);transform:translateY(1px)}
+/* SMS */
+.phone{max-width:390px;margin:0 auto;background:#111;border-radius:42px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.25);position:relative}
+.notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#111;border-radius:0 0 14px 14px;z-index:2}
+.phead{background:#f7f2ec;border-radius:30px 30px 0 0;padding:30px 16px 10px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #ebe2d7}
+.phead small{display:block;color:#3aa77a;font-size:12px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;display:grid;place-items:center;font-weight:700}
+.chat{background:#efeaf3;border-radius:0 0 30px 30px;padding:14px 10px 18px;min-height:440px;max-height:620px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:88%;padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.45;position:relative;animation:pop .35s ease-out}
+.bub.c{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.r{background:#dcefe2;align-self:flex-end;border-bottom-right-radius:4px}
+.bub .say{width:24px;height:24px;font-size:11px;margin-left:4px;vertical-align:middle;background:rgba(0,0,0,.06)}
+.bub .tm{display:block;text-align:right;font-size:10.5px;color:#7b8b86}
+.bub .gap{display:inline-block;min-width:54px;border-bottom:2px solid var(--a1);text-align:center;color:var(--a1d);font-weight:700}
+.bub .gap.ok{border:0;color:#13704f}
+.smsopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.smsopts .opt{padding:5px 12px;font-size:14.5px;background:#fff}
+.typing{align-self:flex-start;background:#fff;border-radius:16px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bl{50%{opacity:.25}}
+.big2{font-size:22px;font-weight:700;color:var(--deep);margin:0 0 6px!important;font-family:var(--disp)}
+.prompt i{display:block;font-family:var(--serif);color:var(--muted);font-size:13.5px}
+#prod{min-height:400px}
+.q .qtr{display:block;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;margin-top:6px}
+@media (max-width:680px){.conj{grid-template-columns:1fr 1fr}.cmpb{grid-template-columns:1fr}}
+@media print{
+ .acc,.phone,#s1 .lead{display:none!important}
+ .hero{height:170px!important;padding:12px!important}.htitle{padding:8px 14px!important}.hero h1{font-size:24px!important}.hsub{font-size:12px}.sechead{height:72px!important}.front .ph{height:82px!important}
+ .ak{min-width:0}
+ .sec{break-before:auto}
+ .conj{grid-template-columns:repeat(3,1fr)!important}
+ .cmpb{grid-template-columns:1fr 1fr!important}
+ .cmp,.uses>div,.conj>div{break-inside:avoid}
+}
+
+.fw .w{font-size:20px;color:var(--deep)}
+.fw .sub{font-family:var(--serif);font-style:italic}
+.why{display:none;margin:8px 0 0;background:#fff4ec;border-left:4px solid #e39a6f;border-radius:10px;padding:7px 11px;font-size:14px;color:#6b3a1f;font-family:var(--serif)}
+.why.on{display:block}
+.why b{font-family:var(--sans)}
+.mmsg{min-height:22px;margin:12px 0 0;font-family:var(--serif);font-size:14.5px;color:#6b3a1f}
+.tons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 12px}
+.tons>div{background:#fff;border:1.5px solid var(--a3l);border-radius:12px;padding:6px 10px;text-align:center;font-size:15px}
+.tons b{color:var(--a3d)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;margin:8px 0 12px;border-radius:14px;overflow:hidden;border:1.5px solid var(--a4l);font-size:15px}
+.tbl th{background:var(--a4l);color:var(--deep);text-align:left;padding:7px 10px;font-size:13px;letter-spacing:.04em}
+.tbl td{padding:7px 10px;border-top:1px solid var(--a4l);background:#fff}
+.tbl td b{color:var(--a4d)}
+.poll{display:flex;flex-direction:column;gap:12px;margin:0 0 16px}
+.poll .pq{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px}
+.poll .pq p{margin:0 0 2px;font-weight:600;color:var(--deep)}
+.poll .pq i{display:block;font-family:var(--serif);color:var(--muted);font-size:13.5px;margin-bottom:8px}
+.popt{border:2px solid var(--line);background:#fff;border-radius:30px;padding:6px 14px;font:inherit;font-size:14.5px;cursor:pointer;color:var(--deep);margin:0 6px 6px 0}
+.popt.on{background:var(--a1l);border-color:var(--a1);color:var(--a1d);font-weight:700}
+@media (max-width:680px){.hero .credit{bottom:auto;top:58px;left:24px;right:auto}}
+.oral{background:var(--a3l);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:14.5px}
+</style></head><body>
+<div class="score" id="score"><span>⭐</span><b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+<main class="paper">
+<header class="hero" style="background-image:url(img/hero.jpg);background-position:center 62%"><div class="htag">Vocabulaire · expressions · grammaire</div>
+<div class="htitle"><p class="hdate">Mario · décembre</p><h1>Autrefois, le nouvel an…</h1><p class="hsub">Un tempo, il Capodanno…</p></div><span class="credit">Jardin à Louveciennes sous la neige, Alfred Sisley</span></header><div class="rainbow"></div>
+<div class="intro"><p>Bonjour Mario ! Aujourd'hui : dix mots et expressions pour parler des fêtes et du passé, trois petits points de grammaire, quatre exercices à cliquer (rien à écrire !) et, pour finir, une conversation sur les bonnes résolutions.</p>
+<nav class="toc"><a href="#s1">01 · Les mots</a><a href="#s2">02 · La grammaire</a><a class="go" href="#e1">Exercices 🖱️</a><a href="#ex5s">Réflexion 💬</a></nav></div>
+<section class="sec c1" id="s1"><div class="sechead" style="background-image:url(img/c_dejeuner.jpg);background-position:center 40%"><span class="credit">Le Déjeuner des canotiers, Pierre-Auguste Renoir, 1880-1881</span><div class="lab"><span class="num">01</span><div><h2>Les mots et les expressions</h2><p>il materasso, un tempo, il Capodanno, la pasta, alla maniera di, pranzare, tagliare, rivolgersi a, negli anni Settanta, fare gli auguri</p></div></div></div><div class="secbody"><p class="lead">Touchez une carte pour la retourner, puis touchez 🔊 pour écouter la phrase.</p><div class="cards"><div class="card k1" tabindex="0" id="r-matelas"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_matelas.jpg)"><span class="pcap">Au lit, Édouard Vuillard, 1891 · Musée d&#x27;Orsay</span></div><div class="fw"><span class="w">le matelas</span><span class="sub">touchez pour retourner</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">le matelas</span><span class="cat">nom masculin</span><span class="tr">il materasso</span><div class="bex"><button class="say" data-say="À l&#x27;hôtel, le matelas était trop mou : j&#x27;ai mal dormi." aria-label="Écouter">🔊</button><div><p class="fr">À l'hôtel, le <b class='k'>matelas</b> était trop mou : j'ai mal dormi.</p><p class="it">In albergo il <b class='k'>materasso</b> era troppo morbido: ho dormito male.</p></div></div><p class="note">Pluriel invariable : <b>un matelas, des matelas</b>. Le contraire de <i>mou</i> : <b>dur</b> (duro).</p></div></div></div><div class="card k2" tabindex="0" id="r-autrefois"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_autrefois.jpg)"><span class="pcap">Le cloître de l&#x27;abbaye de Fontenay, XIIe siècle · Bourgogne</span></div><div class="fw"><span class="w">autrefois</span><span class="sub">touchez pour retourner</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">autrefois</span><span class="cat">adverbe</span><span class="tr">un tempo, in passato</span><div class="bex"><button class="say" data-say="Autrefois, des moines vivaient et travaillaient dans l&#x27;abbaye de Fontenay." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Autrefois</b>, des moines vivaient et travaillaient dans l'abbaye de Fontenay.</p><p class="it"><b class='k'>Un tempo</b>, nell'abbazia di Fontenay vivevano e lavoravano dei monaci.</p></div></div><p class="note">Souvent avec l'<b>imparfait</b>. Attention : <i>una volta</i> = <b>autrefois</b> (un tempo) ou <b>une fois</b> (una sola volta). <i>C'era una volta…</i> = <b>Il était une fois…</b></p></div></div></div><div class="card k3" tabindex="0" id="r-nouvelan"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_nouvelan.jpg)"><span class="pcap">Feu d&#x27;artifice sur le lac d&#x27;Annecy</span></div><div class="fw"><span class="w">le nouvel an</span><span class="sub">touchez pour retourner</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">le nouvel an</span><span class="cat">nom masculin</span><span class="tr">il Capodanno</span><div class="bex"><button class="say" data-say="Pour le nouvel an, nous regarderons le feu d&#x27;artifice au bord du lac." aria-label="Écouter">🔊</button><div><p class="fr">Pour le <b class='k'>nouvel an</b>, nous regarderons le feu d'artifice au bord du lac.</p><p class="it">A <b class='k'>Capodanno</b> guarderemo i fuochi d'artificio in riva al lago.</p></div></div><p class="note"><b>nouveau → nouvel</b> devant une voyelle (règle 3). Le 31 au soir : <b>le réveillon</b> (il cenone). Le 1er janvier : <b>le jour de l'An</b>. On se dit : <b>Bonne année !</b></p></div></div></div><div class="card k4" tabindex="0" id="r-pates"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_pates.jpg)"><span class="pcap">Des raviolis, sauce au mascarpone</span></div><div class="fw"><span class="w">les pâtes</span><span class="sub">touchez pour retourner</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">les pâtes</span><span class="cat">nom féminin pluriel</span><span class="tr">la pasta</span><div class="bex"><button class="say" data-say="En Toscane, on prépare souvent des pâtes farcies, comme les raviolis à la ricotta." aria-label="Écouter">🔊</button><div><p class="fr">En Toscane, on prépare souvent des <b class='k'>pâtes farcies</b>, comme les raviolis à la ricotta.</p><p class="it">In Toscana si prepara spesso la <b class='k'>pasta ripiena</b>, come i ravioli di ricotta.</p></div></div><p class="note">Toujours au <b>pluriel</b> : <i>Les pâtes sont prêtes !</i> (La pasta è pronta!) · <b>la pâte</b> (singulier) = l'impasto : <i>la pâte à pizza, la pâte feuilletée</i> (pasta sfoglia). · <b>un ravioli, des raviolis</b>.</p></div></div></div><div class="card k1" tabindex="0" id="r-facon"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_facon.jpg)"><span class="pcap">Le Port de Saint-Tropez, Paul Signac, 1901</span></div><div class="fw"><span class="w">à la façon de</span><span class="sub">touchez pour retourner</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">à la façon de</span><span class="cat">locution</span><span class="tr">alla maniera di, allo stile di</span><div class="bex"><button class="say" data-say="Signac peignait à la façon de son ami Seurat, avec de petites touches de couleur pure." aria-label="Écouter">🔊</button><div><p class="fr">Signac peignait <b class='k'>à la façon de</b> son ami Seurat, avec de petites touches de couleur pure.</p><p class="it">Signac dipingeva <b class='k'>alla maniera del</b> suo amico Seurat, con piccoli tocchi di colore puro.</p></div></div><p class="note">Synonyme : <b>à la manière de</b>. En cuisine : <i>à la florentine, à la provençale</i>. · <b>à ma façon</b> = a modo mio · <b>de toute façon</b> = comunque, in ogni caso.</p></div></div></div><div class="card k2" tabindex="0" id="r-dejeuner"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_dejeuner.jpg)"><span class="pcap">Le Déjeuner des canotiers, Pierre-Auguste Renoir, 1880-1881 · Phillips Collection, Washington</span></div><div class="fw"><span class="w">déjeuner</span><span class="sub">touchez pour retourner</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">déjeuner</span><span class="cat">verbe · le déjeuner (nom m.)</span><span class="tr">pranzare · il pranzo</span><div class="bex"><button class="say" data-say="Dans le tableau de Renoir, des amis déjeunent sur une terrasse, au bord de la Seine." aria-label="Écouter">🔊</button><div><p class="fr">Dans le tableau de Renoir, des amis <b class='k'>déjeunent</b> sur une terrasse, au bord de la Seine.</p><p class="it">Nel quadro di Renoir alcuni amici <b class='k'>pranzano</b> su una terrazza, in riva alla Senna.</p></div></div><p class="note"><b>le petit-déjeuner</b> = la colazione · <b>le déjeuner</b> = il pranzo · <b>le dîner</b> = la cena.</p></div></div></div><div class="card k3" tabindex="0" id="r-couper"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_couper.jpg)"><span class="pcap">La galette des rois, gâteau de l&#x27;Épiphanie</span></div><div class="fw"><span class="w">couper quelque chose</span><span class="sub">touchez pour retourner</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">couper quelque chose</span><span class="cat">verbe</span><span class="tr">tagliare qualcosa</span><div class="bex"><button class="say" data-say="Le 6 janvier, on coupe la galette des rois : celui qui trouve la fève devient le roi." aria-label="Écouter">🔊</button><div><p class="fr">Le 6 janvier, on <b class='k'>coupe</b> la galette des rois : celui qui trouve la fève devient le roi.</p><p class="it">Il 6 gennaio si <b class='k'>taglia</b> la galette des rois: chi trova la fava diventa il re.</p></div></div><p class="note"><b>couper en deux, en morceaux</b> (tagliare a metà, a pezzi) · <b>se couper</b> = tagliarsi : <i>Je me suis coupé le doigt.</i></p></div></div></div><div class="card k4" tabindex="0" id="r-adresser"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_adresser.jpg)"><span class="pcap">Le palais des Papes, gothique, XIVe siècle · Avignon</span></div><div class="fw"><span class="w">s&#x27;adresser à</span><span class="sub">touchez pour retourner</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">s&#x27;adresser à</span><span class="cat">verbe pronominal</span><span class="tr">rivolgersi a</span><div class="bex"><button class="say" data-say="Pour visiter le palais des Papes avec un guide, adressez-vous à l&#x27;accueil." aria-label="Écouter">🔊</button><div><p class="fr">Pour visiter le palais des Papes avec un guide, <b class='k'>adressez-vous à</b> l'accueil.</p><p class="it">Per visitare il Palazzo dei Papi con una guida, <b class='k'>si rivolga al</b> punto informazioni.</p></div></div><p class="note">Avec une personne : <b>je m'adresse à lui, à elle</b> (règle 2). · <i>Ce livre s'adresse aux débutants.</i> (Questo libro è rivolto ai principianti.)</p></div></div></div><div class="card k1" tabindex="0" id="r-annees"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_annees70.jpg)"><span class="pcap">Le Concorde d&#x27;Air France, avion supersonique franco-britannique</span></div><div class="fw"><span class="w">dans les années 70</span><span class="sub">touchez pour retourner</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">dans les années 70</span><span class="cat">locution</span><span class="tr">negli anni Settanta</span><div class="bex"><button class="say" data-say="Le Concorde a commencé à transporter des passagers dans les années 70." aria-label="Écouter">🔊</button><div><p class="fr">Le Concorde a commencé à transporter des passagers <b class='k'>dans les années 70</b>.</p><p class="it">Il Concorde ha cominciato a trasportare passeggeri <b class='k'>negli anni Settanta</b>.</p></div></div><p class="note">On écrit <b>les années 70</b> ou <b>les années soixante-dix</b>, sans apostrophe (en italien : <i>gli anni '70</i>). · <b>au début des années 80</b>, <b>à la fin des années 90</b>.</p></div></div></div><div class="card k2" tabindex="0" id="r-voeux"><div class="inner"><div class="face front"><div class="ph" style="background-image:url(img/c_voeux.jpg)"><span class="pcap">L&#x27;Hôtel de Ville de Paris</span></div><div class="fw"><span class="w">présenter ses vœux</span><span class="sub">touchez pour retourner</span></div><span class="turn">↻</span></div><div class="face back"><span class="bw">présenter ses vœux</span><span class="cat">locution verbale</span><span class="tr">fare gli auguri (di buon anno)</span><div class="bex"><button class="say" data-say="Début janvier, le maire présente ses vœux aux habitants de la ville." aria-label="Écouter">🔊</button><div><p class="fr">Début janvier, le maire <b class='k'>présente ses vœux</b> aux habitants de la ville.</p><p class="it">All'inizio di gennaio il sindaco <b class='k'>fa gli auguri</b> agli abitanti della città.</p></div></div><p class="note"><b>Meilleurs vœux !</b> = Tanti auguri! · <b>une carte de vœux</b> = un biglietto d'auguri. Surtout pour la nouvelle année, en janvier.</p></div></div></div></div></div></section>
+<section class="sec c3" id="s2"><div class="sechead" style="background-image:url(img/s_gram.jpg);background-position:center 30%"><span class="credit">La cathédrale Notre-Dame d'Amiens, gothique, XIIIe siècle</span><div class="lab"><span class="num">02</span><div><h2>Trois petits points de grammaire</h2><p>tre piccoli punti di grammatica</p></div></div></div><div class="secbody">
+<p class="lead">Une question qui revient souvent : avec <b>à + une personne</b>, faut-il dire <b>lui</b> ou <b>à lui</b> ? Et pourquoi dit-on <b>le nouvel an</b> et pas « le nouveau an » ?</p>
+<div class="box" id="r-coi"><h3>1 · lui, leur : devant le verbe</h3>
+<p>Avec la plupart des verbes construits avec <b>à + personne</b> (<i class="t">parler à, écrire à, téléphoner à, dire à, présenter à…</i>), on remplace la personne par <b>lui</b> (singulier) ou <b>leur</b> (pluriel), <b>devant le verbe</b>.</p>
+<div class="formula">écrire <span>à Paul</span> → je <span class="y">lui</span> écris · présenter ses vœux <span>à ses clients</span> → il <span class="y">leur</span> présente ses vœux</div>
+<div class="exs"><div class="ex"><button class="say" data-say="Je présente mes vœux à mes clients. → Je leur présente mes vœux." aria-label="Écouter">🔊</button><div><p class="fr">Je présente mes vœux à mes clients. → Je <b class='k'>leur</b> présente mes vœux.</p><p class="it">Faccio gli auguri ai miei clienti. → <b class='k'>Faccio loro</b> gli auguri.</p></div></div><div class="ex"><button class="say" data-say="Tu as téléphoné à Claire ? — Oui, je lui ai téléphoné ce matin." aria-label="Écouter">🔊</button><div><p class="fr">Tu as téléphoné à Claire ? — Oui, je <b class='k'>lui</b> ai téléphoné ce matin.</p><p class="it">Hai telefonato a Claire? — Sì, <b class='k'>le</b> ho telefonato stamattina.</p></div></div></div></div>
+<div class="box" id="r-ton"><h3>2 · à lui, à elle : après le verbe</h3>
+<p>Avec les <b>verbes pronominaux</b> (<i class="t">s'adresser à, s'intéresser à</i>) et avec <b>penser à, tenir à, faire attention à</b>, on garde <b>à + pronom tonique</b>, <b>après le verbe</b>.</p>
+<div class="tons"><div><b>à moi</b></div><div><b>à toi</b></div><div><b>à lui</b></div><div><b>à elle</b></div><div><b>à nous</b></div><div><b>à vous</b></div><div><b>à eux</b></div><div><b>à elles</b></div></div>
+<div class="exs"><div class="ex"><button class="say" data-say="Pour la visite, je m&#x27;adresse au guide. → Je m&#x27;adresse à lui." aria-label="Écouter">🔊</button><div><p class="fr">Pour la visite, je m'adresse au guide. → Je m'adresse <b class='k'>à lui</b>.</p><p class="it">Per la visita mi rivolgo alla guida. → Mi rivolgo <b class='k'>a lui</b>.</p></div></div><div class="ex"><button class="say" data-say="Tu penses à ta fille, à Paris ? — Oui, je pense souvent à elle." aria-label="Écouter">🔊</button><div><p class="fr">Tu penses à ta fille, à Paris ? — Oui, je pense souvent <b class='k'>à elle</b>.</p><p class="it">Pensi a tua figlia, a Parigi? — Sì, penso spesso <b class='k'>a lei</b>.</p></div></div></div>
+<div class="box nest"><h3>Comme en italien !</h3><p><i class="t">Gli scrivo</i> → <b>je lui écris</b>, mais <i class="t">mi rivolgo a lui</i> → <b>je m'adresse à lui</b>. Quand l'italien ne peut pas utiliser <i class="t">gli, le</i> (on ne dit pas « gli mi rivolgo » ni « le penso »), le français utilise lui aussi <b>à lui, à elle</b>.</p></div></div>
+<div class="box" id="r-nouvel"><h3>3 · nouvel, bel, vieil</h3>
+<p>Devant un nom <b>masculin singulier</b> qui commence par une <b>voyelle</b> ou un <b>h muet</b>, trois adjectifs changent de forme pour faciliter la prononciation :</p>
+<table class="tbl"><tr><th>devant une consonne</th><th>devant une voyelle ou un h muet</th><th>au féminin</th></tr>
+<tr><td>un nouveau livre</td><td>le <b>nouvel</b> an</td><td>une nouvelle année</td></tr>
+<tr><td>un beau tableau</td><td>un <b>bel</b> hôtel</td><td>une belle ville</td></tr>
+<tr><td>un vieux pont</td><td>un <b>vieil</b> homme</td><td>une vieille abbaye</td></tr></table>
+<div class="exs"><div class="ex"><button class="say" data-say="Nous fêterons le nouvel an à Paris." aria-label="Écouter">🔊</button><div><p class="fr">Nous fêterons le <b class='k'>nouvel</b> an à Paris.</p><p class="it">Festeggeremo il Capodanno a Parigi.</p></div></div><div class="ex"><button class="say" data-say="C&#x27;est un bel hôtel, au bord de l&#x27;Arno." aria-label="Écouter">🔊</button><div><p class="fr">C'est un <b class='k'>bel</b> hôtel, au bord de l'Arno.</p><p class="it">È un <b class='k'>bell</b>'albergo, in riva all'Arno.</p></div></div><div class="ex"><button class="say" data-say="Un vieil homme nous a raconté l&#x27;histoire de l&#x27;abbaye." aria-label="Écouter">🔊</button><div><p class="fr">Un <b class='k'>vieil</b> homme nous a raconté l'histoire de l'abbaye.</p><p class="it">Un <b class='k'>vecchio</b> ci ha raccontato la storia dell'abbazia.</p></div></div></div>
+<p class="tip">💡 Au pluriel, pas de changement : <b>les nouveaux amis, les beaux hôtels, les vieux hommes</b>. Et c'est un peu comme en italien : <i>un bel quadro, un bell'albergo</i>.</p></div>
+<div class="box nest" id="r-passe"><h3>Pour raconter le passé : autrefois, dans les années 70</h3><p>Ces expressions se placent souvent <b>au début de la phrase</b>, suivies d'une virgule, et vont bien avec l'<b>imparfait</b> (habitudes du passé).</p>
+<div class="exs"><div class="ex"><button class="say" data-say="Autrefois, on déjeunait en famille tous les dimanches." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Autrefois</b>, on déjeunait en famille tous les dimanches.</p><p class="it">Un tempo, tutte le domeniche, si pranzava in famiglia.</p></div></div><div class="ex"><button class="say" data-say="Dans les années 70, on envoyait des cartes de vœux par la poste." aria-label="Écouter">🔊</button><div><p class="fr"><b class='k'>Dans les années 70</b>, on envoyait des cartes de vœux par la poste.</p><p class="it">Negli anni Settanta si spedivano i biglietti d'auguri per posta.</p></div></div></div></div>
+</div></section>
+<div class="exzone"><div class="exintro" id="e1"><h2>Exercices 🖱️</h2><p>Rien à écrire : il suffit de cliquer. Le score en haut à droite compte les bonnes réponses du premier coup.</p></div>
+<section class="exo x1" id="ex1s"><div class="exhead"><div class="ext"><span class="exn">1</span><div><p class="ety">Vocabulaire · choix multiple</p><h3>Choisissez le bon mot.</h3><p class="eit">Scelga la parola giusta.</p></div></div></div><div class="exbody"><div id="ex1"></div></div></section>
+<section class="exo x2" id="ex2s"><div class="exhead"><div class="ext"><span class="exn">2</span><div><p class="ety">Expressions · associations</p><h3>Touchez une expression française, puis sa traduction.</h3><p class="eit">Tocchi un'espressione francese, poi la sua traduzione.</p></div></div></div><div class="exbody"><div id="ex2"></div><p class="mmsg" id="ex2msg"></p></div></section>
+<section class="exo x3" id="ex3s"><div class="exhead"><div class="ext"><span class="exn">3</span><div><p class="ety">Construire la phrase</p><h3>Touchez les mots dans le bon ordre pour former la phrase.</h3><p class="eit">Tocchi le parole nell'ordine giusto per formare la frase. La traduzione la aiuta.</p></div></div></div><div class="exbody"><div id="ex3"></div></div></section>
+<section class="exo x4" id="ex4s"><div class="exhead"><div class="ext"><span class="exn">4</span><div><p class="ety">Grammaire · lui ou à lui ? nouvel, bel, vieil</p><h3>Choisissez la bonne forme.</h3><p class="eit">Scelga la forma giusta.</p></div></div></div><div class="exbody"><div id="ex4"></div></div></section>
+
+<section class="exo x5" id="ex5s"><div class="exhead"><div class="exph" style="background-image:url(img/s_exos.jpg)"></div><div class="ext"><span class="exn">💬</span><div><p class="ety">Réflexion · à l'oral avec Irène</p><h3>Les bonnes résolutions du nouvel an : vous y croyez ?</h3><p class="eit">I buoni propositi per l'anno nuovo: ci crede?</p></div></div></div><div class="exbody">
+<div class="sujet"><p class="mini">POUR COMMENCER</p><p>Le 1er janvier, beaucoup de gens décident de changer quelque chose : lire davantage, faire du sport, apprendre une langue… Mais au mois de février, la plupart des résolutions sont déjà oubliées !</p>
+<p class="it">Il 1° gennaio molte persone decidono di cambiare qualcosa: leggere di più, fare sport, imparare una lingua… Ma a febbraio la maggior parte dei propositi è già dimenticata!</p></div>
+<p class="mini">ET VOUS ? TOUCHEZ VOTRE RÉPONSE</p>
+<div class="poll" id="poll"><div class="pq" data-p="p1"><p>Prenez-vous de bonnes résolutions pour le nouvel an ?</p><i>Prende dei buoni propositi per l&#x27;anno nuovo?</i><button class="popt" type="button">Oui, chaque année</button><button class="popt" type="button">Parfois</button><button class="popt" type="button">Jamais</button></div><div class="pq" data-p="p2"><p>Et vous les tenez ?</p><i>E li mantiene?</i><button class="popt" type="button">Presque toujours</button><button class="popt" type="button">Quelques semaines</button><button class="popt" type="button">Je les oublie vite !</button></div><div class="pq" data-p="p3"><p>Pour 2027, quelle résolution vous tente le plus ?</p><i>Per il 2027, quale proposito la tenta di più?</i><button class="popt" type="button">Lire davantage</button><button class="popt" type="button">Voyager plus souvent</button><button class="popt" type="button">Faire plus de sport</button><button class="popt" type="button">Apprendre quelque chose de nouveau</button></div></div>
+<p class="mini">POUR EN PARLER AVEC IRÈNE</p>
+<div class="prompt"><ul>
+<li>Autrefois, dans votre famille, comment fêtait-on le nouvel an ? <i>Un tempo, nella sua famiglia, come si festeggiava il Capodanno?</i></li>
+<li>Racontez une résolution que vous avez tenue, ou pas tenue. Pourquoi ? <i>Racconti un proposito che ha mantenuto, o non ha mantenuto. Perché?</i></li>
+<li>À votre avis, faut-il attendre le 1er janvier pour changer une habitude ? <i>Secondo lei, bisogna aspettare il 1° gennaio per cambiare un'abitudine?</i></li></ul></div>
+<p class="mini">MOTS ET EXPRESSIONS UTILES</p>
+<div class="chips"><span>une bonne résolution · <i>un buon proposito</i></span><span>tenir ses résolutions · <i>mantenere i propositi</i></span><span>renoncer à · <i>rinunciare a</i></span><span>une habitude · <i>un'abitudine</i></span><span>À mon avis… · <i>Secondo me…</i></span><span>Personnellement, je trouve que… · <i>Personalmente trovo che…</i></span><span>D'un côté…, de l'autre… · <i>Da un lato…, dall'altro…</i></span><span>Ça dépend de… · <i>Dipende da…</i></span></div>
+<p class="mini">ORGANISEZ VOTRE RÉPONSE</p>
+<div class="plan">
+<div><span class="pn">1</span><p><b>Votre habitude</b> : <i>Moi, chaque année, je… / Je ne prends jamais de résolutions, parce que…</i></p></div>
+<div><span class="pn">2</span><p><b>Un exemple</b> : <i>L'année dernière, j'avais décidé de… mais…</i></p></div>
+<div><span class="pn">3</span><p><b>Votre avis</b> : <i>À mon avis, les bonnes résolutions sont utiles / inutiles parce que…</i></p></div></div>
+<p class="defi">✨ <b>Défi</b> : en parlant, utilisez <b>autrefois</b>, <b>dans les années…</b> et une phrase avec <b>à lui</b> ou <b>à elle</b>.</p>
+<p class="tip">Vos réponses sont envoyées à Irène avec vos résultats. Elles ne comptent pas dans le score.</p></div></section>
+<div class="printbox"><p>🖨️ Vous voulez garder la leçon sur papier ? Imprimez seulement la partie didactique, sans les exercices. Vous pouvez aussi choisir « Enregistrer en PDF ».</p><button class="btn" type="button" onclick="window.print()">Imprimer la leçon</button></div>
+<section class="exo x5" id="revoir"><div class="exhead"><div class="ext"><span class="exn">★</span><div><p class="ety">À revoir</p><h3>Les points à relire</h3><p class="eit">Tocchi un punto per tornare alla regola.</p></div></div></div><div class="exbody"><div id="revlist"></div>
+<div class="send" id="send"><h4>📩 Envoyer mes résultats à Irène</h4><p>Le bouton ouvre votre messagerie avec un e-mail déjà écrit pour Irène : votre score, vos erreurs (votre réponse et la bonne réponse) et vos réponses à la réflexion. Vous n'avez plus qu'à appuyer sur « Envoyer ».</p>
+<label for="sname">Votre prénom</label><input id="sname" type="text" value="Mario" autocomplete="given-name">
+<button class="btn" id="sendbtn" type="button">Envoyer à Irène</button><p class="st" id="sendst" role="status"></p></div>
+<button class="btn ghost" id="reset">Recommencer les exercices</button></div></section></div>
+</main>
+<div class="paper" style="background:transparent;box-shadow:none;margin-top:0;margin-bottom:0"><details class="credits"><summary>Crédits photos</summary><ul><li>Jardin à Louveciennes sous la neige · Alfred Sisley · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Alfred_Sisley_030.jpg">Wikimedia Commons</a></li><li>Au lit · Édouard Vuillard · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_-_In_Bed_-_Google_Art_Project.jpg">Wikimedia Commons</a></li><li>Abbaye de Fontenay (photo) · <a href="https://commons.wikimedia.org/wiki/File:Abbaye_de_Fontenay_01.jpg">Wikimedia Commons</a></li><li>Feu d&#x27;artifice à Annecy (photo, William Crochot) · <a href="https://commons.wikimedia.org/wiki/File:Feu_d&#x27;artifice_-_200.jpg">Wikimedia Commons</a></li><li>Raviolis au mascarpone (photo, cyclonebill) · <a href="https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Ravioli_med_skinke_og_asparges_i_mascarponecreme.jpg">Wikimedia Commons</a></li><li>Le Port de Saint-Tropez · Paul Signac · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Paul_Signac_-_The_Port_of_Saint-Tropez_-_Google_Art_Project.jpg">Wikimedia Commons</a></li><li>Le Déjeuner des canotiers · Pierre-Auguste Renoir · domaine public · <a href="https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg">Wikimedia Commons</a></li><li>Galette des rois (photo, Benh Lieu Song) · <a href="https://commons.wikimedia.org/wiki/File:Galette_Frangipane_2021.jpg">Wikimedia Commons</a></li><li>Palais des Papes, Avignon (photo, Jean-Marc Rosier) · <a href="https://commons.wikimedia.org/wiki/File:Avignon,_Palais_des_Papes_by_JM_Rosier.jpg">Wikimedia Commons</a></li><li>Concorde d&#x27;Air France (photo) · <a href="https://commons.wikimedia.org/wiki/File:Aerospatiale-BAC_Concorde_101,_Air_France_AN0702255.jpg">Wikimedia Commons</a></li><li>Hôtel de Ville de Paris (photo, Dietmar Rabich) · <a href="https://commons.wikimedia.org/wiki/File:Paris,_Hôtel_de_Ville_--_2014_--_1714.jpg">Wikimedia Commons</a></li><li>Cathédrale d&#x27;Amiens (photo) · <a href="https://commons.wikimedia.org/wiki/File:Façade_Ouest_Cathédrale_Notre_Dame_-_Amiens_(FR80)_-_2021-05-30_-_14.jpg">Wikimedia Commons</a></li><li>Château de Chenonceau (photo) · <a href="https://commons.wikimedia.org/wiki/File:Chateau_de_Chenonceau_2008E.jpg">Wikimedia Commons</a></li></ul></details></div>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+<script>const AUDIO={"À l'hôtel, le matelas était trop mou : j'ai mal dormi.": "cdb4c33805.mp3", "Autrefois, des moines vivaient et travaillaient dans l'abbaye de Fontenay.": "108ebae3be.mp3", "Pour le nouvel an, nous regarderons le feu d'artifice au bord du lac.": "40181a36e1.mp3", "En Toscane, on prépare souvent des pâtes farcies, comme les raviolis à la ricotta.": "1efcbf7751.mp3", "Signac peignait à la façon de son ami Seurat, avec de petites touches de couleur pure.": "bd8ef91e06.mp3", "Dans le tableau de Renoir, des amis déjeunent sur une terrasse, au bord de la Seine.": "d084b9478c.mp3", "Le 6 janvier, on coupe la galette des rois : celui qui trouve la fève devient le roi.": "1159d84d55.mp3", "Pour visiter le palais des Papes avec un guide, adressez-vous à l'accueil.": "9a737ea295.mp3", "Le Concorde a commencé à transporter des passagers dans les années 70.": "7af6326416.mp3", "Début janvier, le maire présente ses vœux aux habitants de la ville.": "f8916e2d1c.mp3", "Je présente mes vœux à mes clients. → Je leur présente mes vœux.": "9ba4b61a55.mp3", "Tu as téléphoné à Claire ? — Oui, je lui ai téléphoné ce matin.": "9002c1a973.mp3", "Pour la visite, je m'adresse au guide. → Je m'adresse à lui.": "69ceae6fe2.mp3", "Tu penses à ta fille, à Paris ? — Oui, je pense souvent à elle.": "4788191f1c.mp3", "Nous fêterons le nouvel an à Paris.": "0e3ca44c7d.mp3", "C'est un bel hôtel, au bord de l'Arno.": "a9c4fe2c05.mp3", "Un vieil homme nous a raconté l'histoire de l'abbaye.": "86f1a22e7d.mp3", "Autrefois, on déjeunait en famille tous les dimanches.": "058465adbc.mp3", "Dans les années 70, on envoyait des cartes de vœux par la poste.": "83ce3f7241.mp3", "À l'hôtel, le matelas était trop dur : j'ai mal dormi.": "5aa1b43fa3.mp3", "Ce soir, je prépare des pâtes farcies : des raviolis à la ricotta.": "77e2a7dc80.mp3", "Autrefois, les moines cultivaient leur jardin dans l'abbaye.": "8e2152cf7b.mp3", "Le 6 janvier, on coupe la galette des rois.": "2de84fcafb.mp3", "Pour un renseignement, adressez-vous à l'accueil du musée.": "3f42356a45.mp3", "Le Concorde a commencé à voler avec des passagers dans les années 70.": "955de2567d.mp3", "Signac peignait à la façon de Seurat, avec de petits points de couleur.": "e869c36bcd.mp3", "Tu as écrit au guide ? — Oui, je lui ai écrit hier.": "70af26b397.mp3", "Pour la visite, adresse-toi au guide : adresse-toi à lui !": "e84d0bd66f.mp3", "Tu penses souvent à ta fille ? — Oui, je pense souvent à elle.": "29d2fe5ba8.mp3", "Tu as présenté tes vœux à tes clients ? — Oui, je leur ai présenté mes vœux.": "77724ed307.mp3", "Nous avons fêté le nouvel an à Florence.": "ddd6c3dc1d.mp3", "Nous avons dormi dans un bel hôtel, près de la cathédrale.": "a32658eb1f.mp3", "Autrefois, on déjeunait en famille le dimanche.": "930619e478.mp3", "Je me suis adressé à lui pour avoir un renseignement.": "009c3551f2.mp3", "Nous fêterons le nouvel an à Paris cette année.": "6e60dce31f.mp3", "Dans les années 70, ce restaurant était très à la mode.": "ac12df1b7e.mp3", "le nouvel an": "629d3d5ee7.mp3", "présenter ses vœux": "be93f88e5d.mp3", "autrefois": "25b3728273.mp3", "à la façon de": "7f9daa10a5.mp3", "s'adresser à": "5565c187cd.mp3", "dans les années 70": "d24bdc92de.mp3"};const DATA={"ex1": [["À l'hôtel, le ___ était trop dur : j'ai mal dormi.", ["matelas", "déjeuner", "vœu"], 0, "r-matelas", "In albergo il materasso era troppo duro: ho dormito male.", "Si dorme su un « matelas » (materasso). « Le déjeuner » è il pranzo, « un vœu » è un augurio."], ["Ce soir, je prépare des ___ farcies : des raviolis à la ricotta.", ["pâte", "pâtes", "pâtés"], 1, "r-pates", "Stasera preparo la pasta ripiena: ravioli di ricotta.", "Per la pasta da mangiare il francese usa sempre il plurale: « les pâtes ». « La pâte » (singolare) è l'impasto, « les pâtés » sono i pâté."], ["___, les moines cultivaient leur jardin dans l'abbaye.", ["Autrefois", "Une fois", "Dorénavant"], 0, "r-autrefois", "Un tempo i monaci coltivavano il loro orto nell'abbazia.", "« Una volta » nel senso di « un tempo » si dice « autrefois ». « Une fois » = una sola volta; « dorénavant » = d'ora in poi."], ["Le 6 janvier, on ___ la galette des rois.", ["coupe", "déjeune", "adresse"], 0, "r-couper", "Il 6 gennaio si taglia la galette des rois.", "Tagliare = « couper ». « Déjeuner » significa pranzare e « adresser » indirizzare: non si possono usare con un dolce."], ["Pour un renseignement, ___ à l'accueil du musée.", ["déjeunez", "adressez-vous", "coupez"], 1, "r-adresser", "Per un'informazione si rivolga al punto informazioni del museo.", "Rivolgersi a = « s'adresser à ». All'imperativo con « vous »: « adressez-vous à… »."], ["Le Concorde a commencé à voler avec des passagers dans les ___ 70.", ["ans", "an", "années"], 2, "r-annees", "Il Concorde ha cominciato a volare con passeggeri negli anni Settanta.", "Per i decenni si usa sempre « années »: « dans les années 70 ». « Les ans » non si usa in questo senso."], ["Signac peignait ___ de Seurat, avec de petits points de couleur.", ["à la fois", "à la façon", "à la fin"], 1, "r-facon", "Signac dipingeva alla maniera di Seurat, con piccoli punti di colore.", "« Alla maniera di » = « à la façon de » (o « à la manière de »). « À la fois » = allo stesso tempo; « à la fin » = alla fine."]], "ex2": [["le nouvel an", "il Capodanno", "r-nouvelan"], ["présenter ses vœux", "fare gli auguri", "r-voeux"], ["autrefois", "un tempo", "r-autrefois"], ["à la façon de", "alla maniera di", "r-facon"], ["s'adresser à", "rivolgersi a", "r-adresser"], ["dans les années 70", "negli anni Settanta", "r-annees"]], "ex2o": [3, 0, 5, 1, 4, 2], "ex3": [["Autrefois, on déjeunait en famille le dimanche.", "r-passe", "Un tempo, la domenica, si pranzava in famiglia.", "« Autrefois » apre la frase, con la virgola; poi soggetto + verbo (« on déjeunait ») e il complemento « en famille »; il tempo (« le dimanche ») va alla fine."], ["Je me suis adressé à lui pour avoir un renseignement.", "r-ton", "Mi sono rivolto a lui per avere un'informazione.", "Al passato prossimo il pronome riflessivo va prima dell'ausiliare: « je me suis adressé »; subito dopo « à lui », poi lo scopo (« pour avoir… »)."], ["Nous fêterons le nouvel an à Paris cette année.", "r-nouvel", "Quest'anno festeggeremo il Capodanno a Parigi.", "Ordine: soggetto + verbo (« nous fêterons ») + complemento (« le nouvel an ») + luogo (« à Paris ») + tempo (« cette année »)."], ["Dans les années 70, ce restaurant était très à la mode.", "r-passe", "Negli anni Settanta questo ristorante era molto di moda.", "« Dans les années 70 » apre la frase; poi soggetto (« ce restaurant ») + verbo (« était ») + « très à la mode »."]], "ex4": [["Tu as écrit au guide ? — Oui, je ___ ai écrit hier.", ["lui", "à lui"], 0, "r-coi", "Hai scritto alla guida? — Sì, le ho scritto ieri.", "« Écrire à quelqu'un » vuole il pronome « lui » prima del verbo: « je lui ai écrit ». « À lui » si usa solo dopo verbi come « s'adresser à » o « penser à »."], ["Pour la visite, adresse-toi au guide : adresse-toi ___ !", ["lui", "à lui"], 1, "r-ton", "Per la visita rivolgiti alla guida: rivolgiti a lui!", "Con « s'adresser à » si usa à + pronome tonico dopo il verbo: « à lui ». È come in italiano: « rivolgiti a lui »."], ["Tu penses souvent à ta fille ? — Oui, je pense souvent ___.", ["à elle", "lui", "la"], 0, "r-ton", "Pensi spesso a tua figlia? — Sì, penso spesso a lei.", "« Penser à » + persona vuole « à elle » dopo il verbo (penso a lei). « Je lui pense » non esiste."], ["Tu as présenté tes vœux à tes clients ? — Oui, je ___ ai présenté mes vœux.", ["à eux", "leur", "les"], 1, "r-coi", "Hai fatto gli auguri ai tuoi clienti? — Sì, ho fatto loro gli auguri.", "« Présenter quelque chose à quelqu'un »: la persona è un complemento indiretto, al plurale « leur » prima del verbo. « Les » è complemento diretto."], ["Nous avons fêté le ___ an à Florence.", ["nouveau", "nouvel", "nouvelle"], 1, "r-nouvel", "Abbiamo festeggiato il Capodanno a Firenze.", "Davanti a una parola maschile che comincia per vocale (« an »), « nouveau » diventa « nouvel »."], ["Nous avons dormi dans un ___ hôtel, près de la cathédrale.", ["beau", "bel", "belle"], 1, "r-nouvel", "Abbiamo dormito in un bell'albergo, vicino alla cattedrale.", "« Hôtel » è maschile e comincia con h muta: « beau » diventa « bel », come in italiano « un bell'albergo »."], ["Un ___ homme nous a raconté l'histoire de l'abbaye.", ["vieux", "vieil", "vieille"], 1, "r-nouvel", "Un vecchio ci ha raccontato la storia dell'abbazia.", "« Homme » comincia con h muta: davanti a questa parola « vieux » diventa « vieil »."]], "note": {"r-matelas": "le matelas : le faire réutiliser dans une phrase personnelle (hôtel, sommeil).", "r-pates": "les pâtes toujours au pluriel ; la pâte (singulier) = l'impasto.", "r-autrefois": "autrefois (un tempo) ≠ une fois (una sola volta) : faire 2 ou 3 phrases à l'imparfait.", "r-couper": "couper (tagliare) : réactiver à l'oral (couper le pain, la galette, se couper le doigt).", "r-adresser": "s'adresser à : revoir la forme pronominale et l'impératif (adressez-vous à…).", "r-annees": "dans les années 70 : années, jamais ans, pour les décennies.", "r-facon": "à la façon de / à la manière de ≠ à la fois.", "r-nouvelan": "le nouvel an, le réveillon, le jour de l'An : vocabulaire à reprendre à l'oral.", "r-voeux": "présenter ses vœux / meilleurs vœux : à reprendre à l'oral.", "r-dejeuner": "déjeuner = pranzare ; petit-déjeuner = colazione.", "r-coi": "Pronoms COI : lui / leur devant le verbe (écrire à, parler à, présenter à). Faire 3 ou 4 phrases rapides à l'oral.", "r-ton": "À + pronom tonique après s'adresser à, penser à (à lui, à elle, à eux) : comparer avec lui/leur, comme en italien (mi rivolgo a lui).", "r-nouvel": "nouvel / bel / vieil devant une voyelle ou un h muet (masculin singulier).", "r-passe": "Ordre des mots dans la phrase : indicateur de temps en tête (autrefois, dans les années 70), puis sujet + verbe."}, "poll": [["p1", "Prenez-vous de bonnes résolutions pour le nouvel an ?"], ["p2", "Et vous les tenez ?"], ["p3", "Pour 2027, quelle résolution vous tente le plus ?"]]};</script>
+<script>(function(){
+const KEY="mario-nouvel-an-v1";
+let S={items:{},match:{},poll:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<7;i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*45;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*40)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+/* voix */
+let VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ const pref=[/denise/i,/vivienne/i,/eloise/i,/google.*fran/i,/amélie|amelie/i,/audrey/i,/marie/i,/julie/i];
+ for(const p of pref){const v=vs.find(v=>p.test(v.name)&&/fr-FR/i.test(v.lang))||vs.find(v=>p.test(v.name));if(v){VOICE=v;return;}}
+ VOICE=vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+function akey(t){return t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();}
+function speak(t,btn){const f=AUDIO[akey(t)];
+ if(CUR){CUR.pause();}if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t));u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.9;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}
+ speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+
+/* choix multiple : [texte, options, bonne, règle, traduction, pourquoi] */
+function qcm(box,list,prefix,exn){
+ list.forEach((q,i)=>{const [txt,opts,ans,r,itl,why]=q;const id=prefix+i;
+  const full=txt.replace("___",opts[ans]);
+  reg(id,r,"« "+txt+" »",opts[ans],exn,i+1);
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(txt).replace("___",'<span class="gap">&nbsp;</span>')}</p><span class="qit">${esc(itl)}</span><div class="opts"></div><p class="why"><b>Perché?</b> ${esc(why)}</p>`;
+  const o=$(".opts",d),w=$(".why",d);const x=it(id);x.t=x.t||[];
+  if(x.wrong)w.classList.add("on");
+  const finish=()=>{const g=$(".gap",d);if(g)g.textContent=opts[ans];if(!$(".say",o))o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt";b.type="button";b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+   if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);}
+    else{b.classList.add("bad");b.disabled=true;x.t.push(k);w.classList.add("on");bad(id,b,op);}};
+   o.appendChild(b);});
+  if(x.ok)finish();
+  box.appendChild(d);});
+}
+/* associations */
+function matchEx(box,L,order,prefix,exn,msg){
+ L.forEach((p,i)=>reg(prefix+i,p[2],"« "+p[0]+" » → …",p[1],exn,i+1));
+ box.innerHTML='<div class="match"><div class="mcol ml"></div><div class="mcol mr"></div></div>';
+ const ml=$(".ml",box),mr=$(".mr",box);let sel=null;S.match[prefix]=S.match[prefix]||[];
+ L.forEach((p,i)=>{const b=document.createElement("button");b.className="mi";b.type="button";b.dataset.i=i;b.innerHTML=`<b>${esc(p[0])}</b>`;
+  b.onclick=()=>{if(b.classList.contains("done"))return;$$(".mi",ml).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i;msg.textContent="";speak(p[0]);};ml.appendChild(b);});
+ order.forEach(i=>{const b=document.createElement("button");b.className="mi";b.type="button";b.dataset.i=i;b.textContent=L[i][1];
+  b.onclick=()=>{if(b.classList.contains("done"))return;if(sel===null){msg.textContent="Touchez d'abord une expression française, à gauche.";return;}
+   const l=$(`.mi[data-i="${sel}"]`,ml);
+   if(sel===i){msg.textContent="";done(i);good(prefix+i,b);}
+   else{bad(prefix+sel,l,L[i][1]);msg.textContent=`No: «\u00a0${L[i][1]}\u00a0» è la traduzione di «\u00a0${L[i][0]}\u00a0», non di «\u00a0${L[sel][0]}\u00a0». Riprovi!`;b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");}};
+  mr.appendChild(b);});
+ function done(i){if(S.match[prefix].indexOf(i)<0){S.match[prefix].push(i);save();}
+  [$(`.mi[data-i="${i}"]`,ml),$(`.mi[data-i="${i}"]`,mr)].forEach(b=>{b.classList.remove("sel");b.classList.add("done");if(!b.querySelector(".tag"))b.insertAdjacentHTML("afterbegin",`<span class="tag">✓</span>`);});sel=null;}
+ S.match[prefix].forEach(i=>done(i));
+}
+/* phrases en désordre : [phrase, règle, traduction, pourquoi] */
+function orderEx(box,list,prefix,exn){
+ list.forEach((q,i)=>{const id=prefix+i;reg(id,q[1],"phrase à construire : « "+q[2]+" »",q[0],exn,i+1);const x=it(id);
+  const words=q[0].split(" ");const sh=words.map((w,k)=>({w,k}));
+  let best=null;for(let seed=1;seed<400;seed++){let r=seed*9301+i*49297;const t=sh.slice();
+   for(let a=t.length-1;a>0;a--){r=(r*9301+49297)%233280;const b=Math.floor(r/233280*(a+1));[t[a],t[b]]=[t[b],t[a]];}
+   let bad=0;t.forEach((o,k)=>{if(o.k===k)bad++;if(k&&t[k-1].k===o.k-1)bad++;});
+   if(!best||bad<best.bad)best={t,bad};if(bad===0)break;}
+  sh.splice(0,sh.length,...best.t);
+  const d=document.createElement("div");d.className="ord";
+  d.innerHTML=`<p class="qt" style="margin:0 0 6px"><span class="qn">${i+1}</span><span class="hint">${esc(q[2])}</span></p><div class="line"></div><div class="tiles"></div><button class="small" type="button">effacer</button><p class="why"><b>Perché?</b> ${esc(q[3])}</p>`;
+  const line=$(".line",d),tiles=$(".tiles",d),clr=$(".small",d),w=$(".why",d);
+  if(x.wrong)w.classList.add("on");
+  if(x.ok){line.classList.add("good");line.innerHTML=words.map(t=>`<span class="tile">${esc(t)}</span>`).join("")+sayBtn(q[0]);tiles.remove();clr.remove();box.appendChild(d);return;}
+  sh.forEach(o=>{const t=document.createElement("button");t.className="tile";t.type="button";t.textContent=o.w;
+   t.onclick=()=>{if(t.classList.contains("used"))return;t.classList.add("used");const c=document.createElement("button");c.className="tile";c.type="button";c.textContent=o.w;
+    c.onclick=()=>{c.remove();t.classList.remove("used");};line.appendChild(c);
+    if($$(".tile",line).length===words.length){const s=$$(".tile",line).map(e=>e.textContent).join(" ");
+     if(s===q[0]){line.classList.add("good");$$(".tile",line).forEach(e=>e.onclick=null);tiles.remove();clr.remove();line.insertAdjacentHTML("beforeend",sayBtn(q[0]));good(id,line);speak(q[0]);}
+     else{bad(id,line,s);w.classList.add("on");setTimeout(reset,1100);}}};
+   tiles.appendChild(t);});
+  function reset(){line.innerHTML="";$$(".tile",tiles).forEach(t=>t.classList.remove("used"));}
+  clr.onclick=reset;box.appendChild(d);});
+}
+/* sondage (hors score) */
+function poll(){$$("#poll .pq").forEach(pq=>{const p=pq.dataset.p;const bs=$$(".popt",pq);
+ bs.forEach(b=>{if(S.poll[p]===b.textContent)b.classList.add("on");
+  b.onclick=()=>{bs.forEach(x=>x.classList.remove("on"));b.classList.add("on");S.poll[p]=b.textContent;save();};});});}
+/* à revoir */
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){const t=document.getElementById(r);if(!t)return r;const h=t.querySelector("h3")||t.querySelector(".bw")||t.querySelector("h2");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · phrase ${r.num} · ${esc(ruleTitle(r.rule))}<br><b>${esc(r.answer)}</b></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();let t=document.getElementById(a.dataset.r);if(!t)return;
+  const card=t.closest(".card")||(t.classList.contains("card")?t:null);if(card&&!card.classList.contains("flip"))card.classList.add("flip");
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+function resetBtn(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuyez encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ const p=S.poll;S={items:{},match:{},poll:p};save();location.reload();};}
+function rapport(name){return ordered().filter(id=>S.items[id]&&S.items[id].wrong).map(id=>{const r=REG[id],x=S.items[id];
+  const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse)";
+  return "• Exercice "+r.ex+" · phrase "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});}
+function noteIrene(){const rules=[];ordered().forEach(id=>{const x=S.items[id];if(x&&x.wrong){const r=REG[id].rule;if(!rules.includes(r))rules.push(r);}});
+ if(!rules.length)return "Aucun point particulier à revoir : tout a été trouvé du premier coup.";
+ return "Points à faire réviser en priorité :\n"+rules.map(r=>"- "+(DATA.note[r]||ruleTitle(r))).join("\n");}
+function sender(){const b=$("#sendbtn"),st=$("#sendst"),nm=$("#sname");
+ if(S.sentAt){st.className="st ok";st.textContent="Résultats déjà préparés le "+S.sentAt+". Vous pouvez les renvoyer si vous avez refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"Mario";const lines=rapport(name);
+  const pl=DATA.poll.map(p=>"- "+p[1]+" → "+(S.poll[p[0]]||"(pas de réponse)")).join("\n");
+  let body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : Autrefois, le nouvel an… (décembre)\nScore (exercices seulement) : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir 🎉")+
+   "\n\n=== RÉFLEXION (à l'oral, hors score) · Les bonnes résolutions du nouvel an ===\n"+pl+"\n\n=== NOTE POUR IRÈNE ===\n"+noteIrene()+"\n\n"+name;
+  const subject="Résultats de "+name+" · Autrefois, le nouvel an";
+  const copied=()=>{st.className="st ok";st.textContent="Votre messagerie s'ouvre avec le message déjà écrit : appuyez sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, collez-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fallback=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fallback);else fallback();}catch(e){fallback();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};}
+
+qcm($("#ex1"),DATA.ex1,"a",1);
+matchEx($("#ex2"),DATA.ex2,DATA.ex2o,"m",2,$("#ex2msg"));
+orderEx($("#ex3"),DATA.ex3,"o",3);
+qcm($("#ex4"),DATA.ex4,"g",4);
+poll();resetBtn();sender();upd();
+
+/* hauteur des cartes retournées */
+function fit(c){const b=c.querySelector(".face.back");if(!b)return;
+ if(!c.dataset.h)c.dataset.h=c.offsetHeight;
+ if(c.classList.contains("flip")){const base=+c.dataset.h;c.style.height=base+"px";c.style.height=Math.max(base,b.scrollHeight+4)+"px";}
+ else{c.style.height="";}}
+$$(".card").forEach(c=>new MutationObserver(()=>fit(c)).observe(c,{attributes:true,attributeFilter:["class"]}));
+window.addEventListener("resize",()=>$$(".card").forEach(c=>{c.dataset.h="";c.style.height="";if(c.classList.contains("flip"))fit(c);}));
+})();
+</script>
+</body></html>
