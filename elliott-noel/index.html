@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elliott · La grande mission de Noël</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d7263d;--red2:#ff4d6d;--green:#0f8a5f;--green2:#2ec27e;--gold:#f6b93b;--gold2:#ffd76a;--ice:#5bc0eb;--navy:#16244d;--ink:#1f2a44;--muted:#5d6b86;--cream:#fffaf0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.5;
+ background:linear-gradient(180deg,#e7f3fc 0%,#f3ecfb 35%,#e9f7f0 70%,#fdf1e4 100%);overflow-x:hidden}
+h1,h2,h3,.fr-title{font-family:Fredoka,Nunito,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+.hide{display:none!important}
+.en{display:block;color:var(--muted);font-style:italic;font-size:.9em}
+.eni{color:var(--muted);font-style:italic}
+
+/* barre du haut */
+.topbar{position:relative;z-index:5;padding:10px 14px 0;max-width:980px;margin:0 auto}
+.topbar img{height:62px;display:block}
+#score{position:fixed;top:10px;right:12px;z-index:60;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#4a2c00;font-family:Fredoka;font-weight:700;font-size:20px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px #b8860b55,inset 0 -3px 0 #0001;border:3px solid #fff}
+#score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25)}}
+
+/* guirlande */
+.garland{position:absolute;left:0;right:0;top:0;height:34px;z-index:4;pointer-events:none;display:flex;justify-content:space-around;
+ background:radial-gradient(ellipse at 50% -40%,transparent 60%,transparent 61%) }
+.garland::before{content:"";position:absolute;left:-2%;right:-2%;top:-14px;height:30px;border-bottom:3px solid #2d5a3d;border-radius:0 0 50% 50%/0 0 100% 100%}
+.bulb{position:relative;top:10px;width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:tw 1.6s infinite alternate}
+.bulb:nth-child(4n+1){background:#ff3b5c;color:#ff3b5c}.bulb:nth-child(4n+2){background:#ffd23f;color:#ffd23f;animation-delay:.4s}
+.bulb:nth-child(4n+3){background:#3ddc97;color:#3ddc97;animation-delay:.8s}.bulb:nth-child(4n){background:#4cc9f0;color:#4cc9f0;animation-delay:1.2s}
+.bulb:nth-child(odd){top:16px}
+@keyframes tw{from{opacity:.35;box-shadow:none}to{opacity:1;box-shadow:0 0 14px 4px currentColor}}
+
+/* neige */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.flake{position:absolute;top:-30px;color:#fff;text-shadow:0 0 6px #9fd3ff;animation:fall linear infinite;opacity:.9}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(360deg)}}
+
+/* héros */
+.hero{position:relative;margin:10px auto 0;max-width:980px;border-radius:28px;overflow:hidden;min-height:430px;box-shadow:0 18px 40px #16244d40}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;left:0;top:0;bottom:0;width:58%;background:linear-gradient(90deg,#0d1a3bcc 0%,#0d1a3b88 55%,transparent 100%)}
+.hero .txt{position:relative;z-index:3;padding:64px 30px 30px;max-width:560px;color:#fff}
+.tag{display:inline-block;background:var(--red);color:#fff;font-family:Fredoka;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:5px 12px;border-radius:999px}
+.hero h1{font-size:48px;line-height:1.05;margin:14px 0 8px;text-shadow:0 3px 12px #0007}
+.hero h1 span{color:var(--gold2)}
+.hero p{margin:0 0 6px;font-size:19px;text-shadow:0 2px 8px #0008}
+.hero .en{color:#dbe7ff}
+.bigbtn{font-family:Fredoka;font-weight:600;font-size:18px;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--red2),var(--red));box-shadow:0 8px 20px #d7263d66,inset 0 -4px 0 #0002;transition:transform .15s}
+.bigbtn:hover{transform:translateY(-2px) scale(1.03)}
+.bigbtn.green{background:linear-gradient(135deg,var(--green2),var(--green));box-shadow:0 8px 20px #0f8a5f55,inset 0 -4px 0 #0002}
+.bigbtn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#4a2c00}
+.sleigh{position:absolute;z-index:2;top:40px;right:-260px;font-size:40px;white-space:nowrap;animation:fly 14s linear infinite;filter:drop-shadow(0 0 8px #fff8)}
+.sleigh::after{content:"✨✨✨";font-size:20px;margin-left:4px}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(-700px,40px)}100%{transform:translate(-1500px,-20px)}}
+
+/* étoiles des missions */
+.stars{position:relative;z-index:3;margin:14px auto 0;max-width:980px;background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 10px 26px #16244d1f;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.stars b{font-family:Fredoka;font-size:18px;margin-right:6px}
+.mchip{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:#f1f5fb;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;border:2px solid transparent;transition:.2s}
+.mchip:hover{border-color:var(--gold)}
+.mchip .st{font-size:20px;filter:grayscale(1);opacity:.45;transition:.4s}
+.mchip.done{background:#fff6d6;border-color:var(--gold)}
+.mchip.done .st{filter:none;opacity:1;animation:shine 1.8s infinite alternate}
+@keyframes shine{to{transform:scale(1.2) rotate(15deg);text-shadow:0 0 12px #ffd23f}}
+
+/* missions */
+.mission{margin:34px auto 0;border-radius:30px;padding:0 0 22px;box-shadow:0 14px 34px #16244d1c;position:relative;overflow:hidden}
+.m1{background:#e5f6ee}.m2{background:#fdebf1}.m3{background:#eeeafc}.m4{background:#e2f0fb}.m5{background:#eaf6e0}.m6{background:#fff3d6}
+.mhead{position:relative;min-height:220px;display:flex;align-items:flex-end;overflow:hidden}
+.mhead>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mhead .lbl{position:relative;z-index:2;margin:0 0 18px 18px;background:#ffffffee;border-radius:20px;padding:10px 18px;box-shadow:0 6px 18px #0003;max-width:88%}
+.mhead .lbl small{font-family:Fredoka;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--red);font-size:13px}
+.mhead h2{margin:2px 0 0;font-size:30px;line-height:1.1}
+.mhead .time{position:absolute;z-index:2;top:14px;right:14px;background:#16244dcc;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+.mbody{padding:6px 20px 0}
+.story-intro{font-size:18px;background:#fff;border-radius:20px;padding:14px 18px;margin:18px 0;border-left:6px solid var(--red)}
+.block{background:#fff;border-radius:22px;padding:16px 18px;margin:18px 0;box-shadow:0 6px 16px #16244d12}
+.btitle{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.btitle .ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
+.btitle h3{margin:0;font-size:21px;line-height:1.2}
+.btitle .en{font-size:15px}
+.ico.v{background:#d9f5e6}.ico.g{background:#ece4ff}.ico.x{background:#ffe3ea}.ico.o{background:#fff0c9}.ico.r{background:#dff0ff}
+
+/* bouton son */
+.say{border:0;background:#eef4ff;border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:16px;vertical-align:middle;margin-left:4px;flex:none;transition:.2s}
+.say:hover{background:#dbe8ff;transform:scale(1.1)}
+.say.on{background:var(--gold2);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #ffd76a55}}
+
+/* cartes à retourner */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.card{perspective:900px;height:232px;cursor:pointer;outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 6px 16px #16244d22}
+.front{background:#fff;display:flex;flex-direction:column}
+.front .pic{flex:1;display:grid;place-items:center;font-size:74px;background:linear-gradient(160deg,#fff4f4,#e8f4ff);overflow:hidden}
+.front .pic img{width:100%;height:100%;object-fit:cover}
+.front .w{padding:8px 8px 10px;text-align:center;font-family:Fredoka;font-weight:600;font-size:20px;border-top:4px solid var(--gold)}
+.art{font-weight:800}.art.m{color:#1b6fd1}.art.f{color:#d6336c}.art.p{color:#7a3fd1}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#fffdf6,#fff2f5);padding:12px;display:flex;flex-direction:column;gap:6px;border:3px solid var(--gold2)}
+.back .bw{font-family:Fredoka;font-size:19px;font-weight:600}
+.back .tr{background:#e8f4ff;border-radius:10px;padding:2px 8px;font-weight:700;align-self:flex-start}
+.back .ex{font-size:15px;margin:0}
+.back .ext{font-size:13.5px;color:var(--muted);font-style:italic;margin:0}
+.turn{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #e3e9f4;border-radius:999px;padding:5px 6px 5px 12px;font-weight:700}
+.chip i{font-weight:400;color:var(--muted)}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid #0002}
+
+/* règle */
+.rule{background:#fff;border-radius:22px;margin:18px 0;overflow:hidden;box-shadow:0 6px 16px #16244d14;border:3px solid #cbbcff}
+.rule .rh{background:linear-gradient(135deg,#7b5cff,#b06bff);color:#fff;padding:10px 18px;font-family:Fredoka;font-size:21px;font-weight:600}
+.rule .rh .en{color:#f1e9ff;font-size:15px}
+.rule .rb{padding:12px 18px}
+.rule p{margin:6px 0}
+.formula{display:inline-block;background:#fff4c4;border:2px dashed var(--gold);border-radius:14px;padding:6px 14px;font-weight:800;font-size:18px;margin:4px 0}
+.exl{list-style:none;padding:0;margin:8px 0}
+.exl li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 10px;border-radius:12px;margin:4px 0;background:#f6f3ff}
+.exl li .en{display:inline;font-size:14px}
+.k{color:var(--red);font-weight:800}
+.kb{color:#1b6fd1;font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{border-radius:16px;padding:10px 14px}
+.box.a{background:#e8f4ff}.box.b{background:#ffeef3}.box.c{background:#eafaf1}.box.d{background:#fff7e0}
+.box h4{margin:0 0 4px;font-family:Fredoka;font-size:17px}
+table.conj{border-collapse:collapse;margin:6px 0}
+table.conj td{padding:3px 12px 3px 0}
+table.conj td:first-child{color:var(--muted)}
+
+/* exercices */
+.ex .cons{font-weight:800;font-size:18px;margin:0}
+.q{padding:10px 0;border-top:1px dashed #dfe5f0;position:relative}
+.q:first-of-type{border-top:0}
+.qt{font-size:18px;margin-bottom:8px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:14px;margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font-family:Nunito;font-size:17px;font-weight:700;border:3px solid #dfe6f2;background:#fff;border-radius:14px;padding:7px 16px;cursor:pointer;transition:.15s;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--ice);transform:translateY(-2px)}
+.opt.ok{background:#d7f8e6;border-color:#21b26b}
+.opt.no{background:#ffe1e6;border-color:#e5484d;text-decoration:none}
+.opt:disabled{cursor:default}
+.opt.pic{font-size:46px;padding:4px 18px;line-height:1.2}
+.fb{margin-top:8px;border-radius:14px;padding:8px 12px;font-size:15.5px;display:none}
+.fb.show{display:block}
+.fb.good{background:#e3fbef;color:#0d6b42}
+.fb.bad{background:#fff0f2;color:#9c1c2c}
+.fb.warn{background:#fff7dc;color:#7a5200}
+.tin{font-family:Nunito;font-size:18px;font-weight:700;border:3px solid #cfd9ea;border-radius:12px;padding:5px 10px;width:170px;max-width:100%;color:var(--ink)}
+.tin:focus{outline:none;border-color:var(--ice);box-shadow:0 0 0 4px #5bc0eb33}
+.tin.ok{border-color:#21b26b;background:#eafff3}.tin.no{border-color:#e5484d;background:#fff1f3}
+.check{font-family:Fredoka;font-weight:600;border:0;border-radius:999px;background:var(--navy);color:#fff;padding:7px 14px;cursor:pointer;font-size:15px;margin-left:6px}
+.check:disabled{opacity:.4;cursor:default}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.acc button{border:1px solid #d6deec;background:#f7f9fd;border-radius:8px;min-width:30px;height:30px;font-size:16px;cursor:pointer;font-family:Nunito}
+.acc button:hover{background:#e6eeff}
+.line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:18px}
+.hint{color:var(--muted);font-style:italic}
+
+/* ordre des mots */
+.pool,.built{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:8px;border-radius:14px}
+.pool{background:#f4f7fc}
+.built{background:#fffbe9;border:2px dashed var(--gold)}
+.wchip{font-weight:800;font-size:17px;border:0;border-radius:12px;padding:7px 13px;cursor:pointer;background:linear-gradient(135deg,#2ec27e,#0f8a5f);color:#fff;box-shadow:0 4px 0 #0a6a48}
+.built .wchip{background:linear-gradient(135deg,#ffd76a,#f6b93b);color:#4a2c00;box-shadow:0 4px 0 #c48a14}
+.wchip:disabled{opacity:.25;cursor:default}
+.mini{font-size:13px;border:0;background:#eef2f8;border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:700}
+
+/* étoiles de réussite */
+.spark{position:fixed;z-index:80;pointer-events:none;font-size:22px;animation:spark .9s ease-out forwards}
+@keyframes spark{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.2) rotate(200deg);opacity:0}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);z-index:90;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#4a2c00;font-family:Fredoka;font-weight:700;font-size:20px;padding:12px 24px;border-radius:999px;box-shadow:0 10px 30px #0004;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+/* oral */
+.oral{background:linear-gradient(135deg,#fff8e1,#ffeef4);border:3px solid #ffc46b;border-radius:24px;padding:16px 18px;margin:18px 0}
+.oral .oh{font-family:Fredoka;font-size:22px;font-weight:700;color:#b5480b;display:flex;align-items:center;gap:8px}
+.oral ol{margin:8px 0;padding-left:22px}
+.oral li{margin:8px 0;font-size:18px;font-weight:700}
+.oral li .en{font-weight:400;font-size:15px}
+.idea{font-family:Fredoka;font-weight:600;border:0;border-radius:999px;background:#ffd76a;color:#5a3800;padding:7px 16px;cursor:pointer;font-size:15px}
+.ideas{background:#fff;border-radius:16px;padding:10px 14px;margin-top:10px;font-size:16px;border:2px dashed #ffc46b}
+.ideas p{margin:4px 0}
+.photos2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.photos2 img{width:100%;height:170px;object-fit:cover;border-radius:16px;box-shadow:0 4px 12px #0002}
+
+/* scènes illustrées */
+.scene{display:flex;align-items:flex-end;justify-content:center;gap:16px;flex-wrap:wrap;margin:10px 0}
+.scene svg{max-width:100%}
+.bounce{animation:bnc 1.6s ease-in-out infinite}
+@keyframes bnc{50%{transform:translateY(-10px)}}
+.hammer{transform-box:fill-box;transform-origin:85% 85%;animation:ham .7s ease-in-out infinite}
+@keyframes ham{50%{transform:rotate(-40deg)}}
+.robot-walk{animation:walk 5s ease-in-out infinite}
+@keyframes walk{0%,100%{transform:translateX(-30px)}50%{transform:translateX(30px)}}
+.wave{transform-box:fill-box;transform-origin:50% 5%;animation:wave 1s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-35deg)}}
+.blink{animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.eyes{animation:eyes 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes eyes{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.nose{animation:nose 1s infinite alternate}
+@keyframes nose{to{filter:drop-shadow(0 0 6px #ff2b2b)}}
+
+/* histoire */
+.story{background:#fff;border-radius:20px;padding:14px 18px;font-size:18.5px;line-height:1.7;border:3px solid #e7defe}
+.story p{margin:6px 0}
+.story .pc{background:#ffe8a3;border-radius:6px;padding:0 3px;font-weight:800}
+.story p.reading{background:#f2edff;border-radius:10px}
+
+/* gift game */
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.gq{background:#fff;border-radius:18px;padding:12px;border:2px solid #ffd2df;text-align:center}
+.gbox{position:relative;width:86px;height:86px;margin:4px auto 10px}
+.gbox .lid{position:absolute;left:-6px;right:-6px;top:0;height:24px;background:var(--red);border-radius:6px;z-index:2;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.gbox .lid::after{content:"🎀";position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-size:30px}
+.gbox .bx{position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(90deg,#e23a51 0 42%,#ffd23f 42% 58%,#e23a51 58%);border-radius:8px}
+.gbox .toy{position:absolute;left:50%;top:30px;transform:translate(-50%,0) scale(.2);font-size:46px;opacity:0;transition:.7s .25s cubic-bezier(.3,1.6,.5,1);z-index:1}
+.gbox.open .lid{transform:translate(30px,-40px) rotate(35deg)}
+.gbox.open .toy{transform:translate(-50%,-40px) scale(1);opacity:1}
+.gq .qt{font-size:17px}
+.gq .opts{justify-content:center}
+.gq.c2{border-color:#bfe6ff}.gq.c2 .bx{background:linear-gradient(90deg,#2f80ed 0 42%,#fff 42% 58%,#2f80ed 58%)}.gq.c2 .lid{background:#2f80ed}
+.gq.c3{border-color:#c9f0d7}.gq.c3 .bx{background:linear-gradient(90deg,#0f8a5f 0 42%,#ffd23f 42% 58%,#0f8a5f 58%)}.gq.c3 .lid{background:#0f8a5f}
+
+/* arène des toupies */
+.arena{position:relative;height:300px;border-radius:50%/42%;margin:10px auto;max-width:560px;
+ background:radial-gradient(ellipse at 50% 45%,#ffffff 0%,#dff2ff 35%,#9fd3f5 70%,#3a7bd5 100%);box-shadow:inset 0 -14px 30px #1b4f9a88,inset 0 10px 20px #fff,0 12px 28px #16244d33;overflow:hidden}
+.arena::before{content:"";position:absolute;inset:18%;border-radius:50%;border:3px dashed #ffffffaa}
+.arena .holly{position:absolute;font-size:26px}
+.top{position:absolute;width:96px;height:96px;left:0;top:0;will-change:transform}
+.top svg{width:100%;height:100%;filter:drop-shadow(0 8px 6px #0005)}
+.top .spin{transform-box:fill-box;transform-origin:center;animation:spin .35s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.stat{background:#fff;border-radius:18px;padding:10px 14px;border:3px solid #ffd0c2}
+.stat.b{border-color:#bfe2ff}
+.stat h4{margin:0 0 6px;font-family:Fredoka;font-size:19px}
+.bar{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin:4px 0}
+.bar span:first-child{width:84px}
+.bar .tr2{flex:1;height:12px;background:#eef2f8;border-radius:999px;overflow:hidden}
+.bar .tr2 i{display:block;height:100%;border-radius:999px}
+.vsb{font-family:Fredoka;font-size:30px;font-weight:700;color:var(--red)}
+.banner{font-family:Fredoka;font-size:22px;font-weight:700;text-align:center;margin:6px 0;min-height:32px;color:var(--navy)}
+.chrono{display:inline-block;font-family:Fredoka;font-weight:700;font-size:22px;background:var(--navy);color:#fff;border-radius:14px;padding:4px 14px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:1px dashed #dfe5f0}
+.crow .s{font-size:18px;font-weight:700}
+
+/* match */
+.pitch{position:relative;height:250px;border-radius:22px;overflow:hidden;margin:8px 0 14px;
+ background:linear-gradient(180deg,#bfe3ff 0 26%,#f4fbff 26% 32%,#7cc576 32%),repeating-linear-gradient(90deg,#0000 0 60px,#ffffff22 60px 120px)}
+.pitch::after{content:"";position:absolute;left:0;right:0;top:32%;bottom:0;background:repeating-linear-gradient(90deg,#ffffff00 0 70px,#ffffff1f 70px 140px),radial-gradient(circle at 30% 60%,#fff9 0 3px,transparent 4px) 0 0/40px 40px}
+.goal{position:absolute;left:50%;top:14%;width:230px;height:110px;transform:translateX(-50%);border:6px solid #fff;border-bottom:0;border-radius:4px 4px 0 0;z-index:2;
+ background:repeating-linear-gradient(0deg,#ffffff55 0 2px,transparent 2px 12px),repeating-linear-gradient(90deg,#ffffff55 0 2px,transparent 2px 12px)}
+.keeper{position:absolute;left:50%;top:38%;font-size:54px;transform:translateX(-50%);z-index:3;transition:transform .45s}
+.ball{position:absolute;left:50%;bottom:16px;font-size:40px;transform:translateX(-50%);z-index:4;transition:transform .55s cubic-bezier(.2,.8,.4,1)}
+.ball.goal1{transform:translate(70px,-160px) scale(.55) rotate(540deg)}
+.ball.goal2{transform:translate(-80px,-150px) scale(.55) rotate(-540deg)}
+.ball.saved{transform:translate(-50%,-110px) scale(.7)}
+.keeper.diveL{transform:translateX(-140%) rotate(-50deg)}.keeper.diveR{transform:translateX(40%) rotate(50deg)}
+.pitch .msg{position:absolute;left:0;right:0;bottom:46%;text-align:center;font-family:Fredoka;font-size:46px;font-weight:700;color:#fff;text-shadow:0 4px 0 var(--red),0 0 20px #000a;z-index:5;opacity:0;transform:scale(.4);transition:.3s}
+.pitch .msg.on{opacity:1;transform:scale(1)}
+.snowmen{position:absolute;bottom:20px;font-size:34px}
+.score-board{position:absolute;right:12px;top:10px;background:#16244d;color:#ffd76a;font-family:Fredoka;font-weight:700;border-radius:10px;padding:4px 10px;z-index:6}
+
+/* habille le Père Noël */
+.dress{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+.santa .lay{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:.6s cubic-bezier(.3,1.6,.5,1)}
+.santa .lay.on{opacity:1;transform:scale(1)}
+
+/* finale */
+.finale{margin:34px auto 0;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px #16244d55;background:linear-gradient(180deg,#0b1533 0%,#1b2a66 55%,#2e3f8f 100%);color:#fff;position:relative}
+.finale .sky{position:relative;height:330px}
+.finale .tw{position:absolute;color:#fff;font-size:10px;animation:tw2 2s infinite alternate}
+@keyframes tw2{from{opacity:.2}to{opacity:1}}
+.finale h2{position:absolute;z-index:3;left:20px;top:16px;margin:0;font-size:34px;text-shadow:0 0 16px #5bc0eb}
+.finale .lead{position:absolute;z-index:3;left:20px;top:62px;max-width:440px;font-size:17px}
+.finale .lead .en{color:#c9d6ff}
+.village{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px}
+.village .win{fill:#2a335a;transition:fill .8s}
+.village.lit .win{fill:#ffd76a;filter:drop-shadow(0 0 6px #ffd76a)}
+.ftree{position:absolute;right:6%;bottom:12px;width:220px;height:300px;z-index:2}
+.ftree .b{fill:#3a4570;transition:.6s}
+.ftree .b.on{animation:tw3 1.2s infinite alternate}
+.ftree .b.on.c1{fill:#ff3b5c}.ftree .b.on.c2{fill:#ffd23f}.ftree .b.on.c3{fill:#3ddc97}.ftree .b.on.c4{fill:#4cc9f0}.ftree .b.on.c5{fill:#ff8fd8}
+@keyframes tw3{from{opacity:.6}to{opacity:1;filter:drop-shadow(0 0 5px #fff)}}
+.ftree .topstar{fill:#5a6286;transition:1s;transform-box:fill-box;transform-origin:center}
+.ftree .topstar.on{fill:#ffd23f;filter:drop-shadow(0 0 12px #ffd23f);animation:rot 6s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.fbody{padding:8px 18px 24px;position:relative;z-index:3}
+.locks{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0 14px}
+.lockg{background:#ffffff14;border:2px solid #ffffff33;border-radius:16px;text-align:center;padding:8px 4px;font-size:34px;transition:.5s;position:relative}
+.lockg small{display:block;font-size:12px;font-weight:700;color:#c9d6ff}
+.lockg.open{background:linear-gradient(160deg,#ffd76a33,#ff4d6d33);border-color:var(--gold2);box-shadow:0 0 18px #ffd76a77;animation:pop .6s}
+@keyframes pop{40%{transform:scale(1.2) rotate(-6deg)}}
+.chall{background:#fff;color:var(--ink);border-radius:22px;padding:14px 18px;margin:12px 0;border:4px solid #c9d6ff;position:relative}
+.chall.won{border-color:#ffd23f;box-shadow:0 0 0 4px #ffd23f55}
+.chall .ch{font-family:Fredoka;font-weight:700;font-size:19px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.chall .ch .n{background:var(--red);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:16px}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.panel{border-radius:16px;padding:10px;text-align:center;font-size:44px;background:#f1f5ff}
+.panel b{display:block;font-family:Fredoka;font-size:18px;color:var(--red)}
+.panel span{display:block;font-size:14px;color:var(--muted)}
+
+/* victoire */
+#victory{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:radial-gradient(circle at 50% 40%,#2e3f8fee,#0b1533f5)}
+#victory.on{display:grid}
+#confetti{position:absolute;inset:0;width:100%;height:100%}
+.vcard{position:relative;z-index:2;text-align:center;color:#fff;padding:20px;max-width:640px}
+.vcard h2{font-size:54px;margin:0;color:var(--gold2);text-shadow:0 0 22px #ffd23f,0 4px 0 #b5480b;animation:pop 1s}
+.vcard p{font-size:21px;margin:8px 0}
+.dance{font-size:56px;display:flex;justify-content:center;gap:10px;margin:14px 0}
+.dance span{display:inline-block;animation:dance 0.8s ease-in-out infinite alternate}
+.dance span:nth-child(2){animation-delay:.15s}.dance span:nth-child(3){animation-delay:.3s}.dance span:nth-child(4){animation-delay:.45s}.dance span:nth-child(5){animation-delay:.6s}.dance span:nth-child(6){animation-delay:.75s}
+@keyframes dance{from{transform:translateY(0) rotate(-10deg)}to{transform:translateY(-22px) rotate(10deg)}}
+.vgifts{font-size:40px;letter-spacing:6px}
+.vgifts span{display:inline-block;animation:pop 1s both}
+
+/* fin de document */
+.endbox{background:#fff;border-radius:24px;padding:16px 20px;margin:26px auto 0;box-shadow:0 8px 22px #16244d1a}
+.endbox h2{margin:0 0 6px;color:var(--red)}
+#revlist a{color:#1b6fd1;font-weight:800}
+.revitem{padding:8px 0;border-top:1px dashed #e0e6f0}
+.revitem:first-child{border-top:0}
+.sign{text-align:center;margin:30px 0 40px}
+.sign img{height:70px}
+.credits{text-align:center;font-size:11px;color:#8a96ad;margin-bottom:20px}
+:target{scroll-margin-top:70px}
+.flash{animation:flash 1.6s}
+@keyframes flash{30%{box-shadow:0 0 0 8px #ffd76a}}
+
+@media (max-width:700px){
+ body{font-size:16px}
+ .hero h1{font-size:34px}.hero .txt{padding:58px 18px 22px}.hero .shade{width:100%;background:linear-gradient(90deg,#0d1a3bcc,#0d1a3b66)}
+ .two,.photos2,.dress{grid-template-columns:1fr}
+ .vs{grid-template-columns:1fr}.vsb{text-align:center}
+ .locks{grid-template-columns:repeat(3,1fr)}
+ .ftree{width:150px;height:210px;right:2%}
+ .finale .lead{max-width:60%}
+ .mhead h2{font-size:24px}
+ .topbar img{height:48px}
+}
+@media print{
+ body{background:#fff;font-size:12pt}
+ #snow,.garland,.sleigh,#score,.noprint,.ex,.oral,.game,.endbox,#victory,.say,.turn,.finale,.stars,.toast,.credits,.acc{display:none!important}
+ .hero{min-height:0;box-shadow:none}.hero>img{position:static;height:160px}.hero .shade,.hero .txt .bigbtn{display:none}
+ .hero .txt{color:var(--ink);padding:10px 0}.hero h1{text-shadow:none;color:var(--ink)}.hero p{text-shadow:none}
+ .mission{box-shadow:none;border:1px solid #ddd;break-inside:auto;background:#fff!important}
+ .mhead{min-height:120px}.block,.rule{break-inside:avoid;box-shadow:none}
+ .card{height:auto;perspective:none;break-inside:avoid}.inner{transform:none!important;height:auto}
+ .face{position:static;transform:none;backface-visibility:visible;box-shadow:none}.front{display:none}
+ .cards{grid-template-columns:repeat(3,1fr)}
+ .rule .rh,.formula,.box,.exl li{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div id="score" aria-live="polite">⭐ <span id="sc">0</span> / <span id="tot">0</span></div>
+
+<div class="topbar"><img src="../marque/logo-irene.png" alt="Le français avec Irène"></div>
+
+<!-- ============ HÉROS ============ -->
+<header class="hero" id="top">
+ <img src="img/village.jpg" alt="Une rue enneigée avec des lampadaires">
+ <div class="garland" id="garland"></div>
+ <div class="shade"></div>
+ <div class="sleigh" aria-hidden="true">🦌🦌🛷</div>
+ <div class="txt">
+  <span class="tag">🎄 Aventure de Noël</span>
+  <h1>Elliott, <span>Noël a besoin de toi&nbsp;!</span></h1>
+  <p>Cette nuit, le robot de Noël a tout mélangé&nbsp;! Les étoiles magiques du grand sapin ont disparu.</p>
+  <p class="en">Last night, the Christmas robot mixed everything up! The magic stars of the big tree have disappeared.</p>
+  <p style="margin-top:10px">Réussis les 7 missions, gagne les 7 étoiles et sauve Noël&nbsp;!</p>
+  <p class="en">Complete the 7 missions, win the 7 stars and save Christmas!</p>
+  <p style="margin-top:16px"><button class="bigbtn" id="introBtn">🔊 Écoute le message du Père Noël</button></p>
+ </div>
+</header>
+
+<nav class="stars noprint" id="stars">
+ <b>Tes étoiles magiques&nbsp;:</b>
+ <a class="mchip" href="#m1" data-m="1"><span class="st">⭐</span>1 Le village</a>
+ <a class="mchip" href="#m2" data-m="2"><span class="st">⭐</span>2 L'atelier</a>
+ <a class="mchip" href="#m3" data-m="3"><span class="st">⭐</span>3 Le robot</a>
+ <a class="mchip" href="#m4" data-m="4"><span class="st">⭐</span>4 Les toupies</a>
+ <a class="mchip" href="#m5" data-m="5"><span class="st">⭐</span>5 Le match</a>
+ <a class="mchip" href="#m6" data-m="6"><span class="st">⭐</span>6 La mission secrète</a>
+ <a class="mchip" href="#m7" data-m="7"><span class="st">⭐</span>7 Sauver Noël</a>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ MISSION 1 ============ -->
+<section class="mission m1" id="m1">
+ <div class="mhead"><img src="img/porte.jpg" alt="Une maison décorée pour Noël"><span class="time">≈ 8 min</span>
+  <div class="lbl"><small>Mission 1</small><h2>Le village de Noël</h2><span class="en">The Christmas village</span></div></div>
+ <div class="mbody">
+  <div class="story-intro">🏘️ Bienvenue au village du Père Noël&nbsp;! D'abord, apprends les mots magiques du village.
+   <span class="en">Welcome to Father Christmas's village! First, learn the magic words of the village.</span></div>
+
+  <div class="block" id="m1-voc">
+   <div class="btitle"><div class="ico v">🎴</div><div><h3>Les mots du village</h3><span class="en">Village words · tap a card to turn it over</span></div></div>
+   <div class="cards" id="cards1"></div>
+   <p class="turn">👆 Clique sur une carte pour la retourner · <i>Tap a card to turn it over</i></p>
+  </div>
+
+  <div class="block ex" id="ex1-box">
+   <div class="btitle"><div class="ico x">🎧</div><div><h3>Exercice 1 · Écoute et clique sur la bonne image</h3><span class="en">Listen and click on the right picture</span></div></div>
+   <div id="ex1"></div>
+  </div>
+
+  <div class="rule" id="r-ilya">
+   <div class="rh">📘 Décrire une image&nbsp;: il y a… / je vois…<span class="en">Describing a picture: there is… / I can see…</span></div>
+   <div class="rb">
+    <p>Pour décrire une image, on dit <span class="formula">il y a + un / une / des + nom</span></p>
+    <p class="eni">To describe a picture, say "il y a" (there is / there are) + un / une / des + a noun.</p>
+    <ul class="exl">
+     <li>Il y a <span class="k">un</span> sapin. <span class="en">There is a tree.</span><button class="say" data-say="Il y a un sapin.">🔊</button></li>
+     <li>Il y a <span class="k">des</span> cadeaux sous le sapin. <span class="en">There are presents under the tree.</span><button class="say" data-say="Il y a des cadeaux sous le sapin.">🔊</button></li>
+     <li>Je <span class="k">vois</span> un renne. <span class="en">I can see a reindeer.</span><button class="say" data-say="Je vois un renne.">🔊</button></li>
+    </ul>
+    <div class="two">
+     <div class="box b"><h4>🚫 La phrase négative</h4>
+      <p>Après <b>ne… pas</b>, <b>un / une / des</b> deviennent <span class="k">de</span> (ou <span class="k">d'</span> devant une voyelle).</p>
+      <p class="eni">After ne… pas, un / une / des become de (d' before a vowel).</p>
+      <p>Il n'y a pas <span class="k">de</span> neige. <button class="say" data-say="Il n'y a pas de neige.">🔊</button><br>Je ne vois pas <span class="k">d'</span>étoile. <button class="say" data-say="Je ne vois pas d'étoile.">🔊</button></p></div>
+     <div class="box a"><h4>❓ La question</h4>
+      <p>Pour une question avec oui ou non, on commence par <span class="kb">Est-ce que</span>.</p>
+      <p class="eni">For a yes / no question, start with "Est-ce que".</p>
+      <p><span class="kb">Est-ce que</span> tu vois le traîneau&nbsp;? <button class="say" data-say="Est-ce que tu vois le traîneau ?">🔊</button><br>Oui, je le vois&nbsp;! <button class="say" data-say="Oui, je le vois !">🔊</button></p></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="block ex" id="ex2-box">
+   <div class="btitle"><div class="ico x">✏️</div><div><h3>Exercice 2 · Choisis le bon mot</h3><span class="en">Choose the right word</span></div></div>
+   <div id="ex2"></div>
+  </div>
+
+  <div class="oral">
+   <div class="oh">🎤 À toi de parler, Elliott&nbsp;!</div>
+   <div class="photos2"><img src="img/porte.jpg" alt="Maison de Noël"><img src="img/chalet.jpg" alt="Chalet dans la neige"></div>
+   <ol>
+    <li>Qu'est-ce que tu vois dans le village de Noël&nbsp;? <button class="say" data-say="Qu'est-ce que tu vois dans le village de Noël ?">🔊</button><span class="en">What can you see in the Christmas village?</span></li>
+    <li>Est-ce qu'il y a de la neige&nbsp;? Et des voitures&nbsp;? <button class="say" data-say="Est-ce qu'il y a de la neige ? Et des voitures ?">🔊</button><span class="en">Is there any snow? And any cars?</span></li>
+    <li>De quelle couleur est la porte&nbsp;? <button class="say" data-say="De quelle couleur est la porte ?">🔊</button><span class="en">What colour is the door?</span></li>
+   </ol>
+   <button class="idea">💡 Des idées&nbsp;?</button>
+   <div class="ideas hide">
+    <p>Je vois une maison avec des lumières. Il y a un sapin à côté de la porte.</p>
+    <p>Oui, il y a beaucoup de neige sur le toit du chalet. Il n'y a pas de voitures.</p>
+    <p>La porte est rouge et il y a une couronne de Noël.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ MISSION 2 ============ -->
+<section class="mission m2" id="m2">
+ <div class="mhead"><img src="img/jouets.jpg" alt="Des jouets colorés"><span class="time">≈ 9 min</span>
+  <div class="lbl"><small>Mission 2</small><h2>L'atelier des lutins</h2><span class="en">The elves' workshop</span></div></div>
+ <div class="mbody">
+  <div class="scene">
+   <svg viewBox="0 0 170 180" width="170" height="180" aria-hidden="true">
+    <rect x="10" y="140" width="150" height="14" rx="4" fill="#8b5a2b"/><rect x="20" y="154" width="10" height="24" fill="#6b4220"/><rect x="140" y="154" width="10" height="24" fill="#6b4220"/>
+    <g class="bounce"><rect x="104" y="112" width="34" height="28" rx="4" fill="#2f80ed"/><rect x="118" y="112" width="6" height="28" fill="#ffd23f"/><rect x="100" y="106" width="42" height="10" rx="3" fill="#2f80ed"/></g>
+    <path d="M38 52 L66 6 L92 52 Z" fill="#0f8a5f"/><circle cx="66" cy="6" r="7" fill="#ffd23f"/><rect x="34" y="48" width="62" height="10" rx="5" fill="#fff"/>
+    <path d="M36 78 l-14 -10 l12 18z M96 78 l14 -10 l-12 18z" fill="#f6c7a5"/>
+    <circle cx="66" cy="80" r="28" fill="#f9d4b4"/>
+    <g class="eyes"><circle cx="56" cy="76" r="4" fill="#1f2a44"/><circle cx="76" cy="76" r="4" fill="#1f2a44"/></g>
+    <circle cx="50" cy="88" r="5" fill="#ff9aa8"/><circle cx="82" cy="88" r="5" fill="#ff9aa8"/>
+    <path d="M56 92 q10 9 20 0" stroke="#b5480b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M40 108 h52 l6 34 h-64z" fill="#2ec27e"/><rect x="38" y="120" width="56" height="7" fill="#1f2a44"/><rect x="60" y="119" width="12" height="9" fill="#ffd23f"/>
+    <g class="hammer"><rect x="90" y="88" width="8" height="34" rx="3" fill="#8b5a2b" transform="rotate(35 94 105)"/><rect x="96" y="80" width="26" height="12" rx="3" fill="#7d8597" transform="rotate(35 109 86)"/></g>
+   </svg>
+   <img src="img/train.jpg" alt="Un train en bois" style="width:min(380px,100%);height:180px;object-fit:cover;border-radius:20px;box-shadow:0 6px 16px #0003">
+  </div>
+  <div class="story-intro">🧝 Les lutins préparent les cadeaux, mais le robot a mélangé les étiquettes&nbsp;! Aide-les.
+   <span class="en">The elves are getting the presents ready, but the robot mixed up the labels! Help them.</span></div>
+
+  <div class="block" id="m2-voc">
+   <div class="btitle"><div class="ico v">🎴</div><div><h3>Les jouets et les cadeaux</h3><span class="en">Toys and presents</span></div></div>
+   <div class="cards" id="cards2"></div>
+   <h3 style="margin:18px 0 8px;font-size:19px">🎨 Les couleurs de Noël <span class="eni" style="font-size:15px">· Christmas colours</span></h3>
+   <div class="chips" id="colors"></div>
+  </div>
+
+  <div class="rule" id="r-adj">
+   <div class="rh">📘 Les adjectifs&nbsp;: masculin, féminin, pluriel<span class="en">Adjectives: masculine, feminine, plural</span></div>
+   <div class="rb">
+    <p>L'adjectif change comme le nom&nbsp;: au <b>féminin</b>, on ajoute souvent <span class="formula">-e</span> et au <b>pluriel</b>, on ajoute <span class="formula">-s</span></p>
+    <p class="eni">The adjective changes like the noun: in the feminine we often add -e, and in the plural we add -s.</p>
+    <div class="two">
+     <div class="box a"><h4>♂ un…</h4><p>un train <b>vert</b> <button class="say" data-say="un train vert">🔊</button><br>un <b>petit</b> robot <button class="say" data-say="un petit robot">🔊</button><br>un ballon <b>rouge</b> <button class="say" data-say="un ballon rouge">🔊</button></p></div>
+     <div class="box b"><h4>♀ une…</h4><p>une voiture vert<span class="k">e</span> <button class="say" data-say="une voiture verte">🔊</button><br>une petit<span class="k">e</span> peluche <button class="say" data-say="une petite peluche">🔊</button><br>une toupie <b>rouge</b> <button class="say" data-say="une toupie rouge">🔊</button></p></div>
+    </div>
+    <p>⚠️ Déjà un <b>-e</b> à la fin&nbsp;? On ne change pas&nbsp;: rouge, jaune, rapide.<br><span class="eni">Already an -e at the end? No change: rouge, jaune, rapide.</span></p>
+    <p>✨ Quelques adjectifs spéciaux&nbsp;: <span class="eni">Some special adjectives:</span></p>
+    <ul class="exl">
+     <li>blanc → <span class="k">blanche</span> · une étoile blanche <button class="say" data-say="une étoile blanche">🔊</button></li>
+     <li>gros → <span class="k">grosse</span> · une grosse peluche <button class="say" data-say="une grosse peluche">🔊</button></li>
+     <li>nouveau → <span class="k">nouvelle</span> · une nouvelle console <button class="say" data-say="une nouvelle console">🔊</button></li>
+     <li>beau → <span class="k">belle</span> · une belle boule <button class="say" data-say="une belle boule">🔊</button></li>
+    </ul>
+    <div class="box d"><h4>📍 Où mettre l'adjectif&nbsp;? <span class="eni" style="font-weight:400">Where does it go?</span></h4>
+     <p>Les couleurs vont <b>après</b> le nom&nbsp;: une voiture <b>bleue</b>. <span class="eni">Colours go after the noun.</span><br>
+     <b>petit, grand, gros, beau, nouveau</b> vont <b>avant</b>&nbsp;: un <b>grand</b> sapin. <span class="eni">These short adjectives go before.</span></p></div>
+   </div>
+  </div>
+
+  <div class="block ex game" id="ex3-box">
+   <div class="btitle"><div class="ico x">🎁</div><div><h3>Exercice 3 · Ouvre les cadeaux&nbsp;!</h3><span class="en">Open the presents! Choose the right form of the adjective.</span></div></div>
+   <div class="gifts" id="ex3"></div>
+  </div>
+
+  <div class="block ex" id="ex4-box">
+   <div class="btitle"><div class="ico x">✏️</div><div><h3>Exercice 4 · Écris l'adjectif à la bonne forme</h3><span class="en">Write the adjective in the right form</span></div></div>
+   <div id="ex4"></div>
+  </div>
+
+  <div class="oral">
+   <div class="oh">🎤 À toi de parler, Elliott&nbsp;!</div>
+   <div class="photos2"><img src="img/cadeaux.jpg" alt="Des cadeaux emballés"><img src="img/train.jpg" alt="Un train en bois"></div>
+   <ol>
+    <li>Qu'est-ce que les lutins préparent&nbsp;? <button class="say" data-say="Qu'est-ce que les lutins préparent ?">🔊</button><span class="en">What are the elves getting ready?</span></li>
+    <li>Décris le petit train&nbsp;: de quelle couleur est-il&nbsp;? <button class="say" data-say="Décris le petit train : de quelle couleur est-il ?">🔊</button><span class="en">Describe the little train: what colour is it?</span></li>
+    <li>Décris-moi ton cadeau préféré. <button class="say" data-say="Décris-moi ton cadeau préféré.">🔊</button><span class="en">Describe your favourite present.</span></li>
+   </ol>
+   <button class="idea">💡 Des idées&nbsp;?</button>
+   <div class="ideas hide">
+    <p>Les lutins préparent des trains, des robots, des peluches et des toupies.</p>
+    <p>Le train est rouge, jaune et vert. Il y a des petits sapins et un bonhomme de neige.</p>
+    <p>Mon cadeau préféré, c'est une toupie bleue et argentée. Elle est petite mais très rapide&nbsp;!</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ MISSION 3 ============ -->
+<section class="mission m3" id="m3">
+ <div class="mhead"><img src="img/robot.jpg" alt="Un vieux robot jouet" style="object-position:50% 40%"><span class="time">≈ 10 min</span>
+  <div class="lbl"><small>Mission 3</small><h2>Le robot de Noël</h2><span class="en">The Christmas robot</span></div></div>
+ <div class="mbody">
+  <div class="scene">
+   <svg class="robot-walk" viewBox="0 0 160 210" width="160" height="210" aria-hidden="true">
+    <defs><linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#e8eef7"/><stop offset="1" stop-color="#9fb0c8"/></linearGradient></defs>
+    <line x1="80" y1="14" x2="80" y2="34" stroke="#7d8597" stroke-width="4"/><circle class="blink" cx="80" cy="12" r="8" fill="#ff3b5c"/>
+    <rect x="40" y="32" width="80" height="62" rx="16" fill="url(#met)" stroke="#5d6b86" stroke-width="3"/>
+    <path d="M44 36 L80 4 L116 36 Z" fill="#d7263d" opacity=".95"/><rect x="40" y="30" width="80" height="9" rx="4" fill="#fff"/><circle cx="80" cy="4" r="6" fill="#fff"/>
+    <g class="eyes"><circle cx="64" cy="60" r="10" fill="#16244d"/><circle cx="96" cy="60" r="10" fill="#16244d"/><circle cx="66" cy="58" r="4" fill="#5bc0eb"/><circle cx="98" cy="58" r="4" fill="#5bc0eb"/></g>
+    <rect x="62" y="78" width="36" height="7" rx="3" fill="#16244d"/><rect x="66" y="79" width="5" height="5" fill="#ffd23f"/><rect x="77" y="79" width="5" height="5" fill="#ffd23f"/><rect x="88" y="79" width="5" height="5" fill="#ffd23f"/>
+    <rect x="36" y="100" width="88" height="66" rx="14" fill="url(#met)" stroke="#5d6b86" stroke-width="3"/>
+    <rect x="54" y="112" width="52" height="30" rx="6" fill="#16244d"/><circle class="blink" cx="66" cy="127" r="5" fill="#3ddc97"/><circle cx="80" cy="127" r="5" fill="#ffd23f"/><circle class="blink" cx="94" cy="127" r="5" fill="#ff3b5c" style="animation-delay:.6s"/>
+    <rect x="16" y="104" width="16" height="44" rx="8" fill="#9fb0c8" class="wave"/><rect x="128" y="104" width="16" height="44" rx="8" fill="#9fb0c8"/>
+    <rect x="50" y="166" width="20" height="28" rx="6" fill="#7d8597"/><rect x="90" y="166" width="20" height="28" rx="6" fill="#7d8597"/>
+    <rect x="44" y="192" width="32" height="12" rx="6" fill="#16244d"/><rect x="84" y="192" width="32" height="12" rx="6" fill="#16244d"/>
+   </svg>
+  </div>
+  <div class="story-intro">🤖 Voici Robo-Flocon, le robot de Noël. Hier soir, il a eu une panne… et il a fait beaucoup de bêtises&nbsp;! Écoute son histoire.
+   <span class="en">This is Robo-Flocon, the Christmas robot. Last night he broke down… and he got up to lots of mischief! Listen to his story.</span></div>
+
+  <div class="block" id="m3-texte">
+   <div class="btitle"><div class="ico r">📖</div><div><h3>Les bêtises de Robo-Flocon</h3><span class="en">Robo-Flocon's mischief · the yellow words are in the passé composé</span></div></div>
+   <p><button class="bigbtn green" id="readRobot">🔊 Écouter toute l'histoire</button></p>
+   <div class="story" id="storyRobot"></div>
+   <p class="eni" style="margin-top:8px">bêtises = mischief · une panne = a breakdown · peindre = to paint · désolé = sorry</p>
+  </div>
+
+  <div class="block" id="m3-emo">
+   <div class="btitle"><div class="ico v">😊</div><div><h3>Les émotions</h3><span class="en">Feelings · how do they feel this morning?</span></div></div>
+   <div class="chips" id="emos"></div>
+  </div>
+
+  <div class="rule" id="r-pc">
+   <div class="rh">📘 Le passé composé&nbsp;: raconter ce qui s'est passé<span class="en">The passé composé: telling what happened</span></div>
+   <div class="rb">
+    <p>Pour raconter ce qui s'est passé <b>hier, ce matin, la semaine dernière</b>, on utilise le passé composé&nbsp;:</p>
+    <p class="eni">To tell what happened yesterday, this morning, last week, use the passé composé:</p>
+    <p><span class="formula">avoir ou être au présent + participe passé</span></p>
+    <div class="two">
+     <div class="box a"><h4>🔧 Le participe passé <span class="eni" style="font-weight:400">· the past participle</span></h4>
+      <p>-er → <span class="k">é</span>&nbsp;: manger → mang<span class="k">é</span>, jouer → jou<span class="k">é</span><br>-ir → <span class="k">i</span>&nbsp;: finir → fin<span class="k">i</span><br>Spéciaux&nbsp;: faire → <span class="k">fait</span>, voir → <span class="k">vu</span>, prendre → <span class="k">pris</span>, mettre → <span class="k">mis</span>, avoir → <span class="k">eu</span></p></div>
+     <div class="box c"><h4>avoir / être au présent</h4>
+      <table class="conj"><tr><td>j'ai</td><td>je suis</td></tr><tr><td>tu as</td><td>tu es</td></tr><tr><td>il / elle a</td><td>il / elle est</td></tr><tr><td>nous avons</td><td>nous sommes</td></tr><tr><td>vous avez</td><td>vous êtes</td></tr><tr><td>ils / elles ont</td><td>ils / elles sont</td></tr></table></div>
+    </div>
+    <div class="box b" style="margin-top:12px"><h4>🏃 Avec avoir ou avec être&nbsp;? <span class="eni" style="font-weight:400">With avoir or with être?</span></h4>
+     <p>La plupart des verbes vont avec <b>avoir</b>. <span class="eni">Most verbs go with avoir.</span></p>
+     <p>Les verbes de <b>mouvement</b> vont avec <b>être</b>&nbsp;: aller, venir, arriver, partir, entrer, sortir, monter, descendre, tomber, rester. <span class="eni">Movement verbs go with être.</span></p>
+     <p>Avec être, on ajoute <span class="k">-e</span> au féminin et <span class="k">-s</span> au pluriel. <span class="eni">With être, add -e for a girl and -s for several.</span></p>
+    </div>
+    <ul class="exl">
+     <li>Robo-Flocon <span class="k">a mangé</span> les biscuits. <span class="en">He ate the biscuits.</span><button class="say" data-say="Robo-Flocon a mangé les biscuits.">🔊</button></li>
+     <li>Il <span class="k">est tombé</span> dans la neige. <span class="en">He fell in the snow.</span><button class="say" data-say="Il est tombé dans la neige.">🔊</button></li>
+     <li>La lutine <span class="k">est partie</span> chercher de l'aide. <span class="en">The (girl) elf went to get help.</span><button class="say" data-say="La lutine est partie chercher de l'aide.">🔊</button></li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="block ex" id="ex5-box">
+   <div class="btitle"><div class="ico x">⚙️</div><div><h3>Exercice 5 · Avoir ou être&nbsp;?</h3><span class="en">Avoir or être? Choose the right helper verb.</span></div></div>
+   <div id="ex5"></div>
+  </div>
+
+  <div class="block ex" id="ex6-box">
+   <div class="btitle"><div class="ico x">✏️</div><div><h3>Exercice 6 · Écris le verbe au passé composé</h3><span class="en">Write the verb in the passé composé (the subject is already there)</span></div></div>
+   <div id="ex6"></div>
+  </div>
+
+  <div class="oral">
+   <div class="oh">🎤 À toi de parler, Elliott&nbsp;!</div>
+   <ol>
+    <li>Qu'est-ce que le robot a fait hier&nbsp;? <button class="say" data-say="Qu'est-ce que le robot a fait hier ?">🔊</button><span class="en">What did the robot do yesterday?</span></li>
+    <li>Comment est le robot ce matin&nbsp;? Pourquoi&nbsp;? <button class="say" data-say="Comment est le robot ce matin ? Pourquoi ?">🔊</button><span class="en">How does the robot feel this morning? Why?</span></li>
+    <li>Et toi, qu'est-ce que tu as fait hier&nbsp;? <button class="say" data-say="Et toi, qu'est-ce que tu as fait hier ?">🔊</button><span class="en">And you, what did you do yesterday?</span></li>
+   </ol>
+   <button class="idea">💡 Des idées&nbsp;?</button>
+   <div class="ideas hide">
+    <p>Il a mangé les biscuits. Il a peint les rennes en vert. Il est tombé dans la neige.</p>
+    <p>Il est triste parce qu'il a fait des bêtises. Il dit&nbsp;: «&nbsp;Pardon&nbsp;!&nbsp;»</p>
+    <p>Hier, je suis allé à l'école. J'ai joué à la Nintendo et j'ai lancé ma toupie.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ MISSION 4 ============ -->
+<section class="mission m4" id="m4">
+ <div class="mhead" style="background:linear-gradient(135deg,#16244d,#3a7bd5 60%,#5bc0eb)"><span class="time">≈ 9 min</span>
+  <div style="position:absolute;right:30px;top:40px;display:flex;gap:18px">
+   <svg width="110" height="110" viewBox="0 0 100 100" aria-hidden="true"><g class="spin" style="animation-duration:.5s"><use href="#topRed"/></g></svg>
+   <svg width="110" height="110" viewBox="0 0 100 100" aria-hidden="true"><g class="spin" style="animation-duration:.6s;animation-direction:reverse"><use href="#topBlue"/></g></svg>
+  </div>
+  <div class="lbl"><small>Mission 4</small><h2>La bataille des toupies de Noël</h2><span class="en">The Christmas spinning-top battle</span></div></div>
+ <div class="mbody">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+   <defs>
+    <radialGradient id="gR"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#ff7a3d"/><stop offset="1" stop-color="#c3112d"/></radialGradient>
+    <radialGradient id="gB"><stop offset="0" stop-color="#e9fbff"/><stop offset=".45" stop-color="#5bc0eb"/><stop offset="1" stop-color="#1b4f9a"/></radialGradient>
+    <g id="topRed"><circle cx="50" cy="50" r="44" fill="url(#gR)" stroke="#7a0a1c" stroke-width="3"/>
+     <path d="M50 6 L60 40 L94 50 L60 60 L50 94 L40 60 L6 50 L40 40Z" fill="#ffd23f" opacity=".9"/>
+     <path d="M50 14 C70 20 80 30 86 50" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>
+     <circle cx="50" cy="50" r="13" fill="#c3112d" stroke="#fff" stroke-width="3"/><text x="50" y="56" text-anchor="middle" font-size="16" fill="#fff">🔥</text></g>
+    <g id="topBlue"><circle cx="50" cy="50" r="44" fill="url(#gB)" stroke="#0d2d66" stroke-width="3"/>
+     <path d="M50 8 L56 44 L92 50 L56 56 L50 92 L44 56 L8 50 L44 44Z M50 20 L70 30 L80 50 L70 70 L50 80 L30 70 L20 50 L30 30Z" fill="#fff" opacity=".55"/>
+     <circle cx="50" cy="50" r="13" fill="#1b4f9a" stroke="#fff" stroke-width="3"/><text x="50" y="56" text-anchor="middle" font-size="15" fill="#fff">❄</text></g>
+   </defs>
+  </svg>
+  <div class="story-intro">🌀 Dans l'arène de glace, deux toupies vont s'affronter&nbsp;: <b style="color:#c3112d">Flamme Rouge</b> contre <b style="color:#1b4f9a">Glace Bleue</b>. Laquelle est la meilleure&nbsp;?
+   <span class="en">In the ice arena, two spinning tops are going to battle: Red Flame against Blue Ice. Which one is the best?</span></div>
+
+  <div class="block" id="m4-voc">
+   <div class="btitle"><div class="ico v">💥</div><div><h3>Les mots de la bataille</h3><span class="en">Battle words: speed, strength, movement</span></div></div>
+   <div class="chips" id="moves"></div>
+  </div>
+
+  <div class="block game">
+   <div class="vs">
+    <div class="stat"><h4 style="color:#c3112d">🔥 Flamme Rouge</h4>
+     <div class="bar"><span>Vitesse</span><span class="tr2"><i style="width:90%;background:#ff7a3d"></i></span><b>9</b></div>
+     <div class="bar"><span>Force</span><span class="tr2"><i style="width:70%;background:#ff7a3d"></i></span><b>7</b></div>
+     <div class="bar"><span>Endurance</span><span class="tr2"><i style="width:50%;background:#ff7a3d"></i></span><b>5</b></div></div>
+    <div class="vsb">VS</div>
+    <div class="stat b"><h4 style="color:#1b4f9a">❄️ Glace Bleue</h4>
+     <div class="bar"><span>Vitesse</span><span class="tr2"><i style="width:60%;background:#5bc0eb"></i></span><b>6</b></div>
+     <div class="bar"><span>Force</span><span class="tr2"><i style="width:70%;background:#5bc0eb"></i></span><b>7</b></div>
+     <div class="bar"><span>Endurance</span><span class="tr2"><i style="width:90%;background:#5bc0eb"></i></span><b>9</b></div></div>
+   </div>
+   <p class="eni" style="text-align:center;margin:6px 0">vitesse = speed · force = strength · endurance = how long it keeps spinning</p>
+   <div class="arena" id="arena">
+    <span class="holly" style="left:8%;top:40%">🎄</span><span class="holly" style="right:8%;top:40%">🎄</span>
+    <div class="top" id="tA"><svg viewBox="0 0 100 100"><g class="spin"><use href="#topRed"/></g></svg></div>
+    <div class="top" id="tB"><svg viewBox="0 0 100 100"><g class="spin" style="animation-direction:reverse"><use href="#topBlue"/></g></svg></div>
+   </div>
+   <div class="banner" id="battleMsg"></div>
+   <p style="text-align:center"><button class="bigbtn" id="launch">🌀 3, 2, 1… Lancez&nbsp;!</button></p>
+  </div>
+
+  <div class="rule" id="r-comp">
+   <div class="rh">📘 Comparer deux toupies<span class="en">Comparing two spinning tops</span></div>
+   <div class="rb">
+    <div class="two">
+     <div class="box b"><h4>➕ plus … que</h4><p>Flamme Rouge est <span class="k">plus</span> rapide <span class="k">que</span> Glace Bleue. <button class="say" data-say="Flamme Rouge est plus rapide que Glace Bleue.">🔊</button></p><p class="eni">more … than (faster than)</p></div>
+     <div class="box a"><h4>➖ moins … que</h4><p>Glace Bleue est <span class="k">moins</span> rapide <span class="k">que</span> Flamme Rouge. <button class="say" data-say="Glace Bleue est moins rapide que Flamme Rouge.">🔊</button></p><p class="eni">less … than (not as fast as)</p></div>
+     <div class="box c"><h4>🟰 aussi … que</h4><p>Flamme Rouge est <span class="k">aussi</span> forte <span class="k">que</span> Glace Bleue. <button class="say" data-say="Flamme Rouge est aussi forte que Glace Bleue.">🔊</button></p><p class="eni">as … as (as strong as)</p></div>
+     <div class="box d"><h4>🏆 le / la plus …</h4><p>Glace Bleue est <span class="k">la plus</span> résistante. <button class="say" data-say="Glace Bleue est la plus résistante.">🔊</button></p><p class="eni">the most … (the toughest)</p></div>
+    </div>
+    <p>⚠️ <b>bon</b> → on ne dit pas «&nbsp;plus bon&nbsp;», on dit <span class="k">meilleur</span> (<span class="k">meilleure</span> au féminin). <button class="say" data-say="Glace Bleue est meilleure que Flamme Rouge.">🔊</button><br>
+    <span class="eni">bon (good) → we don't say "plus bon", we say meilleur / meilleure (better).</span></p>
+    <p>💡 <b>une</b> toupie → l'adjectif est au féminin&nbsp;: elle est rapid<b>e</b>, fort<b>e</b>, lent<b>e</b>. <span class="eni">Une toupie is feminine, so the adjective is feminine too.</span></p>
+   </div>
+  </div>
+
+  <div class="block ex" id="ex7-box">
+   <div class="btitle"><div class="ico x">📊</div><div><h3>Exercice 7 · Regarde les scores et compare</h3><span class="en">Look at the scores and compare</span></div></div>
+   <div id="ex7"></div>
+  </div>
+
+  <div class="block ex game" id="chrono-box">
+   <div class="btitle"><div class="ico o">⚡</div><div><h3>Défi éclair · Présent ou passé composé&nbsp;?</h3><span class="en">Lightning challenge: present or passé composé? Try to finish in under 60 seconds!</span></div></div>
+   <p>Le chrono démarre à ta première réponse&nbsp;: <span class="chrono" id="chronoT">0 s</span> <span id="chronoRec" style="font-weight:800;margin-left:8px"></span></p>
+   <div id="chrono"></div>
+  </div>
+
+  <div class="oral">
+   <div class="oh">🎤 À toi de parler, Elliott&nbsp;!</div>
+   <ol>
+    <li>Quelle toupie est la plus rapide&nbsp;? Et la plus résistante&nbsp;? <button class="say" data-say="Quelle toupie est la plus rapide ? Et la plus résistante ?">🔊</button><span class="en">Which top is the fastest? And the toughest?</span></li>
+    <li>Raconte la bataille&nbsp;: d'abord… ensuite… à la fin… <button class="say" data-say="Raconte la bataille : d'abord, ensuite, à la fin.">🔊</button><span class="en">Tell the story of the battle: first… then… in the end…</span></li>
+    <li>Et toi, comment est ta toupie préférée&nbsp;? Décris-la&nbsp;! <button class="say" data-say="Et toi, comment est ta toupie préférée ? Décris-la !">🔊</button><span class="en">What is your favourite spinning top like? Describe it!</span></li>
+   </ol>
+   <button class="idea">💡 Des idées&nbsp;?</button>
+   <div class="ideas hide">
+    <p>Flamme Rouge est la plus rapide, mais Glace Bleue est la plus résistante.</p>
+    <p>D'abord, les toupies ont foncé l'une sur l'autre. Ensuite, Flamme Rouge a frappé très fort. À la fin, elle s'est arrêtée et Glace Bleue a gagné&nbsp;!</p>
+    <p>Ma toupie préférée est noire et dorée. Elle est plus rapide que la toupie de mon copain&nbsp;!</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ MISSION 5 ============ -->
+<section class="mission m5" id="m5">
+ <div class="mhead"><img src="img/match.jpg" alt="Des joueurs de football"><span class="time">≈ 9 min</span>
+  <div class="lbl"><small>Mission 5</small><h2>Le grand match de Noël</h2><span class="en">The big Christmas match · football and rugby</span></div></div>
+ <div class="mbody">
+  <div class="story-intro">⚽🏉 Sur le terrain enneigé, les Lutins jouent contre les Rennes&nbsp;! Apprends les mots du match.
+   <span class="en">On the snowy pitch, the Elves are playing against the Reindeer! Learn the match words.</span></div>
+
+  <div class="block" id="m5-voc">
+   <div class="btitle"><div class="ico v">🎴</div><div><h3>Les mots du sport</h3><span class="en">Sports words</span></div></div>
+   <div class="cards" id="cards5"></div>
+  </div>
+
+  <div class="block" id="m5-texte">
+   <div class="btitle"><div class="ico r">📰</div><div><h3>Le journal du village&nbsp;: le match d'hier</h3><span class="en">The village newspaper: yesterday's match</span></div></div>
+   <p><button class="bigbtn green" id="readMatch">🔊 Écouter l'article</button></p>
+   <div class="story" id="storyMatch"></div>
+   <p class="eni" style="margin-top:8px">match nul = a draw · la revanche = the rematch · crier = to shout</p>
+  </div>
+
+  <div class="block ex" id="ex8-box">
+   <div class="btitle"><div class="ico x">🔍</div><div><h3>Exercice 8 · Vrai ou faux&nbsp;?</h3><span class="en">True or false?</span></div></div>
+   <div id="ex8"></div>
+  </div>
+
+  <div class="block ex game" id="ex9-box">
+   <div class="btitle"><div class="ico x">🥅</div><div><h3>Exercice 9 · Tire au but&nbsp;! Choisis le bon temps</h3><span class="en">Shoot at goal! Choose the right tense: hier → past, maintenant → present, demain → future</span></div></div>
+   <div class="pitch" id="pitch">
+    <div class="score-board" id="goals">BUTS&nbsp;: 0</div>
+    <div class="goal"></div>
+    <div class="keeper" id="keeper">🦌</div>
+    <div class="ball" id="ball">⚽</div>
+    <span class="snowmen" style="left:12px">⛄</span><span class="snowmen" style="right:12px">🎅</span>
+    <div class="msg" id="pmsg">BUT&nbsp;!</div>
+   </div>
+   <div id="ex9"></div>
+  </div>
+
+  <div class="oral">
+   <div class="oh">🎤 À toi de parler, Elliott&nbsp;!</div>
+   <div class="photos2"><img src="img/match.jpg" alt="Match de football"><img src="img/ballon.jpg" alt="Un ballon de football"></div>
+   <ol>
+    <li>Raconte-moi ce qui s'est passé pendant le match. <button class="say" data-say="Raconte-moi ce qui s'est passé pendant le match.">🔊</button><span class="en">Tell me what happened during the match.</span></li>
+    <li>Qu'est-ce qui va se passer demain&nbsp;? <button class="say" data-say="Qu'est-ce qui va se passer demain ?">🔊</button><span class="en">What is going to happen tomorrow?</span></li>
+    <li>Tu préfères le football ou le rugby&nbsp;? Pourquoi&nbsp;? <button class="say" data-say="Tu préfères le football ou le rugby ? Pourquoi ?">🔊</button><span class="en">Do you prefer football or rugby? Why?</span></li>
+   </ol>
+   <button class="idea">💡 Des idées&nbsp;?</button>
+   <div class="ideas hide">
+    <p>Les Lutins ont joué contre les Rennes. Pépin a couru très vite et il a marqué un but. Le gardien est tombé dans la neige&nbsp;!</p>
+    <p>Demain, les Rennes vont jouer une revanche. Ils vont gagner, ou peut-être perdre&nbsp;!</p>
+    <p>Je préfère le football parce que j'aime marquer des buts. / Je préfère le rugby parce que c'est plus physique.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ MISSION 6 ============ -->
+<section class="mission m6" id="m6">
+ <div class="mhead"><img src="img/coucher.jpg" alt="Un sapin dans la neige au coucher du soleil"><span class="time">≈ 8 min</span>
+  <div class="lbl"><small>Mission 6</small><h2>La mission secrète du Père Noël</h2><span class="en">Father Christmas's secret mission</span></div></div>
+ <div class="mbody">
+  <div class="story-intro">✉️ Le Père Noël t'envoie un message secret&nbsp;: il explique ce qui <b>va</b> se passer ce soir. Mais le message est codé&nbsp;!
+   <span class="en">Father Christmas sends you a secret message: he explains what is going to happen tonight. But the message is in code!</span></div>
+
+  <div class="rule" id="r-futur">
+   <div class="rh">📘 Le futur proche&nbsp;: ce qui va arriver<span class="en">The near future: what is going to happen</span></div>
+   <div class="rb">
+    <p>Pour parler de ce qui va arriver bientôt (<b>ce soir, demain, à Noël</b>), on utilise&nbsp;:</p>
+    <p class="eni">To talk about what is going to happen soon (tonight, tomorrow, at Christmas), use:</p>
+    <p><span class="formula">aller au présent + infinitif</span></p>
+    <div class="two">
+     <div class="box c"><h4>aller</h4><table class="conj"><tr><td>je</td><td><b>vais</b></td></tr><tr><td>tu</td><td><b>vas</b></td></tr><tr><td>il / elle</td><td><b>va</b></td></tr><tr><td>nous</td><td><b>allons</b></td></tr><tr><td>vous</td><td><b>allez</b></td></tr><tr><td>ils / elles</td><td><b>vont</b></td></tr></table></div>
+     <div class="box a"><h4>Exemples</h4>
+      <p>Ce soir, le Père Noël <span class="k">va partir</span>. <button class="say" data-say="Ce soir, le Père Noël va partir.">🔊</button><br><span class="eni">Tonight, Father Christmas is going to leave.</span></p>
+      <p>Les lutins <span class="k">vont emballer</span> les cadeaux. <button class="say" data-say="Les lutins vont emballer les cadeaux.">🔊</button><br><span class="eni">The elves are going to wrap the presents.</span></p></div>
+    </div>
+    <div class="box b" style="margin-top:10px"><h4>🚫 La négation et ❓ la question</h4>
+     <p><b>ne</b> + aller + <b>pas</b> + infinitif&nbsp;: Il <span class="k">ne</span> va <span class="k">pas</span> dormir. <button class="say" data-say="Il ne va pas dormir.">🔊</button> <span class="eni">He is not going to sleep.</span></p>
+     <p><span class="kb">Est-ce que</span> tu vas regarder le ciel&nbsp;? <button class="say" data-say="Est-ce que tu vas regarder le ciel ?">🔊</button> <span class="eni">Are you going to watch the sky?</span></p></div>
+    <div class="box d" style="margin-top:10px"><h4>🔭 Bonus&nbsp;: le futur simple <span class="eni" style="font-weight:400">· the simple future</span></h4>
+     <p>Il existe un autre futur&nbsp;: on ajoute <b>-ai, -as, -a, -ons, -ez, -ont</b> à l'infinitif. <span class="eni">There is another future: add these endings to the infinitive.</span></p>
+     <p>Demain, il <span class="k">neigera</span>. Le Père Noël <span class="k">partira</span> à minuit. <button class="say" data-say="Demain, il neigera. Le Père Noël partira à minuit.">🔊</button><br><span class="eni">Tomorrow it will snow. Father Christmas will leave at midnight.</span></p></div>
+   </div>
+  </div>
+
+  <div class="block ex" id="ex10-box">
+   <div class="btitle"><div class="ico x">🔐</div><div><h3>Exercice 10 · Décode le message secret</h3><span class="en">Decode the secret message: click the words in the right order</span></div></div>
+   <div id="ex10"></div>
+  </div>
+
+  <div class="block ex" id="ex11-box">
+   <div class="btitle"><div class="ico x">✏️</div><div><h3>Exercice 11 · Écris le verbe aller</h3><span class="en">Write the verb aller (je vais, tu vas…)</span></div></div>
+   <div id="ex11"></div>
+  </div>
+
+  <div class="rule" id="r-poss" style="border-color:#ffc46b">
+   <div class="rh" style="background:linear-gradient(135deg,#ff8a3d,#f6b93b)">🧣 Les vêtements d'hiver · son, sa, ses<span class="en" style="color:#fff3dc">Winter clothes · his / her</span></div>
+   <div class="rb">
+    <div class="chips" id="clothes"></div>
+    <p style="margin-top:10px"><span class="kb">son</span> + nom masculin&nbsp;: son bonnet · <span class="k">sa</span> + nom féminin&nbsp;: sa veste · <b>ses</b> + pluriel&nbsp;: ses gants</p>
+    <p>⚠️ Devant une voyelle, on dit <span class="kb">son</span>, même au féminin&nbsp;: <b>son écharpe</b>. <button class="say" data-say="Il va mettre son écharpe.">🔊</button><br>
+    <span class="eni">Before a vowel, we say son, even for a feminine word: son écharpe.</span></p>
+   </div>
+  </div>
+
+  <div class="block ex game" id="santa-box">
+   <div class="btitle"><div class="ico x">🎅</div><div><h3>Exercice 12 · Habille le Père Noël&nbsp;!</h3><span class="en">Dress Father Christmas! He is cold…</span></div></div>
+   <div class="dress">
+    <svg class="santa" viewBox="0 0 200 270" width="210" aria-hidden="true">
+     <rect x="72" y="190" width="22" height="60" rx="8" fill="#c9d3e6"/><rect x="106" y="190" width="22" height="60" rx="8" fill="#c9d3e6"/>
+     <rect x="54" y="110" width="92" height="92" rx="30" fill="#dfe7f5"/>
+     <rect x="30" y="118" width="22" height="66" rx="11" fill="#dfe7f5"/><rect x="148" y="118" width="22" height="66" rx="11" fill="#dfe7f5"/>
+     <circle cx="41" cy="190" r="11" fill="#f9d4b4"/><circle cx="159" cy="190" r="11" fill="#f9d4b4"/>
+     <g id="l-manteau" class="lay"><rect x="50" y="106" width="100" height="104" rx="30" fill="#d7263d"/><rect x="94" y="106" width="12" height="104" fill="#fff"/><rect x="50" y="160" width="100" height="14" fill="#1f2a44"/><rect x="88" y="158" width="24" height="18" rx="3" fill="#ffd23f"/><rect x="26" y="116" width="28" height="70" rx="13" fill="#d7263d"/><rect x="146" y="116" width="28" height="70" rx="13" fill="#d7263d"/><rect x="26" y="176" width="28" height="10" rx="4" fill="#fff"/><rect x="146" y="176" width="28" height="10" rx="4" fill="#fff"/></g>
+     <circle cx="100" cy="72" r="38" fill="#f9d4b4"/>
+     <path d="M62 78 Q66 138 100 142 Q134 138 138 78 Q120 98 100 96 Q80 98 62 78Z" fill="#fff"/>
+     <path d="M78 92 q11 -8 22 0 q11 -8 22 0 q-11 8 -22 2 q-11 6 -22 -2z" fill="#f2f2f2" stroke="#ddd"/>
+     <g class="eyes"><circle cx="86" cy="66" r="4" fill="#1f2a44"/><circle cx="114" cy="66" r="4" fill="#1f2a44"/></g>
+     <circle cx="100" cy="80" r="6" fill="#f08a8a"/><circle cx="76" cy="80" r="6" fill="#ffb3b3" opacity=".7"/><circle cx="124" cy="80" r="6" fill="#ffb3b3" opacity=".7"/>
+     <g id="l-echarpe" class="lay"><rect x="66" y="104" width="68" height="16" rx="8" fill="#0f8a5f"/><rect x="112" y="112" width="16" height="44" rx="6" fill="#0f8a5f"/><rect x="112" y="146" width="16" height="6" fill="#ffd23f"/></g>
+     <g id="l-gants" class="lay"><circle cx="41" cy="192" r="14" fill="#0f8a5f"/><circle cx="159" cy="192" r="14" fill="#0f8a5f"/></g>
+     <g id="l-bottes" class="lay"><path d="M68 236 h28 v26 h-36 q-4 -14 8 -14z" fill="#1f2a44"/><path d="M104 236 h28 q12 0 8 14 v12 h-36z" fill="#1f2a44"/></g>
+     <g id="l-bonnet" class="lay"><path d="M62 52 Q100 -10 146 30 L136 50Z" fill="#d7263d"/><rect x="58" y="42" width="86" height="16" rx="8" fill="#fff"/><circle cx="148" cy="30" r="10" fill="#fff"/></g>
+    </svg>
+    <div id="santa"></div>
+   </div>
+  </div>
+
+  <div class="oral">
+   <div class="oh">🎤 À toi de parler, Elliott&nbsp;!</div>
+   <ol>
+    <li>Que va faire le lutin demain&nbsp;? <button class="say" data-say="Que va faire le lutin demain ?">🔊</button><span class="en">What is the elf going to do tomorrow?</span></li>
+    <li>Qu'est-ce que tu vas faire à Noël&nbsp;? <button class="say" data-say="Qu'est-ce que tu vas faire à Noël ?">🔊</button><span class="en">What are you going to do at Christmas?</span></li>
+    <li>Qu'est-ce que tu vas mettre pour jouer dans la neige&nbsp;? <button class="say" data-say="Qu'est-ce que tu vas mettre pour jouer dans la neige ?">🔊</button><span class="en">What are you going to wear to play in the snow?</span></li>
+   </ol>
+   <button class="idea">💡 Des idées&nbsp;?</button>
+   <div class="ideas hide">
+    <p>Demain, le lutin va réparer le robot. Il va aussi emballer les derniers cadeaux.</p>
+    <p>À Noël, je vais ouvrir mes cadeaux, je vais manger une bûche et je vais jouer avec ma famille.</p>
+    <p>Je vais mettre mon manteau, mon bonnet, mon écharpe, mes gants et mes bottes.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section class="finale" id="m7">
+ <div class="sky" id="sky">
+  <h2>🎄 Mission finale&nbsp;: Sauver Noël&nbsp;!</h2>
+  <div class="lead">Le village est dans le noir&nbsp;! Réussis les 6 défis pour rallumer le grand sapin et ouvrir les cadeaux.
+   <span class="en">The village is in the dark! Win the 6 challenges to light up the big tree and open the presents.</span></div>
+  <svg class="ftree" viewBox="0 0 220 300" aria-hidden="true">
+   <rect x="96" y="258" width="28" height="36" fill="#6b4220"/>
+   <path d="M110 30 L190 140 L150 140 L205 220 L160 220 L215 270 L5 270 L60 220 L15 220 L70 140 L30 140Z" fill="#0f6b48" stroke="#0a4d34" stroke-width="3"/>
+   <polygon class="topstar" id="topstar" points="110,2 118,22 140,22 122,35 129,56 110,43 91,56 98,35 80,22 102,22"/>
+   <g id="bulbs"></g>
+  </svg>
+  <svg class="village" id="village" viewBox="0 0 1000 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <path d="M0 150 V110 Q250 80 500 104 T1000 96 V150Z" fill="#f2f6ff"/>
+   <g fill="#1a2350">
+    <path d="M40 120 v-50 l35 -30 l35 30 v50z"/><path d="M130 124 v-40 l28 -24 l28 24 v40z"/><path d="M210 118 v-60 l40 -34 l40 34 v60z"/>
+    <path d="M330 122 v-44 l30 -26 l30 26 v44z"/><path d="M420 116 v-52 l36 -30 l36 30 v52z"/>
+   </g>
+   <g class="win"><rect x="60" y="80" width="12" height="12"/><rect x="85" y="80" width="12" height="12"/><rect x="150" y="92" width="14" height="12"/><rect x="230" y="70" width="12" height="14"/><rect x="258" y="70" width="12" height="14"/><rect x="244" y="96" width="14" height="22" /><rect x="350" y="88" width="14" height="12"/><rect x="440" y="76" width="12" height="12"/><rect x="462" y="76" width="12" height="12"/></g>
+  </svg>
+ </div>
+ <div class="fbody">
+  <div class="locks" id="locks"></div>
+  <div id="final"></div>
+  <div class="chall" id="f6">
+   <div class="ch"><span class="n">6</span> Défi 6 · Raconte une petite histoire&nbsp;! 🎤</div>
+   <p>Regarde les trois images et raconte l'histoire de Robo-Flocon&nbsp;: <b>Hier…</b> <b>Aujourd'hui…</b> <b>Demain…</b> <button class="say" data-say="Raconte l'histoire de Robo-Flocon : hier, aujourd'hui, demain.">🔊</button><br><span class="eni">Look at the three pictures and tell Robo-Flocon's story: yesterday… today… tomorrow…</span></p>
+   <div class="panels">
+    <div class="panel">🤖💥❄️<b>Hier</b><span>passé composé</span></div>
+    <div class="panel">🧝🔧🤖<b>Aujourd'hui</b><span>présent</span></div>
+    <div class="panel">🎅🛷✨<b>Demain</b><span>futur proche</span></div>
+   </div>
+   <button class="idea">💡 Des idées&nbsp;?</button>
+   <div class="ideas hide">
+    <p><b>Hier,</b> Robo-Flocon est tombé dans la neige et il a cassé son bras.</p>
+    <p><b>Aujourd'hui,</b> les lutins réparent le robot. Il est content&nbsp;!</p>
+    <p><b>Demain,</b> il va aider le Père Noël et ils vont partir ensemble avec le traîneau.</p>
+   </div>
+   <p style="margin-top:12px"><button class="bigbtn gold" id="storyDone">🎤 J'ai raconté mon histoire&nbsp;!</button></p>
+  </div>
+ </div>
+</section>
+
+<!-- ============ FIN ============ -->
+<section class="endbox noprint" id="printbox">
+ <h2>🖨️ Imprimer la leçon</h2>
+ <p>Pour garder les règles et le vocabulaire, sans les exercices. <span class="eni">Print the rules and vocabulary only, without the exercises.</span></p>
+ <button class="bigbtn green" id="printBtn">🖨️ Imprimer la leçon</button>
+</section>
+
+<section class="endbox" id="revoir">
+ <h2>📌 À revoir</h2>
+ <p class="eni">Your mistakes appear here. Click a link to go back to the rule.</p>
+ <div id="revlist"><p>Pour l'instant, rien à revoir. Bravo&nbsp;! ✨</p></div>
+</section>
+
+<section class="endbox noprint" id="send">
+ <h2>📨 Envoie tes résultats à Irène</h2>
+ <p>Ton score et tes erreurs partent par e-mail. <span class="eni">Your score and your mistakes will be sent by email.</span></p>
+ <button class="bigbtn" id="sendBtn">📨 Envoyer mes résultats à Irène</button>
+ <p id="sendMsg" class="hint"></p>
+</section>
+
+<div class="sign"><img src="../marque/signature-irene.png" alt="Le français avec Irène · Cours de français en ligne"></div>
+<p class="credits">Photos&nbsp;: Unsplash</p>
+</main>
+
+<div id="victory" role="dialog" aria-label="Victoire">
+ <canvas id="confetti"></canvas>
+ <div class="vcard">
+  <h2>Bravo Elliott&nbsp;!</h2>
+  <p><b>Tu as sauvé Noël&nbsp;!</b> 🎄</p>
+  <p class="en" style="color:#dbe7ff">You saved Christmas!</p>
+  <div class="dance"><span>🎅</span><span>🧝</span><span>🤖</span><span>🦌</span><span>⛄</span><span>🌀</span></div>
+  <div class="vgifts" id="vgifts"></div>
+  <p id="vscore" style="font-family:Fredoka;font-size:24px;color:#ffd76a"></p>
+  <p>Comment tu te sens&nbsp;? <b>Je suis fier de moi&nbsp;!</b> <button class="say" data-say="Je suis fier de moi !">🔊</button></p>
+  <p style="margin-top:16px"><button class="bigbtn gold" id="closeV">✨ Retour au village</button></p>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="application/json" id="D">
+{
+"msg":{
+ "intro":"Bonjour Elliott ! C'est le Père Noël. Cette nuit, le robot de Noël a tout mélangé dans le village. Les étoiles magiques du grand sapin ont disparu ! Pour sauver Noël, tu vas réussir sept missions. À chaque mission, tu gagnes une étoile. Tu es prêt ? C'est parti !",
+ "victory":"Bravo Elliott ! Grâce à toi, Noël est sauvé ! Le village brille, les cadeaux sont prêts et le traîneau va partir. Joyeux Noël !",
+ "battle":"Glace Bleue gagne ! Flamme Rouge est plus rapide, mais Glace Bleue tourne plus longtemps.",
+ "star":"Bravo ! Tu as gagné une étoile magique !"
+},
+"cards1":[
+ ["le","m","sapin","img/sapin.jpg","the Christmas tree","Le sapin est grand et il brille.","The tree is tall and it shines."],
+ ["la","f","guirlande","img/lumieres.jpg","the string of lights","La guirlande clignote sur le sapin.","The lights are twinkling on the tree."],
+ ["la","f","boule","img/boules.jpg","the bauble","Je mets une boule rouge sur le sapin.","I'm putting a red bauble on the tree."],
+ ["l'","f","étoile","⭐","the star","L'étoile brille en haut du sapin.","The star shines at the top of the tree."],
+ ["le","m","cadeau","img/cadeau.jpg","the present","Il y a un gros cadeau sous le sapin.","There is a big present under the tree."],
+ ["la","f","chaussette","img/chaussettes.jpg","the stocking","Les chaussettes sont accrochées à la cheminée.","The stockings are hanging on the fireplace."],
+ ["le","m","bonhomme de neige","⛄","the snowman","Le bonhomme de neige porte une écharpe.","The snowman is wearing a scarf."],
+ ["le","m","traîneau","🛷","the sleigh","Le traîneau du Père Noël vole dans le ciel.","Father Christmas's sleigh flies in the sky."],
+ ["le","m","renne","🦌","the reindeer","Le renne a un nez rouge.","The reindeer has a red nose."],
+ ["le","m","lutin","🧝","the elf","Le lutin fabrique des jouets.","The elf makes toys."],
+ ["la","f","neige","❄️","the snow","La neige tombe sur le village.","Snow is falling on the village."],
+ ["l'","m","ours polaire","🐻‍❄️","the polar bear","L'ours polaire dort dans la neige.","The polar bear sleeps in the snow."]
+],
+"cards2":[
+ ["un","m","robot","🤖","a robot","Le robot marche et il parle.","The robot walks and talks."],
+ ["une","f","voiture télécommandée","🏎️","a remote-control car","Ma voiture télécommandée roule très vite.","My remote-control car goes very fast."],
+ ["une","f","toupie","🌀","a spinning top","La toupie tourne dans l'arène.","The top spins in the arena."],
+ ["un","m","train électrique","🚂","an electric train set","Le train électrique fait le tour du sapin.","The electric train goes round the tree."],
+ ["une","f","console de jeux","🎮","a games console","Je joue à la console avec mon frère.","I play on the console with my brother."],
+ ["une","f","peluche","🧸","a cuddly toy","La peluche est douce.","The cuddly toy is soft."],
+ ["un","m","jeu de société","🎲","a board game","On joue à un jeu de société en famille.","We play a board game as a family."],
+ ["le","m","papier cadeau","img/cadeaux.jpg","wrapping paper","Les lutins emballent les cadeaux avec du papier cadeau.","The elves wrap the presents with wrapping paper."]
+],
+"colors":[["rouge","red","#e23a51"],["vert / verte","green","#1aa36b"],["bleu / bleue","blue","#2f80ed"],["jaune","yellow","#ffd23f"],["blanc / blanche","white","#ffffff"],["noir / noire","black","#1f2a44"],["doré / dorée","golden","#e0b23a"],["argenté / argentée","silver","#c0c7d4"]],
+"emos":[["😊","content","happy"],["😢","triste","sad"],["😮","surpris","surprised"],["😠","en colère","angry"],["😴","fatigué","tired"],["😎","fier","proud"],["😳","désolé","sorry"]],
+"moves":[["🌀","tourner","to spin"],["🚀","lancer","to launch"],["💨","foncer","to charge"],["💥","frapper","to hit"],["🏀","rebondir","to bounce"],["🏆","gagner","to win"],["😞","perdre","to lose"],["⚡","rapide / lent","fast / slow"],["💪","fort / faible","strong / weak"],["🛡️","résistant","tough"]],
+"cards5":[
+ ["le","m","terrain","🏟️","the pitch","Le terrain est plein de neige.","The pitch is full of snow."],
+ ["le","m","but","🥅","the goal","Pépin a marqué un but magnifique.","Pépin scored a great goal."],
+ ["l'","m","essai","🏉","the try (rugby)","Les Rennes ont marqué un essai.","The Reindeer scored a try."],
+ ["le","m","gardien","🧤","the goalkeeper","Le gardien attrape le ballon.","The goalkeeper catches the ball."],
+ ["l'","f","équipe","👥","the team","Mon équipe a gagné le match.","My team won the match."],
+ ["l'","m","arbitre","🟨","the referee","L'arbitre siffle la fin du match.","The referee blows the final whistle."],
+ ["le","m","ballon ovale","img/ballon.jpg","the oval ball (rugby)","Au rugby, on joue avec un ballon ovale.","In rugby, you play with an oval ball."],
+ ["","p","courir, tirer, passer, plaquer","⚽","to run · to shoot · to pass · to tackle","Il court, il passe le ballon et il tire !","He runs, he passes the ball and he shoots!"]
+],
+"clothes":[["🧥","le manteau","coat"],["🎅","le bonnet","woolly hat"],["🧣","l'écharpe","scarf"],["🧤","les gants","gloves"],["👢","les bottes","boots"],["🧶","le pull","jumper"]],
+"robot":[
+ "Hier soir, Robo-Flocon <span class='pc'>a eu</span> une panne.",
+ "D'abord, il <span class='pc'>a mangé</span> tous les biscuits du Père Noël.",
+ "Ensuite, il <span class='pc'>a peint</span> les rennes en vert !",
+ "Puis il <span class='pc'>est allé</span> dans l'atelier et il <span class='pc'>a mélangé</span> tous les cadeaux.",
+ "À la fin, il <span class='pc'>est tombé</span> dans la neige.",
+ "Ce matin, le Père Noël est en colère, les lutins sont surpris et Robo-Flocon est triste. Il dit : « Pardon, je suis désolé ! »"
+],
+"match":[
+ "Hier après-midi, les Lutins <span class='pc'>ont joué</span> contre les Rennes sur un terrain plein de neige.",
+ "D'abord, ils <span class='pc'>ont joué</span> au football. Le lutin Pépin <span class='pc'>a couru</span> très vite et il <span class='pc'>a marqué</span> un but magnifique ! Le gardien des Rennes <span class='pc'>est tombé</span> dans la neige.",
+ "Ensuite, ils <span class='pc'>ont joué</span> au rugby avec un ballon ovale. Les Rennes <span class='pc'>ont marqué</span> deux essais.",
+ "À la fin, les deux équipes <span class='pc'>ont fait</span> match nul. Tout le monde <span class='pc'>a crié</span> : « Bravo ! » et ils <span class='pc'>ont bu</span> un chocolat chaud ensemble.",
+ "Demain, les Rennes vont jouer une revanche !"
+],
+"ex":{
+ "ex1":{"type":"listen","m":1,"items":[
+  {"say":"le traîneau","o":["⛄","🛷","🦌"],"l":["le bonhomme de neige","le traîneau","le renne"],"a":1,"why":"le traîneau = the sleigh.","tag":"voc"},
+  {"say":"la chaussette","o":["🧦","🧤","🎁"],"l":["la chaussette","les gants","le cadeau"],"a":0,"why":"la chaussette = the stocking (or the sock).","tag":"voc"},
+  {"say":"le renne","o":["🐻‍❄️","🧝","🦌"],"l":["l'ours polaire","le lutin","le renne"],"a":2,"why":"le renne = the reindeer.","tag":"voc"},
+  {"say":"l'étoile","o":["🔔","⭐","🕯️"],"l":["la cloche","l'étoile","la bougie"],"a":1,"why":"l'étoile = the star.","tag":"voc"},
+  {"say":"le bonhomme de neige","o":["🎄","❄️","⛄"],"l":["le sapin","la neige","le bonhomme de neige"],"a":2,"why":"le bonhomme de neige = the snowman.","tag":"voc"}
+ ]},
+ "ex2":{"type":"qcm","m":1,"items":[
+  {"q":"Dans le village, il y a ___ grand sapin.","o":["un","une","de"],"a":0,"say":"Dans le village, il y a un grand sapin.","why":"sapin is masculine: un sapin.","tag":"ilya"},
+  {"q":"Sous le sapin, il y a ___ cadeaux.","o":["un","des","de"],"a":1,"say":"Sous le sapin, il y a des cadeaux.","why":"cadeaux is plural: des cadeaux.","tag":"ilya"},
+  {"q":"Il n'y a pas ___ renne dans la rue.","o":["un","de","des"],"a":1,"say":"Il n'y a pas de renne dans la rue.","why":"After ne… pas, un becomes de.","tag":"ilya"},
+  {"q":"Oh non ! Il n'y a pas ___ étoile sur le sapin !","o":["de","d'","une"],"a":1,"say":"Oh non ! Il n'y a pas d'étoile sur le sapin !","why":"After ne… pas we use de, and before a vowel (étoile) it becomes d'.","tag":"ilya"},
+  {"q":"Je ___ un bonhomme de neige.","o":["vois","voit","voir"],"a":0,"say":"Je vois un bonhomme de neige.","why":"With je, the verb voir is je vois.","tag":"ilya"},
+  {"q":"___ tu vois le traîneau ? — Oui !","o":["Est-ce que","Qu'est-ce que","Où"],"a":0,"say":"Est-ce que tu vois le traîneau ? Oui !","why":"The answer is oui, so it's a yes / no question: Est-ce que.","tag":"quest"}
+ ]},
+ "ex3":{"type":"gift","m":2,"items":[
+  {"q":"une voiture ___ <span class='hint'>(vert)</span>","o":["vert","verte","vertes"],"a":1,"toy":"🏎️","say":"une voiture verte","why":"voiture is feminine: vert + e = verte.","tag":"adj"},
+  {"q":"un robot ___ <span class='hint'>(argenté)</span>","o":["argenté","argentée","argentés"],"a":0,"toy":"🤖","say":"un robot argenté","why":"robot is masculine singular: no -e, no -s.","tag":"adj"},
+  {"q":"une ___ peluche <span class='hint'>(gros)</span>","o":["gros","grose","grosse"],"a":2,"toy":"🧸","say":"une grosse peluche","why":"gros is special: in the feminine it becomes grosse (double s).","tag":"adj"},
+  {"q":"des toupies ___ <span class='hint'>(bleu)</span>","o":["bleu","bleue","bleues"],"a":2,"toy":"🌀","say":"des toupies bleues","why":"toupies is feminine and plural: bleu + e + s = bleues.","tag":"adj"},
+  {"q":"une étoile ___ <span class='hint'>(blanc)</span>","o":["blanc","blanche","blance"],"a":1,"toy":"⭐","say":"une étoile blanche","why":"blanc is special: in the feminine it becomes blanche.","tag":"adj"},
+  {"q":"une toupie ___ <span class='hint'>(rouge)</span>","o":["rouge","rougee","rouges"],"a":0,"toy":"🎯","say":"une toupie rouge","why":"rouge already ends in -e, so it doesn't change in the feminine.","tag":"adj"}
+ ]},
+ "ex4":{"type":"input","m":2,"items":[
+  {"pre":"Le lutin prépare une","post":"console. <span class='hint'>(nouveau)</span>","a":["nouvelle"],"say":"Le lutin prépare une nouvelle console.","why":"nouveau is special: in the feminine it becomes nouvelle.","tag":"adj"},
+  {"pre":"Il emballe deux","post":"trains. <span class='hint'>(petit)</span>","a":["petits"],"say":"Il emballe deux petits trains.","why":"trains is plural: petit + s = petits.","tag":"adj"},
+  {"pre":"La toupie de Léo est très","post":". <span class='hint'>(rapide)</span>","a":["rapide"],"say":"La toupie de Léo est très rapide.","why":"rapide already ends in -e, so it doesn't change.","tag":"adj"},
+  {"pre":"La boule est","post":". <span class='hint'>(doré)</span>","a":["dorée"],"say":"La boule est dorée.","why":"boule is feminine: doré + e = dorée.","tag":"adj"}
+ ]},
+ "ex5":{"type":"qcm","m":3,"items":[
+  {"q":"Hier, le robot ___ mangé les biscuits.","o":["a","est"],"a":0,"say":"Hier, le robot a mangé les biscuits.","why":"manger is not a movement verb, so it goes with avoir: il a mangé.","tag":"pc"},
+  {"q":"Il ___ tombé dans la neige.","o":["a","est"],"a":1,"say":"Il est tombé dans la neige.","why":"tomber is a movement verb, so it goes with être: il est tombé.","tag":"pc"},
+  {"q":"Les lutins ___ trouvé le robot.","o":["ont","sont"],"a":0,"say":"Les lutins ont trouvé le robot.","why":"trouver goes with avoir: ils ont trouvé.","tag":"pc"},
+  {"q":"Ensuite, Robo-Flocon ___ allé dans l'atelier.","o":["a","est"],"a":1,"say":"Ensuite, Robo-Flocon est allé dans l'atelier.","why":"aller is a movement verb, so it goes with être: il est allé.","tag":"pc"},
+  {"q":"Nous ___ réparé le robot.","o":["avons","sommes"],"a":0,"say":"Nous avons réparé le robot.","why":"réparer goes with avoir: nous avons réparé.","tag":"pc"},
+  {"q":"La lutine ___ partie chercher de l'aide.","o":["a","est"],"a":1,"say":"La lutine est partie chercher de l'aide.","why":"partir is a movement verb: elle est partie (with an extra -e because it's a girl).","tag":"pc"}
+ ]},
+ "ex6":{"type":"input","m":3,"items":[
+  {"pre":"Hier, le robot","post":"un jouet. <span class='hint'>(casser)</span>","subj":"le robot","a":["a cassé"],"say":"Hier, le robot a cassé un jouet.","why":"casser → avoir + cassé: il a cassé.","tag":"pp"},
+  {"pre":"Les rennes","post":"toute la nuit. <span class='hint'>(voler)</span>","subj":"les rennes","a":["ont volé"],"say":"Les rennes ont volé toute la nuit.","why":"voler (to fly) goes with avoir: ils ont volé.","tag":"pp"},
+  {"pre":"Hier, j'","post":"mes devoirs. <span class='hint'>(finir)</span>","subj":"j'","a":["ai fini"],"say":"Hier, j'ai fini mes devoirs.","why":"finir → fini (-ir verbs end in -i): j'ai fini.","tag":"pp"},
+  {"pre":"Le Père Noël","post":"une liste. <span class='hint'>(faire)</span>","subj":"le père noël","a":["a fait"],"say":"Le Père Noël a fait une liste.","why":"faire is special: its past participle is fait. Il a fait.","tag":"pp"},
+  {"pre":"Ce matin, le robot","post":"dans le village. <span class='hint'>(arriver)</span>","subj":"le robot","a":["est arrivé"],"say":"Ce matin, le robot est arrivé dans le village.","why":"arriver is a movement verb, so it goes with être: il est arrivé.","tag":"pc"},
+  {"pre":"Tu","post":"le robot ? <span class='hint'>(voir)</span>","subj":"tu","a":["as vu"],"say":"Tu as vu le robot ?","why":"voir is special: its past participle is vu. Tu as vu.","tag":"pp"}
+ ]},
+ "ex7":{"type":"qcm","m":4,"items":[
+  {"q":"Flamme Rouge est ___ rapide que Glace Bleue. <span class='hint'>(9 – 6)</span>","o":["plus","moins","aussi"],"a":0,"say":"Flamme Rouge est plus rapide que Glace Bleue.","why":"9 is more than 6: plus rapide que.","tag":"comp"},
+  {"q":"Glace Bleue est ___ rapide que Flamme Rouge. <span class='hint'>(6 – 9)</span>","o":["plus","moins","aussi"],"a":1,"say":"Glace Bleue est moins rapide que Flamme Rouge.","why":"6 is less than 9: moins rapide que.","tag":"comp"},
+  {"q":"Flamme Rouge est ___ forte que Glace Bleue. <span class='hint'>(7 – 7)</span>","o":["plus","moins","aussi"],"a":2,"say":"Flamme Rouge est aussi forte que Glace Bleue.","why":"7 and 7 are the same: aussi forte que.","tag":"comp"},
+  {"q":"Glace Bleue tourne ___ longtemps que Flamme Rouge. <span class='hint'>(9 – 5)</span>","o":["plus","moins","aussi"],"a":0,"say":"Glace Bleue tourne plus longtemps que Flamme Rouge.","why":"Endurance 9 is more than 5: she spins for longer, plus longtemps.","tag":"comp"},
+  {"q":"Pour l'endurance, Glace Bleue est ___ que Flamme Rouge.","o":["plus bonne","meilleure","mieux"],"a":1,"say":"Pour l'endurance, Glace Bleue est meilleure que Flamme Rouge.","why":"We never say plus bon(ne). Bon becomes meilleur, and meilleure in the feminine (une toupie).","tag":"comp"}
+ ]},
+ "chrono":{"type":"chrono","m":4,"items":[
+  {"s":"La toupie tourne très vite.","a":0,"tag":"temps"},
+  {"s":"Elliott a lancé sa toupie.","a":1,"tag":"temps"},
+  {"s":"Les toupies foncent l'une sur l'autre.","a":0,"tag":"temps"},
+  {"s":"Glace Bleue a gagné le combat.","a":1,"tag":"temps"},
+  {"s":"Je suis tombé dans l'arène.","a":1,"tag":"temps"},
+  {"s":"Tu frappes très fort !","a":0,"tag":"temps"},
+  {"s":"Nous avons perdu.","a":1,"tag":"temps"},
+  {"s":"Elle rebondit contre le mur.","a":0,"tag":"temps"}
+ ]},
+ "ex8":{"type":"qcm","m":5,"items":[
+  {"q":"Le match a eu lieu hier après-midi.","o":["Vrai","Faux"],"a":0,"say":"Vrai : le match a eu lieu hier après-midi.","why":"The article says: « Hier après-midi, les Lutins ont joué… »","tag":"lecture"},
+  {"q":"Pépin a marqué un essai au football.","o":["Vrai","Faux"],"a":1,"say":"Faux : Pépin a marqué un but au football.","why":"In football you score un but (a goal). Un essai is in rugby.","tag":"lecture"},
+  {"q":"Le gardien des Rennes est tombé dans la neige.","o":["Vrai","Faux"],"a":0,"say":"Vrai : le gardien des Rennes est tombé dans la neige.","why":"The article says: « Le gardien des Rennes est tombé dans la neige. »","tag":"lecture"},
+  {"q":"Les Lutins ont gagné le match.","o":["Vrai","Faux"],"a":1,"say":"Faux : les deux équipes ont fait match nul.","why":"Nobody won: match nul = a draw.","tag":"lecture"}
+ ]},
+ "ex9":{"type":"penalty","m":5,"items":[
+  {"q":"<b>Hier</b>, Pépin ___ un but.","o":["marque","a marqué","va marquer"],"a":1,"say":"Hier, Pépin a marqué un but.","why":"hier (yesterday) → passé composé: il a marqué.","tag":"temps3"},
+  {"q":"<b>En ce moment</b>, le gardien ___ le ballon.","o":["attrape","a attrapé","va attraper"],"a":0,"say":"En ce moment, le gardien attrape le ballon.","why":"en ce moment (right now) → présent: il attrape.","tag":"temps3"},
+  {"q":"<b>Demain</b>, les Rennes ___ une revanche.","o":["ont joué","a joué","vont jouer"],"a":2,"say":"Demain, les Rennes vont jouer une revanche.","why":"demain (tomorrow) → futur proche: ils vont jouer.","tag":"temps3"},
+  {"q":"<b>La semaine dernière</b>, nous ___ au rugby.","o":["jouons","avons joué","allons jouer"],"a":1,"say":"La semaine dernière, nous avons joué au rugby.","why":"la semaine dernière (last week) → passé composé: nous avons joué.","tag":"temps3"},
+  {"q":"<b>Ce soir</b>, je ___ le match à la télé.","o":["vais regarder","ai regardé","suis regardé"],"a":0,"say":"Ce soir, je vais regarder le match à la télé.","why":"ce soir (tonight, later) → futur proche: je vais regarder.","tag":"temps3"}
+ ]},
+ "ex10":{"type":"order","m":6,"items":[
+  {"w":["Les lutins","vont","emballer","les cadeaux."],"why":"Subject + aller + infinitive: Les lutins vont emballer…","tag":"futur"},
+  {"w":["Ce soir,","le Père Noël","va","partir","à minuit."],"why":"Subject + va + infinitive: le Père Noël va partir.","tag":"futur"},
+  {"w":["Les rennes","vont","voler","au-dessus","du village."],"why":"Subject + vont + infinitive: les rennes vont voler.","tag":"futur"},
+  {"w":["Elliott","ne","va","pas","dormir !"],"why":"In the negative, ne… pas goes around aller: ne va pas dormir.","tag":"neg"}
+ ]},
+ "ex11":{"type":"input","m":6,"items":[
+  {"pre":"Ce soir, je","post":"décorer le sapin.","subj":"je","a":["vais"],"say":"Ce soir, je vais décorer le sapin.","why":"je → je vais.","tag":"futur"},
+  {"pre":"Demain, nous","post":"faire un bonhomme de neige.","subj":"nous","a":["allons"],"say":"Demain, nous allons faire un bonhomme de neige.","why":"nous → nous allons.","tag":"futur"},
+  {"pre":"Les lutins","post":"préparer le traîneau.","subj":"les lutins","a":["vont"],"say":"Les lutins vont préparer le traîneau.","why":"ils (les lutins) → ils vont.","tag":"futur"},
+  {"pre":"Tu","post":"ouvrir tes cadeaux ?","subj":"tu","a":["vas"],"say":"Tu vas ouvrir tes cadeaux ?","why":"tu → tu vas.","tag":"futur"},
+  {"pre":"Le renne ne","post":"pas manger de carottes.","subj":"le renne ne","a":["va"],"say":"Le renne ne va pas manger de carottes.","why":"il (le renne) → il va. In the negative: ne va pas.","tag":"neg"}
+ ]},
+ "santa":{"type":"santa","m":6,"items":[
+  {"q":"Le Père Noël a froid à la tête. Il va mettre…","o":["son bonnet","ses bottes","sa bonnet"],"a":0,"layer":"l-bonnet","say":"Le Père Noël a froid à la tête. Il va mettre son bonnet.","why":"bonnet is masculine: son bonnet.","tag":"poss"},
+  {"q":"Il a froid aux mains. Il va mettre…","o":["son gants","ses gants","sa gants"],"a":1,"layer":"l-gants","say":"Il a froid aux mains. Il va mettre ses gants.","why":"gants is plural: ses gants.","tag":"poss"},
+  {"q":"Il a froid au cou. Il va mettre…","o":["sa écharpe","son écharpe","ses écharpe"],"a":1,"layer":"l-echarpe","say":"Il a froid au cou. Il va mettre son écharpe.","why":"écharpe starts with a vowel, so we say son écharpe (even though it's feminine).","tag":"poss"},
+  {"q":"Il a froid aux pieds. Il va mettre…","o":["ses bottes","son bottes","sa botte"],"a":0,"layer":"l-bottes","say":"Il a froid aux pieds. Il va mettre ses bottes.","why":"bottes is plural: ses bottes.","tag":"poss"},
+  {"q":"Brrr ! Il a froid partout ! Il va mettre…","o":["sa manteau","ses manteau","son manteau"],"a":2,"layer":"l-manteau","say":"Il a froid partout ! Il va mettre son manteau.","why":"manteau is masculine: son manteau.","tag":"poss"}
+ ]},
+ "f1":{"type":"qcm","m":7,"final":1,"title":"Défi 1 · Le vocabulaire","items":[
+  {"q":"Comment dit-on « the sleigh » en français ?","o":["le renne","le traîneau","la chaussette"],"a":1,"say":"Le traîneau.","why":"le renne = the reindeer, la chaussette = the stocking.","tag":"voc"}
+ ]},
+ "f2":{"type":"order","m":7,"final":1,"title":"Défi 2 · Une phrase au présent","items":[
+  {"w":["Le renne","vole","au-dessus","du village."],"why":"Subject + verb + where: Le renne vole au-dessus du village.","tag":"ordre"}
+ ]},
+ "f3":{"type":"input","m":7,"final":1,"title":"Défi 3 · Une phrase au passé","items":[
+  {"pre":"Hier, Elliott","post":"au marché de Noël. <span class='hint'>(aller)</span>","subj":"elliott","a":["est allé"],"say":"Hier, Elliott est allé au marché de Noël.","why":"aller is a movement verb: être + allé → il est allé.","tag":"pc"}
+ ]},
+ "f4":{"type":"input","m":7,"final":1,"title":"Défi 4 · Une phrase au futur","items":[
+  {"pre":"Ce soir, le Père Noël","post":"avec son traîneau. <span class='hint'>(partir, futur proche)</span>","subj":"le père noël","a":["va partir"],"say":"Ce soir, le Père Noël va partir avec son traîneau.","why":"futur proche = aller + infinitive: il va partir.","tag":"futur"}
+ ]},
+ "f5":{"type":"qcm","m":7,"final":1,"title":"Défi 5 · Une description avec des adjectifs","items":[
+  {"q":"Le Père Noël a une barbe ___ et un manteau ___.","o":["blanc · rouge","blanche · rouge","blanches · rouges"],"a":1,"say":"Le Père Noël a une barbe blanche et un manteau rouge.","why":"une barbe is feminine → blanche. Un manteau is masculine → rouge (no change).","tag":"adj"}
+ ]}
+}
+}
+</script>
+<script>
+const AUDIO=/*AUDIO*/{"${esc(t)}": "05d97c8d2e.mp3", "Au rugby, on joue avec un ballon ovale.": "82ec4b3ce7.mp3", "Bonjour Elliott ! C'est le Père Noël. Cette nuit, le robot de Noël a tout mélangé dans le village. Les étoiles magiques du grand sapin ont disparu ! Pour sauver Noël, tu vas réussir sept missions. À chaque mission, tu gagnes une étoile. Tu es prêt ? C'est parti !": "80625c725d.mp3", "Bravo ! Tu as gagné une étoile magique !": "7ce0cf3f97.mp3", "Bravo Elliott ! Grâce à toi, Noël est sauvé ! Le village brille, les cadeaux sont prêts et le traîneau va partir. Joyeux Noël !": "586ff10fb1.mp3", "Ce matin, le Père Noël est en colère, les lutins sont surpris et Robo-Flocon est triste. Il dit : « Pardon, je suis désolé ! »": "7011e17625.mp3", "Ce matin, le robot est arrivé dans le village.": "eb890af908.mp3", "Ce soir, je vais décorer le sapin.": "f988b29920.mp3", "Ce soir, je vais regarder le match à la télé.": "6f4645b1c5.mp3", "Ce soir, le Père Noël va partir avec son traîneau.": "c26eeeed31.mp3", "Ce soir, le Père Noël va partir à minuit.": "51cbbf01cc.mp3", "Ce soir, le Père Noël va partir.": "310452ffd5.mp3", "Comment est le robot ce matin ? Pourquoi ?": "3abbdb9152.mp3", "D'abord, il a mangé tous les biscuits du Père Noël.": "9ff35d7c2f.mp3", "D'abord, ils ont joué au football. Le lutin Pépin a couru très vite et il a marqué un but magnifique ! Le gardien des Rennes est tombé dans la neige.": "c5d3678ffa.mp3", "Dans le village, il y a un grand sapin.": "5d2518b153.mp3", "De quelle couleur est la porte ?": "bf7dd56e24.mp3", "Demain, il neigera. Le Père Noël partira à minuit.": "cea5f5f7a6.mp3", "Demain, les Rennes vont jouer une revanche !": "282673246a.mp3", "Demain, les Rennes vont jouer une revanche.": "e095ce7dc3.mp3", "Demain, nous allons faire un bonhomme de neige.": "93e095f215.mp3", "Décris le petit train : de quelle couleur est-il ?": "9263ca7db1.mp3", "Décris-moi ton cadeau préféré.": "a9454a500a.mp3", "Elliott ne va pas dormir !": "31240796a9.mp3", "En ce moment, le gardien attrape le ballon.": "cebd2d1f02.mp3", "Ensuite, Robo-Flocon est allé dans l'atelier.": "d5ee1de924.mp3", "Ensuite, il a peint les rennes en vert !": "22a2123246.mp3", "Ensuite, ils ont joué au rugby avec un ballon ovale. Les Rennes ont marqué deux essais.": "4ced190d59.mp3", "Est-ce qu'il y a de la neige ? Et des voitures ?": "187bb8beee.mp3", "Est-ce que tu vas regarder le ciel ?": "41eee309bb.mp3", "Est-ce que tu vois le traîneau ?": "f186047429.mp3", "Est-ce que tu vois le traîneau ? Oui !": "c4b4113980.mp3", "Et toi, comment est ta toupie préférée ? Décris-la !": "aeb8c9d05f.mp3", "Et toi, qu'est-ce que tu as fait hier ?": "c7937453a4.mp3", "Faux : Pépin a marqué un but au football.": "008fffdf6a.mp3", "Faux : les deux équipes ont fait match nul.": "302b5b0be6.mp3", "Flamme Rouge est aussi forte que Glace Bleue.": "e8af569e31.mp3", "Flamme Rouge est plus rapide que Glace Bleue.": "3041135040.mp3", "Glace Bleue est la plus résistante.": "2f4382b6fe.mp3", "Glace Bleue est meilleure que Flamme Rouge.": "dba25ac00d.mp3", "Glace Bleue est moins rapide que Flamme Rouge.": "1c02d2be9b.mp3", "Glace Bleue gagne ! Flamme Rouge est plus rapide, mais Glace Bleue tourne plus longtemps.": "1af46f6881.mp3", "Glace Bleue tourne plus longtemps que Flamme Rouge.": "2e23b40dd7.mp3", "Hier après-midi, les Lutins ont joué contre les Rennes sur un terrain plein de neige.": "dad4c17300.mp3", "Hier soir, Robo-Flocon a eu une panne.": "bff8591aa6.mp3", "Hier, Elliott est allé au marché de Noël.": "6ab5b4fb03.mp3", "Hier, Pépin a marqué un but.": "608bd93903.mp3", "Hier, j'ai fini mes devoirs.": "e07a520cf6.mp3", "Hier, le robot a cassé un jouet.": "11c40d2150.mp3", "Hier, le robot a mangé les biscuits.": "0da7ef0259.mp3", "Il a froid au cou. Il va mettre son écharpe.": "69395eb41d.mp3", "Il a froid aux mains. Il va mettre ses gants.": "1c2558864d.mp3", "Il a froid aux pieds. Il va mettre ses bottes.": "2faaa09521.mp3", "Il a froid partout ! Il va mettre son manteau.": "74af2a33e2.mp3", "Il court, il passe le ballon et il tire !": "744916d580.mp3", "Il emballe deux petits trains.": "704c79ec3f.mp3", "Il est tombé dans la neige.": "2f1e85e098.mp3", "Il n'y a pas de neige.": "12a87ea057.mp3", "Il n'y a pas de renne dans la rue.": "b4486d0dba.mp3", "Il ne va pas dormir.": "0212db9008.mp3", "Il va mettre son écharpe.": "ef71568be6.mp3", "Il y a des cadeaux sous le sapin.": "87ef0fd275.mp3", "Il y a un gros cadeau sous le sapin.": "c4875efbba.mp3", "Il y a un sapin.": "cdd9e3d9ee.mp3", "Je joue à la console avec mon frère.": "e5eac662c3.mp3", "Je mets une boule rouge sur le sapin.": "ea83c4a365.mp3", "Je ne vois pas d'étoile.": "d531491a28.mp3", "Je suis fier de moi !": "be65fc4b7e.mp3", "Je vois un bonhomme de neige.": "d9f5c7f57b.mp3", "Je vois un renne.": "69464be122.mp3", "L'arbitre siffle la fin du match.": "0f6e34a8de.mp3", "L'ours polaire dort dans la neige.": "26e847150e.mp3", "L'étoile brille en haut du sapin.": "71f2b5cd7a.mp3", "La boule est dorée.": "0168e58276.mp3", "La guirlande clignote sur le sapin.": "9aebb8df76.mp3", "La lutine est partie chercher de l'aide.": "6d8c614d41.mp3", "La neige tombe sur le village.": "cb23ba6117.mp3", "La peluche est douce.": "d4f743ac9e.mp3", "La semaine dernière, nous avons joué au rugby.": "b0fe58cef3.mp3", "La toupie de Léo est très rapide.": "9eb0214ed1.mp3", "La toupie tourne dans l'arène.": "a1487a02b3.mp3", "Le Père Noël a fait une liste.": "7f95718ca5.mp3", "Le Père Noël a froid à la tête. Il va mettre son bonnet.": "4b99f74ca5.mp3", "Le Père Noël a une barbe blanche et un manteau rouge.": "4cacdc0e0f.mp3", "Le bonhomme de neige porte une écharpe.": "94a08b6bc9.mp3", "Le gardien attrape le ballon.": "a355b7dacd.mp3", "Le lutin fabrique des jouets.": "10de0f328b.mp3", "Le lutin prépare une nouvelle console.": "60955e29bc.mp3", "Le renne a un nez rouge.": "5dbdad0f75.mp3", "Le renne ne va pas manger de carottes.": "1b1045e211.mp3", "Le renne vole au-dessus du village.": "10df8b7c24.mp3", "Le robot marche et il parle.": "d22cdc2e69.mp3", "Le sapin est grand et il brille.": "ce8c60865f.mp3", "Le terrain est plein de neige.": "f267533613.mp3", "Le train électrique fait le tour du sapin.": "34dcb7c76d.mp3", "Le traîneau du Père Noël vole dans le ciel.": "bc71bf7b04.mp3", "Le traîneau.": "066019c464.mp3", "Les Rennes ont marqué un essai.": "50bceeac4a.mp3", "Les chaussettes sont accrochées à la cheminée.": "9dcce097fa.mp3", "Les lutins emballent les cadeaux avec du papier cadeau.": "1868e79219.mp3", "Les lutins ont trouvé le robot.": "6b6ae0fe46.mp3", "Les lutins vont emballer les cadeaux.": "5038d79618.mp3", "Les lutins vont préparer le traîneau.": "a75398e4e9.mp3", "Les rennes ont volé toute la nuit.": "16e6b5a71e.mp3", "Les rennes vont voler au-dessus du village.": "a2bcf0951a.mp3", "Ma voiture télécommandée roule très vite.": "d4912130f5.mp3", "Mon équipe a gagné le match.": "0b68f7cbc6.mp3", "Nous avons réparé le robot.": "52086c8006.mp3", "Oh non ! Il n'y a pas d'étoile sur le sapin !": "f6eede73a5.mp3", "On joue à un jeu de société en famille.": "e3563a2415.mp3", "Oui, je le vois !": "7b92da0808.mp3", "Pour l'endurance, Glace Bleue est meilleure que Flamme Rouge.": "d627fc63b0.mp3", "Puis il est allé dans l'atelier et il a mélangé tous les cadeaux.": "381dae9e4d.mp3", "Pépin a marqué un but magnifique.": "e661acb556.mp3", "Qu'est-ce que le robot a fait hier ?": "bdd3360563.mp3", "Qu'est-ce que les lutins préparent ?": "bdba473cbe.mp3", "Qu'est-ce que tu vas faire à Noël ?": "ce15083224.mp3", "Qu'est-ce que tu vas mettre pour jouer dans la neige ?": "2e472e7029.mp3", "Qu'est-ce que tu vois dans le village de Noël ?": "5c3660c891.mp3", "Qu'est-ce qui va se passer demain ?": "06f5cd142b.mp3", "Que va faire le lutin demain ?": "2476c3771e.mp3", "Quelle toupie est la plus rapide ? Et la plus résistante ?": "dca275ee66.mp3", "Raconte l'histoire de Robo-Flocon : hier, aujourd'hui, demain.": "5c1e149ec1.mp3", "Raconte la bataille : d'abord, ensuite, à la fin.": "f91d3205db.mp3", "Raconte-moi ce qui s'est passé pendant le match.": "082ca7075b.mp3", "Robo-Flocon a mangé les biscuits.": "b329719193.mp3", "Sous le sapin, il y a des cadeaux.": "d5ae296784.mp3", "Trois, deux, un, lancez !": "de8a80c164.mp3", "Tu as vu le robot ?": "e35f2c5d2e.mp3", "Tu préfères le football ou le rugby ? Pourquoi ?": "eca2f9f666.mp3", "Tu vas ouvrir tes cadeaux ?": "15ca18ff46.mp3", "Vrai : le gardien des Rennes est tombé dans la neige.": "8e385782c9.mp3", "Vrai : le match a eu lieu hier après-midi.": "2230e1d9a7.mp3", "argenté, argentée": "56e9513bd6.mp3", "blanc, blanche": "9cb251eb64.mp3", "bleu, bleue": "9c527f7e18.mp3", "content": "9a0364b9e9.mp3", "courir, tirer, passer, plaquer": "317872f2b8.mp3", "des toupies bleues": "e64425fa36.mp3", "doré, dorée": "484eb48d59.mp3", "désolé": "25b7e9dc03.mp3", "en colère": "94b84b9e9a.mp3", "fatigué": "4297e10d0a.mp3", "fier": "7774ebedcc.mp3", "foncer": "3b0b771fc5.mp3", "fort, faible": "8691086022.mp3", "frapper": "f1059828a3.mp3", "gagner": "cf1e91555c.mp3", "jaune": "892b2d8422.mp3", "l'arbitre": "f52a76e251.mp3", "l'essai": "7fe9e451c0.mp3", "l'ours polaire": "df89639beb.mp3", "l'écharpe": "a823eddc0c.mp3", "l'équipe": "ad6655ee25.mp3", "l'étoile": "2e1315cf4a.mp3", "la boule": "bf9f546041.mp3", "la chaussette": "a04f83d6a2.mp3", "la guirlande": "0a2ba7e1ed.mp3", "la neige": "3cbdc67094.mp3", "lancer": "b81a9dfa2a.mp3", "le ballon ovale": "da368e4a28.mp3", "le bonhomme de neige": "f7a5792957.mp3", "le bonnet": "a4f6936e94.mp3", "le but": "c614ff9873.mp3", "le cadeau": "2ac968c5a9.mp3", "le gardien": "d9b682dd8a.mp3", "le lutin": "a1c784e00e.mp3", "le manteau": "dc2e4c2e32.mp3", "le papier cadeau": "f99a28d291.mp3", "le pull": "22f863578f.mp3", "le renne": "50001c43cf.mp3", "le sapin": "922fe9509f.mp3", "le terrain": "13c4f273f7.mp3", "le traîneau": "4e24b150e4.mp3", "les bottes": "891d13d086.mp3", "les gants": "692b6a2c91.mp3", "noir, noire": "646690c1c9.mp3", "perdre": "a5aeec3a71.mp3", "rapide, lent": "3007fca9bb.mp3", "rebondir": "2656a23c39.mp3", "rouge": "c6ea9af480.mp3", "résistant": "a49c9dcef8.mp3", "surpris": "92b5be5f0a.mp3", "tourner": "19754e0a4b.mp3", "triste": "535500fa8e.mp3", "un ballon rouge": "853e181503.mp3", "un jeu de société": "dceaba0f4f.mp3", "un petit robot": "98616cb496.mp3", "un robot": "272698cb03.mp3", "un robot argenté": "b34007d89a.mp3", "un train vert": "bb15ae71e7.mp3", "un train électrique": "b196a3bc1b.mp3", "une belle boule": "4380471299.mp3", "une console de jeux": "80bcda6d19.mp3", "une grosse peluche": "7e98645e1a.mp3", "une nouvelle console": "aa11093262.mp3", "une peluche": "13680bad00.mp3", "une petite peluche": "df18560afd.mp3", "une toupie": "42882eaf8e.mp3", "une toupie rouge": "36dde251e1.mp3", "une voiture télécommandée": "fe0a3c7dc6.mp3", "une voiture verte": "1beba0967e.mp3", "une étoile blanche": "0a7140a210.mp3", "vert, verte": "7249b5bceb.mp3", "À la fin, il est tombé dans la neige.": "d3a7522223.mp3", "À la fin, les deux équipes ont fait match nul. Tout le monde a crié : « Bravo ! » et ils ont bu un chocolat chaud ensemble.": "e3dda1cb63.mp3"};
+const D=JSON.parse(document.getElementById("D").textContent);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const strip=s=>String(s).replace(/<[^>]+>/g,"");
+
+/* ---------- sauvegarde ---------- */
+const KEY="elliott-noel-v1";
+let S={ans:{},unlock:{},f6:false,chrono:null,ms:{},vshown:false};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- audio ---------- */
+let VOICE=null;
+function pick(){const v=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));VOICE=v.find(x=>/Denise|Amélie|Audrey|Google français/i.test(x.name))||v[0]||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+let CUR=null;
+const akey=t=>strip(t).replace(/\s+/g," ").trim();
+function stop(){if(CUR){CUR.onended=null;CUR.pause();CUR=null;}if("speechSynthesis" in window)speechSynthesis.cancel();$$(".say.on,.bigbtn.on").forEach(b=>b.classList.remove("on"));}
+function speak(t,btn,onend){const k=akey(t),f=AUDIO[k];stop();
+ const end=()=>{if(btn)btn.classList.remove("on");if(onend)onend();};
+ if(btn)btn.classList.add("on");
+ if(f){CUR=new Audio("audio/"+f);CUR.onended=end;CUR.onerror=()=>{CUR=null;tts(k,end);};CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ tts(k,end);}
+function tts(k,end){if(!("speechSynthesis" in window)){end();return;}const u=new SpeechSynthesisUtterance(k);u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.92;u.onend=end;speechSynthesis.speak(u);}
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".say");if(b){e.stopPropagation();e.preventDefault();speak(b.dataset.say,b);return;}
+ const i=e.target.closest(".idea");if(i){i.nextElementSibling.classList.toggle("hide");return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");
+},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+
+/* ---------- décor : neige, guirlande ---------- */
+(function(){const sn=$("#snow"),n=window.innerWidth<700?24:44;
+ for(let i=0;i<n;i++){const f=document.createElement("span");f.className="flake";f.textContent=Math.random()<.5?"❄":"•";
+  f.style.left=Math.random()*100+"vw";f.style.fontSize=(8+Math.random()*16)+"px";f.style.setProperty("--dx",(Math.random()*80-40)+"px");
+  f.style.animationDuration=(8+Math.random()*10)+"s";f.style.animationDelay=(-Math.random()*18)+"s";f.style.opacity=.4+Math.random()*.6;sn.appendChild(f);}
+ const g=$("#garland");for(let i=0;i<26;i++){const b=document.createElement("span");b.className="bulb";g.appendChild(b);}
+ const sky=$("#sky");for(let i=0;i<40;i++){const s=document.createElement("span");s.className="tw";s.textContent="✦";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*55+"%";s.style.fontSize=(6+Math.random()*10)+"px";s.style.animationDelay=(Math.random()*2)+"s";sky.appendChild(s);}
+ const bl=$("#bulbs");const pts=[[110,60],[90,95],[130,100],[75,130],[145,130],[110,120],[60,175],[100,165],[140,170],[170,185],[50,215],[90,205],[130,210],[175,215],[35,250],[75,245],[115,250],[155,248],[190,255],[110,185]];
+ pts.forEach((p,i)=>{const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",p[0]);c.setAttribute("cy",p[1]);c.setAttribute("r",7);c.setAttribute("class","b c"+(i%5+1)+" g"+(i%5));c.style.animationDelay=(i*.13)+"s";bl.appendChild(c);});
+})();
+
+/* ---------- cartes, chips ---------- */
+function cards(id,list){$("#"+id).innerHTML=list.map(([art,g,w,pic,en,ex,ext])=>{
+ const img=pic.startsWith("img/")?`<img src="${pic}" alt="">`:pic;
+ const a=art?`<span class="art ${g}">${art}</span>${art.endsWith("'")?"":" "}`:"";
+ return `<div class="card" tabindex="0"><div class="inner">
+  <div class="face front"><div class="pic">${img}</div><div class="w">${a}${w}</div></div>
+  <div class="face back"><div class="bw">${a}${w} ${sayBtn((art?(art.endsWith("'")?art:art+" "):"")+w)}</div><span class="tr">🇬🇧 ${en}</span>
+  <p class="ex">${ex} ${sayBtn(ex)}</p><p class="ext">${ext}</p></div></div></div>`;}).join("");}
+cards("cards1",D.cards1);cards("cards2",D.cards2);cards("cards5",D.cards5);
+$("#colors").innerHTML=D.colors.map(([w,en,c])=>`<span class="chip"><span class="dot" style="background:${c}"></span>${w} <i>${en}</i>${sayBtn(w.replace(" / ",", "))}</span>`).join("");
+const chipList=(id,l)=>$("#"+id).innerHTML=l.map(([e,w,en])=>`<span class="chip"><span style="font-size:22px">${e}</span>${w} <i>${en}</i>${sayBtn(w.replace(" / ",", "))}</span>`).join("");
+chipList("emos",D.emos);chipList("moves",D.moves);chipList("clothes",D.clothes);
+$("#storyRobot").innerHTML=D.robot.map((p,i)=>`<p id="rb${i}">${p} ${sayBtn(strip(p))}</p>`).join("");
+$("#storyMatch").innerHTML=D.match.map((p,i)=>`<p id="mt${i}">${p} ${sayBtn(strip(p))}</p>`).join("");
+function readAll(btn,list,pre){let i=0;const next=()=>{$$(".story p").forEach(p=>p.classList.remove("reading"));if(i>=list.length){btn.classList.remove("on");return;}
+ const p=$("#"+pre+i);p.classList.add("reading");const t=strip(list[i]);i++;speak(t,null,()=>setTimeout(next,500));};btn.classList.add("on");next();}
+$("#readRobot").onclick=e=>readAll(e.currentTarget,D.robot,"rb");
+$("#readMatch").onclick=e=>readAll(e.currentTarget,D.match,"mt");
+$("#introBtn").onclick=e=>speak(D.msg.intro,e.currentTarget);
+
+/* ---------- outils réponse ---------- */
+const norm=s=>String(s).toLowerCase().replace(/[’`´]/g,"'").replace(/ /g," ").replace(/\s+/g," ").replace(/\s*'\s*/g,"'").trim().replace(/[.!?,;:]+$/,"").trim();
+const noacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+function sparks(el){const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<10;i++){const s=document.createElement("span");s.className="spark";s.textContent=["⭐","✨","🌟"][i%3];
+  s.style.left=x+"px";s.style.top=y+"px";const a=Math.random()*Math.PI*2,d=50+Math.random()*60;
+  s.style.setProperty("--x",Math.cos(a)*d+"px");s.style.setProperty("--y",Math.sin(a)*d+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),950);}}
+let toastT;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2600);}
+
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ï","ô","œ","ë","É","À"];
+function accBar(inp){const d=document.createElement("div");d.className="acc";
+ ACC.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;b.addEventListener("mousedown",e=>e.preventDefault());
+  b.onclick=()=>{if(inp.disabled)return;const s=inp.selectionStart??inp.value.length,en=inp.selectionEnd??inp.value.length;inp.value=inp.value.slice(0,s)+c+inp.value.slice(en);inp.focus();inp.setSelectionRange(s+1,s+1);};d.appendChild(b);});return d;}
+
+/* registre des items comptés */
+const REG={};let TOTAL=0;
+function reg(k,info){REG[k]=info;TOTAL++;}
+function updateScore(){const sc=Object.keys(REG).filter(k=>S.ans[k]&&S.ans[k].ok).length;$("#sc").textContent=sc;$("#tot").textContent=TOTAL;
+ const el=$("#score");el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump");}
+function record(k,v,ok){if(S.ans[k])return false;S.ans[k]={v,ok};save();updateScore();renderRevoir();checkMissions();return true;}
+function fbShow(fb,ok,html){fb.className="fb show "+(ok===true?"good":ok==="warn"?"warn":"bad");fb.innerHTML=html;}
+const goodMsg=["Bravo !","Super !","Excellent !","Génial !","Parfait !","Trop fort !"];
+const gm=()=>goodMsg[Math.floor(Math.random()*goodMsg.length)];
+
+/* ---------- QCM (et variantes) ---------- */
+const EFFECT={};
+function renderQCM(exId,ex){const box=$("#"+exId);
+ ex.items.forEach((it,i)=>{const k=exId+"-"+i;
+  reg(k,{ex:exId,q:strip(it.q),good:it.o[it.a],full:it.say,tag:it.tag,m:ex.m});
+  let wrap;
+  if(ex.type==="gift"){wrap=document.createElement("div");wrap.className="gq c"+(i%3+1);
+   wrap.innerHTML=`<div class="gbox" id="gb-${k}"><div class="lid"></div><div class="bx"></div><div class="toy">${it.toy}</div></div><div class="qt">${it.q}</div><div class="opts"></div><div class="fb"></div>`;}
+  else{wrap=document.createElement("div");wrap.className="q";
+   wrap.innerHTML=`<div class="qt">${ex.final?"":`<span class="num">${i+1}</span>`}${it.q}</div><div class="opts"></div><div class="fb"></div>`;}
+  box.appendChild(wrap);
+  const opts=$(".opts",wrap),fb=$(".fb",wrap);
+  it.o.forEach((o,j)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=o;b.onclick=()=>choose(j);opts.appendChild(b);});
+  const btns=$$(".opt",opts);
+  function done(ok,j,silent){
+   if(ex.final){ if(ok){btns.forEach(b=>b.disabled=true);btns[it.a].classList.add("ok");fbShow(fb,true,`✅ ${gm()} <b>${it.say}</b> ${sayBtn(it.say)}`);}
+     else{btns[j].classList.add("no");btns[j].disabled=true;fbShow(fb,false,`❌ Pas encore ! <i>${it.why}</i> Essaie encore 💪`);} }
+   else{btns.forEach(b=>b.disabled=true);btns[it.a].classList.add("ok");
+    if(ok)fbShow(fb,true,`✅ ${gm()} <b>${it.say}</b> ${sayBtn(it.say)}`);
+    else{if(j>=0)btns[j].classList.add("no");fbShow(fb,false,`❌ Pas tout à fait… La bonne réponse&nbsp;: <b>${it.say}</b> ${sayBtn(it.say)}<br><i>💡 ${it.why}</i>`);}}
+   if(EFFECT[ex.type])EFFECT[ex.type](it,i,ok,silent,wrap);
+   if(ex.final&&ok)unlockFinal(exId,silent);}
+  function choose(j){const ok=j===it.a;
+   if(!ex.final&&S.ans[k])return;
+   record(k,it.o[j],ok);
+   if(ok){sparks(btns[j]);speak(it.say);}
+   done(ok,j,false);}
+  // restauration
+  if(S.ans[k]){const a=S.ans[k];const j=it.o.indexOf(a.v);
+   if(ex.final){if(S.unlock[exId])done(true,it.a,true);else if(!a.ok){btns[j]?.classList.add("no");if(btns[j])btns[j].disabled=true;fbShow(fb,false,`❌ Pas encore ! <i>${it.why}</i> Essaie encore 💪`);}}
+   else done(a.ok,j,true);}
+ });}
+
+/* effets */
+EFFECT.gift=(it,i,ok,silent,wrap)=>{$(".gbox",wrap).classList.add("open");};
+let goals=0;
+EFFECT.penalty=(it,i,ok,silent)=>{if(ok)goals++;$("#goals").textContent="BUTS : "+goals;if(silent)return;
+ const ball=$("#ball"),kp=$("#keeper"),m=$("#pmsg");ball.className="ball";kp.className="keeper";m.classList.remove("on");void ball.offsetWidth;
+ if(ok){const r=Math.random()<.5;ball.classList.add(r?"goal1":"goal2");kp.classList.add(r?"diveL":"diveR");m.textContent="BUT !";}
+ else{ball.classList.add("saved");m.textContent="Arrêt !";}
+ setTimeout(()=>m.classList.add("on"),450);setTimeout(()=>{m.classList.remove("on");ball.className="ball";kp.className="keeper";},2200);};
+EFFECT.santa=(it)=>{$("#"+it.layer).classList.add("on");};
+
+/* ---------- écoute ---------- */
+function renderListen(exId,ex){const box=$("#"+exId);
+ ex.items.forEach((it,i)=>{const k=exId+"-"+i;reg(k,{ex:exId,q:"🔊 "+it.say,good:it.l[it.a],full:it.say,tag:it.tag,m:ex.m});
+  const w=document.createElement("div");w.className="q";
+  w.innerHTML=`<div class="qt"><span class="num">${i+1}</span><button class="bigbtn green" style="font-size:15px;padding:7px 14px" data-listen="1">🔊 Écoute</button></div><div class="opts"></div><div class="fb"></div>`;
+  box.appendChild(w);$("[data-listen]",w).onclick=e=>speak(it.say,e.currentTarget);
+  const opts=$(".opts",w),fb=$(".fb",w);
+  it.o.forEach((o,j)=>{const b=document.createElement("button");b.className="opt pic";b.textContent=o;b.onclick=()=>{if(S.ans[k])return;const ok=j===it.a;record(k,it.l[j],ok);if(ok)sparks(b);done(ok,j);};opts.appendChild(b);});
+  const btns=$$(".opt",opts);
+  function done(ok,j){btns.forEach(b=>b.disabled=true);btns[it.a].classList.add("ok");
+   if(ok)fbShow(fb,true,`✅ ${gm()} C'est <b>${it.say}</b>&nbsp;! ${sayBtn(it.say)}`);else{btns[j]?.classList.add("no");fbShow(fb,false,`❌ Non, c'est <b>${it.l[j]}</b>. La bonne réponse&nbsp;: <b>${it.say}</b> ${sayBtn(it.say)}<br><i>💡 ${it.why}</i>`);}}
+  if(S.ans[k])done(S.ans[k].ok,it.l.indexOf(S.ans[k].v));});}
+
+/* ---------- saisie ---------- */
+function renderInput(exId,ex){const box=$("#"+exId);
+ ex.items.forEach((it,i)=>{const k=exId+"-"+i;reg(k,{ex:exId,q:strip(it.pre+" ___ "+it.post),good:it.a[0],full:it.say,tag:it.tag,m:ex.m});
+  const w=document.createElement("div");w.className="q";
+  w.innerHTML=`<div class="line">${ex.final?"":`<span class="num">${i+1}</span>`}<span>${it.pre}</span><input class="tin" autocomplete="off" autocapitalize="off" spellcheck="false"><span>${it.post}</span><button class="check">Vérifier</button></div><div class="fb"></div>`;
+  box.appendChild(w);const inp=$("input",w),btn=$(".check",w),fb=$(".fb",w);
+  w.insertBefore(accBar(inp),fb);
+  const variants=[];it.a.forEach(a=>{variants.push([norm(a),false]);if(it.subj){const s=norm(it.subj);variants.push([norm(s+(s.endsWith("'")?"":" ")+a),true]);}});
+  function test(v){const n=norm(v);for(const [a,sub] of variants){if(n===a)return {ok:true,sub};}
+   for(const [a,sub] of variants){if(noacc(n)===noacc(a))return {acc:true};}return {ok:false};}
+  function finish(ok,v,sub,silent){
+   if(ex.final&&!ok){inp.classList.add("no");fbShow(fb,false,`❌ Pas encore ! <i>💡 ${it.why}</i> Essaie encore 💪`);return;}
+   inp.value=v;inp.disabled=true;btn.disabled=true;inp.classList.add(ok?"ok":"no");
+   if(ok){fbShow(fb,sub?"warn":true,`✅ ${gm()} <b>${it.say}</b> ${sayBtn(it.say)}${sub?`<br>⚠️ Attention&nbsp;: le sujet était déjà écrit&nbsp;😉 <i>(The subject was already there, but your answer is correct!)</i>`:""}`);
+    if(ex.final)unlockFinal(exId,silent);}
+   else fbShow(fb,false,`❌ Pas tout à fait… Tu as écrit «&nbsp;${esc(v)}&nbsp;». La bonne réponse&nbsp;: <b>${it.say}</b> ${sayBtn(it.say)}<br><i>💡 ${it.why}</i>`);}
+  function go(){const v=inp.value.trim();if(!v)return;const r=test(v);
+   if(r.acc){fbShow(fb,"warn","✏️ Presque&nbsp;! Vérifie les accents. <i>Almost! Check the accents.</i>");return;}
+   if(!ex.final&&S.ans[k])return;
+   record(k,v,!!r.ok);inp.classList.remove("no");
+   if(r.ok){sparks(inp);speak(it.say);}finish(!!r.ok,v,r.sub,false);}
+  btn.onclick=go;inp.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+  inp.addEventListener("input",()=>{if(fb.classList.contains("warn")&&!inp.disabled)fb.className="fb";});
+  if(S.ans[k]){const a=S.ans[k];if(ex.final){if(S.unlock[exId]){const r=test(it.a[0]);finish(true,it.a[0],false,true);}else if(!a.ok){inp.value=a.v;finish(false,a.v,false,true);}}else{const r=test(a.v);finish(a.ok,a.v,r.sub,true);}}
+ });}
+
+/* ---------- ordre des mots ---------- */
+function shuffled(arr,seed){const a=arr.map((w,i)=>i);let s=seed*9301+49297;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ if(a.every((v,i)=>v===i))a.reverse();return a;}
+function renderOrder(exId,ex){const box=$("#"+exId);
+ ex.items.forEach((it,i)=>{const k=exId+"-"+i;const good=it.w.join(" ");reg(k,{ex:exId,q:"Remets dans l'ordre : "+it.w.slice().sort().join(" / "),good,full:good,tag:it.tag,m:ex.m});
+  const w=document.createElement("div");w.className="q";
+  w.innerHTML=`<div class="qt">${ex.final?"":`<span class="num">${i+1}</span>`}<span class="hint">Clique sur les mots dans l'ordre · <i>click the words in order</i></span></div><div class="built"></div><div class="pool"></div><p style="margin:6px 0"><button class="mini">↩︎ Recommencer</button></p><div class="fb"></div>`;
+  box.appendChild(w);const built=$(".built",w),pool=$(".pool",w),fb=$(".fb",w),reset=$(".mini",w);
+  const order=shuffled(it.w,i+3+exId.length);let picked=[];
+  order.forEach(idx=>{const b=document.createElement("button");b.className="wchip";b.textContent=it.w[idx];b.dataset.i=idx;
+   b.onclick=()=>{if(b.disabled)return;b.disabled=true;picked.push(it.w[idx]);const c=document.createElement("span");c.className="wchip";c.textContent=it.w[idx];built.appendChild(c);if(picked.length===it.w.length)check();};pool.appendChild(b);});
+  reset.onclick=()=>{if(w.dataset.locked)return;picked=[];built.innerHTML="";$$(".wchip",pool).forEach(b=>b.disabled=false);fb.className="fb";};
+  function lock(ok,v,silent){w.dataset.locked=1;$$(".wchip",pool).forEach(b=>b.disabled=true);reset.style.display="none";
+   built.innerHTML=`<span class="wchip">${esc(ok?good:v)}</span>`;
+   if(ok){fbShow(fb,true,`✅ ${gm()} <b>${good}</b> ${sayBtn(good)}`);if(ex.final)unlockFinal(exId,silent);}
+   else fbShow(fb,false,`❌ Pas tout à fait… La bonne phrase&nbsp;: <b>${good}</b> ${sayBtn(good)}<br><i>💡 ${it.why}</i>`);}
+  function check(){const v=picked.join(" ");const ok=v===good;
+   if(!ex.final&&S.ans[k])return;
+   record(k,v,ok);
+   if(ok){sparks(built);speak(good);lock(true,v,false);}
+   else if(ex.final){fbShow(fb,false,`❌ Pas encore ! <i>💡 ${it.why}</i> Clique sur «&nbsp;Recommencer&nbsp;» 💪`);}
+   else lock(false,v,false);}
+  if(S.ans[k]){const a=S.ans[k];if(ex.final){if(S.unlock[exId])lock(true,good,true);}else lock(a.ok,a.v,true);}
+ });}
+
+/* ---------- défi éclair ---------- */
+let cT0=null,cTimer=null;
+function renderChrono(exId,ex){const box=$("#"+exId);const L=["Présent","Passé composé"];
+ ex.items.forEach((it,i)=>{const k=exId+"-"+i;reg(k,{ex:exId,q:it.s,good:L[it.a],full:it.s,tag:it.tag,m:ex.m});
+  const w=document.createElement("div");w.className="crow";
+  w.innerHTML=`<span class="s">${it.s}</span><span class="opts"></span>`;box.appendChild(w);
+  const fb=document.createElement("div");fb.className="fb";fb.style.width="100%";w.appendChild(fb);
+  const opts=$(".opts",w);L.forEach((l,j)=>{const b=document.createElement("button");b.className="opt";b.textContent=l;b.onclick=()=>{if(S.ans[k])return;startC();const ok=j===it.a;record(k,l,ok);if(ok)sparks(b);done(ok,j);endC();};opts.appendChild(b);});
+  const btns=$$(".opt",opts);
+  function done(ok,j){btns.forEach(b=>b.disabled=true);btns[it.a].classList.add("ok");if(!ok){btns[j].classList.add("no");fbShow(fb,false,`💡 <i>${it.a?"There is a helper verb (avoir / être) + a past participle: it's the passé composé.":"Only one verb, happening now: it's the présent."}</i>`);}}
+  if(S.ans[k])done(S.ans[k].ok,L.indexOf(S.ans[k].v));});
+ if(S.chrono)$("#chronoT").textContent=S.chrono+" s",$("#chronoRec").textContent=S.chrono<=60?"🏆 Défi réussi !":"✅ Terminé !";}
+function startC(){if(cT0||S.chrono)return;cT0=Date.now();cTimer=setInterval(()=>{$("#chronoT").textContent=Math.floor((Date.now()-cT0)/1000)+" s";},250);}
+function endC(){const all=D.ex.chrono.items.every((_,i)=>S.ans["chrono-"+i]);if(!all||S.chrono)return;clearInterval(cTimer);const t=cT0?Math.round((Date.now()-cT0)/1000):0;S.chrono=t;save();
+ $("#chronoT").textContent=t+" s";$("#chronoRec").textContent=t<=60?"🏆 Défi réussi ! Moins de 60 secondes !":"✅ Terminé !";if(t<=60)toast("⚡ Record : "+t+" secondes !");}
+
+/* ---------- finale ---------- */
+const FIN=["f1","f2","f3","f4","f5"];const LOCKICON=["🎁","🎁","🎁","🎁","🎁","🎁"],PRIZE=["🚂","🌀","🎮","🧸","⚽","🏆"];
+$("#locks").innerHTML=PRIZE.map((p,i)=>`<div class="lockg" id="lk${i}"><span class="ic">🔒</span><small>Défi ${i+1}</small></div>`).join("");
+function buildFinal(){const f=$("#final");FIN.forEach((id,n)=>{const ex=D.ex[id];const c=document.createElement("div");c.className="chall";c.id="c-"+id;
+ c.innerHTML=`<div class="ch"><span class="n">${n+1}</span>${ex.title}</div><div id="${id}"></div>`;f.appendChild(c);});}
+function lightLock(n,silent){const l=$("#lk"+n);if(!l||l.classList.contains("open"))return;l.classList.add("open");$(".ic",l).textContent=PRIZE[n];
+ $$(".ftree .b.g"+(n%5)).forEach(b=>b.classList.add("on"));if(n===5){$$(".ftree .b").forEach(b=>b.classList.add("on"));}
+ if(!silent)sparks(l);}
+function unlockFinal(id,silent){const n=FIN.indexOf(id);const first=!S.unlock[id];S.unlock[id]=true;save();$("#c-"+id).classList.add("won");lightLock(n,silent);
+ if(first&&!silent)toast("🎁 Cadeau "+(n+1)+" débloqué !");checkMissions();checkVictory(silent);}
+$("#storyDone").onclick=()=>{S.f6=true;save();$("#f6").classList.add("won");lightLock(5,false);toast("🎤 Bravo pour ton histoire !");checkMissions();checkVictory(false);};
+function checkVictory(silent){const all=FIN.every(f=>S.unlock[f])&&S.f6;
+ if(all){$("#topstar").classList.add("on");$("#village").classList.add("lit");$$(".ftree .b").forEach(b=>b.classList.add("on"));
+  if(!silent||!S.vshown){S.vshown=true;save();victory();}}}
+
+/* victoire */
+function victory(){const v=$("#victory");v.classList.add("on");
+ const sc=Object.keys(REG).filter(k=>S.ans[k]&&S.ans[k].ok).length;$("#vscore").textContent="⭐ "+sc+" / "+TOTAL+" étoiles";
+ $("#vgifts").innerHTML=PRIZE.map((p,i)=>`<span style="animation-delay:${.3+i*.2}s">${p}</span>`).join("");
+ setTimeout(()=>speak(D.msg.victory),400);confetti();}
+$("#closeV").onclick=()=>{$("#victory").classList.remove("on");stop();document.getElementById("m7").scrollIntoView({behavior:"smooth"});};
+function confetti(){const cv=$("#confetti"),ctx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+ const C=["#ff3b5c","#ffd23f","#3ddc97","#4cc9f0","#ff8fd8","#ffffff"];const P=[];
+ for(let i=0;i<180;i++)P.push({x:Math.random()*cv.width,y:-Math.random()*cv.height,w:6+Math.random()*8,h:8+Math.random()*10,c:C[i%6],vy:2+Math.random()*3,vx:Math.random()*2-1,r:Math.random()*6,vr:Math.random()*.2-.1,star:Math.random()<.25});
+ let t=0;(function f(){if(!$("#victory").classList.contains("on"))return;ctx.clearRect(0,0,cv.width,cv.height);t++;
+  P.forEach(p=>{p.x+=p.vx+Math.sin((t+p.r*10)/20);p.y+=p.vy;p.r+=p.vr;if(p.y>cv.height+20){p.y=-20;p.x=Math.random()*cv.width;}
+   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;if(p.star){ctx.font="18px serif";ctx.fillText("⭐",0,0);}else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
+  if(t%40===0){const x=Math.random()*cv.width,y=Math.random()*cv.height*.5;for(let k=0;k<24;k++){const a=k/24*Math.PI*2;P.push({x,y,w:4,h:4,c:C[k%6],vy:Math.sin(a)*4,vx:Math.cos(a)*4,r:0,vr:0,star:false});}if(P.length>500)P.splice(180,P.length-500);}
+  requestAnimationFrame(f);})();}
+
+/* ---------- missions ---------- */
+function checkMissions(){for(let m=1;m<=7;m++){const keys=Object.keys(REG).filter(k=>REG[k].m===m);let done=keys.every(k=>S.ans[k]);
+  if(m===7)done=FIN.every(f=>S.unlock[f])&&S.f6;
+  const chip=$(`.mchip[data-m="${m}"]`);
+  if(done){if(!chip.classList.contains("done")){chip.classList.add("done");if(!S.ms[m]){S.ms[m]=true;save();toast("🌟 Mission "+m+" réussie ! Tu gagnes une étoile !");if(m<7)setTimeout(()=>speak(D.msg.star),1400);}}}}}
+
+/* ---------- à revoir ---------- */
+const TAGS={voc:["Le vocabulaire de Noël","m1-voc","réviser les mots de Noël avec les cartes (traîneau, renne, chaussette, étoile…)"],
+ ilya:["Il y a / il n'y a pas de","r-ilya","revoir il y a / il n'y a pas de (un, une, des → de après la négation, d' devant une voyelle)"],
+ quest:["La question avec est-ce que","r-ilya","revoir la question fermée avec est-ce que"],
+ adj:["L'accord des adjectifs","r-adj","revoir l'accord des adjectifs : féminin en -e, pluriel en -s, blanc → blanche, gros → grosse, nouveau → nouvelle"],
+ pc:["Le passé composé : avoir ou être","r-pc","revoir le choix avoir / être au passé composé (verbes de mouvement avec être : aller, arriver, partir, tomber…)"],
+ pp:["Le participe passé","r-pc","revoir la forme du participe passé (-é, -i, fait, vu, pris, mis)"],
+ comp:["Comparer : plus, moins, aussi… que","r-comp","revoir plus / moins / aussi… que et meilleur(e) au lieu de « plus bon »"],
+ temps:["Présent ou passé composé","r-pc","revoir la différence entre présent (un seul verbe) et passé composé (auxiliaire + participe)"],
+ lecture:["Lire et comprendre le match","m5-texte","relire ensemble l'article du match (but / essai, match nul)"],
+ temps3:["Choisir le bon temps (hier, maintenant, demain)","r-futur","revoir les indicateurs de temps : hier → passé composé, en ce moment → présent, demain / ce soir → futur proche"],
+ futur:["Le futur proche : aller + infinitif","r-futur","revoir la conjugaison d'aller (je vais, tu vas, il va, nous allons, vous allez, ils vont) + infinitif"],
+ neg:["La négation avec le futur proche","r-futur","revoir la place de ne… pas autour d'aller (il ne va pas dormir)"],
+ poss:["son, sa, ses","r-poss","revoir son / sa / ses avec les vêtements (son écharpe devant une voyelle)"],
+ ordre:["L'ordre des mots dans la phrase","r-ilya","revoir l'ordre sujet + verbe + complément"]};
+function errors(){return Object.keys(REG).filter(k=>S.ans[k]&&!S.ans[k].ok).map(k=>({k,...REG[k],v:S.ans[k].v}));}
+function renderRevoir(){const E=errors();const box=$("#revlist");
+ if(!E.length){box.innerHTML="<p>Pour l'instant, rien à revoir. Bravo&nbsp;! ✨</p>";return;}
+ const by={};E.forEach(e=>(by[e.tag]=by[e.tag]||[]).push(e));
+ box.innerHTML=Object.keys(by).map(t=>{const [lab,anc]=TAGS[t]||[t,"top"];
+  return `<div class="revitem"><a href="#${anc}" data-go="${anc}">📘 ${lab}</a> <span class="hint">(${by[t].length} erreur${by[t].length>1?"s":""})</span>
+   <ul style="margin:4px 0 0;padding-left:20px">${by[t].map(e=>`<li>${esc(e.full)} <span class="hint">— tu as répondu «&nbsp;${esc(e.v)}&nbsp;»</span></li>`).join("")}</ul></div>`;}).join("");}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.go);if(!t)return;t.scrollIntoView({behavior:"smooth",block:"start"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});
+
+/* ---------- impression ---------- */
+$("#printBtn").onclick=()=>window.print();
+
+/* ---------- envoi ---------- */
+$("#sendBtn").onclick=()=>{const E=errors();const sc=Object.keys(REG).filter(k=>S.ans[k]&&S.ans[k].ok).length;
+ const ans=Object.keys(REG).filter(k=>S.ans[k]).length;
+ let b=`Résultats d'Elliott – La grande mission de Noël\n\nScore : ${sc} / ${TOTAL} (exercices faits : ${ans} / ${TOTAL})\n`;
+ b+=`Missions réussies : ${Object.keys(S.ms).length} / 7${S.chrono?` · Défi éclair : ${S.chrono} s`:""}${S.f6?" · Histoire orale racontée":""}\n\n`;
+ if(E.length){b+="ERREURS\n";E.forEach((e,i)=>{b+=`${i+1}. ${e.q}\n   Réponse d'Elliott : ${e.v}\n   Bonne réponse : ${e.full}\n`;});}
+ else b+="Aucune erreur !\n";
+ const by={};E.forEach(e=>by[e.tag]=(by[e.tag]||0)+1);const tags=Object.keys(by).sort((a,b)=>by[b]-by[a]);
+ b+="\n--- Note pour Irène ---\n";
+ if(!tags.length)b+="Tout est juste : Elliott peut passer à la suite. On peut l'encourager à raconter une histoire plus longue à l'oral.\n";
+ else{b+="Points à revoir avec Elliott (du plus urgent au moins urgent) :\n";tags.forEach(t=>b+=`- ${TAGS[t]?TAGS[t][2]:t} (${by[t]} erreur${by[t]>1?"s":""})\n`);}
+ if(ans<TOTAL)b+=`- ${TOTAL-ans} exercice(s) non fait(s).\n`;
+ try{navigator.clipboard&&navigator.clipboard.writeText(b);}catch(e){}
+ $("#sendMsg").textContent="Ta messagerie va s'ouvrir. Clique sur « Envoyer » ! (Le texte est aussi copié.)";
+ setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent("Résultats d'Elliott – Mission de Noël")+"&body="+encodeURIComponent(b);},150);};
+
+/* ---------- bataille de toupies ---------- */
+(function(){const ar=$("#arena"),A=$("#tA"),B=$("#tB"),msg=$("#battleMsg");let run=false;
+ function place(el,x,y,tilt){el.style.transform=`translate(${x}px,${y}px) rotate(${tilt||0}deg)`;}
+ function idle(){const W=ar.clientWidth,H=ar.clientHeight;place(A,W*.28-48,H/2-48);place(B,W*.72-48,H/2-48);}
+ idle();addEventListener("resize",()=>{if(!run)idle();});
+ $("#launch").onclick=()=>{if(run)return;run=true;msg.textContent="3… 2… 1… Lancez !";speak("Trois, deux, un, lancez !");
+  const W=ar.clientWidth,H=ar.clientHeight,cx=W/2-48,cy=H/2-48,t0=performance.now();const sA=$("#tA .spin"),sB=$("#tB .spin");sA.style.animationDuration=".15s";sB.style.animationDuration=".2s";
+  (function f(now){const t=(now-t0)/1000;
+   const ra=(W*.3)*(1-Math.min(t,6)/12),rb=(W*.26)*(1-Math.min(t,6)/14);
+   let ax=cx+Math.cos(t*3.2)*ra,ay=cy+Math.sin(t*3.2)*ra*.55,bx=cx+Math.cos(-t*2.4+2)*rb,by=cy+Math.sin(-t*2.4+2)*rb*.55;
+   if(Math.hypot(ax-bx,ay-by)<70&&t<6){msg.textContent=["💥 Paf !","💥 Boum !","⚡ Clang !"][Math.floor(t)%3];}
+   if(t<4.5){place(A,ax,ay);place(B,bx,by);}
+   else if(t<7){const k=(t-4.5)/2.5;sA.style.animationDuration=(.15+k*1.2)+"s";place(A,ax,ay+k*10,k*35);place(B,bx,by);msg.textContent="😮 Flamme Rouge ralentit…";}
+   else{sA.style.animationPlayState="paused";place(A,cx-W*.22,cy+30,55);place(B,cx,cy);sB.style.animationDuration=".25s";
+    msg.innerHTML="🏆 Glace Bleue gagne&nbsp;! Elle tourne plus longtemps.";speak(D.msg.battle);
+    setTimeout(()=>{run=false;sA.style.animationPlayState="";sA.style.animationDuration=".35s";sB.style.animationDuration=".35s";idle();},6000);return;}
+   requestAnimationFrame(f);})(t0);};
+})();
+
+/* ---------- lancement ---------- */
+buildFinal();
+Object.entries(D.ex).forEach(([id,ex])=>{
+ if(ex.type==="listen")renderListen(id,ex);
+ else if(ex.type==="input")renderInput(id,ex);
+ else if(ex.type==="order")renderOrder(id,ex);
+ else if(ex.type==="chrono")renderChrono(id,ex);
+ else renderQCM(id,ex);});
+if(S.f6){$("#f6").classList.add("won");lightLock(5,true);}
+FIN.forEach((f,n)=>{if(S.unlock[f]){$("#c-"+f).classList.add("won");lightLock(n,true);}});
+updateScore();renderRevoir();
+(function(){for(let m=1;m<=7;m++)if(S.ms[m])$(`.mchip[data-m="${m}"]`).classList.add("done");})();
+checkMissions();checkVictory(true);
+</script>
+</body>
+</html>
