@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révision · L'imparfait</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Anton&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>:root{--sans:Outfit,system-ui,sans-serif;--disp:Anton,Impact,sans-serif;--serif:Lora,Georgia,serif;
+--ink:#2b2540;--muted:#6e6a7c;--red:#c8323f;--redd:#9e1f2c;--redl:#fde6e6;--green:#1f7a5a;--greend:#145a41;--greenl:#dcf2e8;
+--gold:#d4a12a;--goldd:#a87a10;--goldl:#fff2cc;--navy:#25336a;--navyl:#e3e9fa;--teal:#13998f;--teall:#d5f3ef;--plum:#8a4f9e;--pluml:#f2e4f7;
+--line:#efe1c8;--paper:#fffaf1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.5;
+ background:linear-gradient(165deg,#e3f6ec 0%,#e6effc 50%,#fdeef0 100%) fixed;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+ background-image:radial-gradient(circle at 20% 30%,rgba(31,122,90,.25) 0 1.2px,transparent 1.6px),radial-gradient(circle at 70% 80%,rgba(200,50,63,.25) 0 1px,transparent 1.5px);background-size:90px 90px,130px 130px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+b.k{color:var(--redd)}
+.brand{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:12px 16px 0;display:flex;justify-content:flex-start}
+.brand img{width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.08))}
+.paper{position:relative;z-index:2;max-width:900px;margin:10px auto 26px;background:var(--paper);border-radius:30px;
+ box-shadow:0 20px 60px -20px rgba(120,60,30,.28),0 0 0 1px rgba(212,161,42,.18);overflow:hidden}
+.score{position:fixed;top:12px;right:12px;z-index:50;display:flex;align-items:baseline;gap:5px;padding:8px 14px;border-radius:999px;
+ background:linear-gradient(135deg,#25336a,#4b2a6e);color:#fff;font-weight:700;box-shadow:0 8px 24px -6px rgba(37,51,106,.55);border:1.5px solid rgba(240,200,90,.7)}
+.score span{color:#f6cf5c}.score b{font-size:20px}.score small{opacity:.8}
+.score.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+/* hero */
+.hero{position:relative;height:430px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:space-between;padding:46px 22px 22px}
+.htag{align-self:flex-start;background:rgba(255,248,230,.92);color:var(--redd);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.htitle{align-self:flex-start;max-width:86%;background:rgba(22,28,58,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border-radius:20px;padding:12px 16px;border:1px solid rgba(246,207,92,.45)}
+.hdate{margin:0 0 4px;color:#f6cf5c;font-weight:600;font-size:14px;letter-spacing:.06em}
+.hero h1{margin:0;font-family:var(--disp);color:#fff;font-size:clamp(26px,5.6vw,48px);line-height:1.05;font-weight:700}
+.hero h1 em{font-style:italic;font-weight:500;background:linear-gradient(90deg,#f6cf5c,#fff3c4,#f6cf5c);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.hsub{margin:8px 0 0;color:#fff;opacity:.92;font-size:14.5px}
+.gold{height:6px;background:linear-gradient(90deg,var(--red),var(--gold),var(--green),var(--gold),var(--red));background-size:200% 100%;animation:shine 8s linear infinite}
+.intro{padding:20px 24px 4px}
+.intro>p{margin:0 0 14px;font-size:16px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);padding:7px 13px;border-radius:999px;font-size:14px;font-weight:500;transition:.2s}
+.toc a:hover{border-color:var(--gold);transform:translateY(-1px)}
+.toc a.go{background:linear-gradient(135deg,var(--red),#e0565f);color:#fff;border:0}
+/* sections */
+.sec{margin:26px 16px 0;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 10px 30px -18px rgba(90,40,20,.35)}
+.sechead{position:relative;height:200px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:14px}
+.lab{display:flex;align-items:center;gap:12px;background:rgba(255,250,240,.93);border-radius:18px;padding:9px 16px 9px 9px;max-width:100%;box-shadow:0 8px 22px -8px rgba(0,0,0,.3)}
+.num{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px;background:var(--sc,var(--red))}
+.lab h2{margin:0;font-family:var(--disp);font-size:22px;line-height:1.15}
+.lab p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-style:italic}
+.secbody{padding:18px 16px 22px;background:var(--sl,#fff)}
+.lead{margin:0 0 14px;font-size:15.5px}
+.c1{--sc:linear-gradient(135deg,#c8323f,#e45d68);--sl:linear-gradient(180deg,#fff0ee,#fff8f0);--kc:#c8323f}
+.c2{--sc:linear-gradient(135deg,#1f7a5a,#33a37a);--sl:linear-gradient(180deg,#e6f6ee,#f4fbf6);--kc:#1f7a5a}
+.c3{--sc:linear-gradient(135deg,#8a4f9e,#b277c4);--sl:linear-gradient(180deg,#f5e9f9,#fdf6ff);--kc:#8a4f9e}
+.c4{--sc:linear-gradient(135deg,#d4a12a,#ecc456);--sl:linear-gradient(180deg,#fff3cf,#fffaea);--kc:#b8870f}
+.c5{--sc:linear-gradient(135deg,#25336a,#4a5fae);--sl:linear-gradient(180deg,#e7ecfb,#f5f7ff);--kc:#25336a}
+.c6{--sc:linear-gradient(135deg,#13998f,#3fc2b5);--sl:linear-gradient(180deg,#dcf5f1,#f2fcfa);--kc:#13998f}
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px}
+.card{position:relative;height:300px;perspective:1100px;cursor:pointer;outline:none;border-radius:20px}
+.card .inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.75,.25,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fff;
+ border:2px solid #fff;box-shadow:0 8px 22px -12px rgba(60,30,20,.45)}
+.front{display:flex;flex-direction:column}
+.front .ph{flex:1;background-size:cover;background-position:center;position:relative}
+.ph.glyph{display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff7dc,transparent 60%),linear-gradient(135deg,#f6cf5c,#e9a33b)}
+.ph.glyph span{font-family:var(--disp);font-size:78px;color:#fff;text-shadow:0 4px 18px rgba(150,90,0,.45)}
+.pcap{position:absolute;left:6px;bottom:6px;right:6px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:8px}
+.fw{padding:10px 12px 12px;border-top:4px solid var(--kc,#c8323f);background:#fff}
+.w{display:block;font-weight:700;font-size:17px;line-height:1.2}
+.sub{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12px;color:var(--muted)}
+.turn{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:15px;color:var(--kc)}
+.back{transform:rotateY(180deg);padding:14px 13px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+ background:linear-gradient(180deg,#fff,#fffaf0);border-color:var(--kc,#c8323f)}
+.bw{font-weight:800;font-size:17px;color:var(--kc)}
+.cat{align-self:flex-start;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--goldl);color:var(--goldd)}
+.tr{font-style:italic;color:var(--muted);font-size:14px}
+.bex{display:block;background:rgba(255,255,255,.9);border:1.5px solid var(--line);border-radius:12px;padding:8px}
+.fr{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.45}
+.bex .say{float:left;width:26px;height:26px;line-height:26px;font-size:12px;margin:0 7px 2px 0}
+.back .fr{font-size:13.8px}
+.it{margin:3px 0 0;font-style:italic;color:#7a7488;font-size:13px}
+.note{margin:0;font-size:12.5px;background:var(--goldl);border-radius:10px;padding:6px 9px}
+.say{flex:none;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px;line-height:30px;padding:0;transition:.2s}
+.say:hover,.say.on{background:var(--goldl);transform:scale(1.08)}
+.say.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(212,161,42,.25)}}
+.flash{animation:flash 1.6s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px rgba(212,161,42,.9)}}
+/* grammaire */
+.box{background:#fff;border-radius:20px;padding:16px 15px;margin:0 0 16px;border:2px solid var(--bc);box-shadow:0 6px 18px -12px rgba(0,0,0,.3)}
+.box h3{margin:0;display:flex;align-items:center;gap:10px;font-size:18px;color:var(--bc)}
+.bn{flex:none;width:32px;height:32px;border-radius:10px;background:var(--bc);color:#fff;display:grid;place-items:center;font-size:15px}
+.bi{margin:4px 0 12px;font-style:italic;color:var(--muted);font-size:13.5px}
+.b1{--bc:#13998f}.b2{--bc:#c8323f}.b3{--bc:#8a4f9e}.b4{--bc:#25336a}.b5{--bc:#1f7a5a}.b6{--bc:#b8870f}
+.pps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.pp{display:flex;gap:10px;align-items:flex-start;background:var(--teall);border-radius:14px;padding:9px 10px}
+.pi{font-size:22px;line-height:1}
+.pw{display:inline-block;color:#0c6c65;font-size:15px;margin-bottom:3px}
+.pp .fr,.tt .fr,.dd .fr,.two .fr,.geo .fr{display:flex;gap:7px;align-items:flex-start}
+.pp .say,.tt .say,.dd .say,.two .say,.geo .say,.pc .say{width:26px;height:26px;line-height:26px;font-size:12px}
+.formula{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.formula span{border:2px solid var(--bc);border-radius:999px;padding:4px 12px;font-size:14px;background:#fff}
+.formula b{color:var(--bc)}
+.cts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:0 0 10px}
+.ct{background:#fbf3ff;border-radius:14px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;border:1.5px solid rgba(138,79,158,.18)}
+.b2 .ct{background:var(--redl);border-color:rgba(200,50,63,.15)}
+.ct .a{font-size:12px;color:var(--muted)}.ct b{font-size:17px}.ct b b.k{color:var(--bc)}.ct .e{font-family:var(--serif);font-size:13.5px;font-style:italic}
+.inbox{margin:6px 0 0;background:#fffbea;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:9px 12px;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin:4px 0 6px}
+.two>div{background:var(--pluml);border-radius:14px;padding:10px 12px}
+.tw{color:var(--bc,#8a4f9e);font-size:15.5px}
+.geo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}
+.geo>div{background:var(--navyl);border-radius:14px;padding:10px 12px}
+.geo b{font-size:22px;color:var(--navy);margin-right:6px}.geo span{color:var(--muted);font-size:13px}
+.tt{width:100%;border-collapse:separate;border-spacing:0 7px}
+.tt td{vertical-align:top;padding:9px 10px;background:var(--greenl)}
+.tt td:first-child{border-radius:12px 0 0 12px;width:34%}.tt td:last-child{border-radius:0 12px 12px 0;background:#f1faf5}
+.tt .tw{display:block;color:var(--green);font-size:16px}.tt small{color:var(--muted);font-size:12px}
+.dds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.dd{background:var(--goldl);border-radius:14px;padding:9px 11px}
+.dd>b{font-size:16px;color:var(--goldd)}.dit{display:block;font-style:italic;font-size:12.5px;color:var(--muted);margin-bottom:3px}
+/* impression */
+.printbox{margin:26px 16px 0;padding:16px 18px;border-radius:20px;background:#fff;border:2px dashed var(--gold);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.printbox p{margin:0;font-size:14.5px;color:var(--muted);flex:1 1 220px}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--red),#e0565f);padding:11px 18px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(200,50,63,.7);transition:.2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn.ghost{background:#fff;color:var(--muted);box-shadow:none;border:1.5px solid var(--line);margin-top:16px}
+/* exercices */
+.exzone{padding:6px 0 26px}
+.exintro{margin:34px 16px 0;text-align:center}
+.exintro h2{font-family:var(--disp);font-size:32px;margin:0;color:var(--redd)}
+.exintro p{margin:4px 0 0;color:var(--muted)}
+.exo{margin:22px 16px 0;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 12px 30px -18px rgba(60,30,20,.4)}
+.exhead{padding:16px;color:#fff;position:relative;overflow:hidden}
+.exhead:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.25),transparent 40%);pointer-events:none}
+.h1{background:linear-gradient(135deg,#9e1f2c,#d9485a)}.h2{background:linear-gradient(135deg,#145a41,#2e9c72)}.h3{background:linear-gradient(135deg,#a87a10,#e2b13c)}
+.h4{background:linear-gradient(135deg,#1c2756,#4157a8)}.h5{background:linear-gradient(135deg,#0f7d75,#36b8ab)}.h6{background:linear-gradient(135deg,#6c3a7f,#a76bbc)}.h7{background:linear-gradient(135deg,#2b2540,#5a4a7a)}
+.ext{display:flex;gap:12px;align-items:center;position:relative;z-index:1}
+.exn{flex:none;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800;font-size:20px}
+.ety{margin:0;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.exhead h3{margin:1px 0;font-family:var(--disp);font-size:22px}
+.eit{margin:0;font-style:italic;font-size:13.5px;opacity:.9}
+.exe{margin-left:auto;font-size:30px}
+.exbody{padding:16px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.hint{margin:0;text-align:center;color:var(--muted);font-style:italic;padding:10px}
+/* question (commune) */
+.q{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:13px 14px;margin:0 0 10px}
+.qt{margin:0 0 10px;font-family:var(--serif);font-size:16.5px;line-height:1.5}
+.qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--goldl);color:var(--goldd);font-family:var(--sans);font-weight:700;font-size:13px;margin-right:8px;vertical-align:1px}
+.gap{display:inline-block;min-width:64px;border-bottom:2.5px dashed var(--gold);color:var(--green);font-weight:700;padding:0 4px;text-align:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{font:inherit;font-size:15px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;transition:.18s}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}
+.opt.good{background:var(--greenl);border-color:var(--green);color:var(--greend);font-weight:700}
+.opt.bad{background:var(--redl);border-color:#e8a3a9;color:#a33;text-decoration:line-through;opacity:.8}
+.opt:disabled{cursor:default}
+.qit{display:block;margin-top:8px;font-style:italic;color:#7a7488;font-size:13.5px}
+.why{display:none;margin:9px 0 0;background:#fff6e0;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:8px 11px;font-size:14px}
+.why.on{display:block;animation:fadein .4s}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.star{position:fixed;z-index:80;pointer-events:none;color:#e9b52f;font-size:16px;text-shadow:0 0 8px rgba(246,207,92,.9);animation:star 1.1s ease-out forwards}
+@keyframes star{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1);opacity:0}}
+/* production */
+.prodimg{height:190px;border-radius:18px;background-size:cover;background-position:center;margin:0 0 14px}
+.topic{background:var(--pluml);border-radius:16px;padding:12px 14px}
+.topic p{margin:0 0 8px}.topic p.it{margin-top:-4px}
+.prompt{margin:12px 0;background:#fff;border:1.5px dashed #c79ad6;border-radius:16px;padding:10px 14px}
+.prompt ul{margin:6px 0 0;padding-left:20px}.prompt li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips span{background:var(--goldl);color:var(--goldd);font-weight:600;font-size:13.5px;padding:4px 11px;border-radius:999px}
+.plan{display:grid;gap:8px;margin:0 0 12px}
+.plan>div{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px}
+.plan p{margin:0;font-size:14.5px}.plan i{color:var(--muted)}
+.pn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+textarea{width:100%;min-height:220px;font:inherit;font-family:var(--serif);font-size:16px;line-height:1.6;padding:14px;border-radius:16px;border:2px solid #e0cfe6;background:#fffdf9;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--plum)}
+.acc{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
+.acc button{font:inherit;font-size:15px;min-width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.acc button:hover{border-color:var(--plum);background:var(--pluml)}
+.prodbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+#wc{color:var(--muted);font-size:14px}
+.copyhelp{display:none;margin:8px 0 0;color:var(--green);font-size:14px}.copyhelp.on{display:block}
+.tip{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+/* à revoir */
+#revlist a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--red);border-radius:14px;padding:10px 12px;margin:0 0 8px;font-size:14px}
+#revlist a b{color:var(--green)}
+#revlist .ar{font-size:18px;color:var(--red)}
+#revlist .ok{color:var(--green);font-style:italic}
+.send{margin-top:16px;background:linear-gradient(135deg,#fff7df,#fdeef0);border-radius:18px;padding:14px 16px;border:1.5px solid #f1d27a}
+.send h4{margin:0 0 4px;font-size:17px}.send p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.send label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.send input{font:inherit;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);width:min(260px,100%);margin:0 8px 8px 0}
+.st{font-size:13.5px;margin:6px 0 0}.st.ok{color:var(--green)}
+.credwrap{background:transparent!important;box-shadow:none!important;margin-top:0!important;margin-bottom:0!important}
+.credits{font-size:12px;color:var(--muted);padding:0 20px}
+.credits ul{padding-left:18px}.credits a{color:var(--muted)}
+.fai-sign{position:relative;z-index:2;text-align:center;padding:10px 0 40px}
+.fai-sign img{width:min(320px,80%)}
+@media (min-width:720px){
+ .hero{height:480px;padding:52px 34px 30px}
+ .sec,.exo,.printbox{margin-left:26px;margin-right:26px}
+ .secbody,.exbody{padding:22px 24px 26px}
+ .cards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+ .card{height:320px}
+ .pc{flex-basis:300px}
+ .ex3wrap{display:grid}
+ .advent{grid-template-columns:repeat(6,1fr)}
+}
+@media (max-width:420px){
+ .brand img{width:72px;height:72px}
+ .hero{height:380px}
+ .cards{grid-template-columns:1fr 1fr;gap:10px}
+ .card{height:290px}
+ .w{font-size:15.5px}
+ .lab h2{font-size:19px}
+ .sec,.exo{margin-left:10px;margin-right:10px}
+ .secbody,.exbody{padding:14px 11px 18px}
+ .exe{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
+@media print{
+ @page{size:A4;margin:10mm 11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+ body{background:#fff!important}body:before,#snow,.lights,.score,.toc,.exzone,.printbox,.say,.turn,.credwrap,.sub span{display:none!important}
+ .brand,.paper,.fai-sign{zoom:.7}
+ .paper{box-shadow:none;margin:0;max-width:none;border-radius:0}
+ .hero{height:220px}
+ .sec{box-shadow:none;border:1.5px solid var(--line);margin:14px 0 0;break-inside:auto}
+ .sechead{height:100px}
+ .cards{grid-template-columns:1fr 1fr 1fr!important;gap:8px}
+ .card{height:auto!important;perspective:none;break-inside:avoid}
+ .card .inner{transform:none!important;height:auto;display:flex;flex-direction:column}
+ .face{position:relative!important;inset:auto;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none!important;overflow:visible}
+ .front{border-radius:12px 12px 0 0;border-bottom:0}.front .ph{height:90px;flex:none}.fw{display:none}
+ .back{transform:none!important;border-radius:0 0 12px 12px;overflow:visible}
+ .pcs{flex-wrap:wrap;overflow:visible}.pc{flex:0 0 31%;transform:none!important;break-inside:avoid}.pcimg{height:90px}
+ .box,.pp,.ct,.tt tr,.dd{break-inside:avoid}
+ h2,h3{break-after:avoid}
+}
+
+/* ===== imparfait foot ===== */
+b.k{color:#a3123d}
+.score{background:linear-gradient(135deg,#0b3d2a,#1d6b45);border-color:#f6cf2c;font-family:var(--sans)}
+.score span{color:inherit}
+.hero{height:360px;justify-content:space-between}
+.htag{color:#0b5d3b;font-size:13px}
+.htitle{background:rgba(10,40,30,.55)}
+.hero h1{font-family:var(--disp);font-weight:400;letter-spacing:.02em;font-size:clamp(44px,11vw,76px);text-transform:uppercase}
+.stripe{height:8px;background:repeating-linear-gradient(90deg,#1e3a8a 0 26px,#a3123d 26px 52px)}
+.toc{padding:16px 20px 0}
+.lab h2,.exhead h3{font-family:var(--disp);font-weight:400;letter-spacing:.02em}
+.lab h2{font-size:23px}.exhead h3{font-size:25px}
+.exintro h2{font-family:var(--disp);font-weight:400}
+.c1{--sc:linear-gradient(135deg,#1d6b45,#3fae5f);--sl:linear-gradient(180deg,#e6f6ee,#f3fbf6);--kc:#1d6b45}
+.c2{--sc:linear-gradient(135deg,#1e3a8a,#4766c4);--sl:linear-gradient(180deg,#e7ecfb,#f5f7ff);--kc:#1e3a8a}
+.recipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:0 0 14px}
+.rstep{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:11px 12px;border:2px solid #cfeadb}
+.rstep p{margin:0;font-size:14.5px}.rstep i{font-family:var(--serif);font-size:16px}
+.rn{flex:none;width:30px;height:30px;border-radius:50%;background:#1d6b45;color:#fff;display:grid;place-items:center;font-weight:700}
+.ends{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
+.end{background:#fff;border-radius:14px;padding:8px 10px;text-align:center;border-bottom:4px solid #3fae5f}
+.end span{display:block;font-size:12.5px;color:var(--muted)}.end b{font-family:var(--disp);font-weight:400;font-size:26px;color:#a3123d;letter-spacing:.03em}
+.sub{font-size:16px;margin:16px 0 8px;color:var(--kc)}
+.vchips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.vchip{font:inherit;font-weight:600;border:2px solid #cfeadb;background:#fff;border-radius:999px;padding:6px 13px;cursor:pointer;transition:.2s}
+.vchip.on{background:#1d6b45;color:#fff;border-color:#1d6b45;transform:translateY(-1px)}
+.vpanel{display:none;background:#fff;border-radius:18px;padding:13px;border:2px solid #cfeadb;animation:fadein .35s}
+.vpanel.on{display:block}
+.vsteps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:14px}
+.vsteps span{background:#eef8f2;border-radius:999px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px}
+.vsteps .say{width:24px;height:24px;line-height:24px;font-size:11px}
+.arr{background:none!important;color:#3fae5f;font-weight:700}
+.frows{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.frow{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:12px;background:#f6fbf8;font-family:var(--serif);font-size:16px}
+.frow .say{width:26px;height:26px;line-height:26px;font-size:12px}
+.frow b{color:#a3123d}
+.vnote{margin:10px 0 0;font-size:13.5px;background:#fff6db;border-radius:10px;padding:7px 10px}
+.two>div{background:#fff}.two p{margin:4px 0 0;font-size:14.5px}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.use{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(20,40,90,.5)}
+.uimg{height:140px;background-size:cover;background-position:center;position:relative}
+.uic{position:absolute;left:10px;bottom:-18px;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.ub{padding:22px 13px 14px}.ub h3{margin:0;font-size:17px;color:#1e3a8a}.uit{margin:2px 0 8px;font-size:12.5px;font-style:italic;color:var(--muted)}
+.ub .fr{display:flex;gap:7px;align-items:flex-start}.ub .say{width:26px;height:26px;line-height:26px;font-size:12px}
+.keys{display:flex;flex-wrap:wrap;gap:7px}.keys span{background:#1e3a8a;color:#fff;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500}
+.h1{background:linear-gradient(135deg,#0b3d2a,#2a8c48)}.h2{background:linear-gradient(135deg,#1e3a8a,#4766c4)}.h3{background:linear-gradient(135deg,#a3123d,#d94a6c)}
+.h4{background:linear-gradient(135deg,#123a7a,#a3123d)}.h5{background:linear-gradient(135deg,#c47a00,#f0b429)}.h6{background:linear-gradient(135deg,#4b2a7a,#7d55c0)}.h7{background:linear-gradient(135deg,#1d2433,#3f4a66)}
+.exbody{background:linear-gradient(180deg,#f2faf5,#fff)}
+/* penalty */
+.pitch{position:relative;border-radius:18px;overflow:hidden;border:3px solid #1d6b45;margin:0 0 12px}
+.goal{display:block;width:100%;height:auto}
+.pscore{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:#0b1f17;color:#fff;border-radius:10px;padding:4px 12px;font-size:13px;z-index:2;border:1.5px solid #f6cf2c}
+.pscore b{font-family:var(--disp);font-weight:400;font-size:20px;color:#f6cf2c}.vs{opacity:.6}
+.keeper,.ball{transition:transform .55s cubic-bezier(.2,.8,.3,1)}
+.pmsg{position:absolute;left:0;right:0;top:40%;text-align:center;font-family:var(--disp);font-size:46px;letter-spacing:.04em;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.5);opacity:0;transform:scale(.6);pointer-events:none}
+.pmsg.on{animation:pm 1.3s ease-out}
+@keyframes pm{20%{opacity:1;transform:scale(1.1)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.pitch.goalflash{animation:gf 1s}
+@keyframes gf{30%{box-shadow:0 0 0 6px #f6cf2c}}
+.dots span.ok{background:#2a8c48!important}
+/* écoute */
+.lq{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;font-size:20px;color:#fff;background:linear-gradient(135deg,#1e3a8a,#4766c4);box-shadow:0 6px 14px -6px rgba(30,58,138,.8)}
+.play.on{animation:pulse 1s infinite}
+.lq .opts{flex:1 1 220px;flex-direction:column;align-items:stretch}
+.lq .opt{text-align:left;border-radius:14px;font-family:var(--serif)}
+/* construction */
+.build{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px;margin:0 0 10px}
+.btr{margin:0 0 8px;font-size:13.5px;font-style:italic;color:var(--muted)}
+.slot{min-height:46px;border:2px dashed #e7a3b6;border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;background:#fff7f9}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.w2{font:inherit;font-family:var(--serif);font-size:15.5px;border:0;background:#a3123d;color:#fff;border-radius:10px;padding:6px 11px;cursor:pointer;box-shadow:0 3px 0 #6f0c29;transition:transform .15s}
+.w2:active{transform:translateY(2px)}
+.slot .w2{background:#1e3a8a;box-shadow:0 3px 0 #13265c}
+.build.done .slot{border-color:#2a8c48;background:#eaf7ef}.build.done .w2{background:#2a8c48;box-shadow:0 3px 0 #1d6b45}
+.bmsg{font-size:14px;margin:6px 0 0}
+/* ticker */
+.storyimg{height:170px;border-radius:18px;background-size:cover;background-position:center 30%;margin:0 0 12px}
+.ticker .q{position:relative;padding-left:60px}
+.min{position:absolute;left:12px;top:14px;width:38px;height:24px;border-radius:7px;background:#0b1f17;color:#f6cf2c;font-family:var(--disp);font-size:14px;display:grid;place-items:center}
+/* écrire */
+.wr{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 10px}
+.wr .qt{margin-bottom:8px}
+.wr input{font:inherit;font-family:var(--serif);font-size:16px;width:150px;padding:6px 10px;border-radius:10px;border:2px solid #d9cdf0;margin:0 4px}
+.wr input.ok{border-color:#2a8c48;background:#eaf7ef}.wr input.ko{border-color:#e8a3a9;background:#fdeeee}
+.wr .chk{margin-left:6px;padding:8px 14px;font-size:14px}
+.warn{display:none;margin:8px 0 0;font-size:13.5px;background:#fff6db;border-radius:10px;padding:6px 10px}.warn.on{display:block}
+@media (max-width:420px){.ends{grid-template-columns:repeat(3,1fr)}.end b{font-size:22px}.wr input{width:130px}}
+@media print{.pitch,.stnav{display:none!important}.vpanel{display:block!important;margin:0 0 8px}.vchips{display:none}}
+.stnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.stnav button{border:1.5px solid var(--line);background:#fff;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer;color:#1d6b45}
+.stnav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots span{width:12px;height:12px;border-radius:50%;background:#dfe7e2;cursor:pointer}
+.dots span.cur{outline:2px solid #f0b429;outline-offset:2px}.dots span.ko{background:#e87b85}
+#p1q .gap{min-width:38px;padding:0 2px;margin:0 1px}
+.pscore{top:auto;bottom:8px;left:8px;transform:none}
+</style></head><body>
+<div class="score" id="score"><span>⚽</span><b id="sc">0</b><small>/ <span id="tot">0</span></small></div>
+<header class="brand"><img src="../marque/logo-irene.png" alt="Logo"></header>
+<main class="paper">
+<header class="hero" style="background-image:url(img/hero.jpg)"><div class="htag">Révision</div>
+<div class="htitle"><h1>L'imparfait</h1><p class="hsub">formation · emplois · présent ou imparfait ?</p></div></header><div class="stripe"></div>
+<nav class="toc"><a href="#s1">⚙️ Formation</a><a href="#s2">🎯 Emplois</a><a href="#e1" class="go">Exercices ⚽</a></nav>
+
+<section class="sec c1" id="s1"><div class="sechead" style="background-image:url(img/s1.jpg)"><div class="lab"><span class="num">01</span><div><h2>Comment on forme l'imparfait</h2><p>Come si forma l'imperfetto</p></div></div></div>
+<div class="secbody">
+<div class="recipe" id="g-nous"><div class="rstep"><span class="rn">1</span><p>Je prends le verbe au <b>présent</b> avec <b>nous</b><br><i>nous jou<b class="k">ons</b></i></p></div>
+<div class="rstep"><span class="rn">2</span><p>J'enlève <b>-ons</b> : c'est le <b>radical</b><br><i>jou-</i></p></div>
+<div class="rstep"><span class="rn">3</span><p>J'ajoute les <b>terminaisons</b><br><i>je jou<b class="k">ais</b></i></p></div></div>
+<div class="ends" id="g-end"><div class="end"><span>je</span><b>-ais</b></div><div class="end"><span>tu</span><b>-ais</b></div><div class="end"><span>il / elle / on</span><b>-ait</b></div><div class="end"><span>nous</span><b>-ions</b></div><div class="end"><span>vous</span><b>-iez</b></div><div class="end"><span>ils / elles</span><b>-aient</b></div></div>
+<p class="inbox">🔊 <b>-ais, -ais, -ait, -aient</b> se prononcent de la même façon : [ɛ]. Seuls <b>nous</b> (-ions) et <b>vous</b> (-iez) s'entendent différemment.</p>
+<h3 class="sub">Choisis un verbe et écoute</h3>
+<div class="vchips"><button type="button" class="vchip on" data-i="0">jouer</button><button type="button" class="vchip" data-i="1">regarder</button><button type="button" class="vchip" data-i="2">finir</button><button type="button" class="vchip" data-i="3">prendre</button><button type="button" class="vchip" data-i="4">avoir</button><button type="button" class="vchip" data-i="5">faire</button><button type="button" class="vchip" data-i="6">aller</button><button type="button" class="vchip" data-i="7">manger</button><button type="button" class="vchip" data-i="8">commencer</button><button type="button" class="vchip" data-i="9">être</button></div><div class="vpanels"><div class="vpanel on" data-i="0"><div class="vsteps"><span class="st1"><button class="say" data-say="nous jouons" aria-label="Écouter">🔊</button>nous jouons</span><span class="arr">→</span><span class="st2">radical <b>jou-</b></span><span class="arr">→</span><span class="st3">+ terminaisons</span></div><div class="frows"><div class="frow"><button class="say" data-say="je jouais" aria-label="Écouter">🔊</button><span class="fp">je</span><b>jouais</b></div><div class="frow"><button class="say" data-say="tu jouais" aria-label="Écouter">🔊</button><span class="fp">tu</span><b>jouais</b></div><div class="frow"><button class="say" data-say="il jouait" aria-label="Écouter">🔊</button><span class="fp">il</span><b>jouait</b></div><div class="frow"><button class="say" data-say="nous jouions" aria-label="Écouter">🔊</button><span class="fp">nous</span><b>jouions</b></div><div class="frow"><button class="say" data-say="vous jouiez" aria-label="Écouter">🔊</button><span class="fp">vous</span><b>jouiez</b></div><div class="frow"><button class="say" data-say="ils jouaient" aria-label="Écouter">🔊</button><span class="fp">ils</span><b>jouaient</b></div></div></div><div class="vpanel" data-i="1"><div class="vsteps"><span class="st1"><button class="say" data-say="nous regardons" aria-label="Écouter">🔊</button>nous regardons</span><span class="arr">→</span><span class="st2">radical <b>regard-</b></span><span class="arr">→</span><span class="st3">+ terminaisons</span></div><div class="frows"><div class="frow"><button class="say" data-say="je regardais" aria-label="Écouter">🔊</button><span class="fp">je</span><b>regardais</b></div><div class="frow"><button class="say" data-say="tu regardais" aria-label="Écouter">🔊</button><span class="fp">tu</span><b>regardais</b></div><div class="frow"><button class="say" data-say="il regardait" aria-label="Écouter">🔊</button><span class="fp">il</span><b>regardait</b></div><div class="frow"><button class="say" data-say="nous regardions" aria-label="Écouter">🔊</button><span class="fp">nous</span><b>regardions</b></div><div class="frow"><button class="say" data-say="vous regardiez" aria-label="Écouter">🔊</button><span class="fp">vous</span><b>regardiez</b></div><div class="frow"><button class="say" data-say="ils regardaient" aria-label="Écouter">🔊</button><span class="fp">ils</span><b>regardaient</b></div></div></div><div class="vpanel" data-i="2"><div class="vsteps"><span class="st1"><button class="say" data-say="nous finissons" aria-label="Écouter">🔊</button>nous finissons</span><span class="arr">→</span><span class="st2">radical <b>finiss-</b></span><span class="arr">→</span><span class="st3">+ terminaisons</span></div><div class="frows"><div class="frow"><button class="say" data-say="je finissais" aria-label="Écouter">🔊</button><span class="fp">je</span><b>finissais</b></div><div class="frow"><button class="say" data-say="tu finissais" aria-label="Écouter">🔊</button><span class="fp">tu</span><b>finissais</b></div><div class="frow"><button class="say" data-say="il finissait" aria-label="Écouter">🔊</button><span class="fp">il</span><b>finissait</b></div><div class="frow"><button class="say" data-say="nous finissions" aria-label="Écouter">🔊</button><span class="fp">nous</span><b>finissions</b></div><div class="frow"><button class="say" data-say="vous finissiez" aria-label="Écouter">🔊</button><span class="fp">vous</span><b>finissiez</b></div><div class="frow"><button class="say" data-say="ils finissaient" aria-label="Écouter">🔊</button><span class="fp">ils</span><b>finissaient</b></div></div></div><div class="vpanel" data-i="3"><div class="vsteps"><span class="st1"><button class="say" data-say="nous prenons" aria-label="Écouter">🔊</button>nous prenons</span><span class="arr">→</span><span class="st2">radical <b>pren-</b></span><span class="arr">→</span><span class="st3">+ terminaisons</span></div><div class="frows"><div class="frow"><button class="say" data-say="je prenais" aria-label="Écouter">🔊</button><span class="fp">je</span><b>prenais</b></div><div class="frow"><button class="say" data-say="tu prenais" aria-label="Écouter">🔊</button><span class="fp">tu</span><b>prenais</b></div><div class="frow"><button class="say" data-say="il prenait" aria-label="Écouter">🔊</button><span class="fp">il</span><b>prenait</b></div><div class="frow"><button class="say" data-say="nous prenions" aria-label="Écouter">🔊</button><span class="fp">nous</span><b>prenions</b></div><div class="frow"><button class="say" data-say="vous preniez" aria-label="Écouter">🔊</button><span class="fp">vous</span><b>preniez</b></div><div class="frow"><button class="say" data-say="ils prenaient" aria-label="Écouter">🔊</button><span class="fp">ils</span><b>prenaient</b></div></div></div><div class="vpanel" data-i="4"><div class="vsteps"><span class="st1"><button class="say" data-say="nous avons" aria-label="Écouter">🔊</button>nous avons</span><span class="arr">→</span><span class="st2">radical <b>av-</b></span><span class="arr">→</span><span class="st3">+ terminaisons</span></div><div class="frows"><div class="frow"><button class="say" data-say="j&#x27;avais" aria-label="Écouter">🔊</button><span class="fp">j&#x27;</span><b>avais</b></div><div class="frow"><button class="say" data-say="tu avais" aria-label="Écouter">🔊</button><span class="fp">tu</span><b>avais</b></div><div class="frow"><button class="say" data-say="il avait" aria-label="Écouter">🔊</button><span class="fp">il</span><b>avait</b></div><div class="frow"><button class="say" data-say="nous avions" aria-label="Écouter">🔊</button><span class="fp">nous</span><b>avions</b></div><div class="frow"><button class="say" data-say="vous aviez" aria-label="Écouter">🔊</button><span class="fp">vous</span><b>aviez</b></div><div class="frow"><button class="say" data-say="ils avaient" aria-label="Écouter">🔊</button><span class="fp">ils</span><b>avaient</b></div></div></div><div class="vpanel" data-i="5"><div class="vsteps"><span class="st1"><button class="say" data-say="nous faisons" aria-label="Écouter">🔊</button>nous faisons</span><span class="arr">→</span><span class="st2">radical <b>fais-</b></span><span class="arr">→</span><span class="st3">+ terminaisons</span></div><div class="frows"><div class="frow"><button class="say" data-say="je faisais" aria-label="Écouter">🔊</button><span class="fp">je</span><b>faisais</b></div><div class="frow"><button class="say" data-say="tu faisais" aria-label="Écouter">🔊</button><span class="fp">tu</span><b>faisais</b></div><div class="frow"><button class="say" data-say="il faisait" aria-label="Écouter">🔊</button><span class="fp">il</span><b>faisait</b></div><div class="frow"><button class="say" data-say="nous faisions" aria-label="Écouter">🔊</button><span class="fp">nous</span><b>faisions</b></div><div class="frow"><button class="say" data-say="vous faisiez" aria-label="Écouter">🔊</button><span class="fp">vous</span><b>faisiez</b></div><div class="frow"><button class="say" data-say="ils faisaient" aria-label="Écouter">🔊</button><span class="fp">ils</span><b>faisaient</b></div></div><p class="vnote">Attention à la prononciation : « je faisais » se dit [fəzɛ].</p></div><div class="vpanel" data-i="6"><div class="vsteps"><span class="st1"><button class="say" data-say="nous allons" aria-label="Écouter">🔊</button>nous allons</span><span class="arr">→</span><span class="st2">radical <b>all-</b></span><span class="arr">→</span><span class="st3">+ terminaisons</span></div><div class="frows"><div class="frow"><button class="say" data-say="j&#x27;allais" aria-label="Écouter">🔊</button><span class="fp">j&#x27;</span><b>allais</b></div><div class="frow"><button class="say" data-say="tu allais" aria-label="Écouter">🔊</button><span class="fp">tu</span><b>allais</b></div><div class="frow"><button class="say" data-say="il allait" aria-label="Écouter">🔊</button><span class="fp">il</span><b>allait</b></div><div class="frow"><button class="say" data-say="nous allions" aria-label="Écouter">🔊</button><span class="fp">nous</span><b>allions</b></div><div class="frow"><button class="say" data-say="vous alliez" aria-label="Écouter">🔊</button><span class="fp">vous</span><b>alliez</b></div><div class="frow"><button class="say" data-say="ils allaient" aria-label="Écouter">🔊</button><span class="fp">ils</span><b>allaient</b></div></div></div><div class="vpanel" data-i="7"><div class="vsteps"><span class="st1"><button class="say" data-say="nous mangeons" aria-label="Écouter">🔊</button>nous mangeons</span><span class="arr">→</span><span class="st2">radical <b>mange-</b></span><span class="arr">→</span><span class="st3">+ terminaisons</span></div><div class="frows"><div class="frow"><button class="say" data-say="je mangeais" aria-label="Écouter">🔊</button><span class="fp">je</span><b>mangeais</b></div><div class="frow"><button class="say" data-say="tu mangeais" aria-label="Écouter">🔊</button><span class="fp">tu</span><b>mangeais</b></div><div class="frow"><button class="say" data-say="il mangeait" aria-label="Écouter">🔊</button><span class="fp">il</span><b>mangeait</b></div><div class="frow"><button class="say" data-say="nous mangions" aria-label="Écouter">🔊</button><span class="fp">nous</span><b>mangions</b></div><div class="frow"><button class="say" data-say="vous mangiez" aria-label="Écouter">🔊</button><span class="fp">vous</span><b>mangiez</b></div><div class="frow"><button class="say" data-say="ils mangeaient" aria-label="Écouter">🔊</button><span class="fp">ils</span><b>mangeaient</b></div></div><p class="vnote">On garde le « e » devant a : je mang<b class='k'>e</b>ais. Mais : nous mangions, vous mangiez.</p></div><div class="vpanel" data-i="8"><div class="vsteps"><span class="st1"><button class="say" data-say="nous commençons" aria-label="Écouter">🔊</button>nous commençons</span><span class="arr">→</span><span class="st2">radical <b>commenç-</b></span><span class="arr">→</span><span class="st3">+ terminaisons</span></div><div class="frows"><div class="frow"><button class="say" data-say="je commençais" aria-label="Écouter">🔊</button><span class="fp">je</span><b>commençais</b></div><div class="frow"><button class="say" data-say="tu commençais" aria-label="Écouter">🔊</button><span class="fp">tu</span><b>commençais</b></div><div class="frow"><button class="say" data-say="il commençait" aria-label="Écouter">🔊</button><span class="fp">il</span><b>commençait</b></div><div class="frow"><button class="say" data-say="nous commencions" aria-label="Écouter">🔊</button><span class="fp">nous</span><b>commencions</b></div><div class="frow"><button class="say" data-say="vous commenciez" aria-label="Écouter">🔊</button><span class="fp">vous</span><b>commenciez</b></div><div class="frow"><button class="say" data-say="ils commençaient" aria-label="Écouter">🔊</button><span class="fp">ils</span><b>commençaient</b></div></div><p class="vnote">On garde le « ç » devant a : je commen<b class='k'>ç</b>ais. Mais : nous commencions, vous commenciez.</p></div><div class="vpanel" data-i="9"><div class="vsteps"><span class="st1"><button class="say" data-say="nous sommes" aria-label="Écouter">🔊</button>nous sommes</span><span class="arr">→</span><span class="st2">radical <b>ét-</b></span><span class="arr">→</span><span class="st3">+ terminaisons</span></div><div class="frows"><div class="frow"><button class="say" data-say="j&#x27;étais" aria-label="Écouter">🔊</button><span class="fp">j&#x27;</span><b>étais</b></div><div class="frow"><button class="say" data-say="tu étais" aria-label="Écouter">🔊</button><span class="fp">tu</span><b>étais</b></div><div class="frow"><button class="say" data-say="il était" aria-label="Écouter">🔊</button><span class="fp">il</span><b>était</b></div><div class="frow"><button class="say" data-say="nous étions" aria-label="Écouter">🔊</button><span class="fp">nous</span><b>étions</b></div><div class="frow"><button class="say" data-say="vous étiez" aria-label="Écouter">🔊</button><span class="fp">vous</span><b>étiez</b></div><div class="frow"><button class="say" data-say="ils étaient" aria-label="Écouter">🔊</button><span class="fp">ils</span><b>étaient</b></div></div><p class="vnote">Le seul verbe irrégulier : le radical est <b class='k'>ét-</b>.</p></div></div>
+<div class="two"><div id="g-etre"><b class="tw">être → ét-</b><p>Le seul verbe irrégulier : j'<b class="k">ét</b>ais, nous <b class="k">ét</b>ions.</p></div>
+<div id="g-ger"><b class="tw">-ger / -cer</b><p>je mang<b class="k">e</b>ais, je commen<b class="k">ç</b>ais… mais nous mangions, nous commencions.</p></div></div>
+</div></section>
+
+<section class="sec c2" id="s2"><div class="sechead" style="background-image:url(img/s2.jpg)"><div class="lab"><span class="num">02</span><div><h2>Quand on utilise l'imparfait</h2><p>Quando si usa l'imperfetto</p></div></div></div>
+<div class="secbody"><div class="uses"><div class="use" id="g-desc"><div class="uimg" style="background-image:url(img/u1.jpg)"><span class="uic">🎨</span></div><div class="ub"><h3>Décrire dans le passé</h3><p class="uit">Descrivere nel passato: luoghi, tempo, persone, sentimenti</p><p class="fr"><button class="say" data-say="Il faisait très chaud à Barcelone et le ciel était bleu." aria-label="Écouter">🔊</button><span>Il <b class='k'>faisait</b> très chaud à Barcelone et le ciel <b class='k'>était</b> bleu.</span></p><p class="it">Faceva molto caldo a Barcellona e il cielo era azzurro.</p></div></div><div class="use" id="g-hab"><div class="uimg" style="background-image:url(img/u2.jpg)"><span class="uic">🔁</span></div><div class="ub"><h3>Une habitude</h3><p class="uit">Un&#x27;abitudine nel passato (= « di solito facevo… »)</p><p class="fr"><button class="say" data-say="Quand j&#x27;étais petit, je jouais au foot tous les samedis." aria-label="Écouter">🔊</button><span>Quand j&#x27;<b class='k'>étais</b> petit, je <b class='k'>jouais</b> au foot tous les samedis.</span></p><p class="it">Quando ero piccolo, giocavo a calcio tutti i sabati.</p></div></div><div class="use" id="g-cours"><div class="uimg" style="background-image:url(img/u3.jpg)"><span class="uic">⏳</span></div><div class="ub"><h3>Une action en cours</h3><p class="uit">Un&#x27;azione che stava durando quando succede qualcos&#x27;altro</p><p class="fr"><button class="say" data-say="Je regardais le match quand mon père est arrivé." aria-label="Écouter">🔊</button><span>Je <b class='k'>regardais</b> le match quand mon père est arrivé.</span></p><p class="it">Guardavo la partita quando è arrivato mio padre.</p></div></div></div>
+<h3 class="sub">Les mots qui annoncent souvent l'imparfait</h3><div class="keys"><span>avant</span><span>autrefois</span><span>d&#x27;habitude</span><span>tous les samedis</span><span>chaque été</span><span>quand j&#x27;étais petit</span><span>à cette époque</span></div>
+<p class="inbox">Une action courte, terminée, qui arrive d'un coup → <b>passé composé</b> : <i>Je regardais le match quand mon père <b class="k">est arrivé</b>.</i></p></div></section>
+
+<div class="printbox"><p>🖨️ Imprime seulement la partie leçon, sans les exercices (ou « Enregistrer en PDF »).</p><button class="btn" type="button" onclick="window.print()">Imprimer la leçon</button></div>
+
+<div class="exzone">
+<section class="exo" id="e1"><div class="exhead h1"><div class="ext"><span class="exn">1</span><div><p class="ety">Exercice 1 · terminaisons</p><h3>Tirs au but</h3><p class="eit">Scegli la terminazione giusta: se è giusta, è gol!</p></div><span class="exe">🥅</span></div></div>
+<div class="exbody"><div class="pitch"><div class="pscore"><span>Toi <b id="pg">0</b></span><span class="vs">–</span><span><b id="pk">0</b> Gardien</span></div><svg class="goal" viewBox="0 0 360 200" aria-hidden="true">
+<defs><pattern id="net" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0L12 12M12 0L0 12" stroke="#fff" stroke-opacity=".45" stroke-width="1"/></pattern>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fae5f"/><stop offset="1" stop-color="#2a8c48"/></linearGradient></defs>
+<rect width="360" height="200" fill="url(#grass)"/><path d="M0 150 H360" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<g opacity=".18"><rect x="0" y="0" width="45" height="200" fill="#fff"/><rect x="90" y="0" width="45" height="200" fill="#fff"/><rect x="180" y="0" width="45" height="200" fill="#fff"/><rect x="270" y="0" width="45" height="200" fill="#fff"/></g>
+<rect x="60" y="22" width="240" height="128" fill="url(#net)"/><path d="M60 150 V22 H300 V150" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<g id="keeper" class="keeper"><circle cx="180" cy="88" r="11" fill="#f2c29b"/><rect x="167" y="99" width="26" height="34" rx="8" fill="#f6cf2c"/><rect x="146" y="100" width="22" height="8" rx="4" fill="#f6cf2c"/><rect x="192" y="100" width="22" height="8" rx="4" fill="#f6cf2c"/><circle cx="145" cy="104" r="6" fill="#1d2b5a"/><circle cx="215" cy="104" r="6" fill="#1d2b5a"/><rect x="169" y="131" width="9" height="20" fill="#1d2b5a"/><rect x="182" y="131" width="9" height="20" fill="#1d2b5a"/></g>
+<g id="ball" class="ball"><circle cx="180" cy="182" r="11" fill="#fff" stroke="#222" stroke-width="1.5"/><path d="M180 175 l6 4 -2 7 h-8 l-2 -7z" fill="#222"/></g></svg><div class="pmsg" id="pmsg"></div></div>
+<div class="stnav"><button type="button" id="p1p" aria-label="Précédent">‹</button><div class="dots" id="p1d"></div><button type="button" id="p1n" aria-label="Suivant">›</button></div><div id="p1q"></div></div></section>
+
+<section class="exo" id="e2"><div class="exhead h2"><div class="ext"><span class="exn">2</span><div><p class="ety">Exercice 2 · écoute</p><h3>Présent ou imparfait ?</h3><p class="eit">Ascolta la frase e scegli quella che senti.</p></div><span class="exe">🎧</span></div></div>
+<div class="exbody"><div class="listen" id="ex2"></div></div></section>
+
+<section class="exo" id="e3"><div class="exhead h3"><div class="ext"><span class="exn">3</span><div><p class="ety">Exercice 3 · construction</p><h3>Remets la phrase dans l&#x27;ordre</h3><p class="eit">Tocca le parole nell&#x27;ordine giusto.</p></div><span class="exe">🧩</span></div></div>
+<div class="exbody"><div id="ex3"></div></div></section>
+
+<section class="exo" id="e4"><div class="exhead h4"><div class="ext"><span class="exn">4</span><div><p class="ety">Exercice 4 · récit</p><h3>Le rêve au stade</h3><p class="eit">Il racconto di un sogno a Barcellona: scegli la forma giusta, minuto per minuto.</p></div><span class="exe">🏟️</span></div></div>
+<div class="exbody"><div class="storyimg" style="background-image:url(img/s3.jpg)"></div><div class="ticker" id="ex4"></div></div></section>
+
+<section class="exo" id="e5"><div class="exhead h5"><div class="ext"><span class="exn">5</span><div><p class="ety">Exercice 5 · emplois</p><h3>Pourquoi l&#x27;imparfait ?</h3><p class="eit">Descrizione, abitudine o azione in corso?</p></div><span class="exe">🎯</span></div></div>
+<div class="exbody"><div id="ex5"></div></div></section>
+
+<section class="exo" id="e6"><div class="exhead h6"><div class="ext"><span class="exn">6</span><div><p class="ety">Exercice 6 · à écrire</p><h3>Complète au vestiaire</h3><p class="eit">Scrivi solo il verbo all&#x27;imperfetto (il soggetto c&#x27;è già).</p></div><span class="exe">✍️</span></div></div>
+<div class="exbody"><div id="ex6"></div></div></section>
+
+<section class="exo" id="revoir"><div class="exhead h7"><div class="ext"><span class="exn">★</span><div><p class="ety">À revoir</p><h3>Les points à relire</h3><p class="eit">Tocca un punto per tornare alla regola.</p></div><span class="exe">🔖</span></div></div><div class="exbody"><div id="revlist"></div>
+<div class="send"><h4>📩 Envoyer mes résultats à Irène</h4><p>Le bouton ouvre ta messagerie avec un e-mail déjà écrit pour Irène : ton score et tes erreurs. Tu n'as plus qu'à appuyer sur « Envoyer ».</p>
+<label for="sname">Ton prénom</label><input id="sname" type="text" placeholder="Ton prénom" autocomplete="given-name">
+<button class="btn" id="sendbtn" type="button">Envoyer à Irène</button><p class="st" id="sendst" role="status"></p></div>
+<button class="btn ghost" id="reset">Recommencer les exercices</button></div></section>
+</div></main>
+<div class="paper credwrap"><details class="credits"><summary>Crédits photos</summary><ul><li>Camp Nou. 14-04-2006 · Laureà · CC BY 2.0 · <a href="https://www.flickr.com/photos/54652842@N00/151089997">source</a></li><li>Barcelona su smog y su sagrada familia. / Barcelona its smog and his &#x27;Sagrada Familia&#x27;. · Cristy Valencia · CC BY 2.0 · <a href="https://www.flickr.com/photos/24522216@N03/6020184871">source</a></li><li>la calle es para jugar · jaumescar · CC BY 2.0 · <a href="https://www.flickr.com/photos/28842017@N00/8477826852">source</a></li><li>Sullivan Gathering 10 · H. Michael Miley · CC BY-SA 2.0 · <a href="https://www.flickr.com/photos/44082489@N00/11508153333">source</a></li><li>Sagrada Familia, Barcelona · David Spender · CC BY 2.0 · <a href="https://www.flickr.com/photos/8313664@N03/4028389725">source</a></li><li>Camp Nou - Barcelona FC · JLH PHOTO · CC BY 2.0 · <a href="https://www.flickr.com/photos/37755964@N03/16737711744">source</a></li><li>Autres photos : Unsplash, Pexels.</li></ul></details></div>
+<div class="fai-sign"><img src="../marque/signature-irene.png" alt="Cours de français en ligne"></div>
+<script>const AUDIO={"Avant, je jouais au foot tous les jours.": "436de82707.mp3", "Avant, nous allions à la plage chaque été.": "77747d0ca8.mp3", "Avant, nous habitions à Milan.": "9a087ebbfa.mp3", "Cette nuit, j'ai rêvé de Barcelone : j'étais au stade avec mes parents.": "f3932fe707.mp3", "Et moi, je rêvais de jouer sur le terrain !": "fe2192a860.mp3", "Il faisait beau à Barcelone.": "69eda1db18.mp3", "Il faisait très chaud à Barcelone et le ciel était bleu.": "acab3e1471.mp3", "Il faisait très chaud.": "9f48f177f0.mp3", "Il regardait les supporters.": "8ceae22ef7.mp3", "Il regarde les supporters.": "c0f7b1a188.mp3", "Ils finissaient le match à vingt-deux heures.": "4fe4933a0d.mp3", "Ils parlaient de l'équipe.": "35947828a5.mp3", "Ils parlent de l'équipe.": "510047b897.mp3", "Je allais au stade avec mon père.": "5a9bba7ad1.mp3", "Je fais mes devoirs.": "f4e40044ee.mp3", "Je faisais mes devoirs.": "b86d4b7197.mp3", "Je jouais au foot dans le parc.": "df29b5b391.mp3", "Je joue au foot dans le parc.": "a57c140382.mp3", "Je regardais le match quand le téléphone a sonné.": "17a622fcd5.mp3", "Je regardais le match quand mon père est arrivé.": "8620077955.mp3", "L'équipe commençait toujours très fort.": "e195777438.mp3", "Le ciel était bleu et il faisait trente degrés.": "5016e227af.mp3", "Le gardien était grand et très rapide.": "b007aab573.mp3", "Le stade était plein.": "cd36031449.mp3", "Les supporters chantaient l'hymne du club.": "8b98cc79b9.mp3", "Ma mère mangeait des tapas sur la Rambla.": "51c6538b28.mp3", "Ma mère prenait des photos de tout.": "a8c65aefe6.mp3", "Mes cousins avaient un ballon tout neuf.": "ee8261e075.mp3", "Mon frère était gardien de but.": "64693f2b59.mp3", "Mon père dormait quand l'équipe a marqué !": "6edd3f8d22.mp3", "Mon père portait un maillot bleu et grenat.": "8926350b5d.mp3", "Mon père regardait le match à la télé.": "25e255b390.mp3", "Mon père regardait tous les matchs à la télé.": "79718e2aa8.mp3", "Nous allions au stade le dimanche.": "7145558a20.mp3", "Nous finissions l'entraînement à six heures.": "fb9cac0c0b.mp3", "Nous mangions des churros sur la plage.": "7029ff6897.mp3", "Nous regardions le match.": "cbc5d0263b.mp3", "Nous regardons le match.": "8eb45dda19.mp3", "On est à Barcelone.": "f7568ec221.mp3", "On était à Barcelone.": "4afecedd8f.mp3", "Quand j'étais petit, je jouais au foot tous les samedis.": "b99a4c81cd.mp3", "Quand j'étais petit, je jouais au foot.": "d13bcb1f96.mp3", "Quand j'étais petit, je voulais être gardien.": "16369fc81d.mp3", "Tous les samedis, je jouais au foot avec mes amis.": "0ef1baa11c.mp3", "Tu allais à la plage ?": "4a35b152a5.mp3", "Tu faisais du sport à l'école ?": "6c56e27b7a.mp3", "Tu vas à la plage ?": "00ec679755.mp3", "Vous aviez un ballon ?": "a6611734ec.mp3", "Vous prenez des photos ?": "e606c70c93.mp3", "Vous preniez des photos ?": "689b1b09bc.mp3", "Vous preniez le bus pour l'entraînement ?": "56177d3230.mp3", "il allait": "54c256aab8.mp3", "il avait": "22596e1ae7.mp3", "il commençait": "214e1f0ecc.mp3", "il faisait": "6c221d2310.mp3", "il finissait": "e1b3401a09.mp3", "il jouait": "9665863369.mp3", "il mangeait": "8acff2a438.mp3", "il prenait": "53d8d242ae.mp3", "il regardait": "e7aa34261f.mp3", "il était": "a0f95a6b39.mp3", "ils allaient": "2cf03da52a.mp3", "ils avaient": "e73951352c.mp3", "ils commençaient": "d3348ba2d6.mp3", "ils faisaient": "f5eb0153cb.mp3", "ils finissaient": "6e88255494.mp3", "ils jouaient": "b4bc2f67cf.mp3", "ils mangeaient": "4362aaa181.mp3", "ils prenaient": "9a470455eb.mp3", "ils regardaient": "ce7da2bdf1.mp3", "ils étaient": "d1c1227b8e.mp3", "j'allais": "e2e1518e7f.mp3", "j'avais": "34ae66bcf0.mp3", "j'étais": "5ccb78abdb.mp3", "je commençais": "db9b61986e.mp3", "je faisais": "a707172740.mp3", "je finissais": "fa5f8c1f1e.mp3", "je jouais": "624257ce46.mp3", "je mangeais": "0cc1a3ec30.mp3", "je prenais": "6f7c24c081.mp3", "je regardais": "6b2194a2d9.mp3", "nous allions": "886a229026.mp3", "nous allons": "322b54f6ff.mp3", "nous avions": "36c7363e44.mp3", "nous avons": "097f11f7a8.mp3", "nous commencions": "f2224b0f90.mp3", "nous commençons": "31ce5a9dc1.mp3", "nous faisions": "12e32d15ef.mp3", "nous faisons": "a2a0f00858.mp3", "nous finissions": "85463e4996.mp3", "nous finissons": "d42dc135f7.mp3", "nous jouions": "49151c02b6.mp3", "nous jouons": "bc9e1c06c3.mp3", "nous mangeons": "710539623b.mp3", "nous mangions": "b039b38bc9.mp3", "nous prenions": "d8da7af4d8.mp3", "nous prenons": "0a7fba3c26.mp3", "nous regardions": "08acc5d6c4.mp3", "nous regardons": "340d3b82f0.mp3", "nous sommes": "3e495993e0.mp3", "nous étions": "71dd9187da.mp3", "tu allais": "c7aa30a687.mp3", "tu avais": "207e1f7e54.mp3", "tu commençais": "12ba8c844d.mp3", "tu faisais": "3aa585817a.mp3", "tu finissais": "5bd0486ab3.mp3", "tu jouais": "f06481e209.mp3", "tu mangeais": "eb34f2cda9.mp3", "tu prenais": "7ee4f0ade9.mp3", "tu regardais": "032ae8804f.mp3", "tu étais": "0fbbd75ccc.mp3", "vous alliez": "64e2d2dff8.mp3", "vous aviez": "d9b6bcf5dd.mp3", "vous commenciez": "dca83c9b50.mp3", "vous faisiez": "d33536fd8a.mp3", "vous finissiez": "5ca6384d3a.mp3", "vous jouiez": "c7b35abb3f.mp3", "vous mangiez": "3a68936b69.mp3", "vous preniez": "ad15c82968.mp3", "vous regardiez": "1b8c3a2a9b.mp3", "vous étiez": "c492c85a50.mp3", "À la mi-temps, nous mangions des churros.": "d4eccfd8a2.mp3"};const DATA={"ex1": [["Avant, je jou___ au foot tous les jours.", ["ais", "ait", "aient"], 0, "g-end", "Prima giocavo a calcio tutti i giorni.", "Con « je » la terminazione è -ais: je jouais."], ["Mon père regard___ tous les matchs à la télé.", ["ais", "ait", "iez"], 1, "g-end", "Mio padre guardava tutte le partite in tv.", "« Mon père » = il → terminazione -ait."], ["Nous all___ au stade le dimanche.", ["ons", "ions", "iez"], 1, "g-end", "Andavamo allo stadio la domenica.", "All'imperfetto « nous » prende -ions. « -ons » è il presente."], ["Vous pren___ le bus pour l'entraînement ?", ["ez", "ions", "iez"], 2, "g-end", "Prendevate l'autobus per l'allenamento?", "« Vous » all'imperfetto: -iez. « -ez » è il presente."], ["Mes cousins av___ un ballon tout neuf.", ["ait", "aient", "ent"], 1, "g-end", "I miei cugini avevano un pallone nuovo nuovo.", "« Mes cousins » = ils → -aient (si pronuncia come -ait)."], ["Tu fais___ du sport à l'école ?", ["ais", "ait", "ions"], 0, "g-end", "Facevi sport a scuola?", "Con « tu » la terminazione è -ais: tu faisais."], ["Quand j'ét___ petit, je voulais être gardien.", ["ait", "é", "ais"], 2, "g-etre", "Quando ero piccolo, volevo fare il portiere.", "Être ha il radicale ét-; con « je »: j'étais."], ["Ma mère mange___ des tapas sur la Rambla.", ["ait", "aient", "ais"], 0, "g-ger", "Mia madre mangiava tapas sulla Rambla.", "« Ma mère » = elle → -ait. Con manger si tiene la e: elle mangeait."], ["L'équipe commenç___ toujours très fort.", ["ais", "ait", "ions"], 1, "g-ger", "La squadra cominciava sempre fortissimo.", "« L'équipe » = elle → -ait: elle commençait (con la ç)."], ["Nous fin___ l'entraînement à six heures.", ["ions", "issons", "issions"], 2, "g-nous", "Finivamo l'allenamento alle sei.", "Il radicale viene da « nous finissons » → finiss- + ions = nous finissions."]], "ex2": [["Je jouais au foot dans le parc.", ["Je joue au foot dans le parc.", "Je jouais au foot dans le parc."], 1, "g-son", "Giocavo a calcio nel parco.", "Hai sentito il suono [ɛ] alla fine: jouais = imperfetto."], ["Nous regardons le match.", ["Nous regardons le match.", "Nous regardions le match."], 0, "g-son", "Guardiamo la partita.", "« regardons » senza il suono [j]: è il presente. L'imperfetto sarebbe « regardions » [ʁəgaʁdjɔ̃]."], ["Il regardait les supporters.", ["Il regarde les supporters.", "Il regardait les supporters."], 1, "g-son", "Guardava i tifosi.", "Alla fine c'è il suono [ɛ]: regardait = imperfetto."], ["Ils parlaient de l'équipe.", ["Ils parlaient de l'équipe.", "Ils parlent de l'équipe."], 0, "g-son", "Parlavano della squadra.", "« parlaient » finisce con il suono [ɛ]; « parlent » si pronuncia [paʁl]."], ["Vous preniez des photos ?", ["Vous prenez des photos ?", "Vous preniez des photos ?"], 1, "g-son", "Facevate delle foto?", "Hai sentito [nje]: preniez = imperfetto. Al presente: prenez [pʁəne]."], ["Je fais mes devoirs.", ["Je fais mes devoirs.", "Je faisais mes devoirs."], 0, "g-son", "Faccio i compiti.", "Una sola sillaba [fɛ]: è il presente. L'imperfetto ha due sillabe: faisais [fəzɛ]."], ["On était à Barcelone.", ["On est à Barcelone.", "On était à Barcelone."], 1, "g-son", "Eravamo a Barcellona.", "« était » [etɛ] = imperfetto di être. « est » [ɛ] è il presente."], ["Tu allais à la plage ?", ["Tu vas à la plage ?", "Tu allais à la plage ?"], 1, "g-son", "Andavi in spiaggia?", "« allais » = imperfetto di aller. Il presente è « tu vas »."]], "ex3": [["Quand j'étais petit, je jouais au foot.", "g-hab", "Quando ero piccolo, giocavo a calcio."], ["Il faisait beau à Barcelone.", "g-desc", "Faceva bel tempo a Barcellona."], ["Nous mangions des churros sur la plage.", "g-ger", "Mangiavamo i churros sulla spiaggia."], ["Mon père regardait le match à la télé.", "g-cours", "Mio padre guardava la partita in tv."]], "ex4": [["Cette nuit, j'ai rêvé de Barcelone : j'___ au stade avec mes parents.", ["étais", "était", "étions"], 0, "g-etre", "Stanotte ho sognato Barcellona: ero allo stadio con i miei genitori.", "« je » + être all'imperfetto: j'étais.", "1'"], ["Il ___ très chaud.", ["faisais", "faisait", "fait"], 1, "g-desc", "Faceva molto caldo.", "Una descrizione nel passato: imperfetto, e « il » → faisait.", "8'"], ["Le stade ___ plein.", ["étaient", "était", "étiez"], 1, "g-etre", "Lo stadio era pieno.", "« Le stade » = il → était.", "17'"], ["Les supporters ___ l'hymne du club.", ["chantait", "chantions", "chantaient"], 2, "g-end", "I tifosi cantavano l'inno della squadra.", "« Les supporters » = ils → chantaient.", "26'"], ["Mon père ___ un maillot bleu et grenat.", ["portait", "portais", "portaient"], 0, "g-end", "Mio padre portava una maglia blu e granata.", "« Mon père » = il → portait.", "39'"], ["Ma mère ___ des photos de tout.", ["prenais", "prenaient", "prenait"], 2, "g-end", "Mia madre faceva foto di tutto.", "« Ma mère » = elle → prenait.", "45'"], ["À la mi-temps, nous ___ des churros.", ["mangeons", "mangions", "mangeaient"], 1, "g-ger", "All'intervallo mangiavamo dei churros.", "Con « nous » la e sparisce: nous mangions (« mangeons » è il presente).", "60'"], ["Et moi, je ___ de jouer sur le terrain !", ["rêvais", "rêvait", "rêvions"], 0, "g-end", "E io sognavo di giocare in campo!", "« je » → -ais: je rêvais.", "90'"]], "ex5": [["Le ciel était bleu et il faisait trente degrés.", ["🎨 Description", "🔁 Habitude", "⏳ Action en cours"], 0, "g-desc", "Il cielo era azzurro e c'erano trenta gradi.", "Si descrive il tempo che faceva: è una descrizione."], ["Tous les samedis, je jouais au foot avec mes amis.", ["🎨 Description", "🔁 Habitude", "⏳ Action en cours"], 1, "g-hab", "Tutti i sabati giocavo a calcio con i miei amici.", "« Tous les samedis » = una cosa che si ripeteva: un'abitudine."], ["Je regardais le match quand le téléphone a sonné.", ["🎨 Description", "🔁 Habitude", "⏳ Action en cours"], 2, "g-cours", "Guardavo la partita quando ha squillato il telefono.", "Un'azione in corso (regardais) interrotta da un'altra azione (a sonné)."], ["Le gardien était grand et très rapide.", ["🎨 Description", "🔁 Habitude", "⏳ Action en cours"], 0, "g-desc", "Il portiere era alto e velocissimo.", "Si descrive una persona: è una descrizione."], ["Avant, nous allions à la plage chaque été.", ["🎨 Description", "🔁 Habitude", "⏳ Action en cours"], 1, "g-hab", "Prima andavamo al mare ogni estate.", "« Chaque été » = ogni anno la stessa cosa: un'abitudine."], ["Mon père dormait quand l'équipe a marqué !", ["🎨 Description", "🔁 Habitude", "⏳ Action en cours"], 2, "g-cours", "Mio padre dormiva quando la squadra ha segnato!", "Dormait = azione in corso, interrotta dal gol (a marqué)."]], "ex6": [["Avant, nous", "à Milan.", "habiter", "habitions", "g-end", "Prima abitavamo a Milano."], ["Mon frère", "gardien de but.", "être", "était", "g-etre", "Mio fratello era portiere."], ["Vous", "un ballon ?", "avoir", "aviez", "g-end", "Avevate un pallone?"], ["Ils", "le match à vingt-deux heures.", "finir", "finissaient", "g-nous", "Finivano la partita alle ventidue."], ["Je", "au stade avec mon père.", "aller", "allais", "g-end", "Andavo allo stadio con mio padre."]], "advice": {"g-end": "les terminaisons de l'imparfait (-ais, -ais, -ait, -ions, -iez, -aient) : refaire oralement 2 ou 3 verbes à toutes les personnes.", "g-nous": "le radical de l'imparfait à partir de « nous » au présent (nous finissons → finiss-) : réviser finir, prendre, faire.", "g-etre": "être à l'imparfait (j'étais, il était, nous étions…) : faire décrire une photo à l'oral.", "g-ger": "verbes en -ger / -cer (je mangeais, nous mangions, je commençais) : 3 phrases orales.", "g-son": "distinguer à l'oreille présent / imparfait (je joue / je jouais, nous jouons / nous jouions) : petite dictée de 4 phrases.", "g-desc": "les emplois de l'imparfait : lui faire décrire un souvenir de vacances (temps, lieu, personnes).", "g-hab": "imparfait d'habitude : lui faire raconter ce qu'il faisait quand il était petit.", "g-cours": "action en cours (imparfait) + action courte (passé composé) : 2 ou 3 phrases « Je … quand … »."}};</script>
+<script>(function(){
+const KEY="revision-imparfait-foot-v1";
+let S={items:{},p1:0,b3:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REG={};
+function reg(id,rule,label,answer,ex,num){REG[id]={rule,label,answer,ex,num};}
+function it(id){return S.items[id]||(S.items[id]={});}
+function score(){let n=0;for(const id in REG){const x=S.items[id];if(x&&x.ok&&!x.wrong)n++;}return n;}
+function upd(bump){$("#sc").textContent=score();$("#tot").textContent=Object.keys(REG).length;if(bump){const b=$("#score");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}renderRev();}
+function stars(el,n){if(!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<(n||7);i++){const s=document.createElement("span");s.className="star";s.textContent=i%2?"✦":"★";
+  const a=Math.random()*Math.PI*2,d=40+Math.random()*50;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.animationDelay=(i*35)+"ms";document.body.appendChild(s);setTimeout(()=>s.remove(),1400);}}
+function good(id,el){const x=it(id);if(x.ok)return;x.ok=true;save();if(!x.wrong)stars(el);upd(!x.wrong);}
+function bad(id,el,given){const x=it(id);x.g=x.g||[];const g=(given==null?"":String(given)).trim();
+ if(g&&!x.g.includes(g)&&x.g.length<6)x.g.push(g);
+ if(!x.wrong){x.wrong=true;save();upd();}else save();
+ if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}}
+
+/* audio */
+let CUR=null,VOICE=null;
+function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+ VOICE=vs.find(v=>/vivienne|denise|google.*fran|amélie|amelie/i.test(v.name)&&/fr-FR/i.test(v.lang))||vs.find(v=>/fr-FR/i.test(v.lang))||null;}
+if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick;}
+const akey=t=>t.replace(/\s+/g," ").trim();
+function speak(t,btn){const f=AUDIO[akey(t)];
+ if(CUR)CUR.pause();if("speechSynthesis" in window)speechSynthesis.cancel();
+ $$(".say.on").forEach(b=>b.classList.remove("on"));
+ if(f){CUR=new Audio("audio/"+f);if(btn){btn.classList.add("on");CUR.onended=CUR.onerror=()=>btn.classList.remove("on");}
+  CUR.play().catch(()=>{if(btn)btn.classList.remove("on");});return;}
+ if(!("speechSynthesis" in window))return;
+ const u=new SpeechSynthesisUtterance(akey(t));u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.92;
+ if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}
+ speechSynthesis.speak(u);}
+function sayBtn(t){return `<button class="say" data-say="${esc(t)}" aria-label="Écouter">🔊</button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".say");if(b){e.stopPropagation();speak(b.dataset.say,b);return;}
+ const c=e.target.closest(".card");if(c)c.classList.toggle("flip");},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+
+/* question commune : q = [phrase, options, index, règle, traduction, explication] */
+function fill(txt,opt){let s=txt;opt.split(" … ").forEach(p=>{s=s.replace("___",p);});return s.replace(/' /g,"'");}
+function gapHtml(txt){return esc(txt).replace(/___/g,'<span class="gap">&nbsp;</span>');}
+function makeQ(q,id,exn,num,opts2){opts2=opts2||{};const [txt,opts,ans,r,itl,why]=q;
+ const full=fill(txt,opts[ans]);reg(id,r,(opts2.prefix||"")+txt,opts[ans],exn,num);
+ const d=document.createElement("div");d.className="q";d.dataset.id=id;
+ d.innerHTML=`${opts2.head||""}<p class="qt"><span class="qn">${num}</span>${gapHtml(txt)}</p><div class="opts"></div>${itl?`<span class="qit" style="display:none">${esc(itl)}</span>`:""}<p class="why"><b>Perché?</b> ${esc(why)}</p>`;
+ const o=$(".opts",d),w=$(".why",d),ti=$(".qit",d);const x=it(id);x.t=x.t||[];
+ if(x.wrong)w.classList.add("on");
+ const finish=()=>{const gs=$$(".gap",d),parts=opts[ans].split(" … ");gs.forEach((g,k)=>g.textContent=parts[k]||parts[0]);
+  if(ti)ti.style.display="block";if(!$(".say",o))o.insertAdjacentHTML("beforeend",sayBtn(full));$$(".opt",o).forEach(b=>b.disabled=true);d.classList.add("done");};
+ opts.forEach((op,k)=>{const b=document.createElement("button");b.className="opt";b.type="button";b.textContent=op;
+  if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}
+  if(x.ok&&k===ans)b.classList.add("good");
+  b.onclick=()=>{if(k===ans){b.classList.add("good");finish();good(id,b);speak(full);if(opts2.onok)opts2.onok();}
+   else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);w.classList.add("on");if(opts2.onko)opts2.onko();}};
+  o.appendChild(b);});
+ if(x.ok)finish();
+ return d;}
+const st=id=>{const x=S.items[id];return !x?0:(x.ok?(x.wrong?2:1):(x.wrong?3:0));}; // 1 ok, 2 ok après erreur, 3 erreur en cours
+
+
+/* ===== formation : verbes ===== */
+$$(".vchip").forEach(c=>c.onclick=()=>{$$(".vchip").forEach(x=>x.classList.toggle("on",x===c));$$(".vpanel").forEach(p=>p.classList.toggle("on",p.dataset.i===c.dataset.i));});
+
+/* ===== Ex 1 · tirs au but ===== */
+(function(){const N=DATA.ex1.length,ball=$("#ball"),keep=$("#keeper"),msg=$("#pmsg"),pitch=$(".pitch");
+ function tally(){let g=0,k=0;DATA.ex1.forEach((q,i)=>{const s=st("p"+i);if(s===1)g++;else if(s===2||s===3)k++;});$("#pg").textContent=g;$("#pk").textContent=k;}
+ function shoot(ok){const side=Math.random()<.5?-1:1;
+  ball.style.transform=ok?`translate(${side*95}px,-120px) scale(.75)`:`translate(0,-95px) scale(.8)`;
+  keep.style.transform=ok?`translate(${-side*70}px,8px) rotate(${-side*25}deg)`:`translate(0,-4px)`;
+  msg.textContent=ok?"BUT !":"ARRÊTÉ !";msg.classList.remove("on");void msg.offsetWidth;msg.classList.add("on");
+  if(ok){pitch.classList.remove("goalflash");void pitch.offsetWidth;pitch.classList.add("goalflash");}
+  setTimeout(()=>{ball.style.transform="";keep.style.transform="";},1300);}
+ const Q=DATA.ex1.map((q,i)=>makeQ(q,"p"+i,1,i+1,{onok:()=>{shoot(true);tally();dots();setTimeout(()=>{const nx=next();if(nx!=null&&nx!==S.p1){S.p1=nx;save();render();}},1600);},onko:()=>{shoot(false);tally();dots();}}));
+ $("#p1d").innerHTML="";for(let i=0;i<N;i++){const s=document.createElement("span");s.onclick=()=>{S.p1=i;save();render();};$("#p1d").appendChild(s);}
+ function next(){for(let k=1;k<=N;k++){const j=(S.p1+k)%N;if(!(S.items["p"+j]&&S.items["p"+j].ok))return j;}return null;}
+ function dots(){$$("#p1d span").forEach((s,i)=>{const v=st("p"+i);s.className=(i===S.p1?"cur ":"")+(v===1?"ok":v===2?"ok":v===3?"ko":"");});}
+ function render(){const q=$("#p1q");q.innerHTML="";q.appendChild(Q[S.p1]);$("#p1p").disabled=S.p1===0;$("#p1n").disabled=S.p1===N-1;dots();}
+ $("#p1p").onclick=()=>{if(S.p1>0){S.p1--;save();render();}};$("#p1n").onclick=()=>{if(S.p1<N-1){S.p1++;save();render();}};
+ if(!(S.p1<N))S.p1=0;render();tally();
+})();
+
+/* ===== Ex 2 · écoute ===== */
+(function(){const box=$("#ex2");DATA.ex2.forEach((q,i)=>{const [aud,opts,ans,r,itl,why]=q;const id="l"+i;
+  reg(id,r,"Phrase entendue : « "+aud+" »",opts[ans],2,i+1);const x=it(id);x.t=x.t||[];
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<div class="lq"><span class="qn">${i+1}</span><button class="play" type="button" aria-label="Écouter">▶</button><div class="opts"></div></div><span class="qit" style="display:none">${esc(itl)}</span><p class="why"><b>Perché?</b> ${esc(why)}</p>`;
+  const pl=$(".play",d),o=$(".opts",d),w=$(".why",d),ti=$(".qit",d);
+  pl.onclick=()=>speak(aud,pl);
+  if(x.wrong)w.classList.add("on");
+  const fin=()=>{$$(".opt",o).forEach(b=>b.disabled=true);ti.style.display="block";d.classList.add("done");};
+  opts.forEach((op,k)=>{const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=op;
+   if(x.t.includes(k)){b.classList.add("bad");b.disabled=true;}if(x.ok&&k===ans)b.classList.add("good");
+   b.onclick=()=>{if(k===ans){b.classList.add("good");fin();good(id,b);}else{b.classList.add("bad");b.disabled=true;x.t.push(k);bad(id,b,op);w.classList.add("on");}};o.appendChild(b);});
+  if(x.ok)fin();box.appendChild(d);});})();
+
+/* ===== Ex 3 · construction ===== */
+(function(){const box=$("#ex3");DATA.ex3.forEach((q,i)=>{const [sent,r,itl]=q;const id="o"+i;reg(id,r,"Ordre : "+sent,sent,3,i+1);const x=it(id);
+  const words=sent.split(" ");const d=document.createElement("div");d.className="build";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span><span class="btr">${esc(itl)}</span></p><div class="slot"></div><div class="bank"></div><p class="bmsg"></p>`;
+  const slot=$(".slot",d),bank=$(".bank",d),m=$(".bmsg",d);
+  function shuffled(){let a=words.map((w,k)=>({w,k}));for(let t=0;t<20;t++){a.sort(()=>Math.random()-.5);if(a.some((o,j)=>o.k!==j))break;}return a;}
+  function done(){d.classList.add("done");slot.innerHTML=words.map(w=>`<span class="w2">${esc(w)}</span>`).join("");bank.innerHTML="";if(!$(".say",m))m.innerHTML=sayBtn(sent)+" ✓";}
+  function reset(){slot.innerHTML="";bank.innerHTML="";shuffled().forEach(o=>{const b=document.createElement("button");b.type="button";b.className="w2";b.textContent=o.w;
+    b.onclick=()=>{if(b.parentNode===bank){slot.appendChild(b);if(!bank.children.length)check();}else{bank.appendChild(b);}};bank.appendChild(b);});}
+  function check(){const got=[...slot.children].map(b=>b.textContent).join(" ");
+   if(got===sent){done();good(id,slot);speak(sent);}else{bad(id,slot,got);m.textContent="Pas tout à fait… L'ordine non è giusto: riprova!";setTimeout(()=>{m.textContent="";reset();},1400);}}
+  if(x.ok)done();else reset();box.appendChild(d);});})();
+
+/* ===== Ex 4 · le rêve (ticker) ===== */
+(function(){const box=$("#ex4");DATA.ex4.forEach((q,i)=>{const el=makeQ(q,"t"+i,4,i+1,{prefix:""});el.insertAdjacentHTML("afterbegin",`<span class="min">${esc(q[6])}</span>`);box.appendChild(el);});})();
+
+/* ===== Ex 5 · pourquoi ===== */
+(function(){const box=$("#ex5");DATA.ex5.forEach((q,i)=>box.appendChild(makeQ(q,"u"+i,5,i+1)));})();
+
+/* ===== Ex 6 · à écrire ===== */
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ô","œ","ë","ï","É","À","Ç"];
+function accBar(el){const d=document.createElement("div");d.className="acc";
+ ACC.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;b.addEventListener("mousedown",e=>e.preventDefault());
+  b.onclick=()=>{const s=el.selectionStart??el.value.length,en=el.selectionEnd??el.value.length;el.value=el.value.slice(0,s)+c+el.value.slice(en);el.focus();try{el.setSelectionRange(s+1,s+1);}catch(e){}el.dispatchEvent(new Event("input"));};d.appendChild(b);});
+ return d;}
+(function(){const box=$("#ex6");const na=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+ DATA.ex6.forEach((q,i)=>{const [bef,aft,inf,ans,r,itl]=q;const id="w"+i;reg(id,r,bef+" ___ "+aft+" ("+inf+")",ans,6,i+1);const x=it(id);
+  const d=document.createElement("div");d.className="wr";
+  d.innerHTML=`<p class="qt"><span class="qn">${i+1}</span>${esc(bef)} <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(inf)}"> ${esc(aft)} <i>(${esc(inf)})</i><button class="btn chk" type="button">OK</button></p><div class="accw"></div><p class="warn"></p><span class="qit" style="display:none">${esc(itl)}</span><p class="why"><b>Perché?</b> </p>`;
+  const inp=$("input",d),w=$(".warn",d),why=$(".why",d),ti=$(".qit",d),btn=$(".chk",d);$(".accw",d).appendChild(accBar(inp));
+  const subj=bef.split(" ").pop().toLowerCase();
+  const fin=()=>{inp.value=x.v||ans;inp.disabled=true;btn.disabled=true;inp.classList.add("ok");ti.style.display="block";if(!$(".say",d))btn.insertAdjacentHTML("afterend"," "+sayBtn(bef+" "+ans+" "+aft));};
+  if(x.warn){w.textContent=x.warn;w.classList.add("on");}
+  const go=()=>{let v=inp.value.trim().toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").replace(/[.!?]+$/,"");if(!v)return;
+   let note="";const full=na(bef.toLowerCase()),last=na(subj);
+   for(const p of [full,last]){if(na(v).startsWith(p+" ")){v=v.slice(p.length+1).trim();note="Attention : le sujet était déjà écrit (il soggetto c'era già) !";break;}}
+   if(v===ans){x.v=ans;if(note){x.warn=note;w.textContent=note;w.classList.add("on");}fin();good(id,inp);speak(bef+" "+ans+" "+aft);return;}
+   if(na(v)===na(ans)){x.v=ans;x.warn=(note?note+" ":"")+"Attention aux accents : "+ans+".";w.textContent=x.warn;w.classList.add("on");fin();good(id,inp);speak(bef+" "+ans+" "+aft);return;}
+   inp.classList.add("ko");setTimeout(()=>inp.classList.remove("ko"),900);bad(id,inp,v);
+   why.innerHTML="<b>Perché?</b> "+esc(hint(inf,ans,v));why.classList.add("on");};
+  btn.onclick=go;inp.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+  if(x.ok)fin();else if(x.wrong){why.innerHTML="<b>Perché?</b> "+esc(hint(inf,ans,(x.g||[]).slice(-1)[0]||""));why.classList.add("on");}
+  box.appendChild(d);});
+ function hint(inf,ans,v){if(inf==="être")return "Être ha il radicale ét-: "+ans.replace(/^ét/,"ét-")+".";
+  if(/ons$/.test(v)||/ez$/.test(v)&&!/iez$/.test(v))return "Questa è la forma del presente. All'imperfetto: radicale + -ais, -ais, -ait, -ions, -iez, -aient.";
+  if(inf==="finir")return "Il radicale viene da « nous finissons » → finiss- + la terminazione.";
+  return "Prendi « nous » al presente, togli -ons e aggiungi la terminazione giusta per la persona.";}
+})();
+/* ===== à revoir ===== */
+const RT={"g-end":"Les terminaisons","g-nous":"Le radical (nous au présent)","g-etre":"être → ét-","g-ger":"-ger / -cer","g-son":"Présent ou imparfait à l'oreille","g-desc":"Décrire dans le passé","g-hab":"Une habitude","g-cours":"Une action en cours"};
+const ordered=()=>Object.keys(REG).sort((a,b)=>(REG[a].ex-REG[b].ex)||(REG[a].num-REG[b].num));
+function ruleTitle(r){if(RT[r])return RT[r];const t=document.getElementById(r);if(!t)return r;const h=t.querySelector("h3")||t.querySelector(".bw");return h?h.textContent.trim():r;}
+function renderRev(){const L=$("#revlist");if(!L)return;const w=ordered().filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length){L.innerHTML='<p class="ok">Pour l\'instant, rien à revoir. Les points difficiles apparaîtront ici.</p>';return;}
+ L.innerHTML=w.map(id=>{const r=REG[id];return `<a href="#${r.rule}" data-r="${r.rule}"><span>Exercice ${r.ex} · phrase ${r.num}<br>${esc(r.label)}<br><b>${esc(r.answer)}</b></span><span class="ar">↑</span></a>`;}).join("");
+ $$("a",L).forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.r);if(!t)return;
+  const card=t.closest(".card");if(card&&!card.classList.contains("flip"))card.classList.add("flip");
+  t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");});}
+(function(){const b=$("#reset");let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent="Appuie encore pour confirmer";setTimeout(()=>{armed=false;b.textContent="Recommencer les exercices";},4000);return;}
+ S={items:{},p1:0,b3:{}};save();location.reload();};})();
+function noteIrene(){const w=Object.keys(REG).filter(id=>S.items[id]&&S.items[id].wrong);
+ if(!w.length)return "=== NOTE POUR IRÈNE ===\nAucune erreur dans les exercices : rien de particulier à faire réviser. L'imparfait est bien acquis.";
+ const by={};w.forEach(id=>{const r=REG[id].rule;by[r]=(by[r]||0)+1;});
+ const rules=Object.keys(by).sort((a,b)=>by[b]-by[a]);
+ return "=== NOTE POUR IRÈNE · points à faire réviser ===\n"+rules.map(r=>"• "+(DATA.advice[r]||("vocabulaire : "+ruleTitle(r)+" (relire la carte et réutiliser le mot à l'oral)."))+(by[r]>1?" ("+by[r]+" erreurs)":"")).join("\n");}
+(function(){const b=$("#sendbtn"),stt=$("#sendst"),nm=$("#sname");
+ if(S.sentAt){stt.className="st ok";stt.textContent="Résultats déjà préparés le "+S.sentAt+". Tu peux les renvoyer si tu as refait des exercices.";}
+ b.onclick=()=>{const tot=Object.keys(REG).length,done=Object.keys(REG).filter(id=>S.items[id]&&(S.items[id].ok||S.items[id].wrong)).length;
+  const name=(nm.value||"").trim()||"L'élève";
+  const lines=ordered().filter(id=>S.items[id]&&S.items[id].wrong).map(id=>{const r=REG[id],x=S.items[id];const g=(x.g&&x.g.length)?x.g.join("  /  "):"(pas de réponse)";
+   return "• Exercice "+r.ex+" · phrase "+r.num+" : "+r.label+"\n   ✗ Réponse de "+name+" : "+g+"\n   ✓ Bonne réponse : "+r.answer+(x.ok?"":"\n   (pas encore trouvée)")+"\n   → Règle : "+ruleTitle(r.rule);});
+  let body="Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : "+name+"\nLeçon : Révision · L'imparfait\nScore : "+score()+" / "+tot+"\nQuestions faites : "+done+" / "+tot+"\n\n=== À REVOIR ===\n"+(lines.length?lines.join("\n\n"):"Rien à revoir")+"\n\n"+name+"\n\n"+noteIrene();
+  const subject="Résultats de "+name+" · Révision imparfait";
+  const copied=()=>{stt.className="st ok";stt.textContent="Ta messagerie s'ouvre avec le message déjà écrit : appuie sur « Envoyer ». Le texte est aussi copié : si la messagerie ne s'ouvre pas, colle-le dans un e-mail à irene.francais.facile@gmail.com.";};
+  const fb=()=>{const a=document.createElement("textarea");a.value=body;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();copied();};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(body).then(copied,fb);else fb();}catch(e){fb();}
+  S.sentAt=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});save();
+  setTimeout(()=>{location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);},150);};})();
+upd();
+
+
+})();
+</script></body></html>
