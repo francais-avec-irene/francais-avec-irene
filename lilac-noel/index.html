@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révision de Noël · Lilac</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff2d95;--pink2:#ffe0f0;--violet:#8b45ff;--vio2:#efe4ff;--cyan:#00b3e0;--cy2:#dff7ff;--mint:#12c493;--mint2:#dcfbf1;--gold:#f5a400;--gold2:#fff3cf;--plum:#3d1458;--night:#22093f;--txt:#2f1a3f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--txt);
+ background:linear-gradient(160deg,#ffe6f4 0%,#f1e6ff 35%,#e3f6ff 70%,#fff0e6 100%) fixed;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(circle at 12% 18%,rgba(255,45,149,.13),transparent 30%),radial-gradient(circle at 88% 30%,rgba(0,179,224,.13),transparent 32%),radial-gradient(circle at 50% 90%,rgba(139,69,255,.12),transparent 35%)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+h1,h2,h3,h4,.btn,.tab,button{font-family:Poppins,sans-serif}
+.en{color:#7a6a8a;font-style:italic;font-size:.9em}
+p{margin:.45em 0}
+/* top */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);box-shadow:0 2px 14px rgba(120,40,160,.12)}
+.topin{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:6px 12px}
+.top img{height:46px;display:block}
+.score{display:flex;align-items:center;gap:6px;font-family:Poppins;font-weight:800;font-size:18px;color:#fff;padding:6px 14px 6px 10px;border-radius:999px;
+ background:linear-gradient(90deg,var(--pink),var(--violet));box-shadow:0 0 14px rgba(255,45,149,.55)}
+.score svg{width:20px;height:20px}
+.score small{font-weight:500;opacity:.85}
+.garl{height:14px;display:flex;justify-content:space-around;max-width:860px;margin:0 auto;position:relative}
+.garl:before{content:"";position:absolute;left:0;right:0;top:2px;border-top:1.5px solid #a98bc4;border-radius:50%}
+.garl i{width:9px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:3px;animation:tw 2.4s infinite}
+.garl i:nth-child(5n+1){background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.garl i:nth-child(5n+2){background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation-delay:.4s}
+.garl i:nth-child(5n+3){background:#ffc21a;box-shadow:0 0 8px #ffc21a;animation-delay:.8s}
+.garl i:nth-child(5n+4){background:var(--mint);box-shadow:0 0 8px var(--mint);animation-delay:1.2s}
+.garl i:nth-child(5n){background:var(--violet);box-shadow:0 0 8px var(--violet);animation-delay:1.6s}
+@keyframes tw{50%{opacity:.35;box-shadow:none}}
+.tabs{display:flex;gap:6px;overflow-x:auto;max-width:860px;margin:0 auto;padding:6px 10px 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:2px solid transparent;background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;color:var(--plum);cursor:pointer;box-shadow:0 2px 6px rgba(120,40,160,.1)}
+.tab small{font-weight:500;color:#9a83ad;margin-left:4px}
+.tab.on{background:var(--night);color:#fff;border-color:var(--pink);box-shadow:0 0 0 2px rgba(255,45,149,.25),0 0 14px rgba(255,45,149,.5)}
+.tab.on small{color:#ffb3db}
+main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:14px 12px 30px}
+.panel{display:none}.panel.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+/* neon titles */
+.neon{font-family:Pacifico,cursive;font-weight:400;color:#fff;text-shadow:0 0 6px #fff,0 0 14px var(--pink),0 0 26px var(--pink),0 0 40px #ff70c0}
+.phead{position:relative;border-radius:22px;overflow:hidden;margin:4px 0 16px;box-shadow:0 8px 26px rgba(80,20,120,.25)}
+.phead img{width:100%;height:210px;object-fit:cover;display:block}
+.phead .ttl{position:absolute;left:0;bottom:0;padding:8px 16px 12px;background:linear-gradient(90deg,rgba(34,9,63,.82),rgba(34,9,63,.55) 70%,transparent);border-top-right-radius:22px}
+.phead .ttl .neon{font-size:27px;line-height:1.25;display:block}
+.phead .ttl span{color:#ffd6ee;font-family:Poppins;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+/* home */
+.hero{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(80,20,120,.3)}
+.hero img{width:100%;height:330px;object-fit:cover;object-position:center 38%;display:block}
+.hcard{margin:-60px 14px 0;position:relative;background:var(--night);border-radius:24px;padding:18px 20px 20px;color:#fff;
+ box-shadow:0 0 0 2px var(--pink),0 0 22px rgba(255,45,149,.55),0 0 50px rgba(139,69,255,.35)}
+.hcard h1{margin:0 0 4px;font-size:34px;line-height:1.25}
+.hcard .sub{font-family:Poppins;color:#7fe6ff;text-shadow:0 0 8px #00b3e0;font-weight:600;letter-spacing:.05em;font-size:14px;text-transform:uppercase}
+.hcard p{color:#f3e7ff}.hcard .en{color:#cbb5e3}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.door{border:0;padding:0;border-radius:20px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;box-shadow:0 6px 18px rgba(80,20,120,.18);transition:transform .2s}
+.door:hover{transform:translateY(-3px)}
+.door img{width:100%;height:110px;object-fit:cover;display:block}
+.door div{padding:10px 12px}.door b{display:block;color:var(--plum);font-size:15px;line-height:1.25}
+.door span{font-size:13px;color:#8a7898;font-family:Nunito}
+.door .pts{display:inline-block;margin-top:5px;font-family:Poppins;font-weight:700;font-size:12px;color:#fff;padding:2px 9px;border-radius:99px}
+.d1 .pts{background:var(--pink)}.d2 .pts{background:var(--violet)}.d3 .pts{background:var(--cyan)}
+@media(max-width:620px){.doors{grid-template-columns:1fr}.door{display:flex}.door img{width:110px;height:auto;min-height:92px}}
+.how{background:rgba(255,255,255,.8);border-radius:18px;padding:12px 16px;font-size:15px}
+.how ul{margin:4px 0;padding-left:20px}
+/* sections & boxes */
+.sec,.rap{background:rgba(255,255,255,.92);border-radius:22px;padding:16px 16px 18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(80,20,120,.1)}
+.lead{background:var(--night);color:#fff;border-radius:16px;padding:12px 16px;margin-bottom:14px;box-shadow:0 0 16px rgba(139,69,255,.4)}
+.lead b{color:#ffb3df}.lead .en{color:#cdb8e6}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{border-radius:18px;padding:10px 8px 8px;border:2.5px solid}
+.col.sj{background:var(--pink2);border-color:var(--pink);box-shadow:0 0 14px rgba(255,45,149,.35)}
+.col.id{background:var(--cy2);border-color:var(--cyan);box-shadow:0 0 14px rgba(0,179,224,.35)}
+.colh{text-align:center;margin-bottom:6px}
+.colh b{display:block;font-family:Poppins;font-weight:800;font-size:19px;letter-spacing:.06em}
+.sj .colh b{color:var(--pink);text-shadow:0 0 10px rgba(255,45,149,.45)}.id .colh b{color:#0090bb;text-shadow:0 0 10px rgba(0,179,224,.45)}
+.colh span{display:block;font-size:12.5px;font-weight:700;color:var(--plum);line-height:1.3}
+.colh i{display:block;font-size:11.5px;color:#7a6a8a}
+.col ol{list-style:none;margin:0;padding:0}
+.trig{width:100%;display:flex;align-items:center;gap:6px;text-align:left;border:0;background:#fff;border-radius:12px;padding:6px 8px;margin:4px 0;font-size:14px;font-weight:600;color:var(--plum);cursor:pointer;line-height:1.25;transition:.15s}
+.trig .tn{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff}
+.sj .tn{background:var(--pink)}.id .tn{background:var(--cyan)}
+.sj .trig.on{background:var(--pink);color:#fff;box-shadow:0 0 12px var(--pink)}.sj .trig.on .tn{background:#fff;color:var(--pink)}
+.id .trig.on{background:var(--cyan);color:#fff;box-shadow:0 0 12px var(--cyan)}.id .trig.on .tn{background:#fff;color:var(--cyan)}
+.tip-tap{text-align:center;font-size:14px;color:#6c5a7c;margin:8px 0 4px}
+.tpanel{display:none;border-radius:16px;padding:6px 12px;margin-bottom:6px}
+.tpanel.on{display:block;animation:fade .25s}
+.tpanel.sj{background:var(--pink2);border:2px solid var(--pink)}.tpanel.id{background:var(--cy2);border:2px solid var(--cyan)}
+.ponly{display:none}
+.box{border-radius:18px;padding:12px 14px;margin:14px 0 4px;border:2px solid}
+.box.gold{background:var(--gold2);border-color:#ffc21a}.box.violet{background:var(--vio2);border-color:var(--violet)}.box.pink{background:var(--pink2);border-color:var(--pink)}
+.boxh{font-family:Poppins;font-weight:700;color:var(--plum);font-size:16px;margin-bottom:4px}.boxh i{font-weight:400;font-size:13px;color:#7a6a8a}
+.boxh.sm{font-size:14.5px;margin-top:10px}
+.exl{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.exl .f{margin:0;font-weight:600}.exl .en{margin:0}
+.exl.pk .f b{color:var(--pink)}.exl.cy .f b{color:#0090bb}
+.f b,.exl b{color:var(--violet)}
+.say{flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:0;cursor:pointer;margin-top:1px;
+ background:linear-gradient(135deg,var(--pink),var(--violet)) center/cover;box-shadow:0 0 8px rgba(255,45,149,.45);position:relative}
+.say:after{content:"";position:absolute;inset:0;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.say.on{animation:pulse .8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 18px var(--pink);transform:scale(1.08)}}
+.mini2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.mini2>div{border-radius:14px;padding:8px 10px;font-size:14.5px;text-align:center}
+.mini2 .pk{background:#fff;border:2px solid var(--pink);color:var(--plum)}.mini2 .pk b{color:var(--pink)}
+.mini2 .cy{background:#fff;border:2px solid var(--cyan);color:var(--plum)}.mini2 .cy b{color:#0090bb}
+.recipe{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.recipe span{background:#fff;border:2px solid var(--violet);border-radius:99px;padding:4px 10px;font-size:14px;font-family:Poppins}
+.recipe em{font-style:normal;color:var(--pink);font-weight:800}
+table.conj{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-size:14px;background:#fff;border-radius:14px;overflow:hidden;border:2px solid #e0cfff}
+table.conj th{background:#f3eaff;color:var(--plum);font-family:Poppins;font-size:13px;padding:6px}
+table.conj td{padding:5px 6px;border-top:1px solid #f0e6ff;text-align:center}
+table.conj td b{color:var(--pink)}
+table.c3.ve th:first-child{background:var(--violet);color:#fff}table.c3.va th:first-child{background:var(--gold);color:#fff}
+table.qq td:first-child{text-align:left;font-size:13px}
+.stars4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stars4 div{background:#fff;border-radius:14px;padding:8px 10px;border:2px solid #ffc21a;box-shadow:0 0 10px rgba(255,194,26,.35)}
+.stars4 b{display:block;font-family:Poppins;color:var(--pink)}.stars4 span{font-size:13.5px}
+.small{font-size:14px;color:#5e4b6e}
+@media(max-width:560px){.stars4{grid-template-columns:1fr}body{font-size:16px}.trig{font-size:13px;padding:5px 6px}.colh b{font-size:16px}}
+/* partie 2 */
+.duel{display:flex;gap:10px;align-items:stretch;margin:6px 0 10px}
+.dav{flex:3;border-radius:20px;padding:12px;background:linear-gradient(135deg,#fff7dc,#ffe6b3);border:2.5px solid #ffc21a;box-shadow:0 0 16px rgba(255,194,26,.5)}
+.det{flex:1.1;border-radius:20px;padding:12px;background:linear-gradient(135deg,#f1e4ff,#e0c9ff);border:2.5px solid var(--violet);box-shadow:0 0 16px rgba(139,69,255,.45);display:flex;align-items:center}
+.dh b{display:block;font-family:Poppins;font-weight:800;font-size:24px;letter-spacing:.05em}
+.dav .dh b{color:#e08a00}.det .dh b{color:var(--violet)}
+.dh span{display:block;font-weight:700;font-size:14px;color:var(--plum);line-height:1.3}.dh i{font-size:12.5px}
+.cloud{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.cloud span{background:#fff;border-radius:99px;padding:2px 9px;font-size:13px;color:#a86400;font-weight:700}
+.cloud span:last-child,.cloud .more{color:var(--pink)}
+.big-rule{text-align:center;font-family:Poppins;font-weight:600;color:var(--plum);background:#fff;border:2px dashed var(--pink);border-radius:16px;padding:8px 12px}
+.big-rule b{color:#e08a00}
+.nh{display:flex;flex-direction:column;align-items:center;margin:18px 0 8px}
+.nh span{font-family:Pacifico,cursive;font-weight:400;font-size:28px;color:var(--pink);text-shadow:0 0 10px rgba(255,45,149,.45)}
+.nh small{font-family:Nunito;font-style:italic;color:#7a6a8a;font-size:14px}
+.housewrap{border-radius:24px;overflow:hidden;box-shadow:0 0 0 3px var(--pink),0 0 24px rgba(255,45,149,.5),0 0 50px rgba(139,69,255,.4);max-width:520px;margin:0 auto}
+.house{display:block;width:100%;height:auto}
+.house .vb{cursor:pointer;outline:none}.house .vb text{font-family:Poppins;font-weight:700;font-size:13.5px;text-anchor:middle}
+.house .vb:hover rect,.house .vb.on rect{fill:#fff3fa;filter:drop-shadow(0 0 6px #ff2d95)}
+.house .vb.on rect{stroke-width:3.5}
+.house .lv{font-family:Pacifico,cursive;fill:#ffd6ee;font-size:16px}
+.house .bulb{animation:tw2 2s infinite}.house .b1{animation-delay:.3s}.house .b2{animation-delay:.7s}.house .b3{animation-delay:1.1s}.house .b4{animation-delay:1.5s}
+@keyframes tw2{50%{opacity:.35}}
+.vinfo{max-width:520px;margin:12px auto 0;background:var(--night);color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 0 0 2px var(--violet),0 0 16px rgba(139,69,255,.5);min-height:70px}
+.vinfo .en{color:#cdb8e6}.vinfo .vi0{margin:0;color:#e9dcff}
+.vinfo .vv{font-family:Pacifico,cursive;font-size:26px;color:#fff;text-shadow:0 0 10px var(--pink)}
+.vinfo .pp{font-family:Poppins;color:#7fe6ff;font-weight:600}
+.vinfo .exl .f{color:#fff}.vinfo .f b{color:#ffb3df}
+.vand{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 0}
+.vl{border:0;background:#fff;border-radius:12px;width:58px;padding:4px 2px;cursor:pointer;box-shadow:0 0 0 2px var(--pink);text-align:center}
+.vl b{display:block;font-family:Pacifico,cursive;font-weight:400;font-size:22px;color:var(--pink);line-height:1.2}
+.vl span{display:block;font-size:10.5px;color:var(--plum);font-weight:700;font-family:Nunito}
+.vl.amp{box-shadow:none;background:transparent;width:24px}.vl.amp b{font-size:22px;color:var(--violet);font-family:Pacifico}
+.vl.on{background:var(--pink);box-shadow:0 0 12px var(--pink)}.vl.on b,.vl.on span{color:#fff}
+.agr{display:flex;flex-wrap:wrap;gap:6px}
+.agr span{background:#fff;border-radius:99px;padding:3px 11px;font-weight:700;font-size:14.5px;border:2px solid var(--violet)}.agr b{color:var(--pink)}
+.tenses{display:grid;gap:10px}
+.tc{border-radius:18px;padding:10px 14px;background:#fff;border:2.5px solid}
+.tc .th{font-family:Poppins;font-weight:800;font-size:18px}
+.tc .tf{font-weight:700;font-size:14.5px}
+.t1{border-color:var(--pink)}.t1 .th{color:var(--pink)}.t2{border-color:var(--violet)}.t2 .th{color:var(--violet)}.t3{border-color:var(--cyan)}.t3 .th{color:#0090bb}
+.det-conj{margin-top:10px;background:#fff;border-radius:16px;padding:8px 12px;border:2px dashed var(--violet)}
+.det-conj summary{cursor:pointer;font-family:Poppins;font-weight:600;color:var(--violet);font-size:15px}
+.ctabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:620px){.ctabs{grid-template-columns:1fr}.duel{flex-direction:column}}
+/* rappels */
+.raph{display:flex;gap:12px;align-items:center;margin:-4px -4px 10px}
+.raph img{width:92px;height:92px;object-fit:cover;border-radius:18px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--rc,var(--pink)),0 0 16px var(--rc,var(--pink))}
+.rn{font-family:Poppins;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--rc,var(--pink));padding:2px 10px;border-radius:99px}
+.raph h3{margin:4px 0 0;font-size:20px;color:var(--plum);line-height:1.2}
+.rap:nth-of-type(8n+1){--rc:#ff2d95}.rap:nth-of-type(8n+2){--rc:#8b45ff}.rap:nth-of-type(8n+3){--rc:#00b3e0}.rap:nth-of-type(8n+4){--rc:#12c493}
+#r1{--rc:#ff2d95}#r2{--rc:#8b45ff}#r3{--rc:#00b3e0}#r4{--rc:#12c493}#r5{--rc:#f5a400}#r6{--rc:#ff5fa2}#r7{--rc:#6a5cff}#r8{--rc:#00a88a}
+.rap{border-top:5px solid var(--rc)}
+.rapb .f b{color:var(--rc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{background:#fff;border:2px solid var(--rc,var(--violet));border-radius:99px;padding:3px 10px;font-size:14px}
+.key{background:#fff;border-left:5px solid var(--rc);padding:6px 10px;border-radius:10px;font-weight:600}
+.order{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 0;flex-wrap:nowrap}
+.order div{border-radius:14px;padding:6px 8px;text-align:center;font-weight:800;font-family:Poppins;font-size:14px;line-height:1.35;color:#fff;min-width:46px}
+.order em{font-style:normal;color:var(--pink);font-weight:800}
+.o1{background:var(--pink);box-shadow:0 0 10px var(--pink)}.o2{background:var(--violet);box-shadow:0 0 10px var(--violet)}.o3{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}.o4{background:var(--mint)}.o5{background:var(--gold)}
+.steps{display:flex;flex-wrap:wrap;gap:6px}.steps span{background:#fff;border-radius:12px;padding:5px 10px;border:2px solid var(--rc);font-size:14.5px}
+/* exercices */
+.exzone{margin:0 0 18px}
+.exh{display:flex;gap:10px;align-items:center;border-radius:18px 18px 0 0;padding:10px 14px;color:#fff;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.exh .num{font-family:Poppins;font-weight:800;font-size:30px;line-height:1;text-shadow:0 0 10px rgba(255,255,255,.7)}
+.exh b{display:block;font-family:Poppins;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.exh .t{font-family:Poppins;font-weight:700;font-size:16px;line-height:1.25}
+.exh .c{font-size:14px;opacity:.95}.exh .c i{opacity:.85}
+.exb{background:rgba(255,255,255,.95);border-radius:0 0 18px 18px;padding:6px 12px 10px;box-shadow:0 4px 14px rgba(80,20,120,.12)}
+.it{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed #e6d6f5}
+.it:last-child{border-bottom:0}
+.itn{flex:0 0 28px;height:28px;border-radius:50%;background:var(--c1);color:#fff;font-family:Poppins;font-weight:700;display:grid;place-items:center;font-size:14px;margin-top:2px}
+.itb{flex:1;min-width:0}
+.q{font-weight:600;font-size:16.5px}
+.blank{display:inline-block;min-width:54px;border-bottom:2.5px solid var(--c1);margin:0 2px;text-align:center;color:var(--c1);font-weight:800}
+.hint{display:inline-block;font-family:Poppins;font-size:12.5px;font-weight:600;color:#fff;background:var(--c1);border-radius:99px;padding:1px 9px;margin-left:4px;vertical-align:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{border:2px solid var(--c1);background:#fff;color:var(--plum);border-radius:14px;padding:7px 16px;font-size:15.5px;font-weight:600;cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){background:var(--c1);color:#fff;box-shadow:0 0 12px var(--c1)}
+.opt.right{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 0 12px var(--mint)}
+.opt.wrong{background:#fff0f4;border-color:#ff7a9c;color:#c0244f}
+.opt.dim{opacity:.45}
+.inrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.inp{flex:1;min-width:150px;font-size:17px;font-family:Nunito;font-weight:700;padding:8px 12px;border-radius:14px;border:2.5px solid var(--c1);outline:none;color:var(--plum);background:#fff}
+.inp:focus{box-shadow:0 0 0 3px rgba(255,45,149,.2),0 0 12px var(--c1)}
+.go{border:0;border-radius:14px;padding:8px 16px;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(90deg,var(--c1),var(--c2));cursor:pointer;box-shadow:0 0 10px var(--c1)}
+.go:disabled{opacity:.4;box-shadow:none}
+.go.gh{background:#fff;color:var(--c1);border:2px solid var(--c1);box-shadow:none}
+.accents{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.accents button{border:1.5px solid #e2d0f5;background:#fbf7ff;border-radius:8px;min-width:32px;height:30px;font-size:16px;font-family:Nunito;font-weight:700;color:var(--plum);cursor:pointer}
+.accents button:active{background:var(--c1);color:#fff}
+.ozone{min-height:46px;border:2.5px dashed var(--c1);border-radius:14px;padding:6px;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;background:#fff}
+.ozone:empty:before{content:"Touche les mots dans l'ordre · tap the words in order";color:#a892bb;font-size:14px;padding:4px}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tile{border:0;border-radius:12px;padding:6px 12px;font-weight:700;font-size:16px;background:var(--c2);color:#fff;cursor:pointer;box-shadow:0 0 8px var(--c2)}
+.ozone .tile{background:var(--c1);box-shadow:0 0 8px var(--c1)}
+.tile:disabled{opacity:.15;box-shadow:none}
+.fb{margin-top:8px;border-radius:14px;padding:8px 12px;font-size:15px}
+.fb.ok{background:var(--mint2);border:2px solid var(--mint)}
+.fb.ko{background:#fff4f8;border:2px solid #ffb0cb}
+.fb .tag{font-family:Poppins;font-weight:800}
+.fb.ok .tag{color:#0b9a72}.fb.ko .tag{color:#d0215b}
+.fb .row{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.fb .lab{font-family:Poppins;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;border-radius:99px;padding:1px 8px;white-space:nowrap;margin-top:2px}
+.fb .lab.y{background:#ffe0ea;color:#d0215b}.fb .lab.g{background:#c9f5e6;color:#0b8a66}
+.fb .gs{font-weight:700;color:#0b6e52}
+.fb .ys{color:#c0244f;font-weight:700}
+.fb .warn{background:#fff7d6;border-radius:10px;padding:4px 8px;margin:4px 0;font-size:14px;color:#7a5600}
+.fb a{color:var(--violet);font-weight:700;font-family:Poppins;font-size:14px}
+.fb .ex{margin:4px 0 0}.fb .ex b{color:var(--pink)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .3s}
+.spark{position:absolute;pointer-events:none;z-index:50;font-size:18px;animation:sp 1s ease-out forwards}
+@keyframes sp{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(120deg);opacity:0}}
+/* bilan */
+.bil{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.bil div{background:#fff;border-radius:16px;padding:10px 6px;text-align:center;border:2px solid var(--bc)}
+.bil b{display:block;font-family:Poppins;font-size:21px;color:var(--bc)}
+.bil small{font-size:12.5px;color:var(--plum);font-weight:700}
+@media(max-width:560px){.bil{grid-template-columns:1fr 1fr}}
+.revl{list-style:none;padding:0;margin:0}
+.revl li{background:#fff;border-radius:16px;padding:10px 12px;margin:8px 0;border-left:5px solid var(--pink);box-shadow:0 2px 10px rgba(80,20,120,.08);font-size:15px}
+.revl .rh{font-family:Poppins;font-weight:700;color:var(--plum);font-size:14px}
+.revl a{color:var(--violet);font-weight:700;font-family:Poppins;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:16px;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--pink),var(--violet));box-shadow:0 0 16px rgba(255,45,149,.55);display:inline-flex;align-items:center;gap:8px}
+.btn.cy{background:linear-gradient(90deg,#00b3e0,#8b45ff);box-shadow:0 0 16px rgba(0,179,224,.5)}
+.btn.gh{background:#fff;color:var(--violet);box-shadow:0 0 0 2px var(--violet)}
+.btn svg{width:20px;height:20px}
+.foot{text-align:center;padding:10px 0 30px;position:relative;z-index:2}
+.foot img{height:78px}
+#toast{opacity:0;position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--night);color:#fff;padding:10px 18px;border-radius:99px;z-index:60;transition:.3s;font-family:Poppins;font-size:14px;box-shadow:0 0 14px var(--pink)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.next{text-align:center;margin:8px 0 0}
+#printzone{display:none}
+@media print{
+ body{background:#fff}body:before,#snow,.top,main,.foot,#toast{display:none!important}
+ #printzone{display:block!important;font-size:12.5px}
+ #printzone .say,#printzone .trig,#printzone .tip-tap,#printzone .tpanels,#printzone .vinfo,#printzone details summary{display:none!important}
+ #printzone .ponly{display:block!important}#printzone details{display:block}#printzone details>div{display:grid!important}
+ #printzone .sec,#printzone .rap{box-shadow:none;break-inside:auto;border:1px solid #eee}
+ #printzone .exl,#printzone table,#printzone .box,#printzone .tc{break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head>
+<body>
+<div id="snow"></div>
+<div class="top"><div class="topin"><img src="img/logo.png" alt="Le français avec Irène">
+<div class="score" title="Score"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg><span id="sc">0</span><small>/ <span id="tot">60</span></small></div></div>
+<div class="garl"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<nav class="tabs" id="tabs"></nav></div>
+
+<main>
+<section class="panel" id="p-home">
+ <div class="hero"><img src="img/hero.jpg" alt="Le grand sapin des Galeries Lafayette à Paris"></div>
+ <div class="hcard">
+  <div class="sub">Révision de Noël · 60 points</div>
+  <h1 class="neon">Joyeuses fêtes, Lilac&nbsp;!</h1>
+  <p>Chère Lilac, tu as fait un très beau travail dans la grande révision&nbsp;: <b>143 points sur 190</b>, bravo&nbsp;! Cette fois, c'est plus court. Tu m'as posé deux questions, et voici mes réponses, avec des lumières, des paillettes et l'ambiance des fêtes à Paris.</p>
+  <p class="en">Dear Lilac, you did a lovely job in the big revision: 143 points out of 190, well done! This time it's shorter. You asked me two questions, and here are my answers, with lights, glitter and the festive atmosphere of Paris.</p>
+ </div>
+ <div class="doors">
+  <button class="door d1" data-tab="p1"><img src="img/p1.jpg" alt=""><div><b>1 · Subjonctif ou indicatif&nbsp;?</b><span>10 + 10 expressions à connaître</span><br><span class="pts">14 points</span></div></button>
+  <button class="door d2" data-tab="p2"><img src="img/p2.jpg" alt=""><div><b>2 · Être ou avoir&nbsp;?</b><span>La maison d'être et trois temps</span><br><span class="pts">14 points</span></div></button>
+  <button class="door d3" data-tab="p3"><img src="img/p3.jpg" alt=""><div><b>3 · Mes petits rappels</b><span>8 points de la grande révision</span><br><span class="pts">32 points</span></div></button>
+ </div>
+ <div class="how"><b style="font-family:Poppins;color:var(--plum)">Comment ça marche&nbsp;?</b> <i class="en">How it works</i>
+ <ul><li>Lis la règle, écoute les exemples, puis fais les exercices juste en dessous. <i class="en">Read the rule, listen, then do the exercises just below.</i></li>
+ <li>Ta première réponse compte. Si tu te trompes, je t'explique pourquoi. <i class="en">Your first answer counts. If it's wrong, you'll see why.</i></li>
+ <li>Tes réponses restent enregistrées si tu fermes la page. <i class="en">Your answers are saved if you close the page.</i></li>
+ <li>À la fin, dans «&nbsp;Bilan&nbsp;», envoie-moi tes résultats. <i class="en">At the end, in «&nbsp;Bilan&nbsp;», send me your results.</i></li></ul></div>
+ <div class="actions"><button class="btn" data-tab="p1">Commencer · Start</button></div>
+</section>
+
+<section class="panel" id="p-p1">
+ <div class="phead"><img src="img/p1.jpg" alt=""><div class="ttl"><span>Partie 1 · 14 points</span><b class="neon">Subjonctif ou indicatif&nbsp;?</b></div></div>
+ 
+<div class="sec printable" id="r-subj" data-ptitle="Partie 1 · Subjonctif ou indicatif ?">
+<div class="lead">
+ <p>Une seule question à te poser&nbsp;: <b>est-ce que c'est sûr et réel</b>, ou est-ce que c'est <b>un désir, un sentiment, un doute, une obligation, un but</b>&nbsp;?</p>
+ <p class="en">Just one question: is it <b>certain and real</b>, or is it <b>a wish, a feeling, a doubt, an obligation, a goal</b>?</p>
+</div>
+<div class="duo">
+ <div class="col sj"><div class="colh"><b>SUBJONCTIF</b><span>désir · sentiment · doute · obligation · but</span><i>wish · feeling · doubt · must · goal</i></div><ol><li><button class="trig" data-trig="sj0"><span class="tn">1</span>il faut que</button></li><li><button class="trig" data-trig="sj1"><span class="tn">2</span>vouloir que</button></li><li><button class="trig" data-trig="sj2"><span class="tn">3</span>aimer que · j'aimerais que</button></li><li><button class="trig" data-trig="sj3"><span class="tn">4</span>il est important que</button></li><li><button class="trig" data-trig="sj4"><span class="tn">5</span>être content(e) que</button></li><li><button class="trig" data-trig="sj5"><span class="tn">6</span>avoir peur que</button></li><li><button class="trig" data-trig="sj6"><span class="tn">7</span>douter que</button></li><li><button class="trig" data-trig="sj7"><span class="tn">8</span>il est possible que · il se peut que</button></li><li><button class="trig" data-trig="sj8"><span class="tn">9</span>pour que</button></li><li><button class="trig" data-trig="sj9"><span class="tn">10</span>bien que</button></li></ol></div>
+ <div class="col id"><div class="colh"><b>INDICATIF</b><span>fait · certitude · opinion sûre</span><i>fact · certainty · firm opinion</i></div><ol><li><button class="trig" data-trig="id0"><span class="tn">1</span>penser que</button></li><li><button class="trig" data-trig="id1"><span class="tn">2</span>croire que</button></li><li><button class="trig" data-trig="id2"><span class="tn">3</span>trouver que</button></li><li><button class="trig" data-trig="id3"><span class="tn">4</span>espérer que</button></li><li><button class="trig" data-trig="id4"><span class="tn">5</span>savoir que</button></li><li><button class="trig" data-trig="id5"><span class="tn">6</span>dire que</button></li><li><button class="trig" data-trig="id6"><span class="tn">7</span>être sûr(e) que</button></li><li><button class="trig" data-trig="id7"><span class="tn">8</span>il est certain que</button></li><li><button class="trig" data-trig="id8"><span class="tn">9</span>il est probable que</button></li><li><button class="trig" data-trig="id9"><span class="tn">10</span>parce que</button></li></ol></div>
+</div>
+<p class="tip-tap">Touche une expression pour voir et écouter un exemple. <i class="en">Tap an expression to see and hear an example.</i></p>
+<div class="tpanels"><div class="tpanel sj" id="tp-sj0"><div class="exl "><button class="say" data-say="Il faut que tu viennes au marché de Noël." aria-label="Écouter"></button><div><p class="f">Il faut que tu <b>viennes</b> au marché de Noël.</p><p class="en">You must come to the Christmas market.</p></div></div></div><div class="tpanel sj" id="tp-sj1"><div class="exl "><button class="say" data-say="Maman veut que je décore le sapin." aria-label="Écouter"></button><div><p class="f">Maman veut que je <b>décore</b> le sapin.</p><p class="en">Mum wants me to decorate the tree.</p></div></div></div><div class="tpanel sj" id="tp-sj2"><div class="exl "><button class="say" data-say="J&#x27;aimerais qu&#x27;il neige pour les fêtes." aria-label="Écouter"></button><div><p class="f">J'aimerais qu'il <b>neige</b> pour les fêtes.</p><p class="en">I'd love it to snow for the holidays.</p></div></div></div><div class="tpanel sj" id="tp-sj3"><div class="exl "><button class="say" data-say="Il est important que nous soyons ensemble le 31 au soir." aria-label="Écouter"></button><div><p class="f">Il est important que nous <b>soyons</b> ensemble le 31 au soir.</p><p class="en">It's important that we are together on the 31st.</p></div></div></div><div class="tpanel sj" id="tp-sj4"><div class="exl "><button class="say" data-say="Je suis contente que tu sois là." aria-label="Écouter"></button><div><p class="f">Je suis contente que tu <b>sois</b> là.</p><p class="en">I'm happy you're here.</p></div></div></div><div class="tpanel sj" id="tp-sj5"><div class="exl "><button class="say" data-say="J&#x27;ai peur que la bûche soit trop sucrée." aria-label="Écouter"></button><div><p class="f">J'ai peur que la bûche <b>soit</b> trop sucrée.</p><p class="en">I'm afraid the yule log is too sweet.</p></div></div></div><div class="tpanel sj" id="tp-sj6"><div class="exl "><button class="say" data-say="Je doute que le Père Noël passe par la cheminée." aria-label="Écouter"></button><div><p class="f">Je doute que le Père Noël <b>passe</b> par la cheminée.</p><p class="en">I doubt Father Christmas comes down the chimney.</p></div></div></div><div class="tpanel sj" id="tp-sj7"><div class="exl "><button class="say" data-say="Il se peut qu&#x27;il fasse très froid demain." aria-label="Écouter"></button><div><p class="f">Il se peut qu'il <b>fasse</b> très froid demain.</p><p class="en">It may be very cold tomorrow.</p></div></div></div><div class="tpanel sj" id="tp-sj8"><div class="exl "><button class="say" data-say="Je cache les cadeaux pour que ma sœur ne les voie pas." aria-label="Écouter"></button><div><p class="f">Je cache les cadeaux pour que ma sœur ne les <b>voie</b> pas.</p><p class="en">I hide the presents so that my sister doesn't see them.</p></div></div></div><div class="tpanel sj" id="tp-sj9"><div class="exl "><button class="say" data-say="Bien qu&#x27;il fasse froid, nous allons au marché." aria-label="Écouter"></button><div><p class="f">Bien qu'il <b>fasse</b> froid, nous allons au marché.</p><p class="en">Although it's cold, we're going to the market.</p></div></div></div><div class="tpanel id" id="tp-id0"><div class="exl "><button class="say" data-say="Je pense que ce sapin est magnifique." aria-label="Écouter"></button><div><p class="f">Je pense que ce sapin <b>est</b> magnifique.</p><p class="en">I think this tree is beautiful.</p></div></div></div><div class="tpanel id" id="tp-id1"><div class="exl "><button class="say" data-say="Je crois que le marché ouvre à 10 heures." aria-label="Écouter"></button><div><p class="f">Je crois que le marché <b>ouvre</b> à 10 heures.</p><p class="en">I think the market opens at 10.</p></div></div></div><div class="tpanel id" id="tp-id2"><div class="exl "><button class="say" data-say="Je trouve que les illuminations sont superbes." aria-label="Écouter"></button><div><p class="f">Je trouve que les illuminations <b>sont</b> superbes.</p><p class="en">I find the lights superb.</p></div></div></div><div class="tpanel id" id="tp-id3"><div class="exl "><button class="say" data-say="J&#x27;espère que tu aimeras mon cadeau." aria-label="Écouter"></button><div><p class="f">J'espère que tu <b>aimeras</b> mon cadeau.</p><p class="en">I hope you'll like my present.</p></div></div></div><div class="tpanel id" id="tp-id4"><div class="exl "><button class="say" data-say="Je sais que tu adores le chocolat chaud." aria-label="Écouter"></button><div><p class="f">Je sais que tu <b>adores</b> le chocolat chaud.</p><p class="en">I know you love hot chocolate.</p></div></div></div><div class="tpanel id" id="tp-id5"><div class="exl "><button class="say" data-say="Léa dit qu&#x27;elle vient au réveillon." aria-label="Écouter"></button><div><p class="f">Léa dit qu'elle <b>vient</b> au réveillon.</p><p class="en">Léa says she's coming to the party.</p></div></div></div><div class="tpanel id" id="tp-id6"><div class="exl "><button class="say" data-say="Je suis sûre que la fête sera géniale." aria-label="Écouter"></button><div><p class="f">Je suis sûre que la fête <b>sera</b> géniale.</p><p class="en">I'm sure the party will be great.</p></div></div></div><div class="tpanel id" id="tp-id7"><div class="exl "><button class="say" data-say="Il est certain que Paris est magnifique en décembre." aria-label="Écouter"></button><div><p class="f">Il est certain que Paris <b>est</b> magnifique en décembre.</p><p class="en">Paris is certainly beautiful in December.</p></div></div></div><div class="tpanel id" id="tp-id8"><div class="exl "><button class="say" data-say="Il est probable qu&#x27;il neigera à la montagne." aria-label="Écouter"></button><div><p class="f">Il est probable qu'il <b>neigera</b> à la montagne.</p><p class="en">It will probably snow in the mountains.</p></div></div></div><div class="tpanel id" id="tp-id9"><div class="exl "><button class="say" data-say="Je souris parce que les vacances arrivent." aria-label="Écouter"></button><div><p class="f">Je souris parce que les vacances <b>arrivent</b>.</p><p class="en">I'm smiling because the holidays are coming.</p></div></div></div></div>
+<div class="ponly"><h4>Subjonctif</h4><p><b>il faut que</b> · Il faut que tu <b>viennes</b> au marché de Noël. <i>(You must come to the Christmas market.)</i></p><p><b>vouloir que</b> · Maman veut que je <b>décore</b> le sapin. <i>(Mum wants me to decorate the tree.)</i></p><p><b>aimer que · j'aimerais que</b> · J'aimerais qu'il <b>neige</b> pour les fêtes. <i>(I'd love it to snow for the holidays.)</i></p><p><b>il est important que</b> · Il est important que nous <b>soyons</b> ensemble le 31 au soir. <i>(It's important that we are together on the 31st.)</i></p><p><b>être content(e) que</b> · Je suis contente que tu <b>sois</b> là. <i>(I'm happy you're here.)</i></p><p><b>avoir peur que</b> · J'ai peur que la bûche <b>soit</b> trop sucrée. <i>(I'm afraid the yule log is too sweet.)</i></p><p><b>douter que</b> · Je doute que le Père Noël <b>passe</b> par la cheminée. <i>(I doubt Father Christmas comes down the chimney.)</i></p><p><b>il est possible que · il se peut que</b> · Il se peut qu'il <b>fasse</b> très froid demain. <i>(It may be very cold tomorrow.)</i></p><p><b>pour que</b> · Je cache les cadeaux pour que ma sœur ne les <b>voie</b> pas. <i>(I hide the presents so that my sister doesn't see them.)</i></p><p><b>bien que</b> · Bien qu'il <b>fasse</b> froid, nous allons au marché. <i>(Although it's cold, we're going to the market.)</i></p></div><div class="ponly"><h4>Indicatif</h4><p><b>penser que</b> · Je pense que ce sapin <b>est</b> magnifique. <i>(I think this tree is beautiful.)</i></p><p><b>croire que</b> · Je crois que le marché <b>ouvre</b> à 10 heures. <i>(I think the market opens at 10.)</i></p><p><b>trouver que</b> · Je trouve que les illuminations <b>sont</b> superbes. <i>(I find the lights superb.)</i></p><p><b>espérer que</b> · J'espère que tu <b>aimeras</b> mon cadeau. <i>(I hope you'll like my present.)</i></p><p><b>savoir que</b> · Je sais que tu <b>adores</b> le chocolat chaud. <i>(I know you love hot chocolate.)</i></p><p><b>dire que</b> · Léa dit qu'elle <b>vient</b> au réveillon. <i>(Léa says she's coming to the party.)</i></p><p><b>être sûr(e) que</b> · Je suis sûre que la fête <b>sera</b> géniale. <i>(I'm sure the party will be great.)</i></p><p><b>il est certain que</b> · Il est certain que Paris <b>est</b> magnifique en décembre. <i>(Paris is certainly beautiful in December.)</i></p><p><b>il est probable que</b> · Il est probable qu'il <b>neigera</b> à la montagne. <i>(It will probably snow in the mountains.)</i></p><p><b>parce que</b> · Je souris parce que les vacances <b>arrivent</b>. <i>(I'm smiling because the holidays are coming.)</i></p></div>
+
+<div class="box gold">
+ <div class="boxh">Le piège du «&nbsp;ne… pas&nbsp;» <i>· The «&nbsp;ne… pas&nbsp;» trap</i></div>
+ <p>Penser, croire, être sûr(e)&nbsp;→ indicatif. Mais à la <b>forme négative</b>, le doute arrive&nbsp;→ <b>subjonctif</b>.</p>
+ <p class="en">Penser, croire, être sûr(e) take the indicative. In the <b>negative</b>, doubt appears → <b>subjunctive</b>.</p>
+ <div class="exl cy"><button class="say" data-say="Je pense que ce tableau est cher." aria-label="Écouter"></button><div><p class="f">Je pense que ce tableau <b>est</b> cher.</p><p class="en">I think this painting is expensive.</p></div></div>
+ <div class="exl pk"><button class="say" data-say="Je ne pense pas que ce tableau soit cher." aria-label="Écouter"></button><div><p class="f">Je ne pense pas que ce tableau <b>soit</b> cher.</p><p class="en">I don't think this painting is expensive.</p></div></div>
+ <div class="mini2"><div class="pk"><b>possible</b> → subjonctif</div><div class="cy"><b>probable</b> → indicatif</div></div>
+</div>
+
+<div class="box violet">
+ <div class="boxh">Comment former le subjonctif&nbsp;? <i>· How to form it</i></div>
+ <div class="recipe"><span>ils + présent</span><em>→</em><span>on enlève <b>-ent</b></span><em>→</em><span><b>-e, -es, -e, -ions, -iez, -ent</b></span></div>
+ <p class="en">Take the <b>ils</b> form of the present, remove <b>-ent</b>, add the endings. Nous and vous look like the imparfait.</p>
+ <table class="conj"><tr><th>choisir</th><th>venir</th><th>prendre</th></tr>
+ <tr><td>que je choisiss<b>e</b></td><td>que je vienn<b>e</b></td><td>que je prenn<b>e</b></td></tr>
+ <tr><td>que tu choisiss<b>es</b></td><td>que tu vienn<b>es</b></td><td>que tu prenn<b>es</b></td></tr>
+ <tr><td>qu'il choisiss<b>e</b></td><td>qu'il vienn<b>e</b></td><td>qu'il prenn<b>e</b></td></tr>
+ <tr><td>que nous choisiss<b>ions</b></td><td>que nous ven<b>ions</b></td><td>que nous pren<b>ions</b></td></tr>
+ <tr><td>que vous choisiss<b>iez</b></td><td>que vous ven<b>iez</b></td><td>que vous pren<b>iez</b></td></tr>
+ <tr><td>qu'ils choisiss<b>ent</b></td><td>qu'ils vienn<b>ent</b></td><td>qu'ils prenn<b>ent</b></td></tr></table>
+ <div class="boxh sm">Les 4 stars irrégulières <i>· the 4 irregular stars</i></div>
+ <div class="stars4">
+  <div><b>être</b><span>que je sois · que tu sois · qu'il soit · que nous soyons · que vous soyez · qu'ils soient</span></div>
+  <div><b>avoir</b><span>que j'aie · que tu aies · qu'il ait · que nous ayons · que vous ayez · qu'ils aient</span></div>
+  <div><b>faire</b><span>que je fasse · que tu fasses · qu'il fasse · que nous fassions · que vous fassiez · qu'ils fassent</span></div>
+  <div><b>aller</b><span>que j'aille · que tu ailles · qu'il aille · que nous allions · que vous alliez · qu'ils aillent</span></div>
+ </div>
+ <p class="small">Aussi&nbsp;: pouvoir → que je <b>puisse</b> · savoir → que je <b>sache</b> · vouloir → que je <b>veuille</b>.</p>
+</div>
+</div>
+<div class="exzone" data-ex="1"></div>
+<div class="exzone" data-ex="2"></div>
+
+ <div class="next"><button class="btn" data-tab="p2">Partie 2 · Être ou avoir&nbsp;?</button></div>
+</section>
+
+<section class="panel" id="p-p2">
+ <div class="phead"><img src="img/p2.jpg" alt=""><div class="ttl"><span>Partie 2 · 14 points</span><b class="neon">Être ou avoir&nbsp;?</b></div></div>
+ 
+<div class="sec printable" id="r-aux" data-ptitle="Partie 2 · Être ou avoir ?">
+<div class="lead">
+ <p>Un temps composé, c'est toujours <b>deux morceaux</b>&nbsp;: l'auxiliaire <b>être</b> ou <b>avoir</b> + le <b>participe passé</b>.</p>
+ <p class="en">A compound tense always has <b>two pieces</b>: the auxiliary <b>être</b> or <b>avoir</b> + the <b>past participle</b>.</p>
+</div>
+<div class="duel">
+ <div class="dav"><div class="dh"><b>AVOIR</b><span>presque tous les verbes&nbsp;: des milliers&nbsp;!</span><i class="en">almost every verb: thousands!</i></div>
+  <div class="cloud"><span>manger</span><span>offrir</span><span>décorer</span><span>peindre</span><span>acheter</span><span>voir</span><span>faire</span><span>prendre</span><span>chanter</span><span>écrire</span><span>dormir</span><span>danser</span><span>boire</span><span>lire</span><span>recevoir</span><span>choisir</span><span>ouvrir</span><span>mettre</span><span>sculpter</span><span>découvrir</span><span>avoir</span><span>être !</span><span class="more">…</span></div></div>
+ <div class="det"><div class="dh"><b>ÊTRE</b><span>une quinzaine de verbes + les pronominaux</span><i class="en">about fifteen verbs + reflexive verbs</i></div></div>
+</div>
+<p class="big-rule">Si le verbe n'habite pas dans la maison d'être et n'est pas pronominal&nbsp;→ <b>avoir</b>.<br><i class="en">If the verb doesn't live in the house of être and isn't reflexive → <b>avoir</b>.</i></p>
+
+<h3 class="nh"><span>La maison d'être</span><small>The house of être · touche un verbe</small></h3>
+<div class="housewrap"><svg class="house" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" aria-label="La maison d'être">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d0b3d"/><stop offset=".6" stop-color="#4b1a6e"/><stop offset="1" stop-color="#a23a8f"/></linearGradient>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3f1"/><stop offset="1" stop-color="#ffc6e1"/></linearGradient>
+ <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f4dff"/><stop offset="1" stop-color="#5b23c4"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+ <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffffff"/></marker>
+</defs>
+<rect width="400" height="450" fill="url(#sky)"/>
+<circle cx="170" cy="43" r="1.1" fill="#fff" opacity="0.9"/><circle cx="29" cy="23" r="1.5" fill="#fff" opacity="0.5"/><circle cx="192" cy="19" r="1.5" fill="#fff" opacity="0.5"/><circle cx="24" cy="27" r="1.1" fill="#fff" opacity="0.7"/><circle cx="40" cy="66" r="0.8" fill="#fff" opacity="0.9"/><circle cx="222" cy="20" r="1.5" fill="#fff" opacity="0.5"/><circle cx="119" cy="20" r="1.5" fill="#fff" opacity="0.9"/><circle cx="208" cy="17" r="0.8" fill="#fff" opacity="0.5"/><circle cx="290" cy="39" r="1.1" fill="#fff" opacity="0.7"/><circle cx="78" cy="143" r="0.8" fill="#fff" opacity="0.9"/><circle cx="162" cy="148" r="1.5" fill="#fff" opacity="0.5"/><circle cx="57" cy="53" r="1.1" fill="#fff" opacity="0.5"/><circle cx="285" cy="21" r="1.5" fill="#fff" opacity="0.5"/><circle cx="321" cy="57" r="1.1" fill="#fff" opacity="0.9"/><circle cx="277" cy="114" r="1.1" fill="#fff" opacity="0.7"/><circle cx="304" cy="121" r="1.1" fill="#fff" opacity="0.7"/><circle cx="132" cy="51" r="1.5" fill="#fff" opacity="0.5"/><circle cx="46" cy="81" r="1.5" fill="#fff" opacity="0.7"/><circle cx="180" cy="119" r="1.1" fill="#fff" opacity="0.9"/><circle cx="42" cy="35" r="1.5" fill="#fff" opacity="0.7"/><circle cx="89" cy="92" r="0.8" fill="#fff" opacity="0.7"/><circle cx="220" cy="15" r="1.5" fill="#fff" opacity="0.5"/><circle cx="290" cy="85" r="1.1" fill="#fff" opacity="0.9"/><circle cx="184" cy="132" r="1.5" fill="#fff" opacity="0.7"/><circle cx="40" cy="28" r="1.1" fill="#fff" opacity="0.7"/><circle cx="361" cy="21" r="0.8" fill="#fff" opacity="0.9"/><circle cx="364" cy="84" r="1.5" fill="#fff" opacity="0.9"/><circle cx="353" cy="119" r="1.1" fill="#fff" opacity="0.9"/><circle cx="202" cy="93" r="0.8" fill="#fff" opacity="0.7"/><circle cx="186" cy="48" r="1.5" fill="#fff" opacity="0.5"/><circle cx="257" cy="20" r="0.8" fill="#fff" opacity="0.7"/><circle cx="71" cy="68" r="1.1" fill="#fff" opacity="0.7"/><circle cx="259" cy="25" r="0.8" fill="#fff" opacity="0.7"/><circle cx="210" cy="145" r="1.1" fill="#fff" opacity="0.5"/><circle cx="225" cy="145" r="1.1" fill="#fff" opacity="0.9"/><circle cx="217" cy="96" r="1.5" fill="#fff" opacity="0.7"/><circle cx="123" cy="43" r="0.8" fill="#fff" opacity="0.5"/><circle cx="82" cy="64" r="1.5" fill="#fff" opacity="0.5"/><circle cx="11" cy="129" r="1.5" fill="#fff" opacity="0.5"/><circle cx="139" cy="77" r="0.8" fill="#fff" opacity="0.5"/>
+<circle cx="352" cy="44" r="26" fill="#fff4c9" filter="url(#glow2)" opacity=".7"/><circle cx="352" cy="44" r="20" fill="#fff6d8"/>
+<!-- sol -->
+<path d="M0 372 Q100 352 200 366 T400 360 V450 H0Z" fill="#f4ecff"/>
+<path d="M0 396 Q120 384 210 394 T400 390 V450 H0Z" fill="#ffffff"/>
+<!-- rue (passer) -->
+<path d="M30 432 H370" stroke="#e3b8ff" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ar)"/>
+<!-- chemin -->
+<path d="M132 362 Q118 380 92 396" stroke="#d7c3f5" stroke-width="16" fill="none" stroke-linecap="round"/>
+<!-- maison -->
+<rect x="88" y="168" width="226" height="196" fill="url(#wall)" stroke="#ff2d95" stroke-width="3" rx="4"/>
+<polygon points="66,176 201,66 336,176" fill="url(#roof)" stroke="#ff7fd0" stroke-width="2"/>
+<path d="M70 172 L201 70 L332 172 L320 170 L310 178 L298 168 L284 174 L201 84 L118 174 L104 168 L92 178 L82 170Z" fill="#ffffff" opacity=".93"/>
+<!-- guirlande néon -->
+<g filter="url(#glow)"><circle class="bulb b0" cx="70.0" cy="178.0" r="4.2" fill="#ff2d95"/><circle class="bulb b1" cx="83.1" cy="170.7" r="4.2" fill="#00c8f0"/><circle class="bulb b2" cx="96.2" cy="162.4" r="4.2" fill="#ffc21a"/><circle class="bulb b3" cx="109.3" cy="152.2" r="4.2" fill="#19d3a2"/><circle class="bulb b4" cx="122.4" cy="140.1" r="4.2" fill="#b46bff"/><circle class="bulb b0" cx="135.5" cy="127.0" r="4.2" fill="#ff2d95"/><circle class="bulb b1" cx="148.6" cy="113.9" r="4.2" fill="#00c8f0"/><circle class="bulb b2" cx="161.7" cy="101.8" r="4.2" fill="#ffc21a"/><circle class="bulb b3" cx="174.8" cy="91.6" r="4.2" fill="#19d3a2"/><circle class="bulb b4" cx="187.9" cy="83.3" r="4.2" fill="#b46bff"/><circle class="bulb b0" cx="201.0" cy="76.0" r="4.2" fill="#ff2d95"/><circle class="bulb b1" cx="214.1" cy="89.1" r="4.2" fill="#00c8f0"/><circle class="bulb b2" cx="227.2" cy="101.2" r="4.2" fill="#ffc21a"/><circle class="bulb b3" cx="240.3" cy="111.4" r="4.2" fill="#19d3a2"/><circle class="bulb b4" cx="253.4" cy="119.7" r="4.2" fill="#b46bff"/><circle class="bulb b0" cx="266.5" cy="127.0" r="4.2" fill="#ff2d95"/><circle class="bulb b1" cx="279.6" cy="134.3" r="4.2" fill="#00c8f0"/><circle class="bulb b2" cx="292.7" cy="142.6" r="4.2" fill="#ffc21a"/><circle class="bulb b3" cx="305.8" cy="152.8" r="4.2" fill="#19d3a2"/><circle class="bulb b4" cx="318.9" cy="164.9" r="4.2" fill="#b46bff"/></g>
+<!-- cheminée + bonnet du Père Noël -->
+<rect x="250" y="88" width="30" height="52" fill="#ff8fbf" stroke="#ff2d95" stroke-width="2"/>
+<rect x="246" y="84" width="38" height="9" fill="#fff"/>
+<path d="M254 84 Q262 56 286 62 Q272 68 274 84Z" fill="#e8213f"/><rect x="252" y="80" width="26" height="7" rx="3" fill="#fff"/><circle cx="288" cy="62" r="5" fill="#fff"/>
+<!-- étage -->
+<line x1="88" y1="266" x2="314" y2="266" stroke="#ff2d95" stroke-width="3"/>
+<!-- fauteuil (rester) -->
+<rect x="104" y="226" width="54" height="30" rx="8" fill="#19d3a2"/><rect x="100" y="216" width="12" height="40" rx="6" fill="#12b98c"/><rect x="150" y="216" width="12" height="40" rx="6" fill="#12b98c"/><rect x="108" y="206" width="46" height="26" rx="8" fill="#2ee6b6"/>
+<!-- fenêtre étage -->
+<rect x="178" y="190" width="40" height="40" rx="5" fill="#2a1157" stroke="#ffc21a" stroke-width="3"/><line x1="198" y1="190" x2="198" y2="230" stroke="#ffc21a" stroke-width="2"/><line x1="178" y1="210" x2="218" y2="210" stroke="#ffc21a" stroke-width="2"/>
+<!-- sapin étage (tomber) -->
+<polygon points="268,186 244,226 256,226 238,256 298,256 280,226 292,226" fill="#16a34a"/>
+<rect x="263" y="256" width="10" height="8" fill="#8b5a2b"/>
+<circle cx="268" cy="184" r="4" fill="#ffc21a" filter="url(#glow)"/>
+<circle cx="258" cy="216" r="4" fill="#ff2d95"/><circle cx="278" cy="240" r="4" fill="#00c8f0"/><circle cx="252" cy="246" r="4" fill="#ffc21a"/><circle cx="276" cy="210" r="3.5" fill="#b46bff"/>
+<circle cx="305" cy="252" r="5" fill="#ff2d95" filter="url(#glow)"/>
+<path d="M290 226 Q300 236 304 246" stroke="#ff2d95" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+<!-- porte -->
+<rect x="108" y="290" width="48" height="74" rx="6" fill="#9b5cff" stroke="#6d2ee0" stroke-width="2"/><circle cx="148" cy="330" r="3" fill="#ffc21a"/>
+<circle cx="132" cy="312" r="12" fill="none" stroke="#16a34a" stroke-width="6"/><path d="M127 322 l5 -4 l5 4" stroke="#ff2d95" stroke-width="3" fill="none"/>
+<!-- escalier -->
+<path d="M200 364 V348 H222 V332 H244 V316 H266 V300 H288 V284 H310 V266" fill="none" stroke="#7b3fe4" stroke-width="3"/>
+<path d="M206 352 L292 278" stroke="#fff" stroke-width="2" marker-end="url(#ar)" opacity=".0"/>
+<!-- flèches entrer / sortir -->
+<path d="M72 314 H104" stroke="#00c8f0" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M104 344 H72" stroke="#ff2d95" stroke-width="2.5" marker-end="url(#ar)"/>
+<!-- flèches arriver / partir -->
+<path d="M40 404 Q80 392 104 372" stroke="#ffc21a" stroke-width="2.5" fill="none" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<path d="M300 372 Q330 392 372 400" stroke="#b46bff" stroke-width="2.5" fill="none" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<!-- la vie -->
+<text x="18" y="24" class="lv">la vie</text>
+<path d="M60 58 H86" stroke="#fff" stroke-width="2" marker-end="url(#ar)"/><path d="M148 58 H160" stroke="#fff" stroke-width="2" marker-end="url(#ar)"/>
+<circle cx="214" cy="273" r="1.4" fill="#fff" opacity=".75"/><circle cx="312" cy="289" r="1.4" fill="#fff" opacity=".75"/><circle cx="64" cy="353" r="2" fill="#fff" opacity=".75"/><circle cx="316" cy="335" r="2" fill="#fff" opacity=".75"/><circle cx="378" cy="27" r="1.4" fill="#fff" opacity=".75"/><circle cx="399" cy="348" r="2" fill="#fff" opacity=".75"/><circle cx="200" cy="203" r="1.4" fill="#fff" opacity=".75"/><circle cx="201" cy="53" r="1.4" fill="#fff" opacity=".75"/><circle cx="324" cy="205" r="1" fill="#fff" opacity=".75"/><circle cx="97" cy="34" r="1" fill="#fff" opacity=".75"/><circle cx="225" cy="83" r="1" fill="#fff" opacity=".75"/><circle cx="174" cy="307" r="1" fill="#fff" opacity=".75"/><circle cx="52" cy="0" r="2" fill="#fff" opacity=".75"/><circle cx="77" cy="274" r="1" fill="#fff" opacity=".75"/><circle cx="186" cy="314" r="1" fill="#fff" opacity=".75"/><circle cx="36" cy="106" r="2" fill="#fff" opacity=".75"/><circle cx="192" cy="76" r="2" fill="#fff" opacity=".75"/><circle cx="129" cy="177" r="2" fill="#fff" opacity=".75"/><circle cx="186" cy="242" r="1" fill="#fff" opacity=".75"/><circle cx="59" cy="434" r="1.4" fill="#fff" opacity=".75"/><circle cx="238" cy="245" r="1.4" fill="#fff" opacity=".75"/><circle cx="159" cy="43" r="1" fill="#fff" opacity=".75"/><circle cx="52" cy="383" r="1.4" fill="#fff" opacity=".75"/><circle cx="379" cy="135" r="1.4" fill="#fff" opacity=".75"/><circle cx="354" cy="82" r="2" fill="#fff" opacity=".75"/><circle cx="11" cy="105" r="2" fill="#fff" opacity=".75"/><circle cx="185" cy="75" r="2" fill="#fff" opacity=".75"/><circle cx="278" cy="13" r="2" fill="#fff" opacity=".75"/><circle cx="152" cy="329" r="1" fill="#fff" opacity=".75"/><circle cx="356" cy="432" r="1.4" fill="#fff" opacity=".75"/><circle cx="265" cy="187" r="1" fill="#fff" opacity=".75"/><circle cx="182" cy="395" r="1" fill="#fff" opacity=".75"/><circle cx="272" cy="277" r="2" fill="#fff" opacity=".75"/><circle cx="168" cy="325" r="1" fill="#fff" opacity=".75"/><circle cx="313" cy="415" r="1" fill="#fff" opacity=".75"/>
+<!-- étiquettes -->
+<g class="vb" data-v="naître" tabindex="0" role="button"><rect x="4.2" y="46" width="63.6" height="24" rx="12" fill="#fff" stroke="#ff2d95" stroke-width="2.2"/><text x="36" y="62.5" fill="#ff2d95">naître</text></g><g class="vb" data-v="devenir" tabindex="0" role="button"><rect x="84.4" y="46" width="71.2" height="24" rx="12" fill="#fff" stroke="#b46bff" stroke-width="2.2"/><text x="120" y="62.5" fill="#b46bff">devenir</text></g><g class="vb" data-v="mourir" tabindex="0" role="button"><rect x="162.2" y="46" width="63.6" height="24" rx="12" fill="#fff" stroke="#7b3fe4" stroke-width="2.2"/><text x="194" y="62.5" fill="#7b3fe4">mourir</text></g>
+<g class="vb" data-v="rester" tabindex="0" role="button"><rect x="99.2" y="178" width="63.6" height="24" rx="12" fill="#fff" stroke="#0fa37a" stroke-width="2.2"/><text x="131" y="194.5" fill="#0fa37a">rester</text></g>
+<g class="vb" data-v="tomber" tabindex="0" role="button"><rect x="306.2" y="214" width="63.6" height="24" rx="12" fill="#fff" stroke="#ff2d95" stroke-width="2.2"/><text x="338" y="230.5" fill="#ff2d95">tomber</text></g>
+<g class="vb" data-v="monter" tabindex="0" role="button"><rect x="320.2" y="276" width="63.6" height="24" rx="12" fill="#fff" stroke="#7b3fe4" stroke-width="2.2"/><text x="352" y="292.5" fill="#7b3fe4">monter</text></g><g class="vb" data-v="descendre" tabindex="0" role="button"><rect x="308.8" y="310" width="86.4" height="24" rx="12" fill="#fff" stroke="#b46bff" stroke-width="2.2"/><text x="352" y="326.5" fill="#b46bff">descendre</text></g>
+<g class="vb" data-v="entrer" tabindex="0" role="button"><rect x="8.2" y="288" width="63.6" height="24" rx="12" fill="#fff" stroke="#00a6d6" stroke-width="2.2"/><text x="40" y="304.5" fill="#00a6d6">entrer</text></g><g class="vb" data-v="sortir" tabindex="0" role="button"><rect x="8.2" y="344" width="63.6" height="24" rx="12" fill="#fff" stroke="#ff2d95" stroke-width="2.2"/><text x="40" y="360.5" fill="#ff2d95">sortir</text></g><g class="vb" data-v="rentrer" tabindex="0" role="button"><rect x="4.4" y="316" width="71.2" height="24" rx="12" fill="#fff" stroke="#7b3fe4" stroke-width="2.2"/><text x="40" y="332.5" fill="#7b3fe4">rentrer</text></g>
+<g class="vb" data-v="arriver" tabindex="0" role="button"><rect x="8.4" y="372" width="71.2" height="24" rx="12" fill="#fff" stroke="#e09a00" stroke-width="2.2"/><text x="44" y="388.5" fill="#e09a00">arriver</text></g><g class="vb" data-v="venir" tabindex="0" role="button"><rect x="84.0" y="392" width="56.0" height="24" rx="12" fill="#fff" stroke="#e09a00" stroke-width="2.2"/><text x="112" y="408.5" fill="#e09a00">venir</text></g><g class="vb" data-v="revenir" tabindex="0" role="button"><rect x="130.4" y="372" width="71.2" height="24" rx="12" fill="#fff" stroke="#e09a00" stroke-width="2.2"/><text x="166" y="388.5" fill="#e09a00">revenir</text></g>
+<g class="vb" data-v="aller" tabindex="0" role="button"><rect x="214.0" y="372" width="56.0" height="24" rx="12" fill="#fff" stroke="#9b5cff" stroke-width="2.2"/><text x="242" y="388.5" fill="#9b5cff">aller</text></g><g class="vb" data-v="partir" tabindex="0" role="button"><rect x="264.2" y="392" width="63.6" height="24" rx="12" fill="#fff" stroke="#9b5cff" stroke-width="2.2"/><text x="296" y="408.5" fill="#9b5cff">partir</text></g><g class="vb" data-v="retourner" tabindex="0" role="button"><rect x="312.8" y="366" width="86.4" height="24" rx="12" fill="#fff" stroke="#9b5cff" stroke-width="2.2"/><text x="356" y="382.5" fill="#9b5cff">retourner</text></g>
+<g class="vb" data-v="passer" tabindex="0" role="button"><rect x="168.2" y="420" width="63.6" height="24" rx="12" fill="#fff" stroke="#00a6d6" stroke-width="2.2"/><text x="200" y="436.5" fill="#00a6d6">passer</text></g>
+</svg></div>
+<div class="vinfo" id="vinfo"><p class="vi0">Touche un verbe de la maison pour voir son participe passé et un exemple. <i class="en">Tap a verb in the house to see its past participle and an example.</i></p></div>
+
+<div class="box pink">
+ <div class="boxh">L'astuce des anglophones <i>· a trick you may know</i></div>
+ <p class="en" style="margin-top:0">Each letter of <b>DR &amp; MRS VANDERTRAMP</b> is a verb that takes être. Tap a letter!</p>
+ <div class="vand"><button class="vl" data-v="devenir"><b>D</b><span>devenir</span></button><button class="vl" data-v="revenir"><b>R</b><span>revenir</span></button><div class="vl amp"><b>&amp;</b></div><button class="vl" data-v="monter"><b>M</b><span>monter</span></button><button class="vl" data-v="rester"><b>R</b><span>rester</span></button><button class="vl" data-v="sortir"><b>S</b><span>sortir</span></button><button class="vl" data-v="venir"><b>V</b><span>venir</span></button><button class="vl" data-v="aller"><b>A</b><span>aller</span></button><button class="vl" data-v="naître"><b>N</b><span>naître</span></button><button class="vl" data-v="descendre"><b>D</b><span>descendre</span></button><button class="vl" data-v="entrer"><b>E</b><span>entrer</span></button><button class="vl" data-v="rentrer"><b>R</b><span>rentrer</span></button><button class="vl" data-v="tomber"><b>T</b><span>tomber</span></button><button class="vl" data-v="retourner"><b>R</b><span>retourner</span></button><button class="vl" data-v="arriver"><b>A</b><span>arriver</span></button><button class="vl" data-v="mourir"><b>M</b><span>mourir</span></button><button class="vl" data-v="partir"><b>P</b><span>partir</span></button></div>
+ <p>+ <b>passer</b> (passer devant, passer par) et <b>tous les verbes pronominaux</b>&nbsp;:</p>
+ <div class="exl "><button class="say" data-say="Je me suis bien amusée." aria-label="Écouter"></button><div><p class="f">Je me <b>suis</b> bien amusée.</p><p class="en">I had a great time.</p></div></div>
+ <div class="exl "><button class="say" data-say="Nous nous sommes retrouvés au marché." aria-label="Écouter"></button><div><p class="f">Nous nous <b>sommes</b> retrouvés au marché.</p><p class="en">We met up at the market.</p></div></div>
+</div>
+
+<div class="box violet">
+ <div class="boxh">Avec être, le participe s'accorde avec le sujet <i>· with être, agreement with the subject</i></div>
+ <div class="agr"><span>il est part<b>i</b></span><span>elle est part<b>ie</b></span><span>ils sont part<b>is</b></span><span>elles sont part<b>ies</b></span></div>
+ <div class="exl "><button class="say" data-say="Camille Claudel est née en 1864." aria-label="Écouter"></button><div><p class="f">Camille Claudel est <b>née</b> en 1864.</p><p class="en">Camille Claudel was born in 1864.</p></div></div>
+ <p class="small">Avec avoir&nbsp;: pas d'accord avec le sujet → <i>Elle <b>a décoré</b> le sapin.</i> (Un seul cas spécial&nbsp;: voir Rappel 7.)</p>
+</div>
+
+<h3 class="nh"><span>Trois temps, la même recette</span><small>Three tenses, same recipe</small></h3>
+<div class="tenses">
+ <div class="tc t1"><div class="th">Passé composé</div><div class="tf">être / avoir au <b>présent</b> + participe</div><p class="en">a finished action in the past</p>
+  <div class="exl "><button class="say" data-say="Je suis allée au marché." aria-label="Écouter"></button><div><p class="f">Je <b>suis allée</b> au marché.</p><p class="en">I went to the market.</p></div></div><div class="exl "><button class="say" data-say="J&#x27;ai acheté des bougies." aria-label="Écouter"></button><div><p class="f">J'<b>ai acheté</b> des bougies.</p><p class="en">I bought candles.</p></div></div></div>
+ <div class="tc t2"><div class="th">Plus-que-parfait</div><div class="tf">être / avoir à l'<b>imparfait</b> + participe</div><p class="en">an action BEFORE another past action</p>
+  <div class="exl "><button class="say" data-say="Quand mes amis sont arrivés, j&#x27;avais déjà décoré le sapin." aria-label="Écouter"></button><div><p class="f">Quand mes amis sont arrivés, j'<b>avais</b> déjà <b>décoré</b> le sapin.</p><p class="en">When my friends arrived, I had already decorated the tree.</p></div></div></div>
+ <div class="tc t3"><div class="th">Conditionnel passé</div><div class="tf">être / avoir au <b>conditionnel</b> + participe</div><p class="en">what would have happened (a regret, an unreal past)</p>
+  <div class="exl "><button class="say" data-say="Avec plus de temps, j&#x27;aurais fait une bûche." aria-label="Écouter"></button><div><p class="f">Avec plus de temps, j'<b>aurais fait</b> une bûche.</p><p class="en">With more time, I would have made a yule log.</p></div></div><div class="exl "><button class="say" data-say="Sans la pluie, nous serions sortis." aria-label="Écouter"></button><div><p class="f">Sans la pluie, nous <b>serions sortis</b>.</p><p class="en">Without the rain, we would have gone out.</p></div></div></div>
+</div>
+<details class="det-conj"><summary>Voir être et avoir à ces trois temps <i>· see être and avoir in these three tenses</i></summary><div class="ctabs"><table class="conj c3 ve"><tr><th>être</th><th>présent</th><th>imparfait</th><th>conditionnel</th></tr><tr><td>je</td><td>suis</td><td>étais</td><td>serais</td></tr><tr><td>tu</td><td>es</td><td>étais</td><td>serais</td></tr><tr><td>il / elle</td><td>est</td><td>était</td><td>serait</td></tr><tr><td>nous</td><td>sommes</td><td>étions</td><td>serions</td></tr><tr><td>vous</td><td>êtes</td><td>étiez</td><td>seriez</td></tr><tr><td>ils / elles</td><td>sont</td><td>étaient</td><td>seraient</td></tr></table><table class="conj c3 va"><tr><th>avoir</th><th>présent</th><th>imparfait</th><th>conditionnel</th></tr><tr><td>j'</td><td>ai</td><td>avais</td><td>aurais</td></tr><tr><td>tu</td><td>as</td><td>avais</td><td>aurais</td></tr><tr><td>il / elle</td><td>a</td><td>avait</td><td>aurait</td></tr><tr><td>nous</td><td>avons</td><td>avions</td><td>aurions</td></tr><tr><td>vous</td><td>avez</td><td>aviez</td><td>auriez</td></tr><tr><td>ils / elles</td><td>ont</td><td>avaient</td><td>auraient</td></tr></table></div></details>
+</div>
+<div class="exzone" data-ex="3"></div>
+<div class="exzone" data-ex="4"></div>
+
+ <div class="next"><button class="btn" data-tab="p3">Partie 3 · Mes petits rappels</button></div>
+</section>
+
+<section class="panel" id="p-p3">
+ <div class="phead"><img src="img/p3.jpg" alt=""><div class="ttl"><span>Partie 3 · 32 points</span><b class="neon">Mes petits rappels</b></div></div>
+ <p class="small" style="text-align:center">Les points à revoir de ta grande révision&nbsp;: une règle très courte, puis 4 nouvelles phrases. <i class="en">The points to review from your big revision: a short rule, then 4 new sentences.</i></p>
+ <div class="rap printable" id="r1" data-ptitle="Rappel 1 · Les adjectifs au féminin">
+<div class="raph"><img src="img/r1.jpg" alt=""><div><span class="rn">Rappel 1</span><h3>Les adjectifs au féminin</h3><i class="en">Feminine adjectives</i></div></div>
+<div class="rapb">
+<p>Au féminin, on ajoute <b>-e</b>. Mais certaines terminaisons changent&nbsp;: <i class="en">some endings change in the feminine:</i></p>
+<div class="chips"><span>-if → <b>-ive</b></span><span>-eux → <b>-euse</b></span><span>-el → <b>-elle</b></span><span>-en → <b>-enne</b></span><span>-er → <b>-ère</b></span><span>-ant → <b>-ante</b></span></div>
+<p>Au pluriel, on ajoute <b>-s</b> à la fin. <i class="en">In the plural, add -s.</i></p>
+<div class="exl "><button class="say" data-say="un film instructif → des vidéos instructives" aria-label="Écouter"></button><div><p class="f">un film instruct<b>if</b> → des vidéos instruct<b>ives</b></p><p class="en">an instructive film → instructive videos</p></div></div>
+<div class="exl "><button class="say" data-say="un sapin lumineux → des étoiles lumineuses" aria-label="Écouter"></button><div><p class="f">un sapin lumin<b>eux</b> → des étoiles lumin<b>euses</b></p><p class="en">a sparkling tree → sparkling stars</p></div></div></div></div>
+<div class="exzone" data-ex="5"></div><div class="rap printable" id="r2" data-ptitle="Rappel 2 · Passé composé ou imparfait ?">
+<div class="raph"><img src="img/r2.jpg" alt=""><div><span class="rn">Rappel 2</span><h3>Passé composé ou imparfait ?</h3><i class="en">Passé composé or imperfect?</i></div></div>
+<div class="rapb">
+<div class="mini2"><div class="cy"><b>IMPARFAIT</b><br>le décor, la description, l'habitude, l'action en cours<br><i class="en">setting, description, habit, ongoing action</i></div>
+<div class="pk"><b>PASSÉ COMPOSÉ</b><br>l'action précise, terminée, l'événement (tout à coup, en 1898…)<br><i class="en">a precise finished action, an event</i></div></div>
+<p>Imagine un film&nbsp;: l'imparfait, c'est le <b>décor</b>&nbsp;; le passé composé, c'est l'<b>action</b>. <i class="en">In a film, the imperfect is the set, the passé composé is the action.</i></p>
+<div class="exl "><button class="say" data-say="Il neigeait et je regardais les vitrines quand mon amie m&#x27;a appelée." aria-label="Écouter"></button><div><p class="f">Il <b>neigeait</b> et je <b>regardais</b> les vitrines quand mon amie m'<b>a appelée</b>.</p><p class="en">It was snowing and I was looking at the shop windows when my friend called me.</p></div></div></div></div>
+<div class="exzone" data-ex="6"></div><div class="rap printable" id="r3" data-ptitle="Rappel 3 · Le gérondif et ne… que">
+<div class="raph"><img src="img/r3.jpg" alt=""><div><span class="rn">Rappel 3</span><h3>Le gérondif et ne… que</h3><i class="en">The gerund and ne… que</i></div></div>
+<div class="rapb">
+<p><b>Gérondif</b> = <b>en</b> + nous au présent sans <b>-ons</b> + <b>-ant</b>. Deux actions en même temps, la manière ou la condition. <i class="en">Two actions at the same time, the way or the condition.</i></p>
+<div class="chips"><span>nous chant<s>ons</s> → <b>en chantant</b></span><span>être → <b>en étant</b></span><span>avoir → <b>en ayant</b></span><span>savoir → <b>en sachant</b></span></div>
+<div class="exl "><button class="say" data-say="Il sculpte le bois en chantant." aria-label="Écouter"></button><div><p class="f">Il sculpte le bois <b>en chantant</b>.</p><p class="en">He carves wood while singing.</p></div></div>
+<p><b>Ne… que</b> = seulement. <b>Que</b> se place juste avant le mot limité. <i class="en">ne… que = only; que goes right before what is limited.</i></p>
+<div class="exl "><button class="say" data-say="Nous n&#x27;avons vu qu&#x27;une salle." aria-label="Écouter"></button><div><p class="f">Nous <b>n'</b>avons vu <b>qu'</b>une salle.</p><p class="en">We only saw one room.</p></div></div>
+<div class="exl "><button class="say" data-say="Tu veux voir l&#x27;expo ? Tu n&#x27;as qu&#x27;à réserver en ligne." aria-label="Écouter"></button><div><p class="f">Tu veux voir l'expo&nbsp;? Tu <b>n'as qu'à</b> réserver en ligne.</p><p class="en">You want to see the exhibition? Just book online.</p></div></div></div></div>
+<div class="exzone" data-ex="7"></div><div class="rap printable" id="r4" data-ptitle="Rappel 4 · Qui, que, ce qui, ce que…">
+<div class="raph"><img src="img/r4.jpg" alt=""><div><span class="rn">Rappel 4</span><h3>Qui, que, ce qui, ce que…</h3><i class="en">Qui, que, ce qui, ce que…</i></div></div>
+<div class="rapb">
+<p class="key">Après <b>qui</b> → un <b>verbe</b>. Après <b>que</b> → un <b>sujet</b>. <i class="en">After qui comes a verb; after que comes a subject.</i></p>
+<table class="conj qq"><tr><th></th><th>sujet (+ verbe)</th><th>COD (+ sujet)</th></tr>
+<tr><td>question sur une <b>personne</b></td><td>Qui… ? / Qui est-ce qui… ?</td><td>Qui est-ce que… ?</td></tr>
+<tr><td>question sur une <b>chose</b></td><td>Qu'est-ce qui… ?</td><td>Qu'est-ce que… ?</td></tr>
+<tr><td>pas une question</td><td>ce qui</td><td>ce que</td></tr></table>
+<div class="exl "><button class="say" data-say="Qu&#x27;est-ce qui t&#x27;intéresse le plus ?" aria-label="Écouter"></button><div><p class="f"><b>Qu'est-ce qui</b> t'intéresse le plus&nbsp;?</p><p class="en">What interests you most?</p></div></div>
+<div class="exl "><button class="say" data-say="Ce qui me plaît dans l&#x27;art moderne, c&#x27;est la liberté." aria-label="Écouter"></button><div><p class="f"><b>Ce qui</b> me plaît dans l'art moderne, c'est la liberté.</p><p class="en">What I like in modern art is freedom.</p></div></div></div></div>
+<div class="exzone" data-ex="8"></div><div class="rap printable" id="r5" data-ptitle="Rappel 5 · Les doubles pronoms">
+<div class="raph"><img src="img/r5.jpg" alt=""><div><span class="rn">Rappel 5</span><h3>Les doubles pronoms</h3><i class="en">Double pronouns</i></div></div>
+<div class="rapb">
+<p>Quand il y a deux pronoms, l'ordre est toujours le même&nbsp;: <i class="en">with two pronouns, the order never changes:</i></p>
+<div class="order"><div class="o1">me<br>te<br>se<br>nous<br>vous</div><em>→</em><div class="o2">le<br>la<br>les</div><em>→</em><div class="o3">lui<br>leur</div><em>→</em><div class="o4">y</div><em>→</em><div class="o5">en</div></div>
+<div class="exl "><button class="say" data-say="Le professeur les leur explique." aria-label="Écouter"></button><div><p class="f">Le professeur <b>les leur</b> explique.</p><p class="en">The teacher explains them to them.</p></div></div>
+<div class="exl "><button class="say" data-say="Elle ne me le prête pas." aria-label="Écouter"></button><div><p class="f">Elle <b>ne me le</b> prête <b>pas</b>.</p><p class="en">She doesn't lend it to me.</p></div></div>
+<p class="small">À la forme négative&nbsp;: <b>ne</b> + les pronoms + verbe + <b>pas</b>.</p></div></div>
+<div class="exzone" data-ex="9"></div><div class="rap printable" id="r6" data-ptitle="Rappel 6 · Celui, celle… le mien, le sien…">
+<div class="raph"><img src="img/r6.jpg" alt=""><div><span class="rn">Rappel 6</span><h3>Celui, celle… le mien, le sien…</h3><i class="en">Demonstrative and possessive pronouns</i></div></div>
+<div class="rapb">
+<table class="conj"><tr><th></th><th>masculin</th><th>féminin</th></tr>
+<tr><td>singulier</td><td><b>celui</b></td><td><b>celle</b></td></tr><tr><td>pluriel</td><td><b>ceux</b></td><td><b>celles</b></td></tr></table>
+<p>+ <b>-ci / -là</b>, + <b>de</b>, + <b>qui / que / où / dont</b>. <i class="en">The one(s) + -ci/-là, de, or a relative pronoun.</i></p>
+<div class="exl "><button class="say" data-say="Ma photo est floue, mais celle de Léa est parfaite." aria-label="Écouter"></button><div><p class="f">Ma photo est floue, mais <b>celle</b> de Léa est parfaite.</p><p class="en">My photo is blurry, but Léa's is perfect.</p></div></div>
+<table class="conj"><tr><th>à qui&nbsp;?</th><th>m. sing.</th><th>f. sing.</th><th>m. pl.</th><th>f. pl.</th></tr>
+<tr><td>moi</td><td>le mien</td><td>la mienne</td><td>les miens</td><td>les miennes</td></tr>
+<tr><td>toi</td><td>le tien</td><td>la tienne</td><td>les tiens</td><td>les tiennes</td></tr>
+<tr><td>lui / elle</td><td>le sien</td><td>la sienne</td><td>les siens</td><td>les siennes</td></tr>
+<tr><td>nous</td><td>le nôtre</td><td>la nôtre</td><td colspan="2">les nôtres</td></tr>
+<tr><td>vous</td><td>le vôtre</td><td>la vôtre</td><td colspan="2">les vôtres</td></tr>
+<tr><td>eux / elles</td><td>le leur</td><td>la leur</td><td colspan="2">les leurs</td></tr></table>
+<p class="small">Le genre vient de l'<b>objet</b>, pas du propriétaire. <i class="en">Gender comes from the object, not the owner.</i></p></div></div>
+<div class="exzone" data-ex="10"></div><div class="rap printable" id="r7" data-ptitle="Rappel 7 · L'accord du participe passé avec avoir">
+<div class="raph"><img src="img/r7.jpg" alt=""><div><span class="rn">Rappel 7</span><h3>L'accord du participe passé avec avoir</h3><i class="en">Past participle agreement with avoir</i></div></div>
+<div class="rapb">
+<p>Avec <b>avoir</b>, normalement <b>pas d'accord</b>. Une seule exception&nbsp;: quand le <b>COD est placé avant</b> le verbe (que, l', la, les), le participe s'accorde avec lui. <i class="en">With avoir there is no agreement, except when the direct object comes BEFORE the verb.</i></p>
+<div class="steps"><span>1. Je cherche le COD&nbsp;: <b>quoi&nbsp;?</b></span><span>2. Il est <b>avant</b>&nbsp;? → j'accorde</span></div>
+<div class="exl "><button class="say" data-say="J&#x27;ai décoré la table." aria-label="Écouter"></button><div><p class="f">J'ai décoré <b>la table</b>.</p><p class="en">I decorated the table.</p></div></div>
+<div class="exl "><button class="say" data-say="La table ? Je l&#x27;ai décorée." aria-label="Écouter"></button><div><p class="f">La table&nbsp;? Je <b>l'</b>ai décor<b>ée</b>.</p><p class="en">The table? I decorated it.</p></div></div>
+<div class="exl "><button class="say" data-say="Les bougies que j&#x27;ai achetées sont roses." aria-label="Écouter"></button><div><p class="f">Les bougies <b>que</b> j'ai achet<b>ées</b> sont roses.</p><p class="en">The candles I bought are pink.</p></div></div></div></div>
+<div class="exzone" data-ex="11"></div><div class="rap printable" id="r8" data-ptitle="Rappel 8 · Dont, lequel, auquel">
+<div class="raph"><img src="img/r8.jpg" alt=""><div><span class="rn">Rappel 8</span><h3>Dont, lequel, auquel</h3><i class="en">Dont, lequel, auquel</i></div></div>
+<div class="rapb">
+<p><b>Dont</b> remplace <b>de</b> + quelque chose&nbsp;: parler de, rêver de, avoir besoin de, être fan de… et la possession. <i class="en">dont replaces de + …, and possession (whose).</i></p>
+<div class="exl "><button class="say" data-say="C&#x27;est la sculpture dont je t&#x27;ai parlé." aria-label="Écouter"></button><div><p class="f">C'est la sculpture <b>dont</b> je t'ai parlé.</p><p class="en">It's the sculpture I told you about.</p></div></div>
+<div class="exl "><button class="say" data-say="C&#x27;est un peintre dont les tableaux sont très colorés." aria-label="Écouter"></button><div><p class="f">C'est un peintre <b>dont</b> les tableaux sont très colorés.</p><p class="en">He's a painter whose paintings are very colourful.</p></div></div>
+<p><b>Lequel</b> = which one&nbsp;: lequel, laquelle, lesquels, lesquelles. Avec <b>à</b>&nbsp;: <b>auquel</b>, à laquelle, <b>auxquels</b>, <b>auxquelles</b>.</p>
+<div class="exl "><button class="say" data-say="Tu vas visiter quels musées ? Lesquels ?" aria-label="Écouter"></button><div><p class="f">Tu vas visiter quels musées&nbsp;? <b>Lesquels</b>&nbsp;?</p><p class="en">Which museums are you visiting? Which ones?</p></div></div></div></div>
+<div class="exzone" data-ex="12"></div>
+ <div class="next"><button class="btn" data-tab="bilan">Voir mon bilan · My results</button></div>
+</section>
+
+<section class="panel" id="p-bilan"></section>
+</main>
+<div class="foot"><img src="img/signature.png" alt="Le français avec Irène"></div>
+<div id="printzone"></div>
+<div id="toast"></div>
+
+<script>
+const ITEMS=[{"type": "choice", "ex": 1, "part": "p1", "rev": "r-subj", "q": "J'espère que le marché de Noël ___ ouvert ce soir.", "o": ["est", "soit"], "a": 0, "full": "J'espère que le marché de Noël est ouvert ce soir.", "e": "<b>Espérer que</b> est dans la colonne de l'indicatif, comme penser que : on est presque sûr.", "en": "<b>Espérer que</b> takes the indicative, like penser que.", "n": 1, "id": "e1-1"}, {"type": "choice", "ex": 1, "part": "p1", "rev": "r-subj", "q": "Il faut que nous ___ les cadeaux avant minuit.", "o": ["emballons", "emballions"], "a": 1, "full": "Il faut que nous emballions les cadeaux avant minuit.", "e": "<b>Il faut que</b> = une obligation, donc subjonctif. Avec nous, le subjonctif se termine en <b>-ions</b>.", "en": "<b>Il faut que</b> is an obligation, so subjunctive. With nous the ending is <b>-ions</b>.", "n": 2, "id": "e1-2"}, {"type": "choice", "ex": 1, "part": "p1", "rev": "r-subj", "q": "Je pense que la bûche au chocolat ___ délicieuse.", "o": ["soit", "est"], "a": 1, "full": "Je pense que la bûche au chocolat est délicieuse.", "e": "<b>Je pense que</b> (forme affirmative) = mon opinion, sans doute : indicatif.", "en": "<b>Je pense que</b> (affirmative) gives my opinion with no doubt: indicative.", "n": 3, "id": "e1-3"}, {"type": "choice", "ex": 1, "part": "p1", "rev": "r-subj", "q": "Je ne pense pas que le Père Noël ___ fatigué.", "o": ["est", "soit"], "a": 1, "full": "Je ne pense pas que le Père Noël soit fatigué.", "e": "Avec <b>ne… pas</b>, penser exprime un doute : subjonctif (être → que je <b>sois</b>, qu'il <b>soit</b>).", "en": "With <b>ne… pas</b>, penser expresses doubt: subjunctive (être → qu'il <b>soit</b>).", "n": 4, "id": "e1-4"}, {"type": "choice", "ex": 1, "part": "p1", "rev": "r-subj", "q": "Mes parents veulent que j'___ à la patinoire avec eux.", "o": ["aille", "vais"], "a": 0, "full": "Mes parents veulent que j'aille à la patinoire avec eux.", "e": "<b>Vouloir que</b> = un désir : subjonctif. Aller est irrégulier : que j'<b>aille</b>.", "en": "<b>Vouloir que</b> expresses a wish: subjunctive. Aller is irregular: que j'<b>aille</b>.", "n": 5, "id": "e1-5"}, {"type": "choice", "ex": 1, "part": "p1", "rev": "r-subj", "q": "Je suis sûre que tu ___ raison.", "o": ["as", "aies"], "a": 0, "full": "Je suis sûre que tu as raison.", "e": "<b>Être sûr(e) que</b> = une certitude : indicatif.", "en": "<b>Être sûr(e) que</b> = certainty: indicative.", "n": 6, "id": "e1-6"}, {"type": "choice", "ex": 1, "part": "p1", "rev": "r-subj", "q": "Il est possible que nous ___ le réveillon chez ma tante.", "o": ["faisons", "fassions"], "a": 1, "full": "Il est possible que nous fassions le réveillon chez ma tante.", "e": "<b>Il est possible que</b> = ce n'est pas sûr : subjonctif. Faire → que nous <b>fassions</b>.", "en": "<b>Il est possible que</b> = not sure: subjunctive. Faire → que nous <b>fassions</b>.", "n": 7, "id": "e1-7"}, {"type": "choice", "ex": 1, "part": "p1", "rev": "r-subj", "q": "Bien qu'il ___ très froid, la place est pleine de monde.", "o": ["fasse", "fait"], "a": 0, "full": "Bien qu'il fasse très froid, la place est pleine de monde.", "e": "<b>Bien que</b> est toujours suivi du subjonctif : qu'il <b>fasse</b>.", "en": "<b>Bien que</b> (although) is always followed by the subjunctive.", "n": 8, "id": "e1-8"}, {"type": "input", "ex": 2, "part": "p1", "rev": "r-subj", "q": "Il est important que tu ___ ton écharpe : il fait très froid !", "a": ["prennes"], "full": "Il est important que tu prennes ton écharpe : il fait très froid !", "e": "<b>Il est important que</b> + subjonctif. Prendre : ils prennent → que tu <b>prennes</b>.", "en": "<b>Il est important que</b> + subjunctive. Prendre: ils prennent → que tu <b>prennes</b>.", "subj": "tu", "hint": "prendre", "n": 1, "id": "e2-1"}, {"type": "input", "ex": 2, "part": "p1", "rev": "r-subj", "q": "Je trouve que cette vitrine des Galeries Lafayette ___ magique.", "a": ["est"], "full": "Je trouve que cette vitrine des Galeries Lafayette est magique.", "e": "<b>Trouver que</b> = mon opinion : indicatif.", "en": "<b>Trouver que</b> gives my opinion: indicative.", "subj": null, "hint": "être", "n": 2, "id": "e2-2"}, {"type": "input", "ex": 2, "part": "p1", "rev": "r-subj", "q": "J'aimerais que mes cousins ___ au réveillon du Nouvel An.", "a": ["viennent"], "full": "J'aimerais que mes cousins viennent au réveillon du Nouvel An.", "e": "<b>J'aimerais que</b> = un désir : subjonctif. Venir : ils viennent → qu'ils <b>viennent</b>.", "en": "<b>J'aimerais que</b> is a wish: subjunctive. Venir → qu'ils <b>viennent</b>.", "subj": "mes cousins", "hint": "venir", "n": 3, "id": "e2-3"}, {"type": "input", "ex": 2, "part": "p1", "rev": "r-subj", "q": "Je doute que nous ___ tout manger !", "a": ["puissions"], "full": "Je doute que nous puissions tout manger !", "e": "<b>Douter que</b> = un doute : subjonctif. Pouvoir est irrégulier : que nous <b>puissions</b>.", "en": "<b>Douter que</b> expresses doubt: subjunctive. Pouvoir → que nous <b>puissions</b>.", "subj": "nous", "hint": "pouvoir", "n": 4, "id": "e2-4"}, {"type": "input", "ex": 2, "part": "p1", "rev": "r-subj", "q": "Ma sœur dit que les vacances ___ samedi.", "a": ["commencent"], "full": "Ma sœur dit que les vacances commencent samedi.", "e": "<b>Dire que</b> = une information : indicatif.", "en": "<b>Dire que</b> reports a fact: indicative.", "subj": "les vacances", "hint": "commencer", "n": 5, "id": "e2-5"}, {"type": "input", "ex": 2, "part": "p1", "rev": "r-subj", "q": "J'offre une boîte de peinture à Léa pour qu'elle ___ les illuminations de Paris.", "a": ["peigne"], "full": "J'offre une boîte de peinture à Léa pour qu'elle peigne les illuminations de Paris.", "e": "<b>Pour que</b> = un but : subjonctif. Peindre : ils peignent → qu'elle <b>peigne</b>.", "en": "<b>Pour que</b> (so that) expresses a goal: subjunctive. Peindre → qu'elle <b>peigne</b>.", "subj": "elle", "hint": "peindre", "n": 6, "id": "e2-6"}, {"type": "choice", "ex": 3, "part": "p2", "rev": "r-aux", "q": "Nous ___ arrivés au marché de Noël à 18 heures.", "o": ["avons", "sommes"], "a": 1, "full": "Nous sommes arrivés au marché de Noël à 18 heures.", "e": "<b>Arriver</b> habite dans la maison d'être.", "en": "<b>Arriver</b> lives in the house of être.", "n": 1, "id": "e3-1"}, {"type": "choice", "ex": 3, "part": "p2", "rev": "r-aux", "q": "___ acheté un bonnet rose.", "o": ["J'ai", "Je suis"], "a": 0, "full": "J'ai acheté un bonnet rose.", "e": "<b>Acheter</b> n'est pas dans la maison d'être : auxiliaire avoir, comme presque tous les verbes.", "en": "<b>Acheter</b> is not in the house of être: avoir, like almost every verb.", "n": 2, "id": "e3-2"}, {"type": "choice", "ex": 3, "part": "p2", "rev": "r-aux", "q": "Le Père Noël ___ descendu par la cheminée.", "o": ["a", "est"], "a": 1, "full": "Le Père Noël est descendu par la cheminée.", "e": "<b>Descendre</b> est dans la maison d'être (on descend l'escalier de la maison).", "en": "<b>Descendre</b> is in the house of être.", "n": 3, "id": "e3-3"}, {"type": "choice", "ex": 3, "part": "p2", "rev": "r-aux", "q": "Mes amies ___ restées au chaud dans le café.", "o": ["sont", "ont"], "a": 0, "full": "Mes amies sont restées au chaud dans le café.", "e": "<b>Rester</b> est dans la maison d'être. Le participe s'accorde : rest<b>ées</b>.", "en": "<b>Rester</b> is in the house of être, and the participle agrees: rest<b>ées</b>.", "n": 4, "id": "e3-4"}, {"type": "choice", "ex": 3, "part": "p2", "rev": "r-aux", "q": "Tu ___ vu les illuminations des Champs-Élysées ?", "o": ["es", "as"], "a": 1, "full": "Tu as vu les illuminations des Champs-Élysées ?", "e": "<b>Voir</b> se conjugue avec avoir.", "en": "<b>Voir</b> takes avoir.", "n": 5, "id": "e3-5"}, {"type": "choice", "ex": 3, "part": "p2", "rev": "r-aux", "q": "Ma petite sœur ___ tombée sur la glace de la patinoire.", "o": ["est", "a"], "a": 0, "full": "Ma petite sœur est tombée sur la glace de la patinoire.", "e": "<b>Tomber</b> est dans la maison d'être. Accord avec le sujet : tomb<b>ée</b>.", "en": "<b>Tomber</b> is in the house of être. Agreement with the subject: tomb<b>ée</b>.", "n": 6, "id": "e3-6"}, {"type": "choice", "ex": 3, "part": "p2", "rev": "r-aux", "q": "Nous nous ___ bien amusés au réveillon.", "o": ["avons", "sommes"], "a": 1, "full": "Nous nous sommes bien amusés au réveillon.", "e": "<b>S'amuser</b> est un verbe pronominal : toujours être.", "en": "<b>S'amuser</b> is a reflexive verb: always être.", "n": 7, "id": "e3-7"}, {"type": "choice", "ex": 3, "part": "p2", "rev": "r-aux", "q": "Elle ___ été très contente de son cadeau.", "o": ["est", "a"], "a": 1, "full": "Elle a été très contente de son cadeau.", "e": "Piège ! Le verbe <b>être</b> lui-même se conjugue avec avoir : j'<b>ai été</b>, elle <b>a été</b>.", "en": "Trap! The verb <b>être</b> itself takes avoir: elle <b>a été</b>.", "n": 8, "id": "e3-8"}, {"type": "input", "ex": 4, "part": "p2", "rev": "r-temps", "q": "Hier, Léa et Chloé ___ à Strasbourg pour voir le marché de Noël.", "a": ["sont parties"], "full": "Hier, Léa et Chloé sont parties à Strasbourg pour voir le marché de Noël.", "e": "Passé composé = auxiliaire au présent + participe. <b>Partir</b> → être, et accord féminin pluriel : <b>sont parties</b>.", "en": "Passé composé = present of the auxiliary + participle. <b>Partir</b> takes être, feminine plural: <b>sont parties</b>.", "subj": "léa et chloé", "hint": "partir · passé composé", "n": 1, "id": "e4-1"}, {"type": "input", "ex": 4, "part": "p2", "rev": "r-temps", "q": "Ce matin, j'___ une bûche à la vanille.", "a": ["ai fait"], "full": "Ce matin, j'ai fait une bûche à la vanille.", "e": "<b>Faire</b> → avoir. Passé composé : j'<b>ai fait</b>.", "en": "<b>Faire</b> takes avoir: j'<b>ai fait</b>.", "subj": "j'", "hint": "faire · passé composé", "n": 2, "id": "e4-2"}, {"type": "input", "ex": 4, "part": "p2", "rev": "r-temps", "q": "Quand je suis arrivée à la fête, mes amies ___.", "a": ["étaient parties"], "full": "Quand je suis arrivée à la fête, mes amies étaient parties.", "e": "Plus-que-parfait = auxiliaire à l'imparfait + participe. Elles étaient parties <b>avant</b> mon arrivée : <b>étaient parties</b>.", "en": "Pluperfect = imperfect of the auxiliary + participle. They had left <b>before</b> I arrived: <b>étaient parties</b>.", "subj": "mes amies", "hint": "partir · plus-que-parfait", "n": 3, "id": "e4-3"}, {"type": "input", "ex": 4, "part": "p2", "rev": "r-temps", "q": "Ma mère m'a offert le pull que j'___ dans la vitrine.", "a": ["avais vu"], "full": "Ma mère m'a offert le pull que j'avais vu dans la vitrine.", "e": "J'ai vu le pull <b>avant</b> le cadeau : plus-que-parfait, avec avoir → j'<b>avais vu</b>.", "en": "I saw the jumper <b>before</b> the present: pluperfect with avoir → j'<b>avais vu</b>.", "subj": "j'", "hint": "voir · plus-que-parfait", "n": 4, "id": "e4-4"}, {"type": "input", "ex": 4, "part": "p2", "rev": "r-temps", "q": "Avec plus de neige, nous ___ skier à la montagne.", "a": ["serions allés", "serions allées"], "full": "Avec plus de neige, nous serions allés skier à la montagne.", "e": "Conditionnel passé = auxiliaire au conditionnel + participe. <b>Aller</b> → être : nous <b>serions allé(e)s</b>.", "en": "Past conditional = conditional of the auxiliary + participle. <b>Aller</b> takes être: <b>serions allé(e)s</b>.", "subj": "nous", "hint": "aller · conditionnel passé", "n": 5, "id": "e4-5"}, {"type": "input", "ex": 4, "part": "p2", "rev": "r-temps", "q": "Avec un peu plus de temps, tu ___ une carte de vœux.", "a": ["aurais peint"], "full": "Avec un peu plus de temps, tu aurais peint une carte de vœux.", "e": "<b>Peindre</b> → avoir. Conditionnel passé : tu <b>aurais peint</b>.", "en": "<b>Peindre</b> takes avoir. Past conditional: tu <b>aurais peint</b>.", "subj": "tu", "hint": "peindre · conditionnel passé", "n": 6, "id": "e4-6"}, {"type": "input", "ex": 5, "part": "p3", "rev": "r1", "q": "Les vitrines de Noël sont très ___.", "a": ["créatives"], "full": "Les vitrines de Noël sont très créatives.", "e": "Vitrines = féminin pluriel. <b>-if → -ive</b>, puis <b>s</b> : créat<b>ives</b>.", "en": "Vitrines is feminine plural. <b>-if → -ive</b>, then add <b>s</b>.", "subj": null, "hint": "créatif", "n": 1, "id": "e5-1"}, {"type": "input", "ex": 5, "part": "p3", "rev": "r1", "q": "Ces guirlandes sont vraiment ___.", "a": ["merveilleuses"], "full": "Ces guirlandes sont vraiment merveilleuses.", "e": "Guirlandes = féminin pluriel. <b>-eux → -euse</b>, puis <b>s</b> : merveill<b>euses</b>.", "en": "<b>-eux → -euse</b>, then <b>s</b>.", "subj": null, "hint": "merveilleux", "n": 2, "id": "e5-2"}, {"type": "input", "ex": 5, "part": "p3", "rev": "r1", "q": "Ma tante prépare des recettes ___.", "a": ["traditionnelles"], "full": "Ma tante prépare des recettes traditionnelles.", "e": "<b>-el → -elle</b> (on double le l), puis <b>s</b> : traditionn<b>elles</b>.", "en": "<b>-el → -elle</b> (double l), then <b>s</b>.", "subj": null, "hint": "traditionnel", "n": 3, "id": "e5-3"}, {"type": "input", "ex": 5, "part": "p3", "rev": "r1", "q": "Les illuminations de la ville sont ___.", "a": ["impressionnantes"], "full": "Les illuminations de la ville sont impressionnantes.", "e": "<b>-ant → -ante</b> (on ajoute simplement e), puis <b>s</b>.", "en": "<b>-ant → -ante</b> (just add e), then <b>s</b>.", "subj": null, "hint": "impressionnant", "n": 4, "id": "e5-4"}, {"type": "choice", "ex": 6, "part": "p3", "rev": "r2", "q": "Quand j'étais petite, j'___ toujours une lettre au Père Noël.", "o": ["ai écrit", "écrivais"], "a": 1, "full": "Quand j'étais petite, j'écrivais toujours une lettre au Père Noël.", "e": "<b>Toujours</b>, quand j'étais petite = une habitude : imparfait.", "en": "A habit in the past (<b>toujours</b>): imperfect.", "n": 1, "id": "e6-1"}, {"type": "choice", "ex": 6, "part": "p3", "rev": "r2", "q": "Le 24 décembre dernier, mon frère ___ son premier vélo.", "o": ["a reçu", "recevait"], "a": 0, "full": "Le 24 décembre dernier, mon frère a reçu son premier vélo.", "e": "Une date précise, une action unique et terminée : passé composé.", "en": "A precise date, a single finished action: passé composé.", "n": 2, "id": "e6-2"}, {"type": "choice", "ex": 6, "part": "p3", "rev": "r2", "q": "Il ___ très froid et toutes les rues brillaient.", "o": ["a fait", "faisait"], "a": 1, "full": "Il faisait très froid et toutes les rues brillaient.", "e": "C'est le décor, la description : imparfait.", "en": "It's the setting, a description: imperfect.", "n": 3, "id": "e6-3"}, {"type": "choice", "ex": 6, "part": "p3", "rev": "r2", "q": "Je buvais un chocolat chaud quand, tout à coup, la neige ___ à tomber.", "o": ["commençait", "a commencé"], "a": 1, "full": "Je buvais un chocolat chaud quand, tout à coup, la neige a commencé à tomber.", "e": "<b>Tout à coup</b> = un événement qui arrive pendant le décor : passé composé.", "en": "<b>Tout à coup</b> (suddenly) = an event interrupting the scene: passé composé.", "n": 4, "id": "e6-4"}, {"type": "input", "ex": 7, "part": "p3", "rev": "r3", "q": "Je fais mes paquets cadeaux ___ de la musique.", "a": ["en écoutant"], "full": "Je fais mes paquets cadeaux en écoutant de la musique.", "e": "Deux actions en même temps : <b>en</b> + nous écout<s>ons</s> + <b>ant</b> → <b>en écoutant</b>.", "en": "Two actions at the same time: <b>en + -ant</b>.", "subj": null, "hint": "écouter · gérondif", "n": 1, "id": "e7-1"}, {"type": "input", "ex": 7, "part": "p3", "rev": "r3", "q": "___ attentive, tu trouveras le cadeau parfait.", "a": ["en étant"], "full": "En étant attentive, tu trouveras le cadeau parfait.", "e": "Être est irrégulier au gérondif : <b>en étant</b>.", "en": "Être is irregular: <b>en étant</b>.", "subj": null, "hint": "être · gérondif", "n": 2, "id": "e7-2"}, {"type": "order", "ex": 7, "part": "p3", "rev": "r3", "q": "Transforme avec ne… que : « J'ai seulement acheté deux cadeaux. »", "tiles": ["que", "cadeaux", "Je", "acheté", "n'ai", "deux"], "a": "Je n'ai acheté que deux cadeaux.", "full": "Je n'ai acheté que deux cadeaux.", "e": "<b>Ne</b> va avant l'auxiliaire, <b>que</b> se place juste avant ce qui est limité (deux cadeaux).", "en": "<b>Ne</b> goes before the auxiliary, <b>que</b> right before what is limited.", "n": 3, "id": "e7-3"}, {"type": "choice", "ex": 7, "part": "p3", "rev": "r3", "q": "Tu as froid ? Tu ___ mettre ton écharpe !", "o": ["ne mets que", "n'as qu'à", "n'as pas à"], "a": 1, "full": "Tu as froid ? Tu n'as qu'à mettre ton écharpe !", "e": "<b>N'avoir qu'à</b> + infinitif = c'est simple, il suffit de… (un conseil).", "en": "<b>N'avoir qu'à</b> + infinitive = all you have to do is…", "n": 4, "id": "e7-4"}, {"type": "choice", "ex": 8, "part": "p3", "rev": "r4", "q": "___ te fait le plus plaisir à Noël ?", "o": ["Qu'est-ce que", "Qu'est-ce qui", "Qui"], "a": 1, "full": "Qu'est-ce qui te fait le plus plaisir à Noël ?", "e": "Une chose + <b>sujet</b> du verbe (juste après vient le verbe) : <b>qu'est-ce qui</b>.", "en": "A thing that is the <b>subject</b> (a verb follows): <b>qu'est-ce qui</b>.", "n": 1, "id": "e8-1"}, {"type": "choice", "ex": 8, "part": "p3", "rev": "r4", "q": "___ tu veux comme cadeau ?", "o": ["Qu'est-ce que", "Qu'est-ce qui", "Ce que"], "a": 0, "full": "Qu'est-ce que tu veux comme cadeau ?", "e": "Après le mot interrogatif vient un sujet (tu) : c'est un <b>COD</b> → <b>qu'est-ce que</b>.", "en": "A subject (tu) follows, so it's an object: <b>qu'est-ce que</b>.", "n": 2, "id": "e8-2"}, {"type": "choice", "ex": 8, "part": "p3", "rev": "r4", "q": "___ j'adore à Paris en décembre, ce sont les vitrines.", "o": ["Ce qui", "Qu'est-ce que", "Ce que"], "a": 2, "full": "Ce que j'adore à Paris en décembre, ce sont les vitrines.", "e": "Ce n'est pas une question, et un sujet suit (j'adore) : <b>ce que</b>.", "en": "Not a question, and a subject follows: <b>ce que</b>.", "n": 3, "id": "e8-3"}, {"type": "choice", "ex": 8, "part": "p3", "rev": "r4", "q": "___ a décoré ce magnifique sapin ?", "o": ["Qu'est-ce qui", "Qui", "Ce qui"], "a": 1, "full": "Qui a décoré ce magnifique sapin ?", "e": "On demande une <b>personne</b> : <b>qui</b> (ou qui est-ce qui).", "en": "We ask about a <b>person</b>: <b>qui</b>.", "n": 4, "id": "e8-4"}, {"type": "choice", "ex": 9, "part": "p3", "rev": "r5", "q": "Tu offres ce livre d'art à ta mère ? — Oui, je ___ offre.", "o": ["lui le", "le lui", "la lui"], "a": 1, "full": "Tu offres ce livre d'art à ta mère ? Oui, je le lui offre.", "e": "Ce livre = <b>le</b>, à ta mère = <b>lui</b>. Ordre : le / la / les <b>avant</b> lui / leur.", "en": "le/la/les come <b>before</b> lui/leur.", "n": 1, "id": "e9-1"}, {"type": "order", "ex": 9, "part": "p3", "rev": "r5", "q": "Remplace « ses photos » : « Paul me montre ses photos du marché. »", "tiles": ["les", "Paul", "montre", "me"], "a": "Paul me les montre.", "full": "Paul me les montre.", "e": "Ordre : <b>me</b> (te, nous, vous) <b>avant</b> le / la / les.", "en": "me/te/nous/vous come <b>before</b> le/la/les.", "n": 2, "id": "e9-2"}, {"type": "choice", "ex": 9, "part": "p3", "rev": "r5", "q": "Tu nous prêtes ta guirlande lumineuse ? — Oui, je ___ prête.", "o": ["la vous", "vous la", "vous le"], "a": 1, "full": "Tu nous prêtes ta guirlande lumineuse ? Oui, je vous la prête.", "e": "À nous → <b>vous</b> (dans la réponse), ta guirlande → <b>la</b>. Vous avant la.", "en": "<b>vous</b> before <b>la</b>.", "n": 3, "id": "e9-3"}, {"type": "order", "ex": 9, "part": "p3", "rev": "r5", "q": "Remplace « les biscuits » : « Elle ne nous donne pas les biscuits. »", "tiles": ["les", "Elle", "pas", "nous", "donne", "ne"], "a": "Elle ne nous les donne pas.", "full": "Elle ne nous les donne pas.", "e": "<b>Ne</b> + les deux pronoms + verbe + <b>pas</b>.", "en": "<b>Ne</b> + both pronouns + verb + <b>pas</b>.", "n": 4, "id": "e9-4"}, {"type": "choice", "ex": 10, "part": "p3", "rev": "r6", "q": "Ce bonnet rose est joli, mais ___ de Chloé est encore plus beau.", "o": ["celle", "celui", "ceux"], "a": 1, "full": "Ce bonnet rose est joli, mais celui de Chloé est encore plus beau.", "e": "Bonnet = masculin singulier → <b>celui</b>.", "en": "Bonnet is masculine singular → <b>celui</b>.", "n": 1, "id": "e10-1"}, {"type": "choice", "ex": 10, "part": "p3", "rev": "r6", "q": "Ces boules de Noël sont à ma grand-mère : ce sont ___.", "o": ["les leurs", "les siens", "les siennes"], "a": 2, "full": "Ces boules de Noël sont à ma grand-mère : ce sont les siennes.", "e": "Une seule propriétaire (elle) → <b>sien</b> ; les boules = féminin pluriel → <b>les siennes</b>.", "en": "One owner → <b>sien</b>; boules is feminine plural → <b>les siennes</b>.", "n": 2, "id": "e10-2"}, {"type": "choice", "ex": 10, "part": "p3", "rev": "r6", "q": "J'adore ces vitrines, surtout ___ qui brillent en rose.", "o": ["celles", "ceux", "celle"], "a": 0, "full": "J'adore ces vitrines, surtout celles qui brillent en rose.", "e": "Vitrines = féminin pluriel → <b>celles</b>.", "en": "Feminine plural → <b>celles</b>.", "n": 3, "id": "e10-3"}, {"type": "choice", "ex": 10, "part": "p3", "rev": "r6", "q": "Nos cadeaux sont sous le sapin. Et ___, les enfants ?", "o": ["les vôtres", "les leurs", "le vôtre"], "a": 0, "full": "Nos cadeaux sont sous le sapin. Et les vôtres, les enfants ?", "e": "On parle aux enfants (vous) de leurs cadeaux (pluriel) → <b>les vôtres</b>.", "en": "Talking to the children (vous) about their presents (plural) → <b>les vôtres</b>.", "n": 4, "id": "e10-4"}, {"type": "input", "ex": 11, "part": "p3", "rev": "r7", "q": "Les cartes de vœux que j'ai ___ sont sur la table.", "a": ["écrites"], "full": "Les cartes de vœux que j'ai écrites sont sur la table.", "e": "COD <b>que</b> (= les cartes) placé <b>avant</b> : accord féminin pluriel → écrit<b>es</b>.", "en": "The object (que = les cartes) comes <b>before</b>: feminine plural agreement.", "subj": null, "hint": "écrire", "n": 1, "id": "e11-1"}, {"type": "input", "ex": 11, "part": "p3", "rev": "r7", "q": "La bûche ? Nous l'avons ___ ensemble.", "a": ["faite"], "full": "La bûche ? Nous l'avons faite ensemble.", "e": "<b>L'</b> = la bûche, placé avant : accord féminin → fait<b>e</b>.", "en": "<b>L'</b> = la bûche, before the verb: feminine agreement.", "subj": null, "hint": "faire", "n": 2, "id": "e11-2"}, {"type": "input", "ex": 11, "part": "p3", "rev": "r7", "q": "Mes amies ont ___ des bonnets à paillettes.", "a": ["acheté"], "full": "Mes amies ont acheté des bonnets à paillettes.", "e": "Le COD (des bonnets) est <b>après</b> le verbe : pas d'accord. On n'accorde jamais avec le sujet quand c'est avoir.", "en": "The object comes <b>after</b> the verb: no agreement. With avoir, never agree with the subject.", "subj": null, "hint": "acheter", "n": 3, "id": "e11-3"}, {"type": "input", "ex": 11, "part": "p3", "rev": "r7", "q": "Ces chaussettes rouges ? Je les ai ___ pour la fête.", "a": ["mises"], "full": "Ces chaussettes rouges ? Je les ai mises pour la fête.", "e": "<b>Les</b> = les chaussettes, placé avant : féminin pluriel → mis<b>es</b>.", "en": "<b>Les</b> = the socks, before the verb: feminine plural.", "subj": null, "hint": "mettre", "n": 4, "id": "e11-4"}, {"type": "choice", "ex": 12, "part": "p3", "rev": "r8", "q": "C'est le cadeau ___ je rêve depuis un an.", "o": ["que", "dont", "où"], "a": 1, "full": "C'est le cadeau dont je rêve depuis un an.", "e": "On dit rêver <b>de</b> quelque chose → <b>dont</b>.", "en": "rêver <b>de</b> → <b>dont</b>.", "n": 1, "id": "e12-1"}, {"type": "choice", "ex": 12, "part": "p3", "rev": "r8", "q": "Voici l'artiste ___ les sculptures lumineuses sont exposées au marché.", "o": ["dont", "qui", "que"], "a": 0, "full": "Voici l'artiste dont les sculptures lumineuses sont exposées au marché.", "e": "Les sculptures <b>de</b> l'artiste → <b>dont</b> (possession).", "en": "The sculptures <b>of</b> the artist → <b>dont</b>.", "n": 2, "id": "e12-2"}, {"type": "choice", "ex": 12, "part": "p3", "rev": "r8", "q": "Il y a trois vitrines magnifiques. ___ préfères-tu ?", "o": ["Lequel", "Laquelle", "Lesquelles"], "a": 1, "full": "Il y a trois vitrines magnifiques. Laquelle préfères-tu ?", "e": "On en choisit <b>une</b> (féminin singulier) → <b>laquelle</b>.", "en": "You choose <b>one</b> (feminine singular) → <b>laquelle</b>.", "n": 3, "id": "e12-3"}, {"type": "choice", "ex": 12, "part": "p3", "rev": "r8", "q": "Tu participes à quel atelier de Noël ? → ___ participes-tu ?", "o": ["Lequel", "À laquelle", "Auquel"], "a": 2, "full": "Tu participes à quel atelier de Noël ? Auquel participes-tu ?", "e": "Participer <b>à</b> + atelier (masculin) : à + lequel = <b>auquel</b>.", "en": "<b>à</b> + lequel = <b>auquel</b>.", "n": 4, "id": "e12-4"}], EXT={"1": ["Subjonctif ou indicatif ?", "Clique sur la bonne forme.", "Subjunctive or indicative? Click on the right form."], "2": ["Écris le verbe", "Écris le verbe au subjonctif ou à l'indicatif. Le sujet est déjà dans la phrase.", "Write the verb in the subjunctive or the indicative. The subject is already in the sentence."], "3": ["Être ou avoir ?", "Clique sur le bon auxiliaire.", "Click on the right auxiliary."], "4": ["Le bon temps, le bon auxiliaire", "Écris le verbe au temps demandé. Attention à l'accord !", "Write the verb in the tense given. Watch the agreement!"], "5": ["Les adjectifs au féminin pluriel", "Écris l'adjectif à la bonne forme.", "Write the adjective in the right form."], "6": ["Passé composé ou imparfait ?", "Clique sur la bonne forme.", "Click on the right form."], "7": ["Le gérondif et ne… que", "Complète, choisis ou remets les mots dans l'ordre.", "Complete, choose or put the words in order."], "8": ["Qui, que, ce qui, ce que…", "Clique sur le bon mot.", "Click on the right word."], "9": ["Les doubles pronoms", "Choisis ou remets les mots dans l'ordre.", "Choose or put the words in order."], "10": ["Celui, celle… le mien, le sien…", "Clique sur le bon pronom.", "Click on the right pronoun."], "11": ["L'accord du participe passé avec avoir", "Écris seulement le participe passé, bien accordé.", "Write only the past participle, with the right agreement."], "12": ["Dont, lequel, auquel", "Clique sur le bon mot.", "Click on the right word."]}, REVS={"r-subj": ["Subjonctif ou indicatif", "revoir les 10 + 10 déclencheurs ; insister sur penser/croire à la forme négative et sur espérer (indicatif)", "p1"], "r-aux": ["Être ou avoir", "reprendre la maison d'être (DR & MRS VANDERTRAMP) et les verbes pronominaux ; rappeler que être lui-même prend avoir", "p2"], "r-temps": ["Temps composés", "auxiliaire au bon temps (présent / imparfait / conditionnel) + accord du participe avec être", "p2"], "r1": ["Adjectifs au féminin", "terminaisons -if/-ive, -eux/-euse, -el/-elle, -ant/-ante + s au pluriel", "p3"], "r2": ["Passé composé / imparfait", "décor et habitude = imparfait ; action précise, tout à coup = passé composé", "p3"], "r3": ["Gérondif et ne… que", "en + -ant (en étant, en ayant) ; place de ne… que aux temps composés ; n'avoir qu'à", "p3"], "r4": ["Qui, que, ce qui, ce que", "qui + verbe / que + sujet ; personne (qui) ou chose (qu'est-ce qui/que)", "p3"], "r5": ["Doubles pronoms", "ordre me/te/nous/vous → le/la/les → lui/leur, à l'oral avec des objets", "p3"], "r6": ["Démonstratifs et possessifs", "celui/celle/ceux/celles ; le sien/la sienne/les siens/les siennes, le vôtre/les leurs", "p3"], "r7": ["Accord du participe avec avoir", "chercher le COD : s'il est avant (que, l', la, les), on accorde", "p3"], "r8": ["Dont, lequel, auquel", "dont = de + … ; lequel/laquelle ; à + lequel = auquel", "p3"]}, VERBS={"naître": {"pp": "né", "f": "Pablo Picasso est né en 1881.", "en": "Pablo Picasso was born in 1881."}, "devenir": {"pp": "devenu", "f": "Le jardin est devenu tout blanc.", "en": "The garden has turned all white."}, "mourir": {"pp": "mort", "f": "Claude Monet est mort en décembre 1926.", "en": "Claude Monet died in December 1926."}, "aller": {"pp": "allé", "f": "Je suis allée au marché de Noël.", "en": "I went to the Christmas market."}, "venir": {"pp": "venu", "f": "Ma grand-mère est venue pour le réveillon.", "en": "My grandmother came for the Christmas Eve dinner."}, "revenir": {"pp": "revenu", "f": "Mes cousins sont revenus de Lyon pour les fêtes.", "en": "My cousins came back from Lyon for the holidays."}, "arriver": {"pp": "arrivé", "f": "Nous sommes arrivés à la patinoire à 17 heures.", "en": "We arrived at the ice rink at 5 pm."}, "partir": {"pp": "parti", "f": "Le Père Noël est parti avec son traîneau.", "en": "Father Christmas left with his sleigh."}, "retourner": {"pp": "retourné", "f": "Elle est retournée au marché pour acheter des bougies.", "en": "She went back to the market to buy candles."}, "entrer": {"pp": "entré", "f": "Elle est entrée dans la boutique de décorations.", "en": "She went into the decorations shop."}, "sortir": {"pp": "sorti", "f": "Nous sommes sortis voir les illuminations.", "en": "We went out to see the lights."}, "rentrer": {"pp": "rentré", "f": "Je suis rentrée à minuit après la fête.", "en": "I came home at midnight after the party."}, "monter": {"pp": "monté", "f": "Lilac est montée dans sa chambre pour emballer les cadeaux.", "en": "Lilac went up to her room to wrap the presents."}, "descendre": {"pp": "descendu", "f": "Le Père Noël est descendu par la cheminée.", "en": "Father Christmas came down the chimney."}, "rester": {"pp": "resté", "f": "Mon chat est resté sous le sapin toute la soirée.", "en": "My cat stayed under the tree all evening."}, "tomber": {"pp": "tombé", "f": "Une boule rose est tombée du sapin.", "en": "A pink bauble fell off the tree."}, "passer": {"pp": "passé", "f": "Nous sommes passés devant les vitrines des Galeries Lafayette.", "en": "We walked past the Galeries Lafayette windows."}}, AUDIO={"Avec plus de neige, nous serions allés skier à la montagne.": "470930318e.mp3", "Avec plus de temps, j'aurais fait une bûche.": "1f60310982.mp3", "Avec un peu plus de temps, tu aurais peint une carte de vœux.": "a0459d7df3.mp3", "Bien qu'il fasse froid, nous allons au marché.": "31393238ea.mp3", "Bien qu'il fasse très froid, la place est pleine de monde.": "358a7b0344.mp3", "C'est la sculpture dont je t'ai parlé.": "8504397ab1.mp3", "C'est le cadeau dont je rêve depuis un an.": "152151ac6c.mp3", "C'est un peintre dont les tableaux sont très colorés.": "c0dfc6b182.mp3", "Camille Claudel est née en 1864.": "dd359585ad.mp3", "Ce bonnet rose est joli, mais celui de Chloé est encore plus beau.": "7bfac9d083.mp3", "Ce matin, j'ai fait une bûche à la vanille.": "441d419d0e.mp3", "Ce que j'adore à Paris en décembre, ce sont les vitrines.": "8f6546dcff.mp3", "Ce qui me plaît dans l'art moderne, c'est la liberté.": "4b3a269332.mp3", "Ces boules de Noël sont à ma grand-mère : ce sont les siennes.": "bf3d265585.mp3", "Ces chaussettes rouges ? Je les ai mises pour la fête.": "2067a53ce3.mp3", "Ces guirlandes sont vraiment merveilleuses.": "8c9a138a76.mp3", "Claude Monet est mort en décembre 1926.": "96a6004633.mp3", "Elle a été très contente de son cadeau.": "92c0300324.mp3", "Elle est entrée dans la boutique de décorations.": "3ed0fef867.mp3", "Elle est retournée au marché pour acheter des bougies.": "a97be1be7f.mp3", "Elle ne me le prête pas.": "6c2076f650.mp3", "Elle ne nous les donne pas.": "1dd12ce0c8.mp3", "En étant attentive, tu trouveras le cadeau parfait.": "b9edc9e151.mp3", "Hier, Léa et Chloé sont parties à Strasbourg pour voir le marché de Noël.": "fca6f5f3e2.mp3", "Il est certain que Paris est magnifique en décembre.": "db49c1b60c.mp3", "Il est important que nous soyons ensemble le 31 au soir.": "4d8f49e937.mp3", "Il est important que tu prennes ton écharpe : il fait très froid !": "cf7f2c4559.mp3", "Il est possible que nous fassions le réveillon chez ma tante.": "060bef85d5.mp3", "Il est probable qu'il neigera à la montagne.": "3677bff03f.mp3", "Il faisait très froid et toutes les rues brillaient.": "b2a345a8e8.mp3", "Il faut que nous emballions les cadeaux avant minuit.": "4f6d19df28.mp3", "Il faut que tu viennes au marché de Noël.": "3253136c61.mp3", "Il neigeait et je regardais les vitrines quand mon amie m'a appelée.": "05ab230d45.mp3", "Il sculpte le bois en chantant.": "a199dbc294.mp3", "Il se peut qu'il fasse très froid demain.": "a15f73a700.mp3", "Il y a trois vitrines magnifiques. Laquelle préfères-tu ?": "4906802491.mp3", "J'adore ces vitrines, surtout celles qui brillent en rose.": "39d8a2ac45.mp3", "J'ai acheté des bougies.": "dc9a9a91b7.mp3", "J'ai acheté un bonnet rose.": "2ff28440b7.mp3", "J'ai décoré la table.": "68feceeb24.mp3", "J'ai peur que la bûche soit trop sucrée.": "71078ab5f5.mp3", "J'aimerais qu'il neige pour les fêtes.": "430bbf155a.mp3", "J'aimerais que mes cousins viennent au réveillon du Nouvel An.": "03bf8fcda6.mp3", "J'espère que le marché de Noël est ouvert ce soir.": "9174a67a08.mp3", "J'espère que tu aimeras mon cadeau.": "6eb8412cf2.mp3", "J'offre une boîte de peinture à Léa pour qu'elle peigne les illuminations de Paris.": "e621c47efb.mp3", "Je buvais un chocolat chaud quand, tout à coup, la neige a commencé à tomber.": "8af7acd40f.mp3", "Je cache les cadeaux pour que ma sœur ne les voie pas.": "c826ef6eb2.mp3", "Je crois que le marché ouvre à 10 heures.": "9eca474ac2.mp3", "Je doute que le Père Noël passe par la cheminée.": "7bff849a7d.mp3", "Je doute que nous puissions tout manger !": "5b3a371c98.mp3", "Je fais mes paquets cadeaux en écoutant de la musique.": "ed843ea574.mp3", "Je me suis bien amusée.": "df9c7b9124.mp3", "Je n'ai acheté que deux cadeaux.": "69315d296d.mp3", "Je ne pense pas que ce tableau soit cher.": "d416f67a1a.mp3", "Je ne pense pas que le Père Noël soit fatigué.": "bd7429d922.mp3", "Je pense que ce sapin est magnifique.": "8c3b1d668e.mp3", "Je pense que ce tableau est cher.": "5b9de81115.mp3", "Je pense que la bûche au chocolat est délicieuse.": "acc62e3293.mp3", "Je sais que tu adores le chocolat chaud.": "ec982e1f91.mp3", "Je souris parce que les vacances arrivent.": "1fe08f5baa.mp3", "Je suis allée au marché de Noël.": "52b04dcaeb.mp3", "Je suis allée au marché.": "5c3a630c80.mp3", "Je suis contente que tu sois là.": "e9f74908be.mp3", "Je suis rentrée à minuit après la fête.": "da9cff626b.mp3", "Je suis sûre que la fête sera géniale.": "a7a3d2efa1.mp3", "Je suis sûre que tu as raison.": "04cab7d63b.mp3", "Je trouve que cette vitrine des Galeries Lafayette est magique.": "0465cb92c5.mp3", "Je trouve que les illuminations sont superbes.": "48a4fa14bd.mp3", "La bûche ? Nous l'avons faite ensemble.": "f6c55b3387.mp3", "La table ? Je l'ai décorée.": "f456966dc7.mp3", "Le 24 décembre dernier, mon frère a reçu son premier vélo.": "1118a1bccc.mp3", "Le Père Noël est descendu par la cheminée.": "0d89caa345.mp3", "Le Père Noël est parti avec son traîneau.": "d7b3d10ee2.mp3", "Le jardin est devenu tout blanc.": "bfaf4143de.mp3", "Le professeur les leur explique.": "c886452686.mp3", "Les bougies que j'ai achetées sont roses.": "955fa07257.mp3", "Les cartes de vœux que j'ai écrites sont sur la table.": "42d2378b8a.mp3", "Les illuminations de la ville sont impressionnantes.": "66faa72390.mp3", "Les vitrines de Noël sont très créatives.": "50c192b499.mp3", "Lilac est montée dans sa chambre pour emballer les cadeaux.": "8b2bc1b6ef.mp3", "Léa dit qu'elle vient au réveillon.": "47edb9360a.mp3", "Ma grand-mère est venue pour le réveillon.": "89c4209a0c.mp3", "Ma mère m'a offert le pull que j'avais vu dans la vitrine.": "e2ea7917b1.mp3", "Ma petite sœur est tombée sur la glace de la patinoire.": "d0d15bc214.mp3", "Ma photo est floue, mais celle de Léa est parfaite.": "7daf179885.mp3", "Ma sœur dit que les vacances commencent samedi.": "ebc2dcda19.mp3", "Ma tante prépare des recettes traditionnelles.": "af640576a3.mp3", "Maman veut que je décore le sapin.": "efd9a7a93e.mp3", "Mes amies ont acheté des bonnets à paillettes.": "e3c95ec350.mp3", "Mes amies sont restées au chaud dans le café.": "f4055dabad.mp3", "Mes cousins sont revenus de Lyon pour les fêtes.": "dc66ff11c6.mp3", "Mes parents veulent que j'aille à la patinoire avec eux.": "872c261303.mp3", "Mon chat est resté sous le sapin toute la soirée.": "270c6238b0.mp3", "Nos cadeaux sont sous le sapin. Et les vôtres, les enfants ?": "35a9085e8e.mp3", "Nous n'avons vu qu'une salle.": "c6c82cec11.mp3", "Nous nous sommes bien amusés au réveillon.": "f3c2dccf50.mp3", "Nous nous sommes retrouvés au marché.": "391ca65cbd.mp3", "Nous sommes arrivés au marché de Noël à 18 heures.": "7aa3847a1c.mp3", "Nous sommes arrivés à la patinoire à 17 heures.": "d9c19bc439.mp3", "Nous sommes passés devant les vitrines des Galeries Lafayette.": "e760f4dff4.mp3", "Nous sommes sortis voir les illuminations.": "21ea8c9c97.mp3", "Pablo Picasso est né en 1881.": "23109e8ebd.mp3", "Paul me les montre.": "c5d9a77ed2.mp3", "Qu'est-ce que tu veux comme cadeau ?": "ff2fcc773a.mp3", "Qu'est-ce qui t'intéresse le plus ?": "8612444a8d.mp3", "Qu'est-ce qui te fait le plus plaisir à Noël ?": "90e1d5d4dd.mp3", "Quand j'étais petite, j'écrivais toujours une lettre au Père Noël.": "f2874043fc.mp3", "Quand je suis arrivée à la fête, mes amies étaient parties.": "09999b6df4.mp3", "Quand mes amis sont arrivés, j'avais déjà décoré le sapin.": "e4edadcdc4.mp3", "Qui a décoré ce magnifique sapin ?": "6a48fb53e3.mp3", "Sans la pluie, nous serions sortis.": "97df9d3732.mp3", "Tu as froid ? Tu n'as qu'à mettre ton écharpe !": "9dcd552211.mp3", "Tu as vu les illuminations des Champs-Élysées ?": "688c81873b.mp3", "Tu nous prêtes ta guirlande lumineuse ? Oui, je vous la prête.": "f9dbdadbf8.mp3", "Tu offres ce livre d'art à ta mère ? Oui, je le lui offre.": "f683d6f69d.mp3", "Tu participes à quel atelier de Noël ? Auquel participes-tu ?": "9ee80ac48b.mp3", "Tu vas visiter quels musées ? Lesquels ?": "2fd91abf43.mp3", "Tu veux voir l'expo ? Tu n'as qu'à réserver en ligne.": "b21bf55405.mp3", "Une boule rose est tombée du sapin.": "7fd18f858f.mp3", "Voici l'artiste dont les sculptures lumineuses sont exposées au marché.": "9146b0c7e9.mp3", "aller": "299d26dbcf.mp3", "arriver": "024b8830ff.mp3", "descendre": "d8666e2323.mp3", "devenir": "ea7cb28a01.mp3", "entrer": "0cf94b79f7.mp3", "monter": "e51860ccbf.mp3", "mourir": "a47d1bda20.mp3", "naître": "34e8d8fee0.mp3", "partir": "cf5f1c5c30.mp3", "passer": "e7247759c1.mp3", "rentrer": "07e33d8f55.mp3", "rester": "997ab1536c.mp3", "retourner": "f1c70ef37e.mp3", "revenir": "b534def269.mp3", "sortir": "6683739d39.mp3", "tomber": "52706b33ce.mp3", "un film instructif → des vidéos instructives": "f1f29afc15.mp3", "un sapin lumineux → des étoiles lumineuses": "08734089e8.mp3", "venir": "2108a729ea.mp3"};
+const MAIL="irene.francais.facile@gmail.com", KEY="lilac-noel-2026";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,'');
+const BY={};ITEMS.forEach(it=>BY[it.id]=it);
+const PART={p1:ITEMS.filter(i=>i.part==='p1'),p2:ITEMS.filter(i=>i.part==='p2'),p3:ITEMS.filter(i=>i.part==='p3')};
+const TOTAL=ITEMS.length;
+const EXCOL={1:['#ff2d95','#ff7ac0'],2:['#e0217f','#b046ff'],3:['#8b45ff','#c06bff'],4:['#6a2cf0','#00b3e0'],5:['#ff2d95','#ff8fc6'],6:['#8b45ff','#b98bff'],7:['#00a6d6','#4fd2f5'],8:['#0fb386','#46ddb2'],9:['#e88f00','#ffc21a'],10:['#ff4f97','#ff9ec8'],11:['#6a5cff','#a49bff'],12:['#00a88a','#38d6b8']};
+let S={ans:{},tab:'home'};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.ans)S=x}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const ORD={};
+
+/* ---------- audio ---------- */
+let CUR=null;
+function playSay(t,btn){if(CUR){CUR.pause();CUR=null}$$('.say.on').forEach(b=>b.classList.remove('on'));
+ const f=AUDIO[t];if(f){CUR=new Audio('audio/'+f);if(btn){btn.classList.add('on');CUR.onended=CUR.onerror=()=>btn.classList.remove('on')}CUR.play().catch(()=>btn&&btn.classList.remove('on'));return}
+ if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.speak(u)}}
+const sayB=t=>`<button class="say" data-say="${esc(t)}" aria-label="Écouter"></button>`;
+
+/* ---------- correction ---------- */
+const norm=s=>String(s).toLowerCase().replace(/[’`ʼ]/g,"'").replace(/\s*'\s*/g,"'").replace(/[\u00a0\u202f]/g,' ').replace(/\s+/g,' ').trim().replace(/[.!?…;:,]+$/,'').trim();
+const noacc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function judge(it,g){
+ if(it.type==='choice')return{ok:g===it.a};
+ if(it.type==='order')return{ok:norm(g)===norm(it.a)};
+ let n=norm(g);const A=it.a.map(norm);
+ const test=x=>A.includes(x)?'ok':(A.map(noacc).includes(noacc(x))?'acc':null);
+ let r=test(n),w=[];
+ if(!r&&it.subj){const sj=norm(it.subj);if(n.startsWith(sj)){const rest=n.slice(sj.length).trim();const r2=test(rest);if(r2){r=r2;w.push('subj')}}}
+ if(r==='acc')w.push('acc');
+ return{ok:!!r,warn:w};
+}
+function givenText(it){const a=S.ans[it.id];if(!a)return'';if(it.type==='choice')return strip(it.o[a.g]);return a.g}
+function correctShort(it){return it.type==='choice'?strip(it.o[it.a]):it.type==='order'?it.a:it.a[0]}
+function answer(id,g,el){const it=BY[id];if(S.ans[id])return;const r=judge(it,g);S.ans[id]={g,ok:r.ok,w:r.warn||[]};save();
+ const box=$('#it-'+id);box.outerHTML=itemHTML(it);updScore();
+ const nb=$('#it-'+id);if(r.ok)spark(nb.querySelector('.opt.right')||nb.querySelector('.fb'));else nb.classList.add('shake');
+ renderTabs();if(r.ok)playSay(strip(it.full));}
+
+/* ---------- rendu des exercices ---------- */
+const PRAISE=['Bravo&nbsp;!','Exactement&nbsp;!','Parfait&nbsp;!','Superbe&nbsp;!',"C'est ça&nbsp;!",'Bien joué&nbsp;!'];
+function qHTML(it){let q=esc(strip(it.q)).replace('___','<span class="blank">…</span>');
+ if(it.type==='input'&&it.hint)q+=` <span class="hint">${esc(it.hint)}</span>`;return q}
+function accBar(id){return `<div class="accents" data-for="in-${id}">${'é è ê à â ç ù û î ï ô œ'.split(' ').map(c=>`<button type="button" data-acc="${c}">${c}</button>`).join('')}</div>`}
+function fbHTML(it,a){const full=strip(it.full);
+ if(a.ok){let w='';
+  if(a.w.includes('subj'))w+=`<div class="warn">Attention&nbsp;: le sujet était déjà écrit, tu n'avais pas besoin de le réécrire. <i>The subject was already in the sentence.</i></div>`;
+  if(a.w.includes('acc'))w+=`<div class="warn">Attention à l'accent&nbsp;: on écrit «&nbsp;${esc(correctShort(it))}&nbsp;». <i>Watch the accent.</i></div>`;
+  return `<div class="fb ok"><span class="tag">${PRAISE[(it.n+it.ex)%PRAISE.length]}</span>${w}<div class="row">${sayB(full)}<span class="gs">${esc(full)}</span></div></div>`}
+ return `<div class="fb ko"><span class="tag">Pas tout à fait…</span>
+ <div class="row"><span class="lab y">Ta réponse</span><span class="ys">${esc(givenText(it))}</span></div>
+ <div class="row"><span class="lab g">Bonne réponse</span>${sayB(full)}<span class="gs">${esc(full)}</span></div>
+ <p class="ex">${it.e}</p><p class="ex en">${it.en}</p><a href="#" data-goto="${it.rev}">Revoir la règle · see the rule</a></div>`}
+function itemHTML(it){const a=S.ans[it.id];let h=`<div class="it" id="it-${it.id}"><div class="itn">${it.n}</div><div class="itb"><div class="q">${qHTML(it)}</div>`;
+ if(it.type==='choice'){h+=`<div class="opts">${it.o.map((o,i)=>{let c='opt';if(a){c+=i===it.a?' right':(i===a.g?' wrong':' dim')}return `<button class="${c}" data-ch="${it.id}" data-i="${i}" ${a?'disabled':''}>${esc(strip(o))}</button>`}).join('')}</div>`}
+ else if(it.type==='input'){if(!a)h+=`<div class="inrow"><input class="inp" id="in-${it.id}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ta réponse · your answer"><button class="go" data-chk="${it.id}">Vérifier</button></div>${accBar(it.id)}`}
+ else{if(!a){const sel=ORD[it.id]||[];
+  h+=`<div class="ozone">${sel.map((k,j)=>`<button class="tile" data-orm="${it.id}" data-j="${j}">${esc(it.tiles[k])}</button>`).join('')}</div>
+  <div class="pool">${it.tiles.map((t,k)=>`<button class="tile" data-oadd="${it.id}" data-k="${k}" ${sel.includes(k)?'disabled':''}>${esc(t)}</button>`).join('')}</div>
+  <div class="inrow"><button class="go" data-ochk="${it.id}" ${sel.length<it.tiles.length?'disabled':''}>Vérifier</button><button class="go gh" data-oclr="${it.id}">Effacer</button></div>`}}
+ if(a)h+=fbHTML(it,a);
+ return h+'</div></div>'}
+function exHTML(n){const its=ITEMS.filter(i=>i.ex===n),[t,c,ce]=EXT[n],[c1,c2]=EXCOL[n];
+ return `<div class="exw" id="ex${n}" style="--c1:${c1};--c2:${c2}"><div class="exh"><div class="num">${n}</div><div><b>Exercice ${n} · ${its.length} points</b><div class="t">${t}</div><div class="c">${c} <i>${ce}</i></div></div></div>
+ <div class="exb">${its.map(itemHTML).join('')}</div></div>`}
+function renderEx(){$$('.exzone').forEach(z=>z.innerHTML=exHTML(+z.dataset.ex))}
+
+/* ---------- score & onglets ---------- */
+const sc=list=>list.filter(i=>S.ans[i.id]&&S.ans[i.id].ok).length;
+const dn=list=>list.filter(i=>S.ans[i.id]).length;
+function updScore(){$('#sc').textContent=sc(ITEMS)}
+const TABS=[['home','Accueil'],['p1','1 · Subjonctif'],['p2','2 · Être / avoir'],['p3','3 · Rappels'],['bilan','Bilan']];
+function renderTabs(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab ${S.tab===k?'on':''}" data-tab="${k}">${l}${PART[k]?`<small>${dn(PART[k])}/${PART[k].length}</small>`:''}</button>`).join('')}
+function go(tab,anchor){S.tab=tab;save();renderTabs();$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+tab));if(tab==='bilan')renderBilan();
+ setTimeout(()=>{if(anchor){const el=document.getElementById(anchor);if(el){const y=el.getBoundingClientRect().top+scrollY-120;scrollTo({top:y,behavior:'smooth'})}}else scrollTo({top:0})},40)}
+
+/* ---------- bilan & e-mail ---------- */
+const PNAME={p1:'Partie 1 · Subjonctif ou indicatif',p2:'Partie 2 · Être ou avoir',p3:'Partie 3 · Mes petits rappels'};
+const wrongs=()=>ITEMS.filter(i=>S.ans[i.id]&&!S.ans[i.id].ok);
+const PRINTSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>';
+const MAILSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+function renderBilan(){const W=wrongs(),left=TOTAL-dn(ITEMS);
+ let h=`<div class="phead"><img src="img/bilan.jpg" alt=""><div class="ttl"><span>Bilan · Your results</span><b class="neon">Mon bilan</b></div></div>
+ <div class="sec"><div class="bil">
+ <div style="--bc:var(--pink)"><b>${sc(PART.p1)} / 14</b><small>Subjonctif</small></div>
+ <div style="--bc:var(--violet)"><b>${sc(PART.p2)} / 14</b><small>Être / avoir</small></div>
+ <div style="--bc:#0090bb"><b>${sc(PART.p3)} / 32</b><small>Rappels</small></div>
+ <div style="--bc:#e0217f;background:var(--pink2)"><b>${sc(ITEMS)} / 60</b><small>Total</small></div></div>
+ <p style="text-align:center">${left?`Il te reste <b>${left}</b> réponse(s) à donner. <i class="en">You still have ${left} answer(s) to give.</i>`:`Tu as tout terminé, bravo Lilac&nbsp;! <i class="en">You've finished everything, well done!</i>`}</p>
+ <div class="actions"><button class="btn cy" data-print="1">${PRINTSVG} Imprimer les règles (sans les exercices)</button></div>
+ <h3 class="nh" id="arevoir"><span>À revoir</span><small>to review</small></h3>
+ ${W.length?`<ul class="revl">${W.map(it=>`<li><div class="rh">Exercice ${it.ex} · phrase ${it.n} — ${REVS[it.rev][0]}</div>
+  <div>Ta réponse&nbsp;: <span style="color:#c0244f;font-weight:700">${esc(givenText(it))}</span></div>
+  <div>Bonne réponse&nbsp;: <span style="color:#0b6e52;font-weight:700">${esc(strip(it.full))}</span></div>
+  <a href="#" data-goto="${it.rev}">Revoir la règle · see the rule</a></li>`).join('')}</ul>`:`<p style="text-align:center">Aucune erreur pour l'instant&nbsp;! <i class="en">No mistakes so far!</i></p>`}
+ <div class="actions"><button class="btn" data-send="1">${MAILSVG} Envoyer mes résultats à Irène</button></div>
+ <p class="en" style="text-align:center;font-size:14px">The button opens your e-mail app with your results already written: just press «&nbsp;Send&nbsp;». The text is also copied, so you can paste it if needed.</p>
+ <div class="actions"><button class="btn gh" data-reset="1">Recommencer · Start again</button></div></div>`;
+ $('#p-bilan').innerHTML=h}
+function mailBody(){const W=wrongs(),left=TOTAL-dn(ITEMS),L=[];
+ L.push('RÉVISION DE NOËL — LILAC','',`SCORE : ${sc(ITEMS)} / 60`);
+ ['p1','p2','p3'].forEach(p=>L.push(`• ${PNAME[p]} : ${sc(PART[p])} / ${PART[p].length}`));
+ if(left)L.push(`(${left} réponse(s) non données)`);
+ L.push('','==============================',`ERREURS (${W.length})`,'==============================');
+ if(!W.length)L.push('Aucune erreur.');
+ W.forEach(it=>{L.push('',`▶ Exercice ${it.ex} · phrase ${it.n} — ${REVS[it.rev][0]}`,`   Phrase : ${strip(it.q).replace(/\u202f/g,' ')}${it.hint?' ('+it.hint+')':''}`,`   ✗ RÉPONSE DE LILAC : ${givenText(it)}`,`   ✓ BONNE RÉPONSE : ${strip(it.full).replace(/\u202f/g,' ')}`)});
+ const WW=ITEMS.filter(i=>S.ans[i.id]&&S.ans[i.id].ok&&S.ans[i.id].w&&S.ans[i.id].w.length);
+ if(WW.length){L.push('','Réponses justes avec une petite remarque :');WW.forEach(it=>L.push(`- Exercice ${it.ex} · phrase ${it.n} : « ${givenText(it)} » (${S.ans[it.id].w.map(x=>x==='subj'?'sujet réécrit':'accent oublié').join(', ')})`))}
+ L.push('','==============================','NOTE POUR IRÈNE · POINTS À REVOIR','==============================');
+ const tags=[...new Set(W.map(i=>i.rev))];
+ if(!tags.length)L.push('Rien de particulier : tout est juste.');
+ tags.forEach(t=>{const n=W.filter(i=>i.rev===t).length;L.push(`• ${REVS[t][0]} (${n} erreur${n>1?'s':''}) → ${REVS[t][1]}`)});
+ return L.join('\n')}
+function send(){const b=mailBody();try{navigator.clipboard&&navigator.clipboard.writeText(b)}catch(e){}
+ location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Révision de Noël — Lilac — '+sc(ITEMS)+'/60')}&body=${encodeURIComponent(b)}`;toast('Le texte est aussi copié · also copied')}
+
+/* ---------- divers ---------- */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
+function spark(el){if(!el)return;const r=el.getBoundingClientRect(),C=['#ff2d95','#00c8f0','#ffc21a','#8b45ff','#12c493'];
+ for(let i=0;i<9;i++){const s=document.createElement('span');s.className='spark';s.textContent='✦';const c=C[i%5];s.style.color=c;s.style.textShadow=`0 0 8px ${c}`;
+  s.style.left=(r.left+scrollX+r.width*(.15+.7*Math.random()))+'px';s.style.top=(r.top+scrollY+r.height*.4)+'px';
+  const a=Math.random()*Math.PI*2,d=30+Math.random()*45;s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d-20+'px');
+  document.body.appendChild(s);setTimeout(()=>s.remove(),1050)}}
+function printRules(){const z=$('#printzone');
+ z.innerHTML=`<div><img src="img/logo.png" style="height:54px"></div><h1 style="font-family:Poppins;color:#e0217f;margin:6px 0">Révision de Noël · Les règles</h1>`+
+ $$('.printable').map(p=>`<h2 style="font-family:Poppins;color:#5a23b8;margin:14px 0 4px">${p.dataset.ptitle}</h2><div class="${p.className.replace('printable','')}" id="pz-${p.id}">${p.innerHTML}</div>`).join('')+
+ `<div style="text-align:center;margin-top:18px"><img src="img/signature.png" style="height:70px"></div>`;
+ setTimeout(()=>window.print(),400)}
+function showVerb(v){const d=VERBS[v];if(!d)return;$$('.vb,.vl').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
+ $('#vinfo').innerHTML=`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="vv">${v}</span>${sayB(v)}<span class="pp">participe passé : ${d.pp}(e)(s)</span></div>
+ <div class="exl">${sayB(d.f)}<div><p class="f">${esc(d.f)}</p><p class="en">${d.en}</p></div></div>`;
+ playSay(v)}
+
+/* ---------- événements ---------- */
+document.addEventListener('click',e=>{
+ const s=e.target.closest('.say');if(s){e.stopPropagation();playSay(s.dataset.say,s);return}
+ const vb=e.target.closest('.vb,.vl[data-v]');if(vb){showVerb(vb.dataset.v);if(vb.classList.contains('vl'))$('#vinfo').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.tab){go(t.dataset.tab);return}
+ if(t.dataset.trig){const k=t.dataset.trig;$$('.trig').forEach(b=>b.classList.toggle('on',b===t));$$('.tpanel').forEach(p=>p.classList.toggle('on',p.id==='tp-'+k));
+  const p=$('#tp-'+k);const sb=p.querySelector('.say');if(sb)playSay(sb.dataset.say,sb);
+  const r=p.getBoundingClientRect();if(r.bottom>innerHeight-10)scrollTo({top:scrollY+r.bottom-innerHeight+30,behavior:'smooth'});return}
+ if(t.dataset.ch){answer(t.dataset.ch,+t.dataset.i);return}
+ if(t.dataset.chk){const v=$('#in-'+t.dataset.chk).value;if(!v.trim()){toast('Écris ta réponse · type your answer');return}answer(t.dataset.chk,v.trim());return}
+ if(t.dataset.oadd){const id=t.dataset.oadd;(ORD[id]=ORD[id]||[]).push(+t.dataset.k);rerender(id);return}
+ if(t.dataset.orm){const id=t.dataset.orm;ORD[id].splice(+t.dataset.j,1);rerender(id);return}
+ if(t.dataset.oclr){ORD[t.dataset.oclr]=[];rerender(t.dataset.oclr);return}
+ if(t.dataset.ochk){const it=BY[t.dataset.ochk];answer(it.id,(ORD[it.id]||[]).map(k=>it.tiles[k]).join(' ').replace(/ ([.?!])/g,'$1')+'.');return}
+ if(t.dataset.acc){const inp=$('#'+t.parentElement.dataset.for);if(!inp)return;const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;
+  inp.value=inp.value.slice(0,a)+t.dataset.acc+inp.value.slice(b);inp.focus();inp.selectionStart=inp.selectionEnd=a+t.dataset.acc.length;return}
+ if(t.dataset.goto){e.preventDefault();const p=REVS[t.dataset.goto][2];go(p,t.dataset.goto);return}
+ if(t.dataset.print){printRules();return}
+ if(t.dataset.send){send();return}
+ if(t.dataset.reset){if(confirm('Effacer toutes tes réponses et recommencer ? · Erase all your answers?')){S={ans:{},tab:'home'};save();renderEx();updScore();go('home')}return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('inp')){const id=e.target.id.slice(3);const b=document.querySelector(`[data-chk="${id}"]`);if(b)b.click()}
+ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('vb')){e.preventDefault();showVerb(e.target.dataset.v)}});
+function rerender(id){const y=scrollY;$('#it-'+id).outerHTML=itemHTML(BY[id]);scrollTo(0,y)}
+
+/* ---------- démarrage ---------- */
+const sn=$('#snow');for(let i=0;i<26;i++){const f=document.createElement('i');const z=2+Math.random()*4;f.style.width=f.style.height=z+'px';f.style.left=Math.random()*100+'%';f.style.animationDuration=(9+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*18)+'s';sn.appendChild(f)}
+renderEx();updScore();go(S.tab||'home');
+</script>
+</body></html>
