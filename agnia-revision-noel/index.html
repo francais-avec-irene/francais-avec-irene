@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cinq étoiles de Noël · Révision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2540;--mut:#6d6585;--gold:#f5c044;--gold2:#ffe7a0;--red:#d23c4a;--green:#1f8a55;--wrong:#c4324a;--ok:#1f8a55}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.5;background:#0c1838;overflow-x:hidden}
+em{display:block;font-style:italic;color:#7b7393;font-size:.86em;font-weight:400;line-height:1.35;margin-top:2px}
+h1,h2,h3,h4{font-family:Fredoka,sans-serif;margin:0;font-weight:600}
+b,strong{font-weight:800}
+button{font-family:inherit;cursor:pointer}
+/* ciel */
+#sky .l{position:fixed;inset:0;opacity:0;transition:opacity 1.6s ease;z-index:0}
+#sky .l.on{opacity:1}
+#sky .l0{background:radial-gradient(ellipse at 50% 120%,#2a4a8a 0,transparent 60%),linear-gradient(180deg,#081232,#132a5e)}
+#sky .l1{background:radial-gradient(ellipse at 20% 0,#2b8aa0 0,transparent 55%),linear-gradient(180deg,#06303a,#0f5866)}
+#sky .l2{background:radial-gradient(ellipse at 80% 10%,#9a5a2a 0,transparent 55%),linear-gradient(180deg,#2c160c,#5a301b)}
+#sky .l3{background:radial-gradient(ellipse at 15% 90%,#2f8a5c 0,transparent 55%),linear-gradient(180deg,#082a1e,#17543b)}
+#sky .l4{background:radial-gradient(ellipse at 85% 85%,#b5304e 0,transparent 55%),linear-gradient(180deg,#350a17,#6d1a2f)}
+#sky .l5{background:radial-gradient(ellipse at 50% 0,#8a5ac4 0,transparent 55%),linear-gradient(180deg,#1f1035,#4b2a70)}
+#sky .l6{background:radial-gradient(ellipse at 50% 100%,#c98a2a 0,transparent 50%),linear-gradient(180deg,#0a1230,#1f2752)}
+#snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+.rail{position:fixed;top:0;bottom:0;z-index:1;pointer-events:none;width:calc((100vw - 990px)/2);display:none;overflow:hidden}
+.rail.L{left:0}.rail.R{right:0}
+@media (min-width:1150px){.rail{display:block}}
+.rail .set{position:absolute;inset:0;opacity:0;transition:opacity 1.6s}
+.rail .set.on{opacity:1}
+.dec{position:absolute}
+.hang{transform-origin:50% 0;animation:sway 4.5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
+.fl{animation:fl 7s ease-in-out infinite alternate}
+@keyframes fl{from{transform:translateY(-10px) rotate(-8deg)}to{transform:translateY(12px) rotate(8deg)}}
+.spin{animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shoot{animation:shoot 6s linear infinite;opacity:0}
+@keyframes shoot{0%{opacity:0;transform:translate(-40px,-40px)}8%{opacity:1}30%{opacity:0;transform:translate(120px,120px)}100%{opacity:0;transform:translate(120px,120px)}}
+.bulbs circle{animation:tw 1.8s ease-in-out infinite}
+.bulbs circle:nth-child(3n){animation-delay:.6s}.bulbs circle:nth-child(3n+1){animation-delay:1.2s}
+@media (prefers-reduced-motion:reduce){.hang,.tw,.fl,.spin,.shoot,.bulbs circle{animation:none}}
+/* structure */
+.wrap{position:relative;z-index:2;max-width:960px;margin:0 auto;padding:0 12px}
+header.top{position:relative;z-index:3;max-width:960px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:center}
+.logo{width:86px;height:86px;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+.garl{position:relative;z-index:2;height:44px;margin-top:-6px}
+.garl svg{width:100%;height:44px;display:block}
+/* barre */
+.bar{position:sticky;top:0;z-index:30;background:rgba(10,18,44,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar .in{max-width:960px;margin:0 auto;padding:6px 12px;display:flex;align-items:center;gap:8px}
+.mini{width:34px;height:40px;flex:none}
+.nav{display:flex;gap:5px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 8px;border-radius:99px;color:#e8ecff;text-decoration:none;font:600 14px Fredoka;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.nav a.done{background:linear-gradient(135deg,#ffe48a,#f0a92a);color:#4a2c00;border-color:#ffe08a;box-shadow:0 0 10px rgba(255,210,90,.6)}
+.nav a.cur{outline:2px solid #fff}
+.stopm{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;display:none;align-items:center;justify-content:center}
+.stopm.on{display:flex;animation:tw 1.6s infinite}
+.stopm svg{width:18px;height:18px}
+.score{flex:none;background:linear-gradient(135deg,#fff3c2,#ffd36b);color:#4a2c00;border-radius:14px;padding:4px 12px;font:700 15px Fredoka;line-height:1.1;text-align:center;box-shadow:0 2px 10px rgba(255,200,80,.35)}
+.score small{display:block;font:600 10px Nunito;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+/* hero */
+.hero{position:relative;border-radius:26px;overflow:hidden;margin-top:6px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.hero img{display:block;width:100%;height:330px;object-fit:cover}
+.hero .ht{position:absolute;left:18px;bottom:18px;right:18px}
+.hero .ht .box{display:inline-block;background:rgba(8,16,44,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:18px;padding:12px 18px;color:#fff;max-width:620px}
+.hero .tag{display:inline-block;font:600 12px Fredoka;letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:#3b2600;border-radius:99px;padding:3px 12px;margin-bottom:6px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.05;color:#fff}
+.hero h1 span{color:#ffe08a}
+.hero .ht em{color:#dfe6ff}
+.intro{background:#fdf6ea;border-radius:24px;margin:14px 0 0;padding:18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.intro .bigtree{width:170px;flex:none;margin:0 auto}
+.intro .txt{flex:1;min-width:250px}
+.intro p{margin:0 0 10px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.pl{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border-radius:14px;padding:8px 10px;border:2px solid var(--ac);transition:transform .2s}
+.pl:hover{transform:translateY(-2px)}
+.pl .pn{width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px Fredoka;flex:none}
+.pl b{display:block;font:600 15px Fredoka;line-height:1.15}.pl small{color:var(--mut)}
+/* thèmes */
+.t1{--bg:#e7f4fb;--ac:#1f7ea6;--ac2:#bfe6f5;--ac3:#0d5574}
+.t2{--bg:#fff4da;--ac:#b5652a;--ac2:#ffe0a8;--ac3:#7a3d12}
+.t3{--bg:#e5f6ec;--ac:#1f7a4d;--ac2:#bde8cf;--ac3:#0f4e30}
+.t4{--bg:#fdeaf0;--ac:#b8294f;--ac2:#f8c6d5;--ac3:#7a1533}
+.t5{--bg:#f0e8fc;--ac:#6b3fb0;--ac2:#dccbf7;--ac3:#43217a}
+.t6{--bg:#fff0e2;--ac:#c26a16;--ac2:#ffd6a8;--ac3:#7c3f05}
+.sec{margin:34px 0 0;background:var(--bg);border-radius:28px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.35);scroll-margin-top:60px}
+.banner{position:relative}
+.banner img{display:block;width:100%;height:210px;object-fit:cover}
+.banner .bt{position:absolute;left:14px;bottom:14px;background:rgba(10,14,36,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:16px;padding:8px 14px;color:#fff;max-width:calc(100% - 28px)}
+.banner .pill{display:inline-block;font:600 11px Fredoka;letter-spacing:.1em;text-transform:uppercase;background:var(--ac2);color:var(--ac3);border-radius:99px;padding:2px 10px}
+.banner h2{font-size:clamp(22px,4.6vw,32px);line-height:1.1;margin-top:4px}
+.banner em{color:#e4e8ff}
+.lesson{padding:16px 16px 4px}
+/* règles */
+.rule{background:#fff;border:2px solid var(--ac2);border-radius:22px;padding:14px;margin:0 0 16px;scroll-margin-top:70px}
+.rule.flash{animation:flash 1.8s ease}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 6px var(--gold)}}
+.rh{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.rn{width:36px;height:36px;border-radius:12px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font:700 18px Fredoka;flex:none;transform:rotate(-6deg)}
+.rh h3{font-size:21px;color:var(--ac3);line-height:1.15}.rh em{margin:0}
+.big{background:var(--bg);border-left:6px solid var(--ac);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:17.5px}
+mark{background:linear-gradient(transparent 55%,var(--ac2) 55%);color:inherit;font-weight:800;padding:0 2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+.fam{border-radius:16px;padding:10px 12px;border:2px dashed}
+.famA{background:#eaf6ff;border-color:#7cc0e8}.famB{background:#fff2e3;border-color:#f0b070}
+.rad{display:inline-block;font:700 22px Fredoka;background:#fff;border-radius:10px;padding:0 10px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.famA .rad{color:#1d6f9c}.famB .rad{color:#b4601c}
+.idea{font-size:14px;color:var(--mut);margin:4px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#fff;border-radius:99px;padding:3px 12px;font-weight:600}
+.famA .chips b{color:#1d6f9c}.famB .chips b{color:#b4601c}
+.inbox{background:#fff8e1;border:2px solid #f3d27a;border-radius:14px;padding:10px 12px;margin:10px 0}
+.tip{position:relative;background:#fff;border:2px dashed var(--ac);border-radius:14px;padding:16px 12px 10px;margin:16px 0 6px}
+.tt{position:absolute;top:-12px;left:12px;background:var(--ac);color:#fff;font:600 12px Fredoka;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 10px}
+.exl{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-bottom:1px dashed #eee}
+.exl:last-child{border-bottom:0}
+.exl .fr b{color:var(--ac)}
+.say{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--ac2);color:var(--ac3);display:inline-flex;align-items:center;justify-content:center;transition:transform .15s}
+.say svg{width:18px;height:18px}
+.say:hover{transform:scale(1.08)}
+.say.on{background:var(--ac);color:#fff;animation:tw 1s infinite}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+@media (max-width:560px){.trio{grid-template-columns:1fr}}
+.nat{border-radius:14px;padding:8px 10px;text-align:center}
+.nat small{display:block;font:600 11px Fredoka;letter-spacing:.12em}
+.nat b{font:600 18px Fredoka}
+.n1{background:#e3efff;color:#1c4f9a}.n2{background:#ffe6e6;color:#a1283a}.n3{background:#e4f7e9;color:#1c6b3e}
+.ends{display:inline-flex;gap:5px;margin-left:4px;flex-wrap:wrap}
+.ends i{font-style:normal;font:700 16px Fredoka;background:var(--ac);color:#fff;border-radius:8px;padding:0 8px}
+.magic{background:linear-gradient(135deg,#3a1c0e,#6b3a1d);color:#fff;border-radius:18px;padding:12px 14px;margin:10px 0}
+.magic .mt{font:600 18px Fredoka;color:#ffe08a;margin-bottom:6px}
+.mrow{display:grid;grid-template-columns:1fr 34px 1fr 34px;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.mrow b{color:#ffd27a}
+.arr{height:2px;background:#ffd27a;position:relative}.arr:after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left-color:#ffd27a}
+.magic em{color:#f3dcc4}
+.magic .say{background:#ffe08a;color:#5a3000}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px}
+.chain .w{background:#f4f1f8;border-radius:12px;padding:6px 12px;font:600 18px Fredoka;text-align:center}
+.chain .w small{display:block;font:600 10px Nunito;letter-spacing:.08em;text-transform:uppercase}
+.chain .conj{background:#ffe2e6;color:#a32438}.chain .inf{background:#dff4e8;color:#17663d}
+.qbox{border-radius:16px;padding:10px 12px;border:2px solid}
+.q1{background:#eef8ff;border-color:#9fd0ef}.q2{background:#fff0f4;border-color:#f4a9be}
+.qh{font:600 16px Fredoka;margin-bottom:4px}.q1 .qh{color:#1a6a99}.q2 .qh{color:#b02651}
+.form{background:#fff;border-radius:10px;padding:6px 10px;font-size:15px;margin-bottom:4px}
+.form i{font-style:normal;font-weight:800;color:var(--ac)}
+.hottes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:700px){.hottes{grid-template-columns:1fr}}
+.hot{border-radius:18px 18px 26px 26px;padding:12px;color:#fff;position:relative;box-shadow:inset 0 -8px 0 rgba(0,0,0,.12)}
+.hot:before{content:"";position:absolute;top:-8px;left:20%;right:20%;height:14px;border-radius:99px;background:inherit;filter:brightness(.85)}
+.h1{background:linear-gradient(160deg,#2e9a63,#1b6b42)}.h2{background:linear-gradient(160deg,#2f7fc0,#1e5288)}.h3{background:linear-gradient(160deg,#d24257,#9a1f35)}
+.hn{font:700 20px Fredoka}.hr{display:inline-block;background:rgba(255,255,255,.22);border-radius:99px;padding:1px 10px;font:600 15px Fredoka;margin:4px 0}
+.hot p{margin:4px 0;font-size:15px}.hot .sauf{background:#fff;color:#1b6b42;border-radius:10px;padding:2px 8px;display:inline-block}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+@media (max-width:640px){.steps3{grid-template-columns:1fr}}
+.steps3 div{background:var(--bg);border-radius:14px;padding:8px 10px;font-size:15.5px}
+.steps3 span{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#fff;align-items:center;justify-content:center;font:700 13px Fredoka;margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+@media (max-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{perspective:900px;height:150px;cursor:pointer;outline:none}
+.cin{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.flip .cin{transform:rotateY(180deg)}
+.cf,.cb{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;overflow:auto}
+.cf{background:linear-gradient(150deg,#fff,#f6eef3);border:2px solid var(--ac2)}
+.cf small{font:600 10px Nunito;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.cf b{font:700 24px Fredoka;color:var(--ac3)}.cf span{color:var(--mut)}
+.turn{font-size:11px;color:#a39bb8;margin-top:4px}
+.cb{transform:rotateY(180deg);color:#fff;gap:6px;justify-content:flex-start;padding-top:16px}
+.g2 .cb{background:linear-gradient(150deg,#2f7fc0,#1e5288)}.g3 .cb{background:linear-gradient(150deg,#d24257,#9a1f35)}
+.cb b{font:600 19px Fredoka}.cb .gp{font-size:13px;background:rgba(255,255,255,.2);border-radius:99px;padding:2px 10px}
+.cb .say{background:#fff;color:#333}
+/* exercices */
+.ex{scroll-margin-top:64px;margin:6px 16px 18px;background:#fff;border-radius:22px;overflow:hidden;border:2px solid var(--ac2)}
+.exh{display:flex;gap:12px;align-items:center;padding:12px 14px;background:linear-gradient(120deg,var(--ac),var(--ac3));color:#fff;position:relative}
+.exh:after{content:"";position:absolute;right:60px;top:-10px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.08)}
+.exn{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ac);font:700 24px Fredoka;display:flex;align-items:center;justify-content:center;flex:none}
+.ext{flex:1}.ext small{font:600 11px Fredoka;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.ext h4{font-size:20px;line-height:1.1}.ext p{margin:2px 0 0;font-weight:700;font-size:15.5px}.ext em{color:rgba(255,255,255,.8)}
+.mus{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:14px;padding:6px 8px;min-width:64px;z-index:1}
+.mus svg{width:22px;height:22px}.mus span{font:600 10px Nunito;line-height:1.1;max-width:84px;text-align:center}
+.mus.on{background:#ffe08a;color:#5a3000;animation:tw 1.6s infinite}
+.items{padding:6px 14px 10px}
+.it{padding:12px 0;border-bottom:2px dotted var(--ac2);position:relative}
+.it:last-child{border-bottom:0}
+.iq{display:flex;gap:8px;align-items:baseline;font-size:17.5px;font-weight:600;margin-bottom:8px}
+.iq .k{flex:none;font:700 13px Fredoka;color:#fff;background:var(--ac);border-radius:8px;padding:1px 7px}
+.iq b{color:var(--ac)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.op{border:2px solid var(--ac2);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 14px;font-size:16.5px;font-weight:700;transition:transform .12s,background .2s}
+.op:hover:not(:disabled){transform:translateY(-2px);border-color:var(--ac)}
+.op:disabled{cursor:default}
+.op.good{background:#d9f5e5;border-color:var(--ok);color:#125c37}
+.op.bad{background:#fde2e6;border-color:var(--wrong);color:#8d1a2e}
+.op.dim{opacity:.45}
+.fb{margin-top:10px;border-radius:14px;padding:10px 12px;font-size:15.5px;display:flex;gap:10px;align-items:flex-start}
+.fb.okk{background:#e3f7ec;border:2px solid #9ad7b4}
+.fb.ko{background:#fff1f3;border:2px solid #f2b3be}
+.fb .ic{flex:none;width:26px;height:26px}
+.fb .ans{font-weight:800;color:#125c37}
+.fb a.go{display:inline-block;margin-top:6px;background:var(--gold);color:#4a2c00;font:600 13px Fredoka;border-radius:99px;padding:3px 12px;text-decoration:none}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.wd{border:2px solid #e3dff0;background:#faf9fd;border-radius:12px;padding:6px 10px;font-size:17px;font-weight:700;color:var(--ink)}
+.wd:hover:not(:disabled){border-color:var(--ac)}
+.wd.good{background:#d9f5e5;border-color:var(--ok)}.wd.bad{background:#fde2e6;border-color:var(--wrong)}
+.wrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wrow .pre{font:600 17px Fredoka;color:var(--ac3)}
+.inp{font:700 18px Nunito;border:2px solid var(--ac2);border-radius:12px;padding:7px 12px;width:180px;color:var(--ink);background:#fffdf8}
+.inp:focus{outline:none;border-color:var(--ac)}
+.inp.good{border-color:var(--ok);background:#e9f8ef}.inp.bad{border-color:var(--wrong);background:#fff0f2}
+.chk{border:0;background:var(--ac);color:#fff;border-radius:12px;padding:8px 16px;font:600 16px Fredoka}
+.chk:disabled{opacity:.4;cursor:default}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.acc button{border:1px solid #e2dcef;background:#fff;border-radius:8px;width:32px;height:30px;font:700 15px Nunito;color:var(--ac3)}
+.acc button:hover{background:var(--ac2)}
+.qhint{display:inline-block;background:var(--bg);border-radius:99px;padding:1px 10px;font-size:14px;color:var(--ac3);margin-left:6px;font-weight:700}
+.line{min-height:52px;border:2px dashed var(--ac2);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;background:#fdfcff}
+.line:empty:before{content:"Touche les étiquettes…";color:#b3abc6;font-style:italic;padding-left:6px}
+.tile{border:0;border-radius:12px;padding:7px 12px;font:600 17px Fredoka;background:linear-gradient(160deg,var(--ac2),#fff);color:var(--ac3);box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.tile.used{visibility:hidden}
+.line .tile{background:var(--ac);color:#fff}
+.line.good{border-color:var(--ok);background:#ebf9f0}.line.bad{border-color:var(--wrong);background:#fff1f3}
+.sacks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.sack{border-radius:16px 16px 24px 24px;color:#fff;padding:8px;min-height:86px;position:relative;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.sack .sh{font:700 15px Fredoka;text-align:center}
+.sack .in{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}
+.sack .in span{background:rgba(255,255,255,.95);color:var(--ink);border-radius:99px;padding:1px 8px;font-size:13.5px;font-weight:800;animation:pop .4s}
+.sack .in span.x{color:var(--wrong);text-decoration:underline wavy var(--wrong)}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+.s1{background:linear-gradient(160deg,#2e9a63,#1b6b42)}.s2{background:linear-gradient(160deg,#2f7fc0,#1e5288)}.s3{background:linear-gradient(160deg,#d24257,#9a1f35)}
+.vrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vrow .vb{font:700 20px Fredoka;color:var(--ac3);min-width:110px}
+.gb{border:0;border-radius:12px;padding:7px 12px;color:#fff;font:600 15px Fredoka;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.gb.b1{background:#2a8a5a}.gb.b2{background:#2a72b0}.gb.b3{background:#c43a50}
+@media (max-width:520px){.gw{display:none}.gb{min-width:54px}.vrow .vb{min-width:96px}.nav a{min-width:28px;height:28px;padding:0 6px;font-size:13px}.mini{display:none}}
+.gb:disabled{opacity:.35;cursor:default}.gb.sel{opacity:1;outline:3px solid #ffd15a}
+.tagg{display:inline-block;margin-left:8px;background:var(--ac);color:#fff;border-radius:99px;padding:1px 10px;font:600 13px Fredoka}
+.exs{padding:10px 14px;background:var(--bg);font:600 15px Fredoka;color:var(--ac3);text-align:right}
+/* oral */
+.ogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:14px}
+.oc{background:var(--bg);border-radius:18px;overflow:hidden;border:2px solid var(--ac2);display:flex;flex-direction:column}
+.oc img{width:100%;height:150px;object-fit:cover;display:block}
+.ob{padding:10px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.oq{font:600 18px Fredoka;color:var(--ac3)}
+.oh{font-size:14px;color:var(--mut)}.oh span{display:inline-block;background:#fff;border-radius:99px;padding:0 8px;margin-right:6px;font-weight:800;color:var(--ac)}
+.oa{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:8px 10px}
+.obtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.obtn button{border:0;border-radius:12px;padding:7px 12px;font:600 14px Fredoka}
+.reveal{background:var(--ac);color:#fff}.did{background:#fff;color:var(--ac3);border:2px solid var(--ac2)!important}
+.did.on{background:linear-gradient(135deg,#ffe48a,#f0a92a);color:#4a2c00;border-color:#f0a92a!important}
+.oc.done{box-shadow:0 0 0 3px #f5c044}
+/* fin */
+.endbox{margin:34px 0 0;background:#fff6ea;border-radius:28px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.endbox h2{color:#7c3f05;font-size:26px}
+.printb{display:flex;justify-content:center;margin:24px 0 0}
+.bigb{border:0;border-radius:16px;padding:12px 20px;font:600 17px Fredoka;color:#fff;background:linear-gradient(135deg,#6b3fb0,#b8294f);box-shadow:0 6px 18px rgba(0,0,0,.3);display:inline-flex;align-items:center;gap:8px}
+.bigb svg{width:22px;height:22px}
+.howto{background:#fff;border:2px dashed #f0b070;border-radius:16px;padding:10px 14px;margin:10px 0 14px}
+.howto ol{margin:6px 0 0;padding-left:22px}.howto li{margin:3px 0}
+.howto .yb{display:inline-block;background:var(--gold);color:#4a2c00;border-radius:99px;padding:0 10px;font:600 13px Fredoka}
+.rv{background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:10px;border-left:6px solid var(--wrong)}
+.rv .rk{font:600 13px Fredoka;color:#fff;background:#7c3f05;border-radius:8px;padding:1px 8px;display:inline-block}
+.rv .rq{font-weight:700;margin:4px 0}
+.rv .mine{color:#8d1a2e}.rv .mine s{text-decoration:none;border-bottom:2px solid #e8a0ac}
+.rv .right{color:#125c37;font-weight:700}
+.rv a{display:inline-block;margin-top:6px;background:var(--gold);color:#4a2c00;font:600 14px Fredoka;border-radius:99px;padding:4px 14px;text-decoration:none}
+.empty{color:var(--mut);font-style:italic}
+.send{margin-top:16px;background:linear-gradient(135deg,#fde9ef,#efe7fb);border-radius:18px;padding:14px;text-align:center}
+.send input{font:700 16px Nunito;border:2px solid #dccbf7;border-radius:12px;padding:8px 12px;width:200px;margin:6px}
+.sent{display:none;margin-top:8px;color:#125c37;font-weight:700}
+.reset{border:0;background:none;color:#a39bb8;text-decoration:underline;font-size:13px;margin-top:10px}
+.back{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:40;display:none;border:0;border-radius:99px;background:var(--gold);color:#4a2c00;font:600 16px Fredoka;padding:10px 20px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.back.on{display:block}
+footer{position:relative;z-index:2;text-align:center;padding:30px 0 40px}
+footer .sig{display:inline-block;background:#fff3f6;border-radius:22px;padding:10px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+footer img{width:250px;max-width:70vw;display:block}
+/* étoiles de réussite */
+.burst{position:fixed;pointer-events:none;z-index:60;width:22px;height:22px;margin:-11px 0 0 -11px;animation:burst 1s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(200deg);opacity:0}}
+.lit{animation:lit 1.2s ease}
+@keyframes lit{0%{transform:scale(.2)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
+/* impression : seulement la leçon */
+@media print{
+ body{background:#fff!important;font-size:12pt}
+ #sky,#snow,.rail,.bar,.garl,.ex,.endbox,.printb,.back,.say,.mus,.intro .plan,.turn{display:none!important}
+ .sec,.hero,.intro{box-shadow:none!important;break-inside:auto}
+ .sec{background:#fff!important;border:2px solid var(--ac2);margin:10px 0}
+ .banner img,.hero img{height:110px}
+ .rule{break-inside:avoid}
+ #s5,#s6{display:none!important}
+ mark{background:none!important;text-decoration:underline;text-decoration-color:#c9a0d8}
+ .banner{break-after:avoid;break-inside:avoid}
+ .card{height:auto;perspective:none}.cin{transform:none!important;display:flex;flex-direction:column;gap:4px}
+ .cf,.cb{position:static;transform:none!important;backface-visibility:visible}
+ footer .sig{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div id="sky"><div class="l l0 on"></div><div class="l l1"></div><div class="l l2"></div><div class="l l3"></div><div class="l l4"></div><div class="l l5"></div><div class="l l6"></div></div>
+<canvas id="snow"></canvas>
+<div class="rail L"></div><div class="rail R"></div>
+
+<header class="top"><img class="logo" src="../marque/logo-irene.png" alt="Le français avec Irène"></header>
+<div class="garl"><svg viewBox="0 0 1000 44" preserveAspectRatio="none"><path d="M0 6 Q125 40 250 8 T500 8 T750 8 T1000 6" fill="none" stroke="#2c5a3a" stroke-width="3"/><g class="bulbs" id="bulbs"></g></svg></div>
+
+<div class="bar"><div class="in">
+ <svg class="mini" id="miniTree" viewBox="0 0 34 40"></svg>
+ <nav class="nav" id="nav"></nav>
+ <button class="stopm" id="stopm" aria-label="Arrêter la musique"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
+ <div class="score" id="score"><small>Score</small><span>0 / 0</span></div>
+</div></div>
+
+<main class="wrap">
+ <div class="hero"><img src="img/hero.jpg" alt="">
+  <div class="ht"><div class="box"><span class="tag">Révision de Noël</span><h1>Les cinq <span>étoiles</span> de Noël</h1><em>Familles de mots · infinitif · « qui » · les trois groupes</em></div></div>
+ </div>
+ <div class="intro">
+  <svg class="bigtree" id="bigTree" viewBox="0 0 170 210"></svg>
+  <div class="txt">
+   <p><b>Tu as fait la grande mission de Noël.</b> Aujourd'hui, on revoit seulement les points difficiles. Chaque partie réussie allume une étoile du sapin.
+   <em>You did the big Christmas mission. Today we only review the tricky points. Each part you finish lights a star on the tree.</em></p>
+   <div class="plan"><a href="#s1" class="pl t1"><span class="pn">1</span><span><b>Les familles de mots</b><small>≈ 7 min</small></span></a><a href="#s2" class="pl t2"><span class="pn">2</span><span><b>L'infinitif</b><small>≈ 10 min</small></span></a><a href="#s3" class="pl t3"><span class="pn">3</span><span><b>C'est… qui / Ce sont… qui</b><small>≈ 9 min</small></span></a><a href="#s4" class="pl t4"><span class="pn">4</span><span><b>Les trois groupes de verbes</b><small>≈ 12 min</small></span></a><a href="#s5" class="pl t5"><span class="pn">5</span><span><b>Le défi oral</b><small>≈ 7 min</small></span></a><a href="#s6" class="pl t6"><span class="pn">★</span><span><b>Mission éclair</b><small>≈ 4 min</small></span></a></div>
+  </div>
+ </div>
+
+ <section class="sec t1" id="s1" data-t="1">
+<div class="banner"><img src="img/s1.jpg" alt=""><div class="bt"><span class="pill">Étoile 1 · ≈ 7 min</span><h2>Les familles de mots</h2><em>Word families</em></div></div>
+<div class="lesson">
+<div class="rule" id="r-fam">
+ <div class="rh"><span class="rn">1</span><div><h3>Une famille de mots</h3><em>A word family</em></div></div>
+ <div class="big">Une famille de mots, ce sont des mots qui ont <mark>le même morceau</mark> <b>ET</b> <mark>la même idée</mark>.
+ <em>A word family = words that share the same core part AND the same idea.</em></div>
+ <div class="duo">
+  <div class="fam famA"><div class="rad">glac-</div><div class="idea">l'idée : la glace, le froid</div>
+   <div class="chips"><span>la <b>glac</b>e</span><span>le <b>glaç</b>on</span><span><b>glac</b>é</span></div></div>
+  <div class="fam famB"><div class="rad">gliss-</div><div class="idea">l'idée : glisser</div>
+   <div class="chips"><span><b>gliss</b>er</span><span>la <b>gliss</b>ade</span><span><b>gliss</b>ant</span></div></div>
+ </div>
+ <div class="inbox"><b>Le même début ne suffit pas !</b> « glace » et « glisser » commencent par <b>gl</b>, mais ce n'est pas le même morceau. « Chat » et « chocolat » non plus !
+ <em>The same first letters are not enough: glace / glisser, chat / chocolat are not in the same family.</em></div>
+ <div class="exl"><button class="say" data-say="On glisse sur la glace du lac." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><span class="fr">On <b>glisse</b> sur la <b>glace</b> du lac.</span><em>We slide on the ice of the lake.</em></div></div>
+ <div class="exl"><button class="say" data-say="Le chocolatier vend du chocolat. Le chat dort." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><span class="fr">Le <b>chocolatier</b> vend du <b>chocolat</b>. Le <b>chat</b> dort.</span><em>The chocolate maker sells chocolate. The cat is sleeping.</em></div></div>
+</div>
+<div class="rule" id="r-fam-nature">
+ <div class="rh"><span class="rn">2</span><div><h3>Nom, verbe ou adjectif ?</h3><em>Noun, verb or adjective?</em></div></div>
+ <div class="big">Dans une famille, il y a des <mark>noms</mark>, des <mark>verbes</mark> et des <mark>adjectifs</mark>. Regarde la <b>place</b> du mot dans la phrase.
+ <em>A family has nouns, verbs and adjectives. Look at where the word goes in the sentence.</em></div>
+ <div class="trio">
+  <div class="nat n1"><small>NOM</small><b>la lumière</b></div>
+  <div class="nat n2"><small>VERBE</small><b>illuminer</b></div>
+  <div class="nat n3"><small>ADJECTIF</small><b>lumineux, lumineuse</b></div>
+ </div>
+ <div class="exl"><button class="say" data-say="La lumière des guirlandes est jolie." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><span class="fr">La <b>lumière</b> des guirlandes est jolie.</span><em>nom · The light of the garlands is pretty.</em></div></div>
+ <div class="exl"><button class="say" data-say="Les guirlandes illuminent la rue." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><span class="fr">Les guirlandes <b>illuminent</b> la rue.</span><em>verbe : une action · The garlands light up the street.</em></div></div>
+ <div class="exl"><button class="say" data-say="Les maisons sont très lumineuses." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><span class="fr">Les maisons sont très <b>lumineuses</b>.</span><em>adjectif · The houses are very bright.</em></div></div>
+ <div class="tip"><span class="tt">Astuce</span>Après <b>« très »</b> ou <b>« est / sont »</b>, on décrit : il faut un <b>adjectif</b>. Il s'accorde : les maisons → lumineus<b>es</b>.
+ <em>After “très” or “est / sont” you need an adjective, and it agrees.</em></div>
+</div></div><div class="ex t1" id="ex1" data-ex="ex1"><div class="exh"><div class="exn">1</div><div class="ext"><small>Exercice 1</small><h4>L'intrus et le bon mot</h4><p>Choisis la bonne réponse.<em>Choose the right answer.</em></p></div>
+<button class="mus" data-tune="vent" data-tim="bells" aria-label="Musique"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span></span></button></div>
+<div class="items"></div><div class="exs"></div></div></section><section class="sec t2" id="s2" data-t="2">
+<div class="banner"><img src="img/s2.jpg" alt=""><div class="bt"><span class="pill">Étoile 2 · ≈ 10 min</span><h2>L'infinitif</h2><em>The infinitive</em></div></div>
+<div class="lesson">
+<div class="rule" id="r-inf">
+ <div class="rh"><span class="rn">1</span><div><h3>L'infinitif, le nom du verbe</h3><em>The infinitive: the verb's name</em></div></div>
+ <div class="big">L'infinitif, c'est le verbe <mark>comme dans le dictionnaire</mark>. Il n'est <b>pas conjugué</b>. Il finit toujours par
+ <span class="ends"><i>-er</i><i>-ir</i><i>-re</i><i>-oir</i></span>
+ <em>The infinitive is the verb as in the dictionary. It is not conjugated and always ends in -er, -ir, -re or -oir.</em></div>
+ <div class="magic"><div class="mt">La phrase magique : « Il faut… »</div>
+  <div class="mrow"><span>Nous <b>choisissons</b></span><span class="arr"></span><span>Il faut <b>choisir</b></span><button class="say" data-say="Nous choisissons. Il faut choisir." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="mrow"><span>Vous <b>ouvrez</b></span><span class="arr"></span><span>Il faut <b>ouvrir</b></span><button class="say" data-say="Vous ouvrez. Il faut ouvrir." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="mrow"><span>Les rennes <b>partent</b></span><span class="arr"></span><span>Il faut <b>partir</b></span><button class="say" data-say="Les rennes partent. Il faut partir." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="mrow"><span>Il <b>descend</b></span><span class="arr"></span><span>Il faut <b>descendre</b></span><button class="say" data-say="Il descend. Il faut descendre." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <em>Put “Il faut…” in front of the verb: what you say is the infinitive.</em>
+ </div>
+ <div class="inbox"><b>Garde toutes les lettres du verbe !</b><br>il desc<b>end</b> → desc<b>endre</b> · il v<b>end</b> → v<b>endre</b> · il pr<b>end</b> → pr<b>endre</b><br>
+ Et la fin est <b>complète</b> : choisi<b>r</b>, ouvri<b>r</b>, parti<b>r</b>.
+ <em>Keep all the letters and write the full ending.</em></div>
+</div>
+<div class="rule" id="r-inf-deux">
+ <div class="rh"><span class="rn">2</span><div><h3>Deux verbes qui se suivent</h3><em>Two verbs in a row</em></div></div>
+ <div class="big">Quand deux verbes se suivent, le <mark>1er est conjugué</mark> et le <mark>2e est à l'infinitif</mark>.
+ <em>When two verbs follow each other, the first is conjugated and the second is in the infinitive.</em></div>
+ <div class="chain"><span class="w">Mamie</span><span class="w conj">aime<small>conjugué</small></span><span class="w inf">décorer<small>infinitif</small></span><span class="w">le sapin.</span><button class="say" data-say="Mamie aime décorer le sapin." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+ <div class="exl"><button class="say" data-say="Oscar veut ouvrir ses cadeaux." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><span class="fr">Oscar <b>veut</b> <b>ouvrir</b> ses cadeaux.</span><em>Oscar wants to open his presents.</em></div></div>
+ <div class="exl"><button class="say" data-say="Nous allons patiner ce soir." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><span class="fr">Nous <b>allons</b> <b>patiner</b> ce soir.</span><em>We are going to skate tonight.</em></div></div>
+ <div class="tip"><span class="tt">Petit test</span>Si tu peux dire « j'…, tu…, il… » avec le mot, il est conjugué : j'aime, tu aimes, il aime.
+ <em>If you can put je / tu / il in front, the word is conjugated.</em></div>
+</div></div><div class="ex t2" id="ex2" data-ex="ex2"><div class="exh"><div class="exn">2</div><div class="ext"><small>Exercice 2</small><h4>Le bon infinitif</h4><p>Quel est l'infinitif du verbe en couleur ?<em>What is the infinitive of the coloured verb?</em></p></div>
+<button class="mus" data-tune="sapin" data-tim="box" aria-label="Musique"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span></span></button></div>
+<div class="items"></div><div class="exs"></div></div><div class="ex t3" id="ex3" data-ex="ex3"><div class="exh"><div class="exn">3</div><div class="ext"><small>Exercice 3</small><h4>Touche l'infinitif</h4><p>Dans chaque phrase, touche le verbe à l'infinitif.<em>In each sentence, tap the verb in the infinitive.</em></p></div>
+<button class="mus" data-tune="nuit" data-tim="harp" aria-label="Musique"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span></span></button></div>
+<div class="items"></div><div class="exs"></div></div><div class="ex t4" id="ex4" data-ex="ex4"><div class="exh"><div class="exn">4</div><div class="ext"><small>Exercice 4</small><h4>Il faut…</h4><p>Écris l'infinitif du verbe en couleur. Un seul mot !<em>Write the infinitive of the coloured verb. Just one word!</em></p></div>
+<button class="mus" data-tune="wish" data-tim="bells" aria-label="Musique"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span></span></button></div>
+<div class="items"></div><div class="exs"></div></div></section><section class="sec t3" id="s3" data-t="3">
+<div class="banner"><img src="img/s3.jpg" alt=""><div class="bt"><span class="pill">Étoile 3 · ≈ 9 min</span><h2>C'est… qui / Ce sont… qui</h2><em>It's … who</em></div></div>
+<div class="lesson">
+<div class="rule" id="r-qui">
+ <div class="rh"><span class="rn">1</span><div><h3>« Qui… ? » → C'est… qui / Ce sont… qui</h3><em>Answering “Who…?”</em></div></div>
+ <div class="big">On répond à la question <mark>« Qui… ? »</mark> avec <b>C'est</b> ou <b>Ce sont</b>. Le verbe après <b>qui</b> s'accorde avec le mot <b>juste avant</b>.
+ <em>The verb after “qui” agrees with the word just before it.</em></div>
+ <div class="duo">
+  <div class="qbox q1"><div class="qh">Une seule personne</div>
+   <div class="form"><i>C'est</i> + une personne + <i>qui</i> + verbe <b>au singulier</b></div>
+   <div class="exl"><button class="say" data-say="C&#x27;est Oscar qui ouvre le cadeau." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><span class="fr">C'est Oscar qui <b>ouvre</b> le cadeau.</span><em>It's Oscar who opens the present.</em></div></div>
+   <div class="exl"><button class="say" data-say="C&#x27;est le chat qui mange le ruban." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><span class="fr">C'est le chat qui <b>mange</b> le ruban.</span><em>It's the cat who eats the ribbon.</em></div></div>
+  </div>
+  <div class="qbox q2"><div class="qh">Plusieurs</div>
+   <div class="form"><i>Ce sont</i> + plusieurs + <i>qui</i> + verbe <b>en -ent</b></div>
+   <div class="exl"><button class="say" data-say="Ce sont les enfants qui ouvrent les cadeaux." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><span class="fr">Ce sont les enfants qui <b>ouvrent</b> les cadeaux.</span><em>It's the children who open the presents.</em></div></div>
+   <div class="exl"><button class="say" data-say="Ce sont les rennes qui tirent le traîneau." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><span class="fr">Ce sont les rennes qui <b>tirent</b> le traîneau.</span><em>It's the reindeer who pull the sleigh.</em></div></div>
+  </div>
+ </div>
+ <div class="tip"><span class="tt">Astuce</span><b>qui</b> = le mot juste avant. les rennes <b>qui</b>… = <b>ils</b> → ils tir<b>ent</b>.
+ <em>“qui” = the word just before. les rennes qui… = ils → ils tirent.</em></div>
+ <div class="inbox"><b>Petit plus :</b> C'est = <b>ce + est</b>, avec une apostrophe. Et attention : il <b>vend</b> (vendre) ≠ le <b>vent</b> (l'air qui souffle).
+ <em>C'est has an apostrophe. il vend (to sell) is not le vent (the wind).</em></div>
+</div></div><div class="ex t5" id="ex5" data-ex="ex5"><div class="exh"><div class="exn">5</div><div class="ext"><small>Exercice 5</small><h4>Un ou plusieurs ?</h4><p>Choisis le bon verbe.<em>Choose the right verb.</em></p></div>
+<button class="mus" data-tune="deck" data-tim="box" aria-label="Musique"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span></span></button></div>
+<div class="items"></div><div class="exs"></div></div><div class="ex t6" id="ex6" data-ex="ex6"><div class="exh"><div class="exn">6</div><div class="ext"><small>Exercice 6</small><h4>Construis la réponse</h4><p>Touche les étiquettes dans le bon ordre. Attention : deux étiquettes sont en trop !<em>Tap the labels in the right order. Careful: two labels are extra!</em></p></div>
+<button class="mus" data-tune="joy" data-tim="bells" aria-label="Musique"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span></span></button></div>
+<div class="items"></div><div class="exs"></div></div></section><section class="sec t4" id="s4" data-t="4">
+<div class="banner"><img src="img/s4.jpg" alt=""><div class="bt"><span class="pill">Étoile 4 · ≈ 12 min</span><h2>Les trois groupes de verbes</h2><em>The three verb groups</em></div></div>
+<div class="lesson">
+<div class="rule" id="r-groupes">
+ <div class="rh"><span class="rn">1</span><div><h3>Les trois groupes de verbes</h3><em>The three verb groups</em></div></div>
+ <div class="big">Pour trouver le groupe, on regarde <mark>l'infinitif</mark>.<em>To find the group, look at the infinitive.</em></div>
+ <div class="hottes">
+  <div class="hot h1"><div class="hn">1<sup>er</sup> groupe</div><div class="hr">-er</div><p>chanter · décorer · manger</p><p class="sauf">sauf <b>aller</b> !</p></div>
+  <div class="hot h2"><div class="hn">2<sup>e</sup> groupe</div><div class="hr">-ir + nous …issons</div><p>finir · choisir · grandir</p></div>
+  <div class="hot h3"><div class="hn">3<sup>e</sup> groupe</div><div class="hr">tous les autres</div><p><b>-re</b> : prendre · descendre · vendre</p><p><b>-oir</b> : voir · vouloir</p><p><b>-ir sans -issons</b> : ouvrir · offrir · venir · partir</p><p>et <b>aller</b></p></div>
+ </div>
+</div>
+<div class="rule" id="r-nous">
+ <div class="rh"><span class="rn">2</span><div><h3>Le test du « nous »</h3><em>The “nous” test (only for -ir verbs)</em></div></div>
+ <div class="steps3">
+  <div><span>1</span>Le verbe finit en <b>-ir</b> ?</div>
+  <div><span>2</span>Dis <b>« nous »</b> + le verbe, à voix haute.</div>
+  <div><span>3</span>Tu entends <b>-issons</b> → <b>2e groupe</b>. Pas de -issons → <b>3e groupe</b>.</div>
+ </div>
+ <div class="inbox"><b>N'invente pas -issons !</b> On dit nous <b>ouvrons</b>, nous <b>offrons</b>, nous <b>venons</b>, nous <b>partons</b>.
+ <em>Don't make up -issons: say nous ouvrons, nous offrons, nous venons, nous partons.</em></div>
+ <div class="cards"><div class="card g2" tabindex="0"><div class="cin"><div class="cf"><small>le test du nous</small><b>finir</b><span>nous… ?</span><i class="turn">touche pour retourner</i></div>
+<div class="cb"><b>nous finissons</b><button class="say" data-say="nous finissons" aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="gp">-issons → 2e groupe</span></div></div></div><div class="card g3" tabindex="0"><div class="cin"><div class="cf"><small>le test du nous</small><b>ouvrir</b><span>nous… ?</span><i class="turn">touche pour retourner</i></div>
+<div class="cb"><b>nous ouvrons</b><button class="say" data-say="nous ouvrons" aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="gp">pas de -issons → 3e groupe</span></div></div></div><div class="card g2" tabindex="0"><div class="cin"><div class="cf"><small>le test du nous</small><b>choisir</b><span>nous… ?</span><i class="turn">touche pour retourner</i></div>
+<div class="cb"><b>nous choisissons</b><button class="say" data-say="nous choisissons" aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="gp">-issons → 2e groupe</span></div></div></div><div class="card g3" tabindex="0"><div class="cin"><div class="cf"><small>le test du nous</small><b>offrir</b><span>nous… ?</span><i class="turn">touche pour retourner</i></div>
+<div class="cb"><b>nous offrons</b><button class="say" data-say="nous offrons" aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="gp">pas de -issons → 3e groupe</span></div></div></div><div class="card g2" tabindex="0"><div class="cin"><div class="cf"><small>le test du nous</small><b>grandir</b><span>nous… ?</span><i class="turn">touche pour retourner</i></div>
+<div class="cb"><b>nous grandissons</b><button class="say" data-say="nous grandissons" aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="gp">-issons → 2e groupe</span></div></div></div><div class="card g3" tabindex="0"><div class="cin"><div class="cf"><small>le test du nous</small><b>venir</b><span>nous… ?</span><i class="turn">touche pour retourner</i></div>
+<div class="cb"><b>nous venons</b><button class="say" data-say="nous venons" aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="gp">pas de -issons → 3e groupe</span></div></div></div></div>
+</div>
+<div class="rule" id="r-aller">
+ <div class="rh"><span class="rn">3</span><div><h3>Le verbe rebelle : aller</h3><em>The rebel verb: aller</em></div></div>
+ <div class="big"><b>Aller</b> finit en -er, mais il n'est <mark>pas</mark> du 1er groupe : il change tout le temps ! C'est un verbe du <mark>3e groupe</mark>.
+ <em>aller ends in -er but it keeps changing: it's a 3rd group verb.</em></div>
+ <div class="exl"><button class="say" data-say="Je vais au marché de Noël. Nous allons à la patinoire." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><span class="fr">Je <b>vais</b> au marché de Noël. Nous <b>allons</b> à la patinoire.</span><em>I go to the Christmas market. We go to the ice rink.</em></div></div>
+</div></div><div class="ex t7" id="ex7" data-ex="ex7"><div class="exh"><div class="exn">7</div><div class="ext"><small>Exercice 7</small><h4>Les trois hottes</h4><p>Mets chaque verbe dans la bonne hotte.<em>Put each verb in the right sack.</em></p></div>
+<button class="mus" data-tune="vent" data-tim="box" aria-label="Musique"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span></span></button></div>
+<div class="items"></div><div class="exs"></div></div><div class="ex t8" id="ex8" data-ex="ex8"><div class="exh"><div class="exn">8</div><div class="ext"><small>Exercice 8</small><h4>Le test du « nous »</h4><p>Quelle forme existe vraiment ? Dis-la à voix haute avant de choisir.<em>Which form really exists? Say it out loud before you choose.</em></p></div>
+<button class="mus" data-tune="sapin" data-tim="harp" aria-label="Musique"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span></span></button></div>
+<div class="items"></div><div class="exs"></div></div></section><section class="sec t5" id="s5" data-t="5">
+<div class="banner"><img src="img/s5.jpg" alt=""><div class="bt"><span class="pill">Étoile 5 · ≈ 7 min</span><h2>Le défi oral</h2><em>Speaking challenge</em></div></div>
+<div class="lesson">
+<div class="rule oralintro">
+ <div class="big">Regarde la photo et <mark>réponds à voix haute</mark>. Ensuite, touche « Écouter la réponse » pour vérifier.
+ <em>Look at the photo and answer out loud. Then tap “Écouter la réponse” to check.</em></div>
+</div></div><div class="ex oral" id="oral"><div class="exh"><div class="exn o">5</div><div class="ext"><small>Défi oral</small><h4>À toi de parler !</h4><p>Une photo, une question : parle !<em>One photo, one question: speak!</em></p></div>
+<button class="mus" data-tune="nuit" data-tim="flute" aria-label="Musique"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span></span></button></div>
+<div class="ogrid"><div class="oc" id="o1"><img src="img/o1.jpg" alt="" loading="lazy"><div class="ob">
+<div class="oq">Qui fait les biscuits ?</div><div class="oh"><span>les lutins</span>Réponds avec : Ce sont… qui…</div>
+<div class="oa" hidden><b>Ce sont les lutins qui font les biscuits.</b><button class="say" data-say="Ce sont les lutins qui font les biscuits." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="obtn"><button class="reveal">Écouter la réponse</button><button class="did">Je l'ai dit !</button></div></div></div><div class="oc" id="o2"><img src="img/o2.jpg" alt="" loading="lazy"><div class="ob">
+<div class="oq">Qui joue avec le petit train ?</div><div class="oh"><span>Oscar</span>Réponds avec : C'est… qui…</div>
+<div class="oa" hidden><b>C'est Oscar qui joue avec le petit train.</b><button class="say" data-say="C&#x27;est Oscar qui joue avec le petit train." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="obtn"><button class="reveal">Écouter la réponse</button><button class="did">Je l'ai dit !</button></div></div></div><div class="oc" id="o3"><img src="img/o3.jpg" alt="" loading="lazy"><div class="ob">
+<div class="oq">Les enfants ouvrent les cadeaux.</div><div class="oh"><span>ouvrent</span>Dis l'infinitif, puis fais le test du « nous » et dis le groupe.</div>
+<div class="oa" hidden><b>Ouvrir. Nous ouvrons. C'est un verbe du troisième groupe.</b><button class="say" data-say="Ouvrir. Nous ouvrons. C&#x27;est un verbe du troisième groupe." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="obtn"><button class="reveal">Écouter la réponse</button><button class="did">Je l'ai dit !</button></div></div></div><div class="oc" id="o4"><img src="img/o4.jpg" alt="" loading="lazy"><div class="ob">
+<div class="oq">Nous choisissons un cadeau au marché de Noël.</div><div class="oh"><span>choisissons</span>Dis l'infinitif et le groupe.</div>
+<div class="oa" hidden><b>Choisir. Nous choisissons. C'est un verbe du deuxième groupe.</b><button class="say" data-say="Choisir. Nous choisissons. C&#x27;est un verbe du deuxième groupe." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="obtn"><button class="reveal">Écouter la réponse</button><button class="did">Je l'ai dit !</button></div></div></div><div class="oc" id="o5"><img src="img/o5.jpg" alt="" loading="lazy"><div class="ob">
+<div class="oq">Trouve trois mots de la famille de « neige ».</div><div class="oh"><span>un nom, un verbe, un adjectif</span>Fais une phrase avec un des mots.</div>
+<div class="oa" hidden><b>La neige, neiger, enneigé. Regarde, il neige : le parc est enneigé.</b><button class="say" data-say="La neige, neiger, enneigé. Regarde, il neige : le parc est enneigé." aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="obtn"><button class="reveal">Écouter la réponse</button><button class="did">Je l'ai dit !</button></div></div></div></div></div></section><section class="sec t6" id="s6" data-t="6">
+<div class="banner"><img src="img/s6.jpg" alt=""><div class="bt"><span class="pill">La grande étoile · ≈ 4 min</span><h2>Mission éclair</h2><em>Lightning mission</em></div></div>
+<div class="lesson"></div><div class="ex t9" id="ex9" data-ex="ex9"><div class="exh"><div class="exn">9</div><div class="ext"><small>Exercice 9</small><h4>Mission éclair</h4><p>Quatre questions pour allumer la grande étoile.<em>Four questions to light up the big star.</em></p></div>
+<button class="mus" data-tune="wish" data-tim="box" aria-label="Musique"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span></span></button></div>
+<div class="items"></div><div class="exs"></div></div></section>
+
+ <div class="printb"><button class="bigb" id="printBtn"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Imprimer la leçon (sans les exercices)</button></div>
+
+ <section class="endbox" id="revoir">
+  <h2>À revoir</h2>
+  <div class="howto"><b>Comment faire ?</b><em>How does it work?</em>
+   <ol>
+    <li>Lis ta réponse et la bonne réponse.</li>
+    <li>Clique sur le bouton jaune <span class="yb">Revoir la règle</span> : tu remontes à la bonne règle.</li>
+    <li>Lis la règle et écoute les exemples.</li>
+    <li>Clique sur le bouton jaune <span class="yb">Retour à mes erreurs</span>, en bas de l'écran, pour revenir ici.</li>
+   </ol>
+   <em>Read your answer and the right one, click the yellow button to go back to the rule, then use “Retour à mes erreurs” at the bottom of the screen to come back.</em>
+  </div>
+  <div id="rvList"></div>
+  <div class="send">
+   <b>Envoie tes résultats à Irène</b>
+   <div><input id="pren" placeholder="Ton prénom" autocomplete="given-name"></div>
+   <button class="bigb" id="sendBtn"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Envoyer mes résultats à Irène</button>
+   <div class="sent" id="sent">Ton e-mail est prêt : appuie sur « Envoyer » dans ta boîte mail. Le texte est aussi copié.</div>
+   <div><button class="reset" id="reset">Tout recommencer</button></div>
+  </div>
+ </section>
+</main>
+<button class="back" id="back">Retour à mes erreurs</button>
+<footer><div class="sig"><img src="../marque/signature-irene.png" alt="Le français avec Irène"></div></footer>
+
+<script>
+const DATA={"exos": {"ex1": {"n": 1, "sec": "s1", "type": "qcm", "title": "L'intrus et le bon mot", "c": "Choisis la bonne réponse.", "cen": "Choose the right answer.", "tune": ["vent", "bells"]}, "ex2": {"n": 2, "sec": "s2", "type": "qcm", "title": "Le bon infinitif", "c": "Quel est l'infinitif du verbe en couleur ?", "cen": "What is the infinitive of the coloured verb?", "tune": ["sapin", "box"]}, "ex3": {"n": 3, "sec": "s2", "type": "tap", "title": "Touche l'infinitif", "c": "Dans chaque phrase, touche le verbe à l'infinitif.", "cen": "In each sentence, tap the verb in the infinitive.", "tune": ["nuit", "harp"]}, "ex4": {"n": 4, "sec": "s2", "type": "write", "title": "Il faut…", "c": "Écris l'infinitif du verbe en couleur. Un seul mot !", "cen": "Write the infinitive of the coloured verb. Just one word!", "tune": ["wish", "bells"]}, "ex5": {"n": 5, "sec": "s3", "type": "qcm", "title": "Un ou plusieurs ?", "c": "Choisis le bon verbe.", "cen": "Choose the right verb.", "tune": ["deck", "box"]}, "ex6": {"n": 6, "sec": "s3", "type": "tiles", "title": "Construis la réponse", "c": "Touche les étiquettes dans le bon ordre. Attention : deux étiquettes sont en trop !", "cen": "Tap the labels in the right order. Careful: two labels are extra!", "tune": ["joy", "bells"]}, "ex7": {"n": 7, "sec": "s4", "type": "sort", "title": "Les trois hottes", "c": "Mets chaque verbe dans la bonne hotte.", "cen": "Put each verb in the right sack.", "tune": ["vent", "box"]}, "ex8": {"n": 8, "sec": "s4", "type": "qcm", "title": "Le test du « nous »", "c": "Quelle forme existe vraiment ? Dis-la à voix haute avant de choisir.", "cen": "Which form really exists? Say it out loud before you choose.", "tune": ["sapin", "harp"]}, "ex9": {"n": 9, "sec": "s6", "type": "qcm", "title": "Mission éclair", "c": "Quatre questions pour allumer la grande étoile.", "cen": "Four questions to light up the big star.", "tune": ["wish", "box"]}}, "items": {"ex1": [{"q": "Trouve l'intrus.", "o": ["la neige", "neiger", "nager", "enneigé"], "ans": "nager", "rule": "r-fam", "why": "« Nager », c'est aller dans l'eau, comme à la piscine. Ce mot n'a pas le morceau « neig- » et ce n'est pas l'idée de la neige.", "en": "“nager” means to swim. It doesn't have “neig-” and it has nothing to do with snow.", "full": "La neige, neiger, enneigé : c'est la famille de la neige.", "id": "ex1-1", "a": "La neige, neiger, enneigé : c'est la famille de la neige."}, {"q": "Trouve l'intrus.", "o": ["glisser", "la glissade", "la glace", "glissant"], "ans": "la glace", "rule": "r-fam", "why": "Ici, la famille, c'est « gliss- » : glisser, la glissade, glissant. « La glace » a un autre morceau, « glac- » : c'est une autre famille (la glace, le glaçon, glacé).", "en": "This family is “gliss-”. “la glace” has another part, “glac-”: it belongs to another family.", "full": "Glisser, la glissade, glissant : c'est la famille de glisser.", "id": "ex1-2", "a": "Glisser, la glissade, glissant : c'est la famille de glisser."}, {"q": "Avec les guirlandes, les vitrines sont très ___ .", "o": ["la lumière", "illuminer", "lumineuses"], "ans": "lumineuses", "rule": "r-fam-nature", "why": "Après « très », on décrit : il faut un adjectif. Les vitrines sont au féminin pluriel, donc : lumineuses.", "en": "After “très” we describe something, so we need an adjective. Les vitrines is feminine plural: lumineuses.", "full": "Avec les guirlandes, les vitrines sont très lumineuses.", "id": "ex1-3", "a": "Avec les guirlandes, les vitrines sont très lumineuses."}, {"q": "Le soir, les guirlandes ___ toute la rue.", "o": ["lumineuses", "illuminent", "la lumière"], "ans": "illuminent", "rule": "r-fam-nature", "why": "Ici, il manque un verbe : les guirlandes font une action. Illuminer → elles illuminent.", "en": "A verb is missing here: the garlands do something. illuminer → elles illuminent.", "full": "Le soir, les guirlandes illuminent toute la rue.", "id": "ex1-4", "a": "Le soir, les guirlandes illuminent toute la rue."}, {"q": "Attention, le trottoir est ___ : on peut tomber !", "o": ["glisser", "la glissade", "glissant"], "ans": "glissant", "rule": "r-fam-nature", "why": "Après « est », on décrit le trottoir : il faut un adjectif. Le trottoir est glissant.", "en": "After “est” we describe the pavement, so we need an adjective: glissant.", "full": "Attention, le trottoir est glissant : on peut tomber !", "id": "ex1-5", "a": "Attention, le trottoir est glissant : on peut tomber !"}], "ex2": [{"q": "Nous <b>choisissons</b> des boules dorées.", "o": ["choisi", "choisissons", "choisir"], "ans": "choisir", "rule": "r-inf", "why": "Astuce : Il faut… choisir. L'infinitif garde toujours sa fin complète : -ir, avec le r.", "en": "Trick: Il faut… choisir. The infinitive always keeps its full ending: -ir, with the r.", "full": "Nous choisissons des boules dorées. Il faut choisir.", "id": "ex2-1", "a": "Nous choisissons des boules dorées. Il faut choisir."}, {"q": "Vous <b>ouvrez</b> la boîte de chocolats.", "o": ["ouvrir", "ouvre", "ouvrer"], "ans": "ouvrir", "rule": "r-inf", "why": "« Ouvre » est encore conjugué (j'ouvre, il ouvre). Il faut… ouvrir.", "en": "“ouvre” is still a conjugated form (j'ouvre). Il faut… ouvrir.", "full": "Vous ouvrez la boîte de chocolats. Il faut ouvrir.", "id": "ex2-2", "a": "Vous ouvrez la boîte de chocolats. Il faut ouvrir."}, {"q": "Le chat <b>descend</b> du sapin.", "o": ["descender", "descendre", "desendre"], "ans": "descendre", "rule": "r-inf", "why": "On garde toutes les lettres du verbe : desc-end, puis on ajoute -re. Descendre s'écrit avec s et c.", "en": "Keep all the letters of the verb: descend + re. descendre is spelt with s and c.", "full": "Le chat descend du sapin. Il faut descendre.", "id": "ex2-3", "a": "Le chat descend du sapin. Il faut descendre."}, {"q": "Les rennes <b>partent</b> à minuit.", "o": ["parter", "partre", "partir"], "ans": "partir", "rule": "r-inf", "why": "La fin « -ent » montre seulement « ils ». Il faut… partir. On ne fabrique pas l'infinitif en ajoutant -er !", "en": "The ending “-ent” only shows “they”. Il faut… partir. Don't make the infinitive by adding -er!", "full": "Les rennes partent à minuit. Il faut partir.", "id": "ex2-4", "a": "Les rennes partent à minuit. Il faut partir."}], "ex3": [{"w": ["L'orang-outan", "veut", "ouvrir", "son", "cadeau."], "ans": 2, "rule": "r-inf-deux", "why": "« Veut » est conjugué (il veut). Juste après, le 2e verbe est à l'infinitif : ouvrir.", "en": "“veut” is conjugated (il veut). Right after it, the second verb is in the infinitive: ouvrir.", "full": "L'orang-outan veut ouvrir son cadeau.", "id": "ex3-1", "a": "L'orang-outan veut ouvrir son cadeau."}, {"w": ["Mamie", "aime", "préparer", "la", "bûche", "de", "Noël."], "ans": 2, "rule": "r-inf-deux", "why": "« Aime » est conjugué : on peut dire j'aime, tu aimes, elle aime. Le 2e verbe, préparer, est à l'infinitif.", "en": "“aime” is conjugated (j'aime, tu aimes, elle aime). The second verb, préparer, is in the infinitive.", "full": "Mamie aime préparer la bûche de Noël.", "id": "ex3-2", "a": "Mamie aime préparer la bûche de Noël."}], "ex4": [{"s": "Tu <b>prends</b> le traîneau ?", "ans": ["prendre"], "rule": "r-inf", "why": "Tu prends → Il faut prendre. C'est un verbe en -re.", "en": "Tu prends → Il faut prendre. It's an -re verb.", "full": "Tu prends le traîneau ? Il faut prendre.", "id": "ex4-1", "a": "Tu prends le traîneau ? Il faut prendre."}, {"s": "Le chocolatier <b>vend</b> des truffes.", "ans": ["vendre"], "rule": "r-inf", "why": "Il vend → Il faut vendre. Le d reste : vend + re.", "en": "Il vend → Il faut vendre. The d stays: vend + re.", "full": "Le chocolatier vend des truffes. Il faut vendre.", "id": "ex4-2", "a": "Le chocolatier vend des truffes. Il faut vendre."}, {"s": "Nous <b>finissons</b> les biscuits.", "ans": ["finir"], "rule": "r-inf", "why": "Nous finissons → Il faut finir.", "en": "Nous finissons → Il faut finir.", "full": "Nous finissons les biscuits. Il faut finir.", "id": "ex4-3", "a": "Nous finissons les biscuits. Il faut finir."}], "ex5": [{"q": "Ce sont les lutins qui ___ les cadeaux.", "o": ["emballe", "emballent"], "ans": "emballent", "rule": "r-qui", "why": "Les lutins sont plusieurs (ils). « Qui » remplace « les lutins », donc le verbe est au pluriel : emballent.", "en": "The elves are several (ils). “qui” stands for “les lutins”, so the verb is plural: emballent.", "full": "Ce sont les lutins qui emballent les cadeaux.", "id": "ex5-1", "a": "Ce sont les lutins qui emballent les cadeaux."}, {"q": "C'est Mamie qui ___ la bûche.", "o": ["prépare", "préparent"], "ans": "prépare", "rule": "r-qui", "why": "Mamie, c'est une seule personne (elle). Le verbe reste au singulier : prépare.", "en": "Granny is just one person (elle). The verb stays singular: prépare.", "full": "C'est Mamie qui prépare la bûche.", "id": "ex5-2", "a": "C'est Mamie qui prépare la bûche."}, {"q": "Ce sont les rennes qui ___ le traîneau.", "o": ["tire", "tirent"], "ans": "tirent", "rule": "r-qui", "why": "Les rennes sont plusieurs (ils) : ils tirent. On dit : Ce sont les rennes qui tirent le traîneau.", "en": "The reindeer are several (ils): ils tirent.", "full": "Ce sont les rennes qui tirent le traîneau.", "id": "ex5-3", "a": "Ce sont les rennes qui tirent le traîneau."}, {"q": "C'est le chocolatier qui ___ des truffes.", "o": ["vent", "vend", "vendent"], "ans": "vend", "rule": "r-qui", "why": "Un seul chocolatier : il vend (verbe vendre, on garde le d). « Le vent », c'est l'air qui souffle dehors !", "en": "Just one chocolate maker: il vend (from vendre, keep the d). “le vent” is the wind!", "full": "C'est le chocolatier qui vend des truffes.", "id": "ex5-4", "a": "C'est le chocolatier qui vend des truffes."}, {"q": "Ce sont les chats qui ___ avec les guirlandes.", "o": ["jouent", "joue"], "ans": "jouent", "rule": "r-qui", "why": "Les chats sont plusieurs (ils) : ils jouent.", "en": "The cats are several (ils): ils jouent.", "full": "Ce sont les chats qui jouent avec les guirlandes.", "id": "ex5-5", "a": "Ce sont les chats qui jouent avec les guirlandes."}], "ex6": [{"q": "Qui joue au foot dans la neige ?", "hint": "les garçons", "tiles": ["Ce sont", "les garçons", "qui", "jouent", "au foot dans la neige."], "dis": ["joue", "C'est"], "rule": "r-qui", "why": "Les garçons sont plusieurs : Ce sont… qui jouent.", "en": "The boys are several: Ce sont… qui jouent.", "full": "Ce sont les garçons qui jouent au foot dans la neige.", "id": "ex6-1", "a": "Ce sont les garçons qui jouent au foot dans la neige."}, {"q": "Qui dort sous le sapin ?", "hint": "le chat Flocon", "tiles": ["C'est", "le chat Flocon", "qui", "dort", "sous le sapin."], "dis": ["dorment", "Ce sont"], "rule": "r-qui", "why": "Le chat Flocon est tout seul : C'est… qui dort.", "en": "Flocon the cat is alone: C'est… qui dort.", "full": "C'est le chat Flocon qui dort sous le sapin.", "id": "ex6-2", "a": "C'est le chat Flocon qui dort sous le sapin."}], "ex7": [{"w": "chanter", "g": 1, "rule": "r-groupes", "why": "Chanter finit en -er : 1er groupe.", "en": "chanter ends in -er: 1st group.", "id": "ex7-1"}, {"w": "grandir", "g": 2, "rule": "r-nous", "why": "Nous grandissons : on entend -issons, donc 2e groupe.", "en": "nous grandissons: you hear -issons, so 2nd group.", "id": "ex7-2"}, {"w": "offrir", "g": 3, "rule": "r-nous", "why": "On dit nous offrons, sans -issons : 3e groupe.", "en": "We say nous offrons, without -issons: 3rd group.", "id": "ex7-3"}, {"w": "prendre", "g": 3, "rule": "r-groupes", "why": "Prendre finit en -re : 3e groupe.", "en": "prendre ends in -re: 3rd group.", "id": "ex7-4"}, {"w": "aller", "g": 3, "rule": "r-aller", "why": "Aller finit en -er, mais c'est l'exception : 3e groupe (je vais, nous allons).", "en": "aller ends in -er, but it's the exception: 3rd group.", "id": "ex7-5"}, {"w": "choisir", "g": 2, "rule": "r-nous", "why": "Nous choisissons : on entend -issons, donc 2e groupe.", "en": "nous choisissons: you hear -issons, so 2nd group.", "id": "ex7-6"}, {"w": "décorer", "g": 1, "rule": "r-groupes", "why": "Décorer finit en -er : 1er groupe.", "en": "décorer ends in -er: 1st group.", "id": "ex7-7"}, {"w": "venir", "g": 3, "rule": "r-nous", "why": "On dit nous venons, sans -issons : 3e groupe.", "en": "We say nous venons, without -issons: 3rd group.", "id": "ex7-8"}, {"w": "voir", "g": 3, "rule": "r-groupes", "why": "Voir finit en -oir : 3e groupe.", "en": "voir ends in -oir: 3rd group.", "id": "ex7-9"}], "ex8": [{"q": "venir", "o": ["nous venissons", "nous venons"], "ans": "nous venons", "tag": "3e groupe", "rule": "r-nous", "why": "« Nous venissons » n'existe pas. On dit nous venons : pas de -issons, donc venir est du 3e groupe.", "en": "“nous venissons” doesn't exist. We say nous venons: no -issons, so venir is 3rd group.", "full": "Nous venons. Venir est du troisième groupe.", "id": "ex8-1", "a": "Nous venons. Venir est du troisième groupe."}, {"q": "finir", "o": ["nous finons", "nous finissons"], "ans": "nous finissons", "tag": "2e groupe", "rule": "r-nous", "why": "On dit nous finissons : on entend -issons, donc finir est du 2e groupe.", "en": "We say nous finissons: you hear -issons, so finir is 2nd group.", "full": "Nous finissons. Finir est du deuxième groupe.", "id": "ex8-2", "a": "Nous finissons. Finir est du deuxième groupe."}, {"q": "partir", "o": ["nous partons", "nous partissons"], "ans": "nous partons", "tag": "3e groupe", "rule": "r-nous", "why": "« Nous partissons » n'existe pas. On dit nous partons : 3e groupe.", "en": "“nous partissons” doesn't exist. We say nous partons: 3rd group.", "full": "Nous partons. Partir est du troisième groupe.", "id": "ex8-3", "a": "Nous partons. Partir est du troisième groupe."}, {"q": "choisir", "o": ["nous choisissons", "nous choisons"], "ans": "nous choisissons", "tag": "2e groupe", "rule": "r-nous", "why": "On dit nous choisissons : on entend -issons, donc choisir est du 2e groupe.", "en": "We say nous choisissons: you hear -issons, so choisir is 2nd group.", "full": "Nous choisissons. Choisir est du deuxième groupe.", "id": "ex8-4", "a": "Nous choisissons. Choisir est du deuxième groupe."}], "ex9": [{"q": "Quel verbe est du 3e groupe ?", "o": ["chanter", "finir", "aller"], "ans": "aller", "rule": "r-aller", "why": "Aller est l'exception : 3e groupe. Chanter est du 1er groupe, finir du 2e (nous finissons).", "en": "aller is the exception: 3rd group. chanter is 1st group, finir is 2nd (nous finissons).", "full": "Aller est du troisième groupe.", "id": "ex9-1", "a": "Aller est du troisième groupe."}, {"q": "Qui mange les carottes ? Ce sont les rennes qui ___ les carottes.", "o": ["mange", "mangent"], "ans": "mangent", "rule": "r-qui", "why": "Les rennes sont plusieurs : ils mangent.", "en": "The reindeer are several: ils mangent.", "full": "Ce sont les rennes qui mangent les carottes.", "id": "ex9-2", "a": "Ce sont les rennes qui mangent les carottes."}, {"q": "Trouve l'intrus.", "o": ["le chocolat", "le chocolatier", "le chat", "la chocolaterie"], "ans": "le chat", "rule": "r-fam", "why": "« Chat » commence comme « chocolat », mais ce n'est pas la même idée : un chat est un animal.", "en": "“chat” starts like “chocolat”, but it's not the same idea: a cat is an animal.", "full": "Le chocolat, le chocolatier, la chocolaterie : c'est la famille du chocolat.", "id": "ex9-3", "a": "Le chocolat, le chocolatier, la chocolaterie : c'est la famille du chocolat."}, {"q": "Il <b>prend</b> une photo du sapin. → infinitif et groupe ?", "o": ["prender · 1er groupe", "prendre · 3e groupe", "prendre · 1er groupe"], "ans": "prendre · 3e groupe", "rule": "r-groupes", "why": "Il prend → Il faut prendre. Prendre finit en -re : 3e groupe.", "en": "Il prend → Il faut prendre. prendre ends in -re: 3rd group.", "full": "Il prend une photo du sapin. Prendre, troisième groupe.", "id": "ex9-4", "a": "Il prend une photo du sapin. Prendre, troisième groupe."}]}, "rules": {"r-fam": "Une famille de mots : même morceau + même idée", "r-fam-nature": "Nom, verbe ou adjectif ?", "r-inf": "Trouver l'infinitif : « Il faut… »", "r-inf-deux": "Deux verbes qui se suivent", "r-qui": "C'est… qui / Ce sont… qui", "r-groupes": "Les trois groupes de verbes", "r-nous": "Le test du « nous »", "r-aller": "L'exception : aller"}, "notes": {"r-fam": "familles de mots : même radical ET même sens (glac- ≠ gliss- ; neige ≠ nager ; chocolat ≠ chat).", "r-fam-nature": "familles de mots : choisir nom / verbe / adjectif selon la place dans la phrase (après « très » ou « est » → adjectif accordé ; action → verbe conjugué).", "r-inf": "infinitif : le retrouver avec « Il faut… », fin complète -er / -ir / -re / -oir, garder les lettres du verbe (descendre, vendre) ; ne pas ajouter -er à une forme en -ent.", "r-inf-deux": "infinitif : le 1er verbe est conjugué (aime, veut), le 2e est à l'infinitif.", "r-qui": "« qui » : C'est + une personne + verbe au singulier / Ce sont + plusieurs + verbe en -ent.", "r-groupes": "groupes : classer à partir de l'infinitif (-er = 1er ; -re et -oir = 3e).", "r-nous": "groupes : test du « nous » pour les verbes en -ir (-issons = 2e ; ouvrir, offrir, venir, partir = 3e) ; ne pas inventer de forme en -issons.", "r-aller": "groupes : l'exception « aller » (3e groupe)."}, "sections": ["s1", "s2", "s3", "s4", "s5", "s6"], "oral": ["o1", "o2", "o3", "o4", "o5"]};
+const AUDIO={"La neige, neiger, enneigé : c'est la famille de la neige.": "audio/a868ac79446.mp3", "Glisser, la glissade, glissant : c'est la famille de glisser.": "audio/a8be3e45cbd.mp3", "Avec les guirlandes, les vitrines sont très lumineuses.": "audio/ac192943d5c.mp3", "Le soir, les guirlandes illuminent toute la rue.": "audio/a438d9d9c6a.mp3", "Attention, le trottoir est glissant : on peut tomber !": "audio/abdb4168757.mp3", "Nous choisissons des boules dorées. Il faut choisir.": "audio/ae827f78b1c.mp3", "Vous ouvrez la boîte de chocolats. Il faut ouvrir.": "audio/a8f5e55c580.mp3", "Le chat descend du sapin. Il faut descendre.": "audio/a0f4eeb889d.mp3", "Les rennes partent à minuit. Il faut partir.": "audio/a230cd7efdb.mp3", "L'orang-outan veut ouvrir son cadeau.": "audio/a48aa86e5af.mp3", "Mamie aime préparer la bûche de Noël.": "audio/a74dde7f443.mp3", "Tu prends le traîneau ? Il faut prendre.": "audio/aebe120a24a.mp3", "Le chocolatier vend des truffes. Il faut vendre.": "audio/a33cd4b6afa.mp3", "Nous finissons les biscuits. Il faut finir.": "audio/af1ae16c208.mp3", "Ce sont les lutins qui emballent les cadeaux.": "audio/add20b150a8.mp3", "C'est Mamie qui prépare la bûche.": "audio/aa161e9d598.mp3", "Ce sont les rennes qui tirent le traîneau.": "audio/a24b40523d7.mp3", "C'est le chocolatier qui vend des truffes.": "audio/aff3ed63c68.mp3", "Ce sont les chats qui jouent avec les guirlandes.": "audio/a8f56b6ca56.mp3", "Ce sont les garçons qui jouent au foot dans la neige.": "audio/a6861b3b4e0.mp3", "C'est le chat Flocon qui dort sous le sapin.": "audio/a1c45b48846.mp3", "Nous venons. Venir est du troisième groupe.": "audio/a835e7755c0.mp3", "Nous finissons. Finir est du deuxième groupe.": "audio/a499abadb42.mp3", "Nous partons. Partir est du troisième groupe.": "audio/a99320dd286.mp3", "Nous choisissons. Choisir est du deuxième groupe.": "audio/a5796c787c9.mp3", "Aller est du troisième groupe.": "audio/a8d20f3f13b.mp3", "Ce sont les rennes qui mangent les carottes.": "audio/a9b81340005.mp3", "Le chocolat, le chocolatier, la chocolaterie : c'est la famille du chocolat.": "audio/ac292930554.mp3", "Il prend une photo du sapin. Prendre, troisième groupe.": "audio/a4e9ff448f5.mp3", "Ce sont les lutins qui font les biscuits.": "audio/a1cf9e64e86.mp3", "C'est Oscar qui joue avec le petit train.": "audio/aab32569d08.mp3", "Ouvrir. Nous ouvrons. C'est un verbe du troisième groupe.": "audio/a2c4802e982.mp3", "Choisir. Nous choisissons. C'est un verbe du deuxième groupe.": "audio/a710da28838.mp3", "La neige, neiger, enneigé. Regarde, il neige : le parc est enneigé.": "audio/afccdd4b668.mp3", "nous finissons": "audio/ad42dc135f7.mp3", "nous ouvrons": "audio/a76667d1036.mp3", "nous choisissons": "audio/a921c19eefd.mp3", "nous offrons": "audio/afd91db4b12.mp3", "nous grandissons": "audio/ac0938364f2.mp3", "nous venons": "audio/abdafaf7d0e.mp3", "On glisse sur la glace du lac.": "audio/a3fcb7e4a91.mp3", "Le chocolatier vend du chocolat. Le chat dort.": "audio/aee32350af6.mp3", "La lumière des guirlandes est jolie.": "audio/aaecb217e95.mp3", "Les guirlandes illuminent la rue.": "audio/aa5e0f440bd.mp3", "Les maisons sont très lumineuses.": "audio/a01eb92829e.mp3", "Nous choisissons. Il faut choisir.": "audio/a41bdcdf4b0.mp3", "Vous ouvrez. Il faut ouvrir.": "audio/ac51b49accc.mp3", "Les rennes partent. Il faut partir.": "audio/a34ddd28ed0.mp3", "Il descend. Il faut descendre.": "audio/a8cb047be3d.mp3", "Mamie aime décorer le sapin.": "audio/aabeff3e787.mp3", "Oscar veut ouvrir ses cadeaux.": "audio/a06055efc24.mp3", "Nous allons patiner ce soir.": "audio/a7346adc3cf.mp3", "C'est Oscar qui ouvre le cadeau.": "audio/a54c1168023.mp3", "C'est le chat qui mange le ruban.": "audio/af150b670be.mp3", "Ce sont les enfants qui ouvrent les cadeaux.": "audio/a94debb0a01.mp3", "Je vais au marché de Noël. Nous allons à la patinoire.": "audio/a397985562d.mp3"};
+const SKEY="agnia-revision-noel-v1";
+let ST={r:{},oral:{}};
+try{const s=JSON.parse(localStorage.getItem(SKEY)||"null");if(s&&s.r)ST=Object.assign({r:{},oral:{}},s);}catch(e){}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(ST));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,"");
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICOK='<svg class="ic" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#1f8a55"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICKO='<svg class="ic" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#e98a3a"/><path d="M13 7v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="19.5" r="1.8" fill="#fff"/></svg>';
+
+/* ---------- voix ---------- */
+let CUR=null;
+function speak(k,btn){const f=AUDIO[k];$$(".say.on").forEach(b=>b.classList.remove("on"));if(CUR){CUR.pause();CUR=null;}
+ if(!f)return;CUR=new Audio(f);duck(true);if(btn)btn.classList.add("on");
+ CUR.onended=CUR.onerror=()=>{if(btn)btn.classList.remove("on");duck(false);};
+ CUR.play().catch(()=>{if(btn)btn.classList.remove("on");duck(false);});}
+function sayBtn(k){return k&&AUDIO[k]?`<button class="say" data-say="${esc(k)}" aria-label="Écouter">${SPK}</button>`:"";}
+
+/* ---------- musique de Noël (mélodies traditionnelles, jouées par le navigateur) ---------- */
+const TUNES={
+ vent:{name:"Vive le vent",bpm:150,n:[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]]},
+ nuit:{name:"Douce nuit",bpm:150,n:[[67,1.5],[69,.5],[67,1],[64,3],[67,1.5],[69,.5],[67,1],[64,3],[74,2],[74,1],[71,3],[72,2],[72,1],[67,3],[69,2],[69,1],[72,1.5],[71,.5],[69,1],[67,1.5],[69,.5],[67,1],[64,3],[69,2],[69,1],[72,1.5],[71,.5],[69,1],[67,1.5],[69,.5],[67,1],[64,3],[74,2],[74,1],[77,1.5],[74,.5],[71,1],[72,3],[76,3],[72,1],[67,1],[64,1],[67,1.5],[65,.5],[62,1],[60,6]]},
+ sapin:{name:"Mon beau sapin",bpm:110,n:[[62,1],[67,.75],[67,.25],[67,1.5],[69,.5],[71,.75],[71,.25],[71,1.5],[71,.5],[69,.5],[71,.5],[72,1],[66,1],[69,1],[67,1],[62,1],[67,.75],[67,.25],[67,1.5],[69,.5],[71,.75],[71,.25],[71,1.5],[71,.5],[69,.5],[71,.5],[72,1],[66,1],[69,1],[67,2]]},
+ wish:{name:"We Wish You a Merry Christmas",bpm:165,n:[[62,1],[67,1],[67,.5],[69,.5],[67,.5],[66,.5],[64,1],[64,1],[64,1],[69,1],[69,.5],[71,.5],[69,.5],[67,.5],[66,1],[62,1],[62,1],[71,1],[71,.5],[72,.5],[71,.5],[69,.5],[67,1],[64,1],[62,.5],[62,.5],[64,1],[69,1],[66,1],[67,3]]},
+ deck:{name:"Deck the Halls",bpm:140,n:[[79,1.5],[77,.5],[76,1],[74,1],[72,1],[74,1],[76,1],[72,1],[74,.5],[76,.5],[77,.5],[74,.5],[76,1.5],[74,.5],[72,1],[71,1],[72,2],[79,1.5],[77,.5],[76,1],[74,1],[72,1],[74,1],[76,1],[72,1],[74,.5],[76,.5],[77,.5],[74,.5],[76,1.5],[74,.5],[72,1],[71,1],[72,2],[74,1.5],[76,.5],[77,1],[74,1],[76,1.5],[77,.5],[79,1],[74,1],[76,.5],[78,.5],[79,1],[81,.5],[83,.5],[84,1],[83,1],[81,1],[79,2],[79,1.5],[77,.5],[76,1],[74,1],[72,1],[74,1],[76,1],[72,1],[81,.5],[81,.5],[81,.5],[81,.5],[79,1.5],[77,.5],[76,1],[74,1],[72,2]]},
+ joy:{name:"Joy to the World",bpm:100,n:[[84,1],[83,.75],[81,.25],[79,1.5],[77,.5],[76,1],[74,1],[72,1.5],[79,.5],[81,1.5],[81,.5],[83,1.5],[83,.5],[84,3],[0,1]]}
+};
+const TIMN={bells:"grelots",box:"boîte à musique",harp:"harpe",flute:"flûte"};
+let AC=null,MASTER=null,REV=null,MUS=null;
+function ac(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.gain.value=.55;
+ const comp=AC.createDynamicsCompressor();MASTER.connect(comp);comp.connect(AC.destination);
+ REV=AC.createConvolver();const r=AC.sampleRate,l=Math.floor(r*2.2),b=AC.createBuffer(2,l,r);
+ for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,2.6);}
+ REV.buffer=b;const rg=AC.createGain();rg.gain.value=.32;REV.connect(rg);rg.connect(MASTER);}
+ if(AC.state==="suspended")AC.resume();return AC;}
+function duck(on){if(MASTER&&AC)MASTER.gain.setTargetAtTime(on?.14:.55,AC.currentTime,.12);}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function note(out,f,t,d,tim){
+ const P={bells:[[1,1],[2,.32],[3.01,.12],[4.17,.07]],box:[[1,1],[2,.12],[4,.16]],harp:[[1,1],[2,.18],[3,.05]],flute:[[1,1],[2,.06]]}[tim];
+ const dec={bells:d+1.2,box:.9+d*.3,harp:1.4,flute:d*.95}[tim];
+ const g=AC.createGain();g.connect(out);
+ if(tim==="flute"){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.17,t+.07);g.gain.setValueAtTime(.17,t+Math.max(.08,dec-.12));g.gain.linearRampToValueAtTime(0,t+dec+.15);}
+ else{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+dec);}
+ for(const [m,a] of P){const o=AC.createOscillator();o.type=tim==="harp"?"triangle":"sine";o.frequency.value=f*m;
+  const og=AC.createGain();og.gain.value=a;o.connect(og);og.connect(g);
+  if(tim==="flute"&&m===1){const lf=AC.createOscillator(),lg=AC.createGain();lf.frequency.value=5;lg.gain.value=3;lf.connect(lg);lg.connect(o.frequency);lf.start(t);lf.stop(t+dec+.2);}
+  o.start(t);o.stop(t+dec+.25);}}
+function playTune(k,tim,btn){stopMusic();ac();const T=TUNES[k];const spb=60/T.bpm*(tim==="box"&&k==="vent"?.9:1);
+ const g=AC.createGain();g.gain.value=1;g.connect(MASTER);g.connect(REV);
+ MUS={g,btn,t0:AC.currentTime+.1,timer:null};
+ const sched=()=>{if(!MUS||MUS.g!==g)return;let t=MUS.t0;
+  for(const [m,b] of T.n){if(m>0){note(g,hz(tim==="flute"?m:m),t,b*spb,tim);
+    if(tim!=="flute"&&b>=2)note(g,hz(m-12),t,b*spb,"harp");}t+=b*spb;}
+  MUS.t0=t+spb*2;MUS.timer=setTimeout(sched,Math.max(200,(MUS.t0-AC.currentTime-1.2)*1000));};
+ sched();btn.classList.add("on");$("#stopm").classList.add("on");}
+function stopMusic(){if(MUS){clearTimeout(MUS.timer);const g=MUS.g;g.gain.setTargetAtTime(0,AC.currentTime,.06);setTimeout(()=>g.disconnect(),500);MUS.btn.classList.remove("on");MUS=null;}
+ $("#stopm").classList.remove("on");}
+$$(".mus").forEach(b=>{b.querySelector("span").textContent=TUNES[b.dataset.tune].name;
+ b.title=TUNES[b.dataset.tune].name+" · "+TIMN[b.dataset.tim];
+ b.onclick=()=>{if(MUS&&MUS.btn===b){stopMusic();return;}playTune(b.dataset.tune,b.dataset.tim,b);};});
+$("#stopm").onclick=stopMusic;
+
+/* ---------- étoiles de réussite ---------- */
+const STARC=["#ffd54a","#ffb703","#ff6b8b","#7fd1ff","#ffffff","#9be28a"];
+function stars(el,n=12){const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<n;i++){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class","burst");
+  const c=STARC[i%STARC.length];s.innerHTML=i%3===2?`<g stroke="${c}" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></g>`:`<path d="M12 1.5l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.3 5.7 20.9l1.5-7.1L1.8 8.9 9 8.1z" fill="${c}"/>`;
+  const a=Math.random()*Math.PI*2,d=50+Math.random()*70;s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");s.style.animationDelay=(i*25)+"ms";
+  document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
+
+/* ---------- exercices ---------- */
+const ALL=[];for(const k in DATA.items)DATA.items[k].forEach((it,i)=>{it.ex=k;it.n=i+1;ALL.push(it);});
+const BYID={};ALL.forEach(it=>BYID[it.id]=it);
+const norm=s=>String(s).toLowerCase().replace(/[’`ʼ]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?]+$/,"").trim();
+const noacc=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const ACC=["é","è","ê","à","â","ç","ù","û","î","ï","ô","œ","ë"];
+
+function fbHTML(it,ok,extra=""){const go=`<a class="go" href="#${it.rule}" data-rule="${it.rule}">Revoir la règle</a>`;
+ if(ok)return `<div class="fb okk">${ICOK}<div><b>Bravo !</b> ${extra}${it.full?` ${sayBtn(it.a)} <span>${esc(it.full)}</span>`:""}</div></div>`;
+ return `<div class="fb ko">${ICKO}<div>Bonne réponse : <span class="ans">${esc(answerText(it))}</span> ${sayBtn(it.a)}<br>${esc(it.why)}<em>${esc(it.en)}</em>${go}</div></div>`;}
+function answerText(it){const t=DATA.exos[it.ex].type;
+ if(t==="qcm")return it.ans;if(t==="tap")return it.w[it.ans];if(t==="write")return it.ans[0];if(t==="tiles")return it.full;
+ if(t==="sort")return it.w+" → "+(it.g===1?"1er":it.g+"e")+" groupe";return "";}
+function promptText(it){const t=DATA.exos[it.ex].type;
+ if(t==="qcm")return strip(it.q)+(DATA.exos[it.ex].n===8?" → nous… ?":"");
+ if(t==="tap")return it.w.join(" ")+" → l'infinitif ?";if(t==="write")return strip(it.s)+" → infinitif ?";
+ if(t==="tiles")return it.q+" ("+it.hint+")";if(t==="sort")return "Range « "+it.w+" » dans la bonne hotte";return "";}
+
+function answer(it,ok,given,el,soft){if(ST.r[it.id])return;ST.r[it.id]={ok:!!ok,g:given,soft:soft||""};save();
+ if(ok&&el)stars(el);if(it.a)setTimeout(()=>speak(it.a,null),ok?350:600);update(it);}
+
+function renderItem(it,box){const E=DATA.exos[it.ex],t=E.type,R=ST.r[it.id];const d=document.createElement("div");d.className="it";d.id=it.id;
+ const num=`<span class="k">${it.n}</span>`;
+ if(t==="qcm"){
+  let q=it.q;if(E.n===8)q=`Le verbe <b>${it.q}</b> : nous… ?`;
+  d.innerHTML=`<div class="iq">${num}<span>${q.replace("___",'<span style="letter-spacing:2px">_____</span>')}</span></div><div class="opts">${it.o.map(o=>`<button class="op">${esc(o)}</button>`).join("")}</div><div class="fbw"></div>`;
+  const bs=$$(".op",d);
+  const show=()=>{const r=ST.r[it.id];bs.forEach(b=>{b.disabled=true;const v=b.textContent;
+    if(v===it.ans)b.classList.add("good");else if(v===r.g)b.classList.add("bad");else b.classList.add("dim");});
+   $(".fbw",d).innerHTML=fbHTML(it,r.ok,it.tag?`<span class="tagg">${it.tag}</span>`:"");};
+  bs.forEach(b=>b.onclick=()=>{const ok=b.textContent===it.ans;if(!ok)b.classList.add("shake");answer(it,ok,b.textContent,b);show();});
+  if(R)show();}
+ else if(t==="tap"){
+  d.innerHTML=`<div class="iq">${num}<span>Touche l'infinitif :</span></div><div class="words">${it.w.map((w,i)=>`<button class="wd" data-i="${i}">${esc(w)}</button>`).join("")}</div><div class="fbw"></div>`;
+  const bs=$$(".wd",d);
+  const show=()=>{const r=ST.r[it.id];bs.forEach(b=>{b.disabled=true;const i=+b.dataset.i;if(i===it.ans)b.classList.add("good");else if(it.w[i]===r.g)b.classList.add("bad");});$(".fbw",d).innerHTML=fbHTML(it,r.ok);};
+  bs.forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===it.ans;answer(it,ok,b.textContent,b);show();});
+  if(R)show();}
+ else if(t==="write"){
+  d.innerHTML=`<div class="iq">${num}<span>${it.s}</span></div><div class="wrow"><span class="pre">Il faut</span><input class="inp" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="chk">Vérifier</button></div><div class="acc">${ACC.map(a=>`<button type="button">${a}</button>`).join("")}</div><div class="fbw"></div>`;
+  const inp=$(".inp",d),chk=$(".chk",d);
+  $$(".acc button",d).forEach(b=>b.onclick=()=>{if(inp.disabled)return;const s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+b.textContent+inp.value.slice(e);inp.focus();inp.setSelectionRange(s+1,s+1);});
+  const show=()=>{const r=ST.r[it.id];inp.value=r.g;inp.disabled=true;chk.disabled=true;inp.classList.add(r.ok?"good":"bad");
+   $(".fbw",d).innerHTML=fbHTML(it,r.ok,r.soft?`<br><span>${esc(r.soft)}</span>`:"");};
+  const go=()=>{let v=norm(inp.value).replace(/^il faut\s+/,"");if(!v){inp.focus();return;}
+   let ok=it.ans.some(a=>norm(a)===v),soft="";
+   if(!ok&&it.ans.some(a=>noacc(norm(a))===noacc(v))){ok=true;soft="Attention aux accents : on écrit "+it.ans[0]+".";}
+   if(!ok){inp.classList.add("shake");}answer(it,ok,inp.value.trim(),inp,soft);show();};
+  chk.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go();};
+  if(R)show();}
+ else if(t==="tiles"){
+  const pool=[...it.tiles,...it.dis];const ord=pool.map((x,i)=>[x,(i*7+3)%pool.length]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+  d.innerHTML=`<div class="iq">${num}<span>${esc(it.q)} <span class="qhint">${esc(it.hint)}</span></span></div><div class="line"></div><div class="opts pool">${ord.map((x,i)=>`<button class="tile" data-i="${i}">${esc(x)}</button>`).join("")}</div><div style="margin-top:8px"><button class="chk">Vérifier</button></div><div class="fbw"></div>`;
+  const line=$(".line",d),chk=$(".chk",d);
+  const sync=()=>{chk.disabled=line.children.length!==it.tiles.length;};
+  $$(".pool .tile",d).forEach(b=>b.onclick=()=>{if(ST.r[it.id])return;const c=b.cloneNode(true);b.classList.add("used");c.onclick=()=>{if(ST.r[it.id])return;c.remove();b.classList.remove("used");sync();};line.appendChild(c);sync();});
+  const show=()=>{const r=ST.r[it.id];line.innerHTML=r.g.split(" | ").map(x=>`<span class="tile">${esc(x)}</span>`).join("");
+   line.classList.add(r.ok?"good":"bad");$(".pool",d).hidden=true;chk.hidden=true;$(".fbw",d).innerHTML=fbHTML(it,r.ok);};
+  chk.onclick=()=>{const g=[...line.children].map(c=>c.textContent);const ok=g.join(" ")===it.tiles.join(" ");if(!ok)line.classList.add("shake");answer(it,ok,g.join(" | "),line);show();};
+  sync();if(R)show();}
+ else if(t==="sort"){
+  d.innerHTML=`<div class="vrow"><span class="k" style="font:700 13px Fredoka;color:#fff;background:var(--ac);border-radius:8px;padding:1px 7px">${it.n}</span><span class="vb">${esc(it.w)}</span>${[1,2,3].map(g=>`<button class="gb b${g}" data-g="${g}">${g===1?"1er":g+"e"}<span class="gw"> groupe</span></button>`).join("")}</div><div class="fbw"></div>`;
+  const bs=$$(".gb",d);
+  const show=()=>{const r=ST.r[it.id];bs.forEach(b=>{b.disabled=true;if(+b.dataset.g===it.g)b.classList.add("sel");});
+   $(".fbw",d).innerHTML=r.ok?"":fbHTML(it,false);fillSacks(it.ex);};
+  bs.forEach(b=>b.onclick=()=>{const ok=+b.dataset.g===it.g;answer(it,ok,(+b.dataset.g===1?"1er":b.dataset.g+"e")+" groupe",b);show();});
+  if(R)show();}
+ box.appendChild(d);}
+function fillSacks(k){const S=$("#"+k+" .sacks");if(!S)return;[1,2,3].forEach(g=>{$(".s"+g+" .in",S).innerHTML=DATA.items[k].filter(it=>it.g===g&&ST.r[it.id]).map(it=>`<span class="${ST.r[it.id].ok?"":"x"}">${esc(it.w)}</span>`).join("");});}
+for(const k in DATA.items){const box=$("#"+k+" .items");if(!box)continue;
+ if(DATA.exos[k].type==="sort"){const s=document.createElement("div");s.className="sacks";s.innerHTML=[1,2,3].map(g=>`<div class="sack s${g}"><div class="sh">${g===1?"1er":g+"e"} groupe</div><div class="in"></div></div>`).join("");box.appendChild(s);}
+ DATA.items[k].forEach(it=>renderItem(it,box));fillSacks(k);}
+
+/* ---------- oral ---------- */
+DATA.oral.forEach(id=>{const c=$("#"+id);const a=$(".oa",c);
+ const paint=()=>{const o=ST.oral[id]||{};if(o.rev)a.hidden=false;$(".did",c).classList.toggle("on",!!o.did);c.classList.toggle("done",!!o.did);};
+ $(".reveal",c).onclick=()=>{ST.oral[id]=Object.assign(ST.oral[id]||{},{rev:1});save();paint();const b=$(".say",a);speak(b.dataset.say,b);};
+ $(".did",c).onclick=e=>{const o=ST.oral[id]=ST.oral[id]||{};o.did=o.did?0:1;save();paint();if(o.did)stars(e.currentTarget,10);update();};
+ paint();});
+
+/* ---------- clics globaux ---------- */
+let FROM=false;
+document.addEventListener("click",e=>{const s=e.target.closest(".say");if(s){e.stopPropagation();speak(s.dataset.say,s);return;}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("flip");return;}
+ const g=e.target.closest("a[data-rule]");if(g){e.preventDefault();goRule(g.dataset.rule,!!g.closest("#revoir"));}},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.classList.toggle("flip");}});
+function goRule(id,fromRv){const r=document.getElementById(id);if(!r)return;r.scrollIntoView({behavior:"smooth",block:"start"});r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash");
+ if(fromRv){FROM=true;$("#back").classList.add("on");}}
+$("#back").onclick=()=>{$("#revoir").scrollIntoView({behavior:"smooth"});$("#back").classList.remove("on");FROM=false;};
+
+/* ---------- score, étoiles du sapin, à revoir ---------- */
+const TOTAL=ALL.length;
+function secDone(sid){if(sid==="s5")return DATA.oral.every(id=>(ST.oral[id]||{}).did||(ST.oral[id]||{}).rev);
+ return ALL.filter(it=>DATA.exos[it.ex].sec===sid).every(it=>ST.r[it.id]);}
+let LIT=null;
+function update(it){const good=ALL.filter(x=>ST.r[x.id]&&ST.r[x.id].ok).length;
+ $("#score span").textContent=good+" / "+TOTAL;
+ for(const k in DATA.exos){const L=DATA.items[k];const g=L.filter(x=>ST.r[x.id]&&ST.r[x.id].ok).length,dn=L.filter(x=>ST.r[x.id]).length;const s=$("#"+k+" .exs");if(s)s.textContent=dn?`${g} / ${L.length}`:"";}
+ const lit=DATA.sections.map(secDone);
+ $$("#nav a").forEach((a,i)=>a.classList.toggle("done",!!lit[i]));
+ drawTree(lit);
+ if(LIT){lit.forEach((v,i)=>{if(v&&!LIT[i]){const o=$("#bigTree .orn"+i);if(o){o.classList.add("lit");stars(o,18);}}});}
+ LIT=lit;renderRv();}
+function renderRv(){const bad=ALL.filter(it=>ST.r[it.id]&&!ST.r[it.id].ok);const L=$("#rvList");
+ if(!bad.length){L.innerHTML=`<p class="empty">${Object.keys(ST.r).length?"Aucune erreur pour l'instant.":"Fais les exercices : tes erreurs arriveront ici."}</p>`;return;}
+ L.innerHTML=bad.map(it=>{const r=ST.r[it.id];return `<div class="rv"><span class="rk">Exercice ${DATA.exos[it.ex].n} · phrase ${it.n}</span>
+ <div class="rq">${esc(promptText(it))}</div><div class="mine">Ta réponse : <s>${esc(r.g.replace(/ \| /g," "))}</s></div><div class="right">Bonne réponse : ${esc(answerText(it))}</div>
+ <a href="#${it.rule}" data-rule="${it.rule}">Revoir la règle : ${esc(DATA.rules[it.rule])}</a></div>`;}).join("");}
+
+/* ---------- sapin ---------- */
+const ORN=[[85,70,"#ff5a6e"],[60,112,"#4fb3ff"],[110,118,"#ffd54a"],[72,156,"#b48cff"],[104,160,"#5fd38a"]];
+function treeSVG(lit,big){const st=(x,y,r,c,on,i)=>`<g class="orn${i}" style="transform-origin:${x}px ${y}px"><path d="${starPath(x,y,r,r*.45)}" fill="${on?c:"#2d5a45"}" stroke="${on?"#fff":"#6fa58a"}" stroke-width="${big?1.5:1}" ${on?`style="filter:drop-shadow(0 0 ${big?6:3}px ${c})"`:""}/></g>`;
+ const all=lit.every(Boolean);
+ return `<defs><linearGradient id="tg${big?1:0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9a62"/><stop offset="1" stop-color="#16583a"/></linearGradient></defs>
+ <path d="M85 22 L125 80 L108 80 L145 132 L124 132 L160 182 L10 182 L46 132 L25 132 L62 80 L45 80 Z" fill="url(#tg${big?1:0})"/>
+ <path d="M55 95 Q85 108 118 92 M40 145 Q85 160 132 142" fill="none" stroke="#ffe08a" stroke-width="2" stroke-dasharray="2 5" opacity=".8"/>
+ <rect x="74" y="182" width="22" height="20" rx="3" fill="#7a4a2a"/>
+ ${ORN.map((o,i)=>st(o[0],o[1],big?13:15,o[2],lit[i],i)).join("")}
+ ${st(85,20,big?18:20,"#ffd54a",all||lit[5],5)}`;}
+function starPath(cx,cy,R,r){let p="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;p+=(i?"L":"M")+(cx+Math.cos(a)*rr).toFixed(1)+" "+(cy+Math.sin(a)*rr).toFixed(1);}return p+"Z";}
+function drawTree(lit){$("#bigTree").innerHTML=treeSVG(lit,true);$("#miniTree").innerHTML=`<g transform="scale(.2)">${treeSVG(lit,false)}</g>`;}
+
+/* nav */
+$("#nav").innerHTML=DATA.sections.map((s,i)=>`<a href="#${s}">${i<5?i+1:"★"}</a>`).join("")+`<a href="#revoir" style="font-size:12px">À revoir</a>`;
+
+/* ---------- envoi à Irène ---------- */
+function buildMail(){const name=($("#pren").value||"").trim();const good=ALL.filter(x=>ST.r[x.id]&&ST.r[x.id].ok).length,done=ALL.filter(x=>ST.r[x.id]).length;
+ let t=`Bonjour Irène,\n\nVoici mes résultats pour « Les cinq étoiles de Noël » (révision).\n\nScore (exercices) : ${good} / ${TOTAL}\nQuestions faites : ${done} / ${TOTAL}\n\n`;
+ for(const k in DATA.exos){const E=DATA.exos[k],L=DATA.items[k];t+=`- Exercice ${E.n} · ${E.title} : ${L.filter(x=>ST.r[x.id]&&ST.r[x.id].ok).length} / ${L.length}\n`;}
+ const od=DATA.oral.filter(id=>(ST.oral[id]||{}).did).length;t+=`- Défi oral (non compté) : ${od} / ${DATA.oral.length} cartes faites\n`;
+ const bad=ALL.filter(it=>ST.r[it.id]&&!ST.r[it.id].ok);
+ t+=`\nÀ REVOIR (${bad.length}) :\n`;
+ bad.forEach((it,i)=>{const r=ST.r[it.id];t+=`${i+1}. [Exercice ${DATA.exos[it.ex].n} · phrase ${it.n}] ${promptText(it)}\n   Ma réponse : ${r.g.replace(/ \| /g," ")}\n   Bonne réponse : ${answerText(it)}\n`;});
+ if(!bad.length)t+="Aucune erreur.\n";
+ const soft=ALL.filter(it=>ST.r[it.id]&&ST.r[it.id].soft);
+ if(soft.length){t+=`\nPetites remarques (réponses comptées justes) :\n`;soft.forEach(it=>{t+=`- [Exercice ${DATA.exos[it.ex].n} · phrase ${it.n}] ${ST.r[it.id].g} : ${ST.r[it.id].soft}\n`;});}
+ t+=`\n${name}\n\n---\nNOTE POUR IRÈNE (points à faire revoir) :\n`;
+ const cnt={};bad.forEach(it=>cnt[it.rule]=(cnt[it.rule]||0)+1);
+ const ks=Object.keys(DATA.notes).filter(k=>cnt[k]);
+ if(!ks.length)t+="• Rien à signaler : tous les points sont acquis.\n";
+ ks.forEach(k=>{t+=`• ${DATA.notes[k]} (${cnt[k]} erreur${cnt[k]>1?"s":""})\n`;});
+ return t;}
+$("#sendBtn").onclick=()=>{const t=buildMail();try{navigator.clipboard&&navigator.clipboard.writeText(t);}catch(e){}
+ const n=($("#pren").value||"").trim();
+ location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent("Résultats · Les cinq étoiles de Noël"+(n?" · "+n:""))+"&body="+encodeURIComponent(t);
+ $("#sent").style.display="block";};
+$("#pren").value=ST.name||"";$("#pren").oninput=()=>{ST.name=$("#pren").value;save();};
+$("#reset").onclick=()=>{if(confirm("Tout effacer et recommencer ?")){try{localStorage.removeItem(SKEY);}catch(e){}location.reload();}};
+$("#printBtn").onclick=()=>window.print();
+
+/* ---------- décors de Noël sur les côtés ---------- */
+let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+const D={
+ star:(s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40"><path d="${starPath(20,20,18,8)}" fill="${c||"#ffd54a"}" style="filter:drop-shadow(0 0 6px ${c||"#ffd54a"})"/></svg>`,
+ tiny:(s)=>`<svg width="${s}" height="${s}" viewBox="0 0 20 20"><path d="M10 0L12 8 20 10 12 12 10 20 8 12 0 10 8 8Z" fill="#fff6c8"/></svg>`,
+ flake:(s)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40"><g stroke="#eaf7ff" stroke-width="2" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<g transform="rotate(${a} 20 20)"><path d="M20 3v34M20 9l-4-4M20 9l4-4M20 31l-4 4M20 31l4 4M20 15l-3-2M20 15l3-2M20 25l-3 2M20 25l3 2"/></g>`).join("")}</g></svg>`,
+ bauble:(s,c)=>`<svg width="${s}" height="${s*1.25}" viewBox="0 0 40 50"><defs><radialGradient id="bg${c.slice(1)}" cx=".35" cy=".35"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".75"/></radialGradient></defs><rect x="15" y="4" width="10" height="7" rx="2" fill="#d9b24a"/><circle cx="20" cy="30" r="17" fill="url(#bg${c.slice(1)})"/><path d="M6 27 Q20 34 34 27" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-dasharray="2 3"/></svg>`,
+ bell:(s)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40"><path d="M20 6c-7 0-10 6-10 13v6l-4 5h28l-4-5v-6c0-7-3-13-10-13z" fill="#f2c14e" stroke="#b8862a" stroke-width="1.5"/><circle cx="20" cy="33" r="3.2" fill="#b8862a"/><path d="M14 5c2 3 10 3 12 0" stroke="#d23c4a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`,
+ holly:(s)=>`<svg width="${s}" height="${s}" viewBox="0 0 50 40"><path d="M25 20 C18 8 8 10 2 6 C6 12 4 16 8 18 C6 22 10 26 14 24 C16 28 22 26 25 20Z" fill="#2f9a5a"/><path d="M25 20 C32 8 42 10 48 6 C44 12 46 16 42 18 C44 22 40 26 36 24 C34 28 28 26 25 20Z" fill="#23804a"/><circle cx="22" cy="22" r="4" fill="#e0344a"/><circle cx="29" cy="22" r="4" fill="#c82a40"/><circle cx="25.5" cy="27" r="4" fill="#ee4a5e"/></svg>`,
+ cookie:(s)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40"><path d="${starPath(20,20,18,9)}" fill="#c9823f" stroke="#a5652a" stroke-width="1.2"/><path d="${starPath(20,20,13,6.5)}" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="2 2.5"/><circle cx="20" cy="20" r="2.5" fill="#e0344a"/></svg>`,
+ cane:(s)=>`<svg width="${s*.6}" height="${s}" viewBox="0 0 24 40"><path d="M7 38V12a6 6 0 0 1 12 0v2" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M7 38V12a6 6 0 0 1 12 0v2" fill="none" stroke="#e0344a" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 4"/></svg>`,
+ gift:(s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40"><rect x="5" y="15" width="30" height="22" rx="2" fill="${c}"/><rect x="3" y="11" width="34" height="7" rx="2" fill="${c}" style="filter:brightness(1.15)"/><rect x="17.5" y="11" width="5" height="26" fill="#ffe08a"/><path d="M20 11c-4-8-12-6-8-1 2 2 6 1 8 1 2 0 6 1 8-1 4-5-4-7-8 1z" fill="#ffe08a"/></svg>`,
+ note:(s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40"><path d="M15 30V8l18-4v22" fill="none" stroke="${c}" stroke-width="3"/><ellipse cx="11" cy="30" rx="5" ry="4" fill="${c}"/><ellipse cx="29" cy="26" rx="5" ry="4" fill="${c}"/></svg>`,
+ icicle:(w)=>`<svg width="${w}" height="70" viewBox="0 0 100 70" preserveAspectRatio="none"><path d="M0 0H100V6L94 40 88 6 80 26 72 6 64 58 56 6 48 30 40 6 32 46 24 6 16 22 8 6 2 34 0 6Z" fill="#dff4ff" opacity=".85"/></svg>`,
+ lights:(h)=>`<svg width="40" height="${h}" viewBox="0 0 40 ${h}" class="bulbs"><path d="M20 0 ${Array.from({length:Math.ceil(h/60)},(_,i)=>`Q${i%2?4:36} ${i*60+30} 20 ${i*60+60}`).join(" ")}" fill="none" stroke="#2c5a3a" stroke-width="2"/>${Array.from({length:Math.floor(h/60)},(_,i)=>`<circle cx="${i%2?11:29}" cy="${i*60+30}" r="6" fill="${["#ff5a6e","#ffd54a","#4fb3ff","#5fd38a","#ff9a3c"][i%5]}"/>`).join("")}</svg>`,
+ shoot:()=>`<svg width="90" height="90" viewBox="0 0 90 90"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ffe08a"/></linearGradient></defs><path d="M5 5L70 70" stroke="url(#sg)" stroke-width="3" stroke-linecap="round"/><path d="${starPath(72,72,9,4)}" fill="#ffe08a"/></svg>`
+};
+const THEMES={
+ 0:[["lights"],["star","tw"],["tiny","tw"],["star","tw"]],
+ 1:[["icicle"],["flake","spin"],["flake","fl"],["tiny","tw"]],
+ 2:[["cookie","fl"],["cane","fl"],["star","tw","#ffb347"],["tiny","tw"]],
+ 3:[["holly","fl"],["bell","hang"],["tiny","tw"],["holly","fl"]],
+ 4:[["bauble","hang"],["gift","fl"],["tiny","tw"],["bauble","hang"]],
+ 5:[["note","fl"],["star","tw","#d7b8ff"],["note","fl"],["tiny","tw"]],
+ 6:[["shoot"],["star","tw"],["tiny","tw"],["shoot"]]
+};
+function railSet(t,side){seed=t*31+(side==="R"?17:3);const W=Math.max(60,(innerWidth-990)/2),H=innerHeight;let h="";const kinds=THEMES[t];
+ if(kinds[0][0]==="lights"){h+=`<div class="dec" style="left:${W/2-20}px;top:0">${D.lights(H)}</div>`;}
+ if(kinds[0][0]==="icicle"){h+=`<div class="dec" style="left:0;top:0">${D.icicle(W)}</div>`;}
+ const n=Math.round(H/95);
+ for(let i=0;i<n;i++){const k=kinds[1+(i%(kinds.length-1))]||kinds[1];const typ=k[0],an=k[1]||"",col=k[2];
+  if(typ==="lights"||typ==="icicle")continue;
+  const sz=typ==="tiny"?10+rnd()*10:30+rnd()*Math.min(36,W*.3);const x=rnd()*(W-sz-10)+5,y=(i+.5)/n*H-sz/2+(rnd()-.5)*40;
+  const cols=["#e0344a","#4fb3ff","#ffd54a","#b48cff","#5fd38a","#ff8fb1"];const c=col||cols[Math.floor(rnd()*cols.length)];
+  let inner=typ==="star"?D.star(sz,col):typ==="tiny"?D.tiny(sz):typ==="shoot"?D.shoot():D[typ](sz,c);
+  const delay=`animation-delay:${(-rnd()*5).toFixed(2)}s`;
+  if(an==="hang"&&i<3){const len=30+i*70+rnd()*40;h+=`<div class="dec hang" style="left:${x}px;top:0;${delay}"><div style="width:1.5px;height:${len}px;background:rgba(255,230,170,.6);margin:0 auto"></div>${inner}</div>`;continue;}
+  else h+=`<div class="dec ${an==="hang"?"fl":an}" style="left:${x}px;top:${y}px;${delay}">${inner}</div>`;}
+ if(kinds[0][0]==="shoot"){h+=`<div class="dec shoot" style="left:${W*.2}px;top:${H*.15}px">${D.shoot()}</div><div class="dec shoot" style="left:${W*.1}px;top:${H*.55}px;animation-delay:3s">${D.shoot()}</div>`;}
+ if(kinds[0][0]==="cookie"||kinds[0][0]==="holly"||kinds[0][0]==="bauble"||kinds[0][0]==="note"){}
+ return h;}
+function buildRails(){["L","R"].forEach(side=>{const r=$(".rail."+side);r.innerHTML=[0,1,2,3,4,5,6].map(t=>`<div class="set" data-t="${t}">${railSet(t,side)}</div>`).join("");});setTheme(CURT,true);}
+let CURT=0;
+function setTheme(t,force){if(t===CURT&&!force)return;CURT=t;$$("#sky .l").forEach((l,i)=>l.classList.toggle("on",i===t));$$(".rail .set").forEach(s=>s.classList.toggle("on",+s.dataset.t===t));
+ $$("#nav a").forEach((a,i)=>a.classList.toggle("cur",i===t-1));}
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const t=e.target.dataset.t;setTheme(t==null?0:+t);}});},{rootMargin:"-45% 0px -45% 0px"});
+$$(".sec").forEach(s=>obs.observe(s));const hero=$(".hero");hero.dataset.t=0;obs.observe(hero);const rv=$("#revoir");rv.dataset.t=6;obs.observe(rv);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{buildRails();sizeSnow();},300);});
+
+/* guirlande du haut */
+(function(){let h="";for(let i=0;i<24;i++){const x=20+i*41;const y=6+Math.abs(Math.sin((x/250)*Math.PI))*28;h+=`<circle cx="${x}" cy="${y+5}" r="5" fill="${["#ff5a6e","#ffd54a","#4fb3ff","#5fd38a","#ff9a3c","#d7b8ff"][i%6]}"/>`;}$("#bulbs").innerHTML=h;})();
+
+/* neige et étoiles qui scintillent */
+const cv=$("#snow"),cx=cv.getContext("2d");let FL=[],SK=[];
+function sizeSnow(){cv.width=innerWidth;cv.height=innerHeight;FL=Array.from({length:Math.min(90,Math.round(innerWidth/14))},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*2.6,s:.3+Math.random()*.9,d:Math.random()*6}));
+ SK=Array.from({length:Math.round(innerWidth/22)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:.6+Math.random()*1.4,p:Math.random()*6}));}
+sizeSnow();
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function frame(t){cx.clearRect(0,0,cv.width,cv.height);
+ for(const s of SK){const a=.35+.65*Math.abs(Math.sin(t/900+s.p));cx.globalAlpha=a;cx.fillStyle="#fff6d0";cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill();}
+ cx.fillStyle="#fff";for(const f of FL){f.y+=f.s;f.x+=Math.sin(t/1400+f.d)*.4;if(f.y>cv.height+5){f.y=-5;f.x=Math.random()*cv.width;}cx.globalAlpha=.8;cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill();}
+ cx.globalAlpha=1;if(!RM)requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+
+buildRails();update();
+</script>
+</body>
+</html>
