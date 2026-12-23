@@ -27,14 +27,13 @@ nav button.on{border-color:var(--bc)}
 nav button.done::after{content:"";position:absolute;right:-5px;top:-7px;width:26px;height:26px;background:url(img/star.png) center/contain no-repeat}
 /* vidéo */
 .video{border-radius:28px;overflow:hidden;background:#FFFDF6;border:5px solid var(--c);box-shadow:0 10px 26px rgba(60,50,120,.16)}
-.stage{position:relative;height:350px;overflow:hidden;background:linear-gradient(160deg,var(--cl),#FFF6E0);cursor:pointer}
+.stage{position:relative;height:390px;overflow:hidden;background:linear-gradient(160deg,var(--cl),#FFF6E0);cursor:pointer}
 .stage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.av{position:absolute;left:0;bottom:-6px;width:315px;height:315px;transform-origin:50% 100%}
-.av img,.av svg{position:absolute;inset:0;width:100%;height:100%}
-.av img{filter:drop-shadow(0 6px 10px rgba(40,30,80,.25))}
+.av{position:absolute;left:-4px;bottom:-10px;width:385px;height:385px;transform-origin:50% 100%}
+.av img{position:absolute;left:0;top:0;width:100%;display:block}.av .pt{opacity:0;transition:opacity .06s linear;height:auto}.av .mo{left:30.75%;top:35.625%;width:35.75%}.av .ye{left:30.75%;top:15.625%;width:35.75%}
 .speaking .av{animation:sway 2.6s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg) translateY(-4px)}}
-.props{position:absolute;right:16px;top:16px;bottom:16px;left:326px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+@keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.7deg)}}
+.props{position:absolute;right:16px;top:16px;bottom:16px;left:372px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .props .pi{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;background:rgba(255,253,246,.93);border-radius:26px;padding:10px 14px}
 .props .pi img{width:104px;height:104px;object-fit:contain}
 .props .pi.n4 img{width:78px;height:78px}
@@ -92,9 +91,9 @@ nav button.done::after{content:"";position:absolute;right:-5px;top:-7px;width:26
  .top img{width:66px;height:66px}.top{padding-right:96px;gap:10px}.top h1{font-size:22px}.top .en{font-size:15px}
  #score{font-size:19px;padding:3px 10px}#score img{width:22px}
  nav{grid-template-columns:repeat(3,1fr)}nav button{min-height:76px}
- .stage{height:330px}.av{width:205px;height:205px;left:-24px}.props{left:auto;right:8px;top:8px;bottom:auto;width:calc(100% - 16px);height:auto;gap:8px}
- .props .pi{padding:6px 10px}.props .pi img{width:70px;height:70px}.props .pi.n4 img{width:56px;height:56px}.props .wd{font-size:24px;padding:3px 12px;border-width:3px}
- .bigplay{width:92px;height:92px}
+ .stage{height:310px}.av{width:290px;height:290px;left:-46px}.props{left:auto;right:8px;top:14px;bottom:auto;width:144px;gap:8px}
+ .props .pi{padding:6px 10px}.props .pi{gap:4px;padding:6px}.props .pi img{width:58px;height:58px}.props .pi.n4 img{width:54px;height:54px}.props .wd{font-size:22px;padding:3px 10px;border-width:3px}
+ .bigplay{width:92px;height:92px;margin:0;inset:auto 24px 18px auto}
  .sub .f{font-size:24px}.sub .e{font-size:18px}.ctl button{font-size:18px;padding:8px 16px}
  .bar{order:-1;flex-basis:100%}
  .pics img{width:100px;height:100px}.pics img.s{width:72px;height:72px}.sent{font-size:27px}.ch{gap:8px}.ch button{font-size:23px}.ch button img{width:58px;height:58px}
@@ -154,12 +153,10 @@ const $=s=>document.querySelector(s),im=(n,c)=>`<img src="img/${n}.png" alt="" c
 const SPK='<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8a5 5 0 010 8M18.5 5a9 9 0 010 14" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
 const good=()=>Object.values(S.r).filter(x=>x.ok).length;
 /* avatar */
-const AV=`<div class="av"><img src="img/irene.png" alt="Dessin d'Irène"><svg viewBox="0 0 256 256" aria-hidden="true"><defs><clipPath id="mc"><path id="mclip"/></clipPath></defs>
-<g id="lids" style="display:none"><path d="M118 103Q133 97 147 104L147 116L117 116Z" fill="#E3AD98"/><path d="M165 104Q180 97 194 104L194 116L165 116Z" fill="#F6C7AB"/><path d="M119 112Q133 118 146 112M166 112Q180 118 193 112" stroke="#2A2222" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
-<path id="mout" fill="#8E0A4E"/><g clip-path="url(#mc)"><rect id="teeth" x="140" y="136" width="32" height="10" fill="#fff"/><ellipse id="tong" cx="156" cy="170" rx="10" ry="6" fill="#F0708C"/></g></svg></div>`;
-function mouth(o){ const m=$("#mout"); if(!m)return; const w=15.5-o*3.5,b=149+o*15,y=143,d=`M${156-w} ${y}Q156 ${y+5-o*3} ${156+w} ${y}Q${156+w*.75} ${b+4} 156 ${b+4}Q${156-w*.75} ${b+4} ${156-w} ${y}Z`;
- m.setAttribute("d",d);$("#mclip").setAttribute("d",d);$("#teeth").style.opacity=o>.12?1:0;$("#teeth").setAttribute("height",8+o*3);$("#tong").setAttribute("cy",b+3);$("#tong").style.opacity=o>.3?1:0; }
-let blinkT=0;setInterval(()=>{const l=$("#lids");if(!l)return;l.style.display="";setTimeout(()=>{const k=$("#lids");if(k)k.style.display="none"},130)},3400);
+const AV=`<div class="av"><img src="img/irene-chien.webp" alt="Irène et son petit chien"><img class="pt mo" id="m1" src="img/irene-mi.webp" alt=""><img class="pt mo" id="m2" src="img/irene-ouvert.webp" alt=""><img class="pt ye" id="lids" src="img/irene-yeux.webp" alt=""></div>`;
+let ms=0,mt=0;
+function mouth(o){const a=$("#m1"),b=$("#m2");if(!a)return;const n=o>.58?2:o>.2?1:0,t=performance.now();if(n!==ms&&(t-mt>85||o===0)){ms=n;mt=t}a.style.opacity=ms===1?1:0;b.style.opacity=ms===2?1:0}
+setInterval(()=>{const l=$("#lids");if(!l)return;l.style.opacity=1;setTimeout(()=>{l.style.opacity=0},150)},3700);
 /* vidéo */
 let A=new Audio(),B=new Audio(),cur=null,line=-1,slow=false,raf=0,stopAt=0;
 function draw(){ const v=V[cur];if(!v)return;const t=A.currentTime;let k=-1;v.cues.forEach((c,i)=>{if(t>=c[0]-.12)k=i});if(k<0)k=0;
