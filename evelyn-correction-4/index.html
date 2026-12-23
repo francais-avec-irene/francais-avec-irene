@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evelyn · Mes quatre petites phrases</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B2F55;--soft:#5E6488;--ok:#1C8A58;--ko:#C93B58;--c:#7A5BD0;--cl:#EFE9FF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:800 22px/1.4 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#FFF1D6 0,#FFE4EC 38%,#E4F0FF 72%,#E2F7EC 100%);min-height:100vh}
+button{font-family:Fredoka,sans-serif;color:inherit;cursor:pointer}
+h1,h2{font-family:Fredoka,sans-serif;font-weight:600;margin:0;line-height:1.15}
+.en{color:var(--soft);font-style:italic;font-weight:700;font-size:.8em}
+.wrap{max-width:820px;margin:0 auto;padding:10px 14px 30px}
+.top{display:flex;align-items:center;gap:14px;padding-right:110px;margin-bottom:12px}
+.top img{width:84px;height:84px;flex:none}
+.top h1{font-size:30px;color:#5A3FB5}
+.top .en{font-size:17px}
+#score{position:fixed;top:12px;right:12px;z-index:50;background:#FFFBEF;border:3px solid #F2B632;border-radius:99px;padding:4px 14px;font:600 23px Fredoka;display:flex;gap:6px;align-items:center;transition:transform .2s}
+#score img{width:28px}#score.bump{transform:scale(1.2)}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+nav button{position:relative;border:4px solid transparent;border-radius:20px;background:var(--bl);padding:7px 2px;font-size:15px;font-weight:600;line-height:1.1;min-height:84px}
+nav button img{width:42px;height:42px;object-fit:contain;display:block;margin:0 auto 3px}
+nav button.on{border-color:var(--bc)}
+nav button.done::after{content:"";position:absolute;right:-5px;top:-7px;width:26px;height:26px;background:url(img/star.png) center/contain no-repeat}
+/* vidéo */
+.video{border-radius:28px;overflow:hidden;background:#FFFDF6;border:5px solid var(--c);box-shadow:0 10px 26px rgba(60,50,120,.16)}
+.stage{position:relative;height:350px;overflow:hidden;background:linear-gradient(160deg,var(--cl),#FFF6E0);cursor:pointer}
+.stage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av{position:absolute;left:0;bottom:-6px;width:315px;height:315px;transform-origin:50% 100%}
+.av img,.av svg{position:absolute;inset:0;width:100%;height:100%}
+.av img{filter:drop-shadow(0 6px 10px rgba(40,30,80,.25))}
+.speaking .av{animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg) translateY(-4px)}}
+.props{position:absolute;right:16px;top:16px;bottom:16px;left:326px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.props .pi{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;background:rgba(255,253,246,.93);border-radius:26px;padding:10px 14px}
+.props .pi img{width:104px;height:104px;object-fit:contain}
+.props .pi.n4 img{width:78px;height:78px}
+.props .wd{background:#FFFDF6;border:4px solid var(--c);border-radius:20px;padding:6px 16px;font:600 32px/1.2 Fredoka;text-align:center}
+.props .wd b{color:var(--c);font-weight:700;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+.props>*{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+.bigplay{position:absolute;inset:0;margin:auto;width:112px;height:112px;border-radius:50%;border:6px solid #fff;background:var(--c);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:4;padding:0}
+.bigplay svg{width:54px;height:54px;margin-left:8px}
+.speaking .bigplay{display:none}
+.sub{background:#2B2F55;color:#fff;padding:12px 18px;min-height:112px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.sub .f{font:600 29px/1.2 Fredoka}.sub .e{font-size:20px;font-style:italic;color:#FFE59A;margin-top:4px;line-height:1.25}
+.ctl{display:flex;gap:10px;align-items:center;padding:12px 14px;flex-wrap:wrap}
+.ctl button{border:0;border-radius:99px;background:var(--c);color:#fff;font-size:20px;font-weight:600;padding:10px 20px;min-height:52px}
+.ctl button.alt{background:var(--cl);color:var(--ink)}
+.ctl button.alt[aria-pressed=true]{outline:4px solid var(--c)}
+.bar{flex:1 1 120px;height:14px;border-radius:9px;background:var(--cl);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--c)}
+/* texte */
+.txt{background:#FFFDF6;border-radius:24px;padding:14px 16px;margin:14px 0}
+.txt h2,.ex h2{font-size:25px;color:var(--c);margin-bottom:8px}
+.ln{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:16px;padding:8px 10px;font:800 22px/1.3 Nunito}
+.ln+.ln{border-top:2px dotted #DDD6EE}
+.ln.cur{background:var(--cl)}
+.ln .sp{flex:none;width:44px;height:44px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center}
+.sp svg{width:24px;height:24px}
+.ln .en{display:block;font-size:18px}
+/* exercices */
+.ex{background:#FFFDF6;border:5px solid var(--cl);border-radius:28px;padding:16px;margin:14px 0}
+.dots{display:flex;gap:10px;justify-content:center;margin:4px 0 10px}
+.dots i{width:18px;height:18px;border-radius:50%;background:#DAD6E8}.dots i.cur{outline:4px solid #F2B632}.dots i.ok{background:var(--ok)}.dots i.ko{background:var(--ko)}
+.pics{display:flex;justify-content:center;gap:16px;align-items:center;background:var(--cl);border-radius:22px;padding:12px}
+.pics img{width:126px;height:126px;object-fit:contain}.pics img.s{width:88px;height:88px}
+.chip{display:table;margin:10px auto 0;background:#FFF0BF;border-radius:14px;padding:3px 16px;font:600 25px Fredoka}
+.sent{text-align:center;font:600 33px/1.25 Fredoka;margin:12px 0 2px}
+.gap{display:inline-block;min-width:92px;border-bottom:5px solid var(--c);color:var(--c)}
+.ex .tr{text-align:center}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.ch button{border:4px solid #CFC7E8;background:#fff;border-radius:22px;padding:12px 4px;font-size:29px;font-weight:600;min-height:78px}
+.ch button img{display:block;width:78px;height:78px;margin:0 auto 4px}
+.ch .good{border-color:var(--ok);background:#DDF5E7;opacity:1}.ch .bad{border-color:var(--ko);background:#FDE4E9}
+.ch button:disabled{cursor:default;color:var(--ink)}
+.fb{border-radius:20px;padding:12px 16px;margin-top:14px;font-size:22px}
+.fb.y{background:#DDF5E7}.fb.n{background:#FFF0D2}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:99px;background:var(--c);color:#fff;font-size:22px;font-weight:600;padding:12px 26px;min-height:54px}
+.btn.alt{background:#fff;color:var(--ink);border:3px solid var(--c)}
+.rv{background:#FFF0D2;border-radius:18px;padding:12px 16px;margin:10px 0}
+.rv .w{color:var(--ko)}.rv .a{color:var(--ok)}
+.st{position:fixed;z-index:90;width:34px;pointer-events:none;animation:fly 1s ease-out forwards}
+@keyframes fly{0%{transform:scale(.3);opacity:0}25%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.1) rotate(140deg);opacity:0}}
+#main,#ex{scroll-margin-top:62px}
+.sign{text-align:center;padding:14px}.sign img{width:270px;max-width:100%}
+#pz{display:none}
+@media(max-width:640px){
+ .top img{width:66px;height:66px}.top{padding-right:96px;gap:10px}.top h1{font-size:22px}.top .en{font-size:15px}
+ #score{font-size:19px;padding:3px 10px}#score img{width:22px}
+ nav{grid-template-columns:repeat(3,1fr)}nav button{min-height:76px}
+ .stage{height:330px}.av{width:205px;height:205px;left:-24px}.props{left:auto;right:8px;top:8px;bottom:auto;width:calc(100% - 16px);height:auto;gap:8px}
+ .props .pi{padding:6px 10px}.props .pi img{width:70px;height:70px}.props .pi.n4 img{width:56px;height:56px}.props .wd{font-size:24px;padding:3px 12px;border-width:3px}
+ .bigplay{width:92px;height:92px}
+ .sub .f{font-size:24px}.sub .e{font-size:18px}.ctl button{font-size:18px;padding:8px 16px}
+ .bar{order:-1;flex-basis:100%}
+ .pics img{width:100px;height:100px}.pics img.s{width:72px;height:72px}.sent{font-size:27px}.ch{gap:8px}.ch button{font-size:23px}.ch button img{width:58px;height:58px}
+}
+@media(prefers-reduced-motion:reduce){.speaking .av,.props>*{animation:none}}
+@media print{body{background:#fff;font-size:17px}body>*:not(#pz){display:none!important}#pz{display:block!important}#pz .r{border:3px solid #7A5BD0;border-radius:16px;padding:10px 16px;margin:12px 0;break-inside:avoid;display:flex;gap:16px;align-items:center}#pz .r img{width:70px}#pz .lg{width:70px}#pz .sg{width:220px}}
+</style>
+</head>
+<body>
+<div id="score"><img src="img/star.png" alt=""><span><span id="sc">0</span> / 12</span></div>
+<div class="wrap">
+ <div class="top"><img src="../marque/logo-irene.png" alt="Logo d'Irène"><div><h1>Evelyn, mes quatre petites phrases</h1><div class="en">Evelyn, my four little sentences</div></div></div>
+ <nav id="nav"></nav>
+ <main id="main"></main>
+</div>
+<div class="sign"><img src="../marque/signature-irene.png" alt="Le français avec Irène"></div>
+<div id="pz"></div>
+<script>
+const V={"h": {"dur": 10.72, "cues": [[0.25, 2.53, "Bonjour Evelyn ! C'est Irène.", "Hello Evelyn! It's Irène."], [3.33, 6.19, "Bravo ! Tu as vingt bonnes réponses.", "Well done! You have twenty right answers."], [6.99, 10.42, "Maintenant, on regarde quatre petites phrases.", "Now, let's look at four little sentences."]], "env": "00000039845554561367432200000000000260569477644421000000000000000001136327879452000000000023498752159753369552630242210122100000000000000000233101479853100000000000003974854992269300581015317123021023221000100000000"}, "v1": {"dur": 11.6, "cues": [[0.25, 3.17, "Regarde le lutin. Il a deux oreilles.", "Look at the elf. He has two ears."], [3.97, 5.53, "On dit : les oreilles.", "We say: les oreilles (the ears)."], [6.33, 8.42, "Les oreilles, aux oreilles.", "les oreilles → aux oreilles"], [9.22, 11.3, "Le lutin a mal aux oreilles.", "The elf's ears hurt."]], "env": "0000012493796284733200022000000000000000025896223886699333210000000000000000000167733455100000014976773775322100000000000000000497788259754332000000000696587133110000000000000000000000028876500397752000144336986588367323210000000000"}, "v2": {"dur": 10.31, "cues": [[0.25, 3.34, "Regarde Lucie. Voici le pied de Lucie.", "Look at Lucie. Here is Lucie's foot."], [4.14, 5.4, "On dit : le pied.", "We say: le pied (the foot)."], [6.2, 7.5, "Le pied, au pied.", "le pied → au pied"], [8.3, 10.01, "Lucie a mal au pied.", "Lucie's foot hurts."]], "env": "000001144245532311154211000000000000003399569885921359447334668521000000000000000003774455620000001791153310000000000000000017501326995200004502445530000000000000000014697754354100003433349755521102200000000"}, "v3": {"dur": 11.4, "cues": [[0.25, 2.81, "Regarde Hugo. Il est devant le feu.", "Look at Hugo. He is in front of the fire."], [3.61, 4.94, "Le feu, c'est chaud !", "Fire is hot!"], [5.74, 7.83, "Devant le feu, Hugo a chaud.", "In front of the fire, Hugo is hot."], [8.63, 11.1, "Et quand je veux manger, j'ai faim.", "And when I want to eat, I'm hungry."]], "env": "000001226315742201000342232200000000002879926937755211200000000000000000044111763000000144658856510000000000000000015245441002643100000000059257520079796340000000000000000003720379963342144334322244200000000000599710076310000000"}, "v4": {"dur": 13.24, "cues": [[0.25, 3.09, "Regarde la montagne. Il y a de la neige.", "Look at the mountain. There is snow."], [3.89, 7.03, "Pour dire froid, je prends le verbe avoir.", "To say I'm cold, I use the verb avoir (to have)."], [7.83, 9.77, "J'ai froid. Tu as froid.", "I'm cold. You are cold."], [10.57, 12.94, "À la montagne, nous avons froid !", "In the mountains, we are cold!"]], "env": "0000011383674243422210010000000000000002867993798544345657351000000000000000003643134300000145663100000000000363019889439851338027311331000000000000000000000266600004410000000000000045993000035200000000000000000366654320099743222100000000000475894122000025310000000"}, "e": {"dur": 6.28, "cues": [[0.25, 3.29, "Bravo Evelyn ! Tu as très bien travaillé.", "Well done Evelyn! You worked very well."], [4.09, 5.98, "Joyeux Noël, et à bientôt !", "Merry Christmas, and see you soon!"]], "env": "000000253997237996663256543222000000000219820228626861065365223210000000000000000023499788766677754300000155412441036420000000"}};
+const P={
+ h:[{i:["star"]},{i:["star","star","star"],w:"<b>20</b> / 24"},{i:["ear","pied","fire","snowflake"]}],
+ v1:[{i:["elf"]},{i:["ear","ear"],w:"<b>les</b> oreilles"},{w:"<b>les</b> oreilles",w2:"<b>aux</b> oreilles",i:["ear"]},{i:["elf","ear"],w:"mal <b>aux</b> oreilles"}],
+ v2:[{i:["girl-d","pied"]},{i:["pied"],w:"<b>le</b> pied"},{i:["pied"],w:"<b>le</b> pied",w2:"<b>au</b> pied"},{i:["girl-d","pied"],w:"mal <b>au</b> pied"}],
+ v3:[{i:["boy","fire"]},{i:["fire","thermo"],w:"<b>chaud</b>"},{i:["boy","hot"],w:"Hugo a <b>chaud</b>"},{i:["yum","cookie"],w:"j'ai <b>faim</b>"}],
+ v4:[{i:["snowflake"]},{i:["cold"],w:"<b>avoir</b> froid"},{i:["cold"],w:"j'<b>ai</b> froid",w2:"tu <b>as</b> froid"},{i:["girl-d","m-blond"],w:"nous <b>avons</b> froid"}],
+ e:[{i:["star","star","star"]},{i:["snowman"]}]};
+const E={
+ v1:[
+  {p:["elf","ear"],k:"les oreilles",s:"Le lutin a mal ___ oreilles.",en:"The elf's ears hurt.",o:["au","aux","à la"],a:"aux",w:["Les oreilles : avec « les », on dit « aux ».","We say les oreilles. With les, we say aux."]},
+  {p:["crocodile","tooth"],k:"les dents",s:"Le crocodile a mal ___ dents.",en:"The crocodile has toothache.",o:["aux","à la","au"],a:"aux",w:["Les dents : avec « les », on dit « aux ».","We say les dents. With les, we say aux."]},
+  {p:["rabbit","ear"],k:"les oreilles",s:"Le lapin a mal ___ oreilles.",en:"The rabbit's ears hurt. (un lapin = a rabbit)",o:["à la","au","aux"],a:"aux",w:["Les oreilles : avec « les », on dit « aux ».","We say les oreilles. With les, we say aux."]}],
+ v2:[
+  {p:["girl-d","pied"],k:"le pied",s:"Lucie a mal ___ pied.",en:"Lucie's foot hurts.",o:["aux","au","à la"],a:"au",w:["Un pied, c'est « le » pied. Avec « le », on dit « au ».","One foot is le pied. With le, we say au."]},
+  {p:["tiger"],k:"le nez",s:"Le tigre a mal ___ nez.",en:"The tiger's nose hurts. (un tigre = a tiger)",o:["au","à la","aux"],a:"au",w:["Le nez : avec « le », on dit « au ».","We say le nez. With le, we say au."]},
+  {p:["robot","pied","pied"],k:"les pieds",s:"Le robot a mal ___ pieds.",en:"The robot's feet hurt. (two feet!)",o:["au","à la","aux"],a:"aux",w:["Deux pieds, c'est « les » pieds. Avec « les », on dit « aux ».","Two feet: les pieds. With les, we say aux."]}],
+ v3:[
+  {p:["boy","fire"],s:"Devant le feu, Hugo a ___.",en:"In front of the fire, Hugo is…",o:["faim","chaud","froid"],a:"chaud",pic:1,w:["Le feu, c'est chaud. Hugo a chaud.","Fire is hot. Hugo is hot."]},
+  {p:["monkey","banana"],s:"Le singe veut une banane. Il a ___.",en:"The monkey wants a banana. He is… (un singe = a monkey)",o:["froid","chaud","faim"],a:"faim",pic:1,w:["Le singe veut manger. Il a faim.","The monkey wants to eat. He is hungry."]},
+  {p:["camel","sun"],s:"Au soleil, le chameau a ___.",en:"In the sun, the camel is… (un chameau = a camel)",o:["chaud","faim","froid"],a:"chaud",pic:1,w:["Le soleil, c'est chaud. Le chameau a chaud.","The sun is hot. The camel is hot."]}],
+ v4:[
+  {p:["girl-d","m-blond","snowflake"],s:"À la montagne, nous ___ froid !",en:"In the mountains, we are cold!",o:["sommes","avons","ont"],a:"avons",w:["Avec « froid », je prends « avoir » : nous avons froid.","With froid, use avoir: nous avons froid."]},
+  {p:["koala","snowflake"],s:"Dans la neige, le koala ___ froid.",en:"In the snow, the koala is cold.",o:["a","est","as"],a:"a",w:["Avec « froid », je prends « avoir » : il a froid.","With froid, use avoir: il a froid."]},
+  {p:["cocoa"],s:"Tu ___ froid ? Voici un chocolat chaud !",en:"Are you cold? Here is a hot chocolate!",o:["es","a","as"],a:"as",w:["Avec « froid », je prends « avoir » : tu as froid.","With froid, use avoir: tu as froid."]}]};
+const PIC={chaud:"hot",froid:"cold",faim:"yum"};
+const X=[
+ {id:"h",t:"Bonjour",en:"Hello",i:"star",c:"#A8651A",l:"#FFE9B8",bg:"sapin"},
+ {id:"v1",t:"Les oreilles",en:"Ears",i:"ear",c:"#6B4FC4",l:"#E6DDFF",r:"les → aux"},
+ {id:"v2",t:"Le pied",en:"The foot",i:"pied",c:"#B93A72",l:"#FFD9E7",r:"le → au"},
+ {id:"v3",t:"J'ai chaud",en:"I'm hot",i:"fire",c:"#B4531C",l:"#FFE0C9",bg:"feu",r:"avoir chaud, avoir faim"},
+ {id:"v4",t:"J'ai froid",en:"I'm cold",i:"snowflake",c:"#2368AE",l:"#D5E9FF",bg:"montagne-neige",r:"avoir froid"},
+ {id:"e",t:"Bravo",en:"Well done",i:"snowman",c:"#1C7A52",l:"#D2F2E1",bg:"sapin"}];
+const Q=["v1","v2","v3","v4"],TOT=12,KEY="evelyn-correction4-v1";
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.r)S={r:{},ix:{},scr:"h",seen:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),im=(n,c)=>`<img src="img/${n}.png" alt="" class="${c||""}">`;
+const SPK='<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8a5 5 0 010 8M18.5 5a9 9 0 010 14" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+const good=()=>Object.values(S.r).filter(x=>x.ok).length;
+/* avatar */
+const AV=`<div class="av"><img src="img/irene.png" alt="Dessin d'Irène"><svg viewBox="0 0 256 256" aria-hidden="true"><defs><clipPath id="mc"><path id="mclip"/></clipPath></defs>
+<g id="lids" style="display:none"><path d="M118 103Q133 97 147 104L147 116L117 116Z" fill="#E3AD98"/><path d="M165 104Q180 97 194 104L194 116L165 116Z" fill="#F6C7AB"/><path d="M119 112Q133 118 146 112M166 112Q180 118 193 112" stroke="#2A2222" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+<path id="mout" fill="#8E0A4E"/><g clip-path="url(#mc)"><rect id="teeth" x="140" y="136" width="32" height="10" fill="#fff"/><ellipse id="tong" cx="156" cy="170" rx="10" ry="6" fill="#F0708C"/></g></svg></div>`;
+function mouth(o){ const m=$("#mout"); if(!m)return; const w=15.5-o*3.5,b=149+o*15,y=143,d=`M${156-w} ${y}Q156 ${y+5-o*3} ${156+w} ${y}Q${156+w*.75} ${b+4} 156 ${b+4}Q${156-w*.75} ${b+4} ${156-w} ${y}Z`;
+ m.setAttribute("d",d);$("#mclip").setAttribute("d",d);$("#teeth").style.opacity=o>.12?1:0;$("#teeth").setAttribute("height",8+o*3);$("#tong").setAttribute("cy",b+3);$("#tong").style.opacity=o>.3?1:0; }
+let blinkT=0;setInterval(()=>{const l=$("#lids");if(!l)return;l.style.display="";setTimeout(()=>{const k=$("#lids");if(k)k.style.display="none"},130)},3400);
+/* vidéo */
+let A=new Audio(),B=new Audio(),cur=null,line=-1,slow=false,raf=0,stopAt=0;
+function draw(){ const v=V[cur];if(!v)return;const t=A.currentTime;let k=-1;v.cues.forEach((c,i)=>{if(t>=c[0]-.12)k=i});if(k<0)k=0;
+ if(k!==line){line=k;setLine(k)}
+ const n=v.env[Math.floor(t*20)]||"0";mouth(A.paused?0:parseInt(n,10)/9);
+ const b=$("#bar");if(b)b.style.width=Math.min(100,t/v.dur*100)+"%";
+ if(stopAt&&t>=stopAt){stopAt=0;A.pause()}
+ if(!A.paused)raf=requestAnimationFrame(draw);}
+function setLine(k){ const c=V[cur].cues[k],p=P[cur][k];$("#sf").textContent=c[2];$("#se").textContent=c[3];
+ $("#props").innerHTML=`<div class="pi ${p.i.length>3?"n4":""}">${p.i.map(x=>im(x)).join("")}</div>`+(p.w?`<div class="wd">${p.w}</div>`:"")+(p.w2?`<div class="wd">${p.w2}</div>`:"");
+ document.querySelectorAll(".ln").forEach((e,i)=>e.classList.toggle("cur",i===k)); }
+function ui(){const on=!A.paused&&!A.ended,v=$(".video");if(!v)return;v.classList.toggle("speaking",on);$("#pp").innerHTML=on?"Pause":"Écouter <span style='font-size:.75em'>Play</span>";if(!on)mouth(0)}
+function go(t,end){B.pause();stopAt=end||0;A.playbackRate=slow?.78:1;if(t!=null)A.currentTime=t;A.play().then(()=>{cancelAnimationFrame(raf);draw()}).catch(()=>{})}
+A.onplay=A.onpause=ui;A.onended=()=>{ui();S.seen[cur]=1;save()};
+function toggle(){A.paused||A.ended?go(A.ended?0:null):A.pause()}
+function video(x){cur=x.id;line=-1;stopAt=0;A.pause();A.src="audio/"+x.id+".mp3";A.preload="auto";A.load();
+ return `<div class="video"><div class="stage" id="stage">${x.bg?`<img class="bg" src="img/${x.bg}.jpg" alt="">`:""}${AV}<div class="props" id="props"></div><button class="bigplay" aria-label="Écouter Irène"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 2l18 10L4 22z"/></svg></button></div>
+ <div class="sub" aria-live="off"><div class="f" id="sf" lang="fr"></div><div class="e" id="se" lang="en-GB"></div></div>
+ <div class="ctl"><button id="pp"></button><button class="alt" id="again">Encore <span class="en">Again</span></button><div class="bar"><i id="bar"></i></div><button class="alt" id="slow" aria-pressed="${slow}">Doucement <span class="en">Slowly</span></button></div></div>
+ <div class="txt"><h2>Irène dit <span class="en">Irène says</span></h2>${V[x.id].cues.map((c,i)=>`<button class="ln" data-l="${i}"><span class="sp">${SPK}</span><span>${c[2]}<span class="en" lang="en-GB">${c[3]}</span></span></button>`).join("")}</div>`}
+function bindVideo(){setLine(0);mouth(0);ui();$("#stage").onclick=toggle;$("#pp").onclick=toggle;$("#again").onclick=()=>go(0);
+ $("#slow").onclick=e=>{slow=!slow;e.currentTarget.setAttribute("aria-pressed",slow);A.playbackRate=slow?.78:1};
+ document.querySelectorAll(".ln").forEach(b=>b.onclick=()=>{const c=V[cur].cues[+b.dataset.l];go(Math.max(0,c[0]-.05),c[1]+.12)})}
+/* pages */
+function nav(){$("#nav").innerHTML=X.map(x=>`<button data-s="${x.id}" class="${S.scr===x.id?"on":""} ${E[x.id]&&E[x.id].every((_,i)=>S.r[x.id+i])?"done":""}" style="--bl:${x.l};--bc:${x.c}">${im(x.i)}${x.t}<br><span class="en">${x.en}</span></button>`).join("");$("#sc").textContent=good();document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.s))}
+function show(id,noscroll){S.scr=id;save();B.pause();const x=X.find(y=>y.id===id);document.body.style.setProperty("--c",x.c);document.body.style.setProperty("--cl",x.l);
+ $("#main").innerHTML=video(x)+`<div id="ex"></div>`;nav();bindVideo();
+ if(E[id])quiz(id);else if(id==="h"){$("#ex").innerHTML=`<div class="row"><button class="btn" id="nx">On commence ! <span style="font-size:.75em">Let's start!</span></button></div>`;$("#nx").onclick=()=>show("v1")}else end();
+ if(!noscroll)$("#main").scrollIntoView({behavior:"smooth"})}
+function quiz(id){const L=E[id],n=S.ix[id]||0,q=L[n],k=id+n,r=S.r[k],N=Q.indexOf(id)*3+n;
+ $("#ex").innerHTML=`<div class="ex"><h2>Exercice ${Q.indexOf(id)+1} · À toi ! <span class="en">Your turn!</span></h2>
+ <div class="dots">${L.map((_,i)=>`<i class="${i===n?"cur":""} ${S.r[id+i]?(S.r[id+i].ok?"ok":"ko"):""}"></i>`).join("")}</div>
+ <div class="pics">${q.p.map((p,i)=>im(p,i?"s":"")).join("")}</div>${q.k?`<div class="chip">${q.k}</div>`:""}
+ <div class="sent">${q.s.replace("___",`<span class="gap">${r?q.a:"&nbsp;"}</span>`)}</div><div class="tr en">${q.en}</div>
+ <div class="ch">${q.o.map(o=>`<button data-o="${o}" ${r?"disabled":""} class="${r?(o===q.a?"good":(o===r.c?"bad":"")):""}">${q.pic?im(PIC[o]):""}${o}</button>`).join("")}</div>
+ <div id="fb"></div></div>`;
+ if(r)after(id,n,N);
+ document.querySelectorAll(".ch button").forEach(b=>b.onclick=()=>{A.pause();const ok=b.dataset.o===q.a;S.r[k]={ok,c:b.dataset.o};save();if(ok)stars(b);quiz(id);nav();B.src="audio/q"+N+".mp3";setTimeout(()=>B.play().catch(()=>{}),ok?350:100);});}
+function after(id,n,N){const q=E[id][n],r=S.r[id+n],last=n===2;
+ $("#fb").innerHTML=`<div class="fb ${r.ok?"y":"n"}">${r.ok?`Bravo ! <span class="en">Well done!</span>`:`${q.w[0]}<br><span class="en">${q.w[1]}</span>`}</div>
+ <div class="row"><button class="btn alt" id="ls">Écouter la phrase <span class="en">Listen</span></button>${r.ok?"":`<button class="btn alt" id="rv">Revoir Irène <span class="en">Watch again</span></button>`}<button class="btn" id="nx">Suivant <span style="font-size:.75em">Next</span></button></div>`;
+ $("#ls").onclick=()=>{A.pause();B.src="audio/q"+N+".mp3";B.play().catch(()=>{})};
+ if(!r.ok)$("#rv").onclick=()=>{$(".video").scrollIntoView({behavior:"smooth"});go(0)};
+ $("#nx").onclick=()=>{if(!last){S.ix[id]=n+1;save();quiz(id);$("#ex").scrollIntoView({behavior:"smooth"})}else show(X[X.findIndex(x=>x.id===id)+1].id)}}
+function wrong(){const w=[];Q.forEach((id,g)=>E[id].forEach((q,i)=>{const r=S.r[id+i];if(r&&!r.ok)w.push({g:g+1,i:i+1,id,q,c:r.c})}));return w}
+function end(){const W=wrong(),n=Object.keys(S.r).length;
+ $("#ex").innerHTML=`<div class="row"><button class="btn alt" id="pr">Imprimer les règles <span class="en">Print the rules</span></button></div>
+ <div class="ex"><h2>À revoir <span class="en">To review</span></h2><div class="sent">${good()} / ${TOT}</div>
+ ${W.length?W.map(w=>`<div class="rv"><b>Exercice ${w.g} · phrase ${w.i}</b><br>${w.q.s}<br><span class="w">Ta réponse : ${w.c}</span><br><span class="a">Bonne réponse : ${w.q.a}</span><br><button class="btn alt" data-g="${w.id}" style="margin-top:8px;font-size:19px">Revoir Irène <span class="en">Watch again</span></button></div>`).join(""):n===TOT?`<div class="fb y">Tout est juste ! <span class="en">Everything is right!</span></div>`:`<div class="fb n">Fais d'abord les exercices. <span class="en">Do the exercises first.</span></div>`}
+ <div class="row"><button class="btn" id="sd">Envoyer à Irène <span style="font-size:.75em">Send to Irène</span></button><button class="btn alt" id="rs">Recommencer <span class="en">Start again</span></button></div><div id="ss" role="status" style="text-align:center;margin-top:8px"></div></div>`;
+ document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>show(b.dataset.g));
+ $("#sd").onclick=send;$("#pr").onclick=pr;
+ $("#rs").onclick=e=>{const b=e.currentTarget;if(b.dataset.y){try{localStorage.removeItem(KEY)}catch(x){}S={r:{},ix:{},scr:"h",seen:{}};show("h")}else{b.dataset.y=1;b.innerHTML='Sûre ? <span class="en">Sure? Tap again</span>'}}}
+function report(){const W=wrong(),rn=id=>{const x=X.find(y=>y.id===id);return x.t+" ("+x.r+")"};
+ const per=Q.map((id,g)=>`Exercice ${g+1} · ${rn(id)} : ${E[id].filter((_,i)=>S.r[id+i]&&S.r[id+i].ok).length} / 3`).join("\n");
+ const bad=[...new Set(W.map(w=>w.id))];
+ return `Bonjour Irène,\n\nVoici mes résultats.\n\nÉlève : Evelyn\nCorrection de la leçon 4 · Mes quatre petites phrases\nScore : ${good()} / ${TOT} (questions faites : ${Object.keys(S.r).length} / ${TOT})\n\n${per}\n\nÀ revoir :\n${W.length?W.map(w=>`Exercice ${w.g} · phrase ${w.i} : ${w.q.s}\n   Réponse d'Evelyn : ${w.c}\n   Bonne réponse : ${w.q.s.replace("___",w.q.a)}`).join("\n\n"):"Rien à revoir."}\n\nNote pour Irène :\n${bad.length?"Points à faire revoir à Evelyn : "+bad.map(rn).join(" ; ")+".":Object.keys(S.r).length===TOT?"Les quatre points sont acquis dans ces exercices.":"Evelyn n'a pas encore fait tous les exercices."}\n\nEvelyn`}
+function send(){const b=report();try{navigator.clipboard&&navigator.clipboard.writeText(b).catch(()=>{})}catch(e){}$("#ss").innerHTML='Touche « Envoyer » dans ta messagerie. <span class="en">Your email opens: tap Send.</span>';location.href="mailto:irene.francais.facile@gmail.com?subject="+encodeURIComponent("Résultats d'Evelyn · Correction leçon 4")+"&body="+encodeURIComponent(b)}
+function pr(){const R=[["ear","les oreilles → <b>aux</b> oreilles","Le lutin a mal aux oreilles.","The elf's ears hurt."],["pied","le pied → <b>au</b> pied","Lucie a mal au pied.","Lucie's foot hurts."],["fire","avoir <b>chaud</b>","Devant le feu, Hugo a chaud.","In front of the fire, Hugo is hot."],["snowflake","<b>avoir</b> froid : j'ai froid, tu as froid, nous avons froid","À la montagne, nous avons froid !","In the mountains, we are cold!"]];
+ $("#pz").innerHTML=`<img class="lg" src="../marque/logo-irene.png" alt=""><h1>Mes quatre petites phrases</h1>`+R.map(r=>`<div class="r">${im(r[0])}<div><div style="font-size:24px">${r[1]}</div>${r[2]}<br><span class="en">${r[3]}</span></div></div>`).join("")+`<div style="text-align:center"><img class="sg" src="../marque/signature-irene.png" alt=""></div>`;setTimeout(()=>window.print(),350)}
+let ac;function stars(el){const r=el.getBoundingClientRect();for(let i=0;i<10;i++){const s=new Image();s.src="img/star.png";s.className="st";const a=i/10*6.28;s.style.left=r.left+r.width/2-17+"px";s.style.top=r.top+r.height/2-17+"px";s.style.setProperty("--x",Math.cos(a)*120+"px");s.style.setProperty("--y",Math.sin(a)*120-30+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),1050)}
+ const c=$("#score");c.classList.add("bump");setTimeout(()=>c.classList.remove("bump"),260);
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();[784,1047,1319].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.08;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.35)})}catch(e){}}
+show(X.some(x=>x.id===S.scr)?S.scr:"h",true);
+</script>
+</body>
+</html>
